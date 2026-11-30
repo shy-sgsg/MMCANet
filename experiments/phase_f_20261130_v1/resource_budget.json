@@ -13,7 +13,7 @@
     },
     "外置持久卷": {
       "挂载点": "/run/media/shy/C61C9A341C9A200B",
-      "记录时可用约GiB": 74,
+      "记录时可用约GiB": 73,
       "用途": "所选train/development原始影像、固定派生输入、checkpoint、训练/推理结果"
     }
   },
