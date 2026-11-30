@@ -1,5 +1,11 @@
 # 光学信息效用分析
 
+## 2026-11-30 AllClear 匹配 Optical 效用 screen 未通过门槛
+
+在 AllClear 官方 train/validation 角色中，F4 训练任务匹配的 SAR-only EDSR 与 matched Optical EDSR；F5 在独立于 40 组 checkpoint selection 的 160 个 development screen 来源组上评价，并与置换、缺失和 ±4 HR 像素错位控制比较。Matched−M1 组等权 ΔPSNR 为 +0.03069 dB（95% CI [+0.02506,+0.03560]），90% 组为正，但未达到预冻结 +0.05 dB 均值门槛，状态为 `OPTICAL_UTILITY_NOT_SUPPORTED`。Matched−Permuted 均值与区间为正、但中位数仅 +0.00066 dB，不能替代总体门槛。
+
+F6 的残差与光学特征相关属于同一屏幕内探索，不能证明因果、残差可预测或可迁移机制。任务目标是 noisy SAR pseudo-target，固定×2 AvgPool 表示域；不支撑 clean SAR、辐射物理一致性、独立 test 或跨地理泛化主张。C2 v2 仍 `UNJUDGED`，C3-B 关闭。详见[F5 协议](PHASE_F5_OPTICAL_UTILITY_PROTOCOL.md)、[F6 分析](PHASE_F6_OPTICAL_INFORMATIVENESS_PROTOCOL.md)与[F阶段最终审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)。
+
 ## 2026-11-28 AllClear 与新 SAR-only 来源均不提供 Optical 效用证据
 
 AllClear 的 train/validation 任务 JSON 覆盖核验只澄清可执行样本角色；该数据原任务以 S2 为输出，S1 为辅助，不能反向证明 Optical 对 SAR 恢复有益。Mendeley Sentinel-1 多时相融合来源为 SAR-only，且已经用于 Task B 的 GT25 表示域代理；本轮未访问 Optical 载荷，也没有检验光学对 SAR 输出的增益。此处没有检验 Q1/H1，不改变 C2 v2 `UNJUDGED` 或 C3-B 关闭。AllClear 详细筛查见[报告](../../experiments/data_audits/allclear_train_val_eligibility_crosscheck_20261128_v2/筛查报告.md)，数据源比较见[广域路线复核](PHASE_E_BROAD_SAR_DATA_ROUTE_REVIEW_20261128.md)。

@@ -1,5 +1,11 @@
 # 研究假设
 
+## 2026-11-30 F5/F6 AllClear screen 的有限假设更新
+
+本地 F5 screen 对当前 AllClear 受控 ×2、单 seed 配置未达到预冻结 Optical 增量门槛：Matched−SAR-only ΔPSNR +0.03069 dB，低于 +0.05 dB。该观察不支持“此配置已证明 Optical 有足够增量价值”，但也不否定所有配对 Optical 在不同数据/任务下的价值；C2 v2 原 gate 仍 `UNJUDGED`。
+
+F6 的正向共变仅为探索观察，未验证 H2 中几何/边缘线索的因果作用或 H5 的可靠回退能力。M2 MSE 降低率与 ΔPSNR 代数等价，其 `ρ=1` 不更新任何机制假设。SAR-only Flow/Diffusion 数值诊断针对 H3 的具体配置，不外推为生成方法普遍无效。阶段边界见[F阶段最终研究决策审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)。
+
 ## 2026-11-28 数据可执行性审计不更新 H1–H6
 
 AllClear 交叉筛查表明额外 34 个 train 角色 ROI 不在所查训练 JSON，334/13 个清单 ROI 未进入所查对应 JSON；该结果只澄清公开元数据中的样本队列。Díaz-Paz 等 Sentinel-1 多时相来源已用于 Task B 的 GT25 表示域代理；其单景 SAR 包因缺直接配对键而排除。本轮对来源身份的纠正确认并未新增实验，也未访问新的图像载荷。DG-SARFM/SAR-NDIP 的公开摘要与 README 提供了新的 SAR 去噪表征预训练先例，但没有验证本项目的联合 SR、Optical 增量或观测一致性；数据包也未做资格审计。以上证据均未测试匹配 Optical 对 SAR 输出的增益、生成方法效用或 SAR 观测一致性，不支持或反证 H1–H6，不改变 C2 `UNJUDGED`、C3-B 关闭或任何 gate。见[AllClear 筛查报告](../../experiments/data_audits/allclear_train_val_eligibility_crosscheck_20261128_v2/筛查报告.md)和[来源路线报告](PHASE_E_BROAD_SAR_DATA_ROUTE_REVIEW_20261128.md)。

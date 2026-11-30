@@ -1,0 +1,2 @@
+本次目录误先行创建，脚本按防覆盖规则拒绝复用。
+命令：python experiments/phase_f_f1_diffusion_diagnostic.py --archive-root /run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_e_global_taskb_pilot_20261126_v3 --output-dir experiments/phase_f_20261130_v1/f1_diagnostic_run01 --device cuda

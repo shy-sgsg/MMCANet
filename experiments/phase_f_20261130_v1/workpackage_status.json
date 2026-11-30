@@ -1,0 +1,106 @@
+{
+  "记录日期": "2026-11-30",
+  "工作树提交": "71dcaadd2418ff683142bbc9fd29e30ab5cae061",
+  "状态枚举": [
+    "NOT_STARTED",
+    "IN_PROGRESS",
+    "DONE",
+    "STOPPED_BY_EVIDENCE",
+    "CONDITIONAL_READY",
+    "BLOCKED"
+  ],
+  "工作包": {
+    "F0": {
+      "状态": "DONE",
+      "证据": [
+        "docs/research/PHASE_F_IMPLEMENTATION_PLAN.md",
+        "experiments/phase_f_20261130_v1/resource_budget.json",
+        "experiments/phase_f_20261130_v1/基线与资源记录.md"
+      ]
+    },
+    "F1": {
+      "状态": "DONE",
+      "证据": [
+        "experiments/phase_f_20261130_v1/f1_diagnostic_run05/诊断记录.json",
+        "experiments/phase_f_20261130_v1/f1_diagnostic_run05/逐时刻误差.csv",
+        "experiments/phase_f_20261130_v1/f1_diagnostic_run05/无引导DDIM轨迹.csv",
+        "experiments/phase_f_20261130_v1/f1_diagnostic_run05/似然引导轨迹.csv"
+      ]
+    },
+    "F2": {
+      "状态": "CONDITIONAL_READY",
+      "证据": [
+        "experiments/phase_f_20261130_v1/f2_allclear_screen_run04/筛查摘要.json",
+        "experiments/phase_f_20261130_v1/f2_allclear_screen_run04/冻结样本清单.csv"
+      ],
+      "未决": [
+        "AllClear与历史C1影像的跨数据集地理重叠"
+      ],
+      "已完成合同": [
+        "F3逐样本栅格、配准与数值表示核验通过",
+        "仅使用F2冻结的train/development角色"
+      ]
+    },
+    "F3": {
+      "状态": "DONE",
+      "证据": [
+        "外置f3_full_merged_run01载荷核验清单SHA256=ec02f8bafe51c727ae7f9c00b386b9b333f99725f5f7b17ec37af21315d52b53",
+        "experiments/phase_f_20261130_v1/f3_mask_semantics_audit_run01/掩膜值审计.csv",
+        "experiments/phase_f_20261130_v1/f3_inputs_run02/固定输入.json",
+        "experiments/phase_f_20261130_v1/f3_inputs_run02/固定输入清单.csv"
+      ],
+      "说明": "1200对载荷与固定输入通过；分数云/阴影band按严格大于0.5二值化并取并集；与历史C1的footprint crosswalk仍未知"
+    },
+    "F4": {
+      "状态": "DONE",
+      "证据": [
+        "外置f4_m0_swinir_run01：30轮，最佳epoch29",
+        "外置f4_m1_edsr_sar_run01：30轮，最佳epoch24",
+        "外置f4_m2_edsr_optical_run02：30轮，最佳epoch29"
+      ],
+      "说明": "M0/M1/M2均完成训练和40组checkpoint选择；无OOM，checkpoint与运行记录保存在外置持久卷"
+    },
+    "F5": {
+      "状态": "STOPPED_BY_EVIDENCE",
+      "证据": [
+        "外置f5_optical_utility_run03/manifest.json SHA256=9657bce89ddd9e7d8a2f08f2abe4ff661fb9354fd4fa581e100eae522f06ea76",
+        "外置f5_optical_utility_run03/来源组配对差值.csv SHA256=4300ffe2b19f296bccc0e6c9096ffd6b8725a2f29cc053ac9541a55eba96412e",
+        "外置f5_optical_utility_run04/manifest.json SHA256=c3ca7f9bb8810d8cb6612cc81d5626834567d5e675d11c433547700c2fa0f1ea",
+        "外置f5_optical_utility_run04/逐图指标.csv SHA256=b2e29ca1e11d135513d08c354049db46ed8585007c97964283f628e83e9c15d2",
+        "外置f5_optical_utility_run04/复核一致性摘要.json：1280个条件-样本对、11项指标与run03完全一致"
+      ],
+      "决定": "OPTICAL_UTILITY_NOT_SUPPORTED；matched−M1 ΔPSNR为+0.03069 dB，95% CI [0.02506,0.03560]，低于预冻结+0.05 dB门槛",
+      "隔离": "160个development screen来源组；AllClear confirmation/test与C1 v2 confirmation/test均未访问"
+    },
+    "F6": {
+      "状态": "DONE",
+      "证据": [
+        "外置f6_optical_informativeness_run04/分析摘要.json SHA256=1e61116f556fbed1a5129ab4af488f5a4354ab463855405cee666cdcd893bd1e",
+        "外置f6_optical_informativeness_run04/逐组解释变量.csv SHA256=1b20b634dd9a0a89146a1a3c1fe03a147b4352604ab7f0b4dad8393372d60e5c",
+        "外置f6_optical_informativeness_run05/分析摘要.json SHA256=40c8a33439b2254c9c2894d6f0eb1ad1df81322acdc6a3c9a91d24813b6abe2f"
+      ],
+      "说明": "160个screen来源组、11个预登记解释变量；仅作开发集探索性分析。run05逐项核对F5输入manifest哈希与sample_id；M2 MSE降低率与ΔPSNR严格单调对应但数值不等价，rho=1不作为机制证据"
+    },
+    "F7": {
+      "状态": "DONE",
+      "证据": [
+        "docs/research/PHASE_F7_GENERATIVE_METHOD_DECISION.md"
+      ],
+      "决定": "停止当前Flow/DDIM配置；现有证据不足以支持追加生成训练"
+    },
+    "F8": {
+      "状态": "DONE",
+      "证据": [
+        "docs/research/PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md"
+      ],
+      "决定": "C2 v2仍为UNJUDGED；C3-B保持关闭；研究范围与限制已汇总"
+    }
+  },
+  "受保护载荷": {
+    "AllClear_test": false,
+    "AllClear_confirmation": false,
+    "C1_v2_confirmation": false,
+    "历史_test": false,
+    "Optical_test": false
+  }
+}

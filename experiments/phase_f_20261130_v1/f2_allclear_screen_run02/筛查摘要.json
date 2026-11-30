@@ -1,0 +1,70 @@
+{
+  "审计标题": "AllClear角色限定的SAR-Optical元数据配对筛查",
+  "数据源": "AllClear官方公开元数据；仅train与validation角色",
+  "元数据归档SHA256": "7e941a8670b5cb9d7ac8d395521e1c7160838e5705b9751805b126ebcd701a63",
+  "读取的成员": [
+    "metadata/rois/train_rois_19k.txt",
+    "metadata/rois/val_rois_1k.txt",
+    "metadata/datasets/train_tx12_s2-s1_100pct.json",
+    "metadata/datasets/val_tx12_s2-s1_100pct.json",
+    "metadata/data/s1_metadata.csv",
+    "metadata/data/s2_metadata.csv"
+  ],
+  "未打开test专属清单或JSON": true,
+  "test角色行": "共享元数据表仅用于角色过滤；test行除split字段外的值不进入筛选、统计或输出。",
+  "未读取任何影像载荷": true,
+  "train": {
+    "官方ROI数": 19013,
+    "任务JSON记录数": 109840,
+    "有48小时内S1-S2候选的来源组数": 14386,
+    "满足质量过滤的配对数": 131185,
+    "至少有4个不同S1与不同S2配对的来源组数": 9690,
+    "质量过滤排除计数": {
+      "缺影像元数据": 0,
+      "ROI或角色不匹配": 0,
+      "含NaN或掩膜空洞": 0,
+      "非10米或CRS不一致": 0,
+      "光学云影超过阈值": 299384
+    },
+    "选定来源组数": 250,
+    "选定配对数": 1000
+  },
+  "development": {
+    "官方ROI数": 997,
+    "任务JSON记录数": 5633,
+    "有48小时内S1-S2候选的来源组数": 769,
+    "满足质量过滤的配对数": 6742,
+    "至少有1个可用配对的来源组数": 675,
+    "质量过滤排除计数": {
+      "缺影像元数据": 0,
+      "ROI或角色不匹配": 0,
+      "含NaN或掩膜空洞": 0,
+      "非10米或CRS不一致": 0,
+      "光学云影超过阈值": 15534
+    },
+    "选定来源组数": 200,
+    "选定配对数": 200
+  },
+  "预登记质量门槛": {
+    "S1-S2时间差小时": 48.0,
+    "光学cloud_percentage_30加shadow_percentage_30上限": 10.0,
+    "SAR与光学NaN比例": 0.0,
+    "cloud-shadow mask NaN比例": 0.0,
+    "S1与S2分辨率米": 10.0,
+    "S1与S2 CRS": "相同"
+  },
+  "预登记选样": {
+    "seed": 20261130,
+    "来源组": "AllClear ROI ID",
+    "train目标": "250组×每组4个时间配对",
+    "development目标": "200组×每组1个配对",
+    "空间抽样": "按10°经纬度格分层后轮询；格内按seed+ROI SHA256排序",
+    "组内训练时相": "按光学时刻排序，取等距时间分位位置；每组SAR/光学路径均不得重复",
+    "组内development时相": "按光学时刻排序取中位候选",
+    "train-development最小中心距离米": 11125.459952361898
+  },
+  "qualification": "CONDITIONAL_PASS",
+  "训练与development目标达成": true,
+  "总候选配对数": 137927,
+  "冻结样本清单SHA256": "a03ea308dc823b194a54abc8239d1bd3c08461143ba4159d258584f9597b8277"
+}

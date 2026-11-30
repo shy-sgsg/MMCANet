@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python /tmp/JDSR_phaseE_20261128/experiments/phase_f4_cuda_smoke.py --output-dir experiments/phase_f_20261130_v1/f4_cuda_smoke_run03

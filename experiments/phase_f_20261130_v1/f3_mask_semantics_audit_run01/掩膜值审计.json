@@ -1,0 +1,42 @@
+{
+  "标题": "AllClear cloud/shadow分数像元语义审计",
+  "样本数": 1200,
+  "角色计数": {
+    "train": 1000,
+    "development": 200
+  },
+  "数据边界": {
+    "官方角色": [
+      "train",
+      "development"
+    ],
+    "受保护载荷访问": false
+  },
+  "冻结样本清单": "experiments/phase_f_20261130_v1/f2_allclear_screen_run04/冻结样本清单.csv",
+  "冻结样本清单SHA256": "a7d9213eb24f9e8a2a1ad1e13aafe7b5460e67cfa42ed9261c7655a35985dbdb",
+  "F3载荷合并清单": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/f3_full_merged_run01/载荷核验清单.json",
+  "F3载荷合并清单SHA256": "ec02f8bafe51c727ae7f9c00b386b9b333f99725f5f7b17ec37af21315d52b53",
+  "通道解释": {
+    "第2波段": "binary cloud mask",
+    "第5波段": "binary shadow mask"
+  },
+  "执行规则": "对两个[0,1]通道分别以严格>0.5恢复二值标签，再取并集作为云影无效区；恰为0.5时计为有效。",
+  "规则出处": [
+    "https://streetstyle.cs.cornell.edu/assets/allclear_supp.pdf",
+    "https://github.com/Zhou-Hangyu/allclear/blob/main/allclear/dataset.py",
+    "https://github.com/Zhou-Hangyu/allclear/blob/main/allclear/benchmark.py"
+  ],
+  "全量统计": {
+    "冻结云影元数据最大值_百分比": 9.98687744140625,
+    "通道均值和与元数据最大绝对差_百分点": 0.0,
+    ">0.5二值并集最大覆盖率_百分比": 9.86328125,
+    ">0.5二值并集超过10的样本数": 0,
+    "任意正值并集最大覆盖率_百分比": 13.51470947265625,
+    "任意正值并集超过10的样本数": 5,
+    "有任意分数像元的样本数": 110
+  },
+  "决定": "冻结元数据以通道连续均值统计云影覆盖；模型输入和评价所需二值像元标签使用>0.5。未更改F2样本、数据角色、训练或晋级门槛。",
+  "逐样本记录": "experiments/phase_f_20261130_v1/f3_mask_semantics_audit_run01/掩膜值审计.csv",
+  "qualification": "PASS",
+  "逐样本CSV_SHA256": "3a7da95ccca2cfd997dbb414a845d6edf621b61f1d9f4f4d42c5b36a4eba91c1"
+}

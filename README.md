@@ -1,6 +1,6 @@
 # JDSR / MMCANet：SAR 联合去斑与超分辨率
 
-> **当前研究状态（2026-11-28）：** Phase E Task B 的中心残差 DDIM 与矩匹配似然引导 DDIM 均已按冻结协议完成并 STOP：相对 EDSR 的 development ΔPSNR 分别为 −19.2125/−17.4368 dB；结果仅限 70 个已复用来源组上的 GT25 表示域合成代理，不证明真实 SAR 恢复或所有生成方法无效。confirmation/test/Optical 载荷未读。Umbra 公开元数据只发现 10 个 bbox 粗分组含 11 对同平台重访候选；AllClear 是下一项 train/validation ROI 元数据审计候选，尚未下载影像。C2 v2 保持 `UNJUDGED`，C3-B 关闭。见[当前状态](docs/research/CURRENT_STATE.md)、[Phase E 结果](docs/research/PHASE_E_TASKB_GLOBAL_PILOT_RESULTS_20261128.md)、[广域数据路线复核](docs/research/PHASE_E_BROAD_SAR_DATA_ROUTE_REVIEW_20261128.md)与[SARptical Research Decision Review](docs/research/PHASE_D_SARPTICAL_SPATIAL_PILOT_RESULTS_20261126.md)。
+> **当前研究状态（2026-11-30）：** Phase F0–F8 已完成，F4 三种确定性基线完成训练，F5 在 AllClear 160 个 development screen 来源组上的 Matched−SAR-only ΔPSNR 为 +0.03069 dB（95% CI [+0.02506,+0.03560]），未达到冻结的 +0.05 dB 门槛，决定为 `OPTICAL_UTILITY_NOT_SUPPORTED`。该 screen 使用 noisy SAR pseudo-target，仅是单 seed、单数据来源的表示域探索，不是 clean SAR 真值或独立泛化证据。F1 找到当前 Flow/DDIM 的强数值失稳机制，但未验证修复；停止当前生成配置，不追加训练。C2 v2 仍 `UNJUDGED`，C3-B 关闭；本轮未访问 AllClear confirmation/test 或 C1 v2 受保护载荷。详见[当前状态](docs/research/CURRENT_STATE.md)、[F阶段最终决策审查](docs/research/PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)、[F7生成路线决策](docs/research/PHASE_F7_GENERATIVE_METHOD_DECISION.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
 
 > **Phase D 执行记录：** 已完成 D0 Residual DDPM 失败分析、固定退化算子往返和零值支持审计；完成 EDSR 30 轮 SAR 任务适配及全 development 配对评价；完成 observation-aware diffusion 5 轮 Pilot 与 800 次后验 draw 评价并按结果 STOP。EDSR 与 D2 的全部运行限于 C1 v2 train/development SAR 输入；confirmation/test/Optical flags 均为 false。训练和评价过程无 CUDA OOM。已记录数据来源审计、配对限制与后续决策。
 
@@ -13,6 +13,7 @@
 
 ## 当前阶段与运行状态
 
+- **F 阶段（2026-11-30）：** F0–F8 已完成；AllClear 表示域 screen 的 Optical 增量未通过 +0.05 dB 预设门槛，当前 Flow/DDIM 训练停止。该结果不改 C2 v2 `UNJUDGED` 或 C3-B 关闭状态。运行数据与研究边界见[F阶段最终审查](docs/research/PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
 - **C1 v2 划分：** train 1,600 对、development 200 对、confirmation 200 对，按来源场景文件夹划分；没有重新切分。官方 train/development 来源载荷已按冻结清单核验并暂存，见[暂存 manifest](experiments/data_staging/c1_v2_train_development_20261031_parallel_v1/manifest.json)。confirmation 已于 2026-11-05 用于一次访问后修订的描述性复核，结果 `inconclusive`，现已封存，不用于训练、调参或选模；详见[当前状态](docs/research/CURRENT_STATE.md)。
 - **数据来源限制：** 冻结 C1 v2 train/development 的 3,600 个文件已由暂存记录连接到 TUM MediaTUM 条目 1436631 和官方 SHA-512 文件索引；旧 `fixed_train_dev2k` / `fixed_val_dev2k` 哈希审计的零精确匹配只适用于那批历史文件。`./data/` 数字命名 2,000 对仍未映射到 C1 v2。坐标、采集日期、轨道与 patch footprint 交叉表仍缺，故只支持来源场景文件夹级隔离，不声称地理/采集独立。见[来源链核查](docs/research/C1_OFFICIAL_SOURCE_METADATA_AUDIT_20261107.md)。
 - **C2 v2 方法筛查：** 沿用冻结 C1 v2 来源场景划分完成四种固定退化条件、八组 ×30 epoch 训练。原 paired screen 因 2 个 development 样本的 target 背景中位数为零而 fail-closed，故 gate 未判定；另完成全 200 个 development 样本的非门槛诊断。matched optical 相对 SAR-only 的 PSNR 增益点估计为 −0.0055 至 +0.0061 dB，四个区间均跨零且低于预设 +0.05 dB 继续阈值。见[训练矩阵](experiments/phase_c2_c1_v2_20261031_v1/matrix/manifest.json)、[失败记录](experiments/phase_c2_c1_v2_20261031_v1/screen/execution_manifest.json)和[补充诊断报告](experiments/phase_c2_c1_v2_20261031_v1/non_gate_diagnostic_20261031_v1/diagnostic_report.md)。

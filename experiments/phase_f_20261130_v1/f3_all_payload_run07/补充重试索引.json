@@ -1,0 +1,32 @@
+{
+  "冻结清单SHA256": "a7d9213eb24f9e8a2a1ad1e13aafe7b5460e67cfa42ed9261c7655a35985dbdb",
+  "依据": "冻结清单减去全部既有F3通过样本",
+  "剩余样本数": 5,
+  "样本": {
+    "5bf0950f64b4ed674b80": {
+      "roi_id": "roi914033",
+      "split": "development",
+      "source_group_id": "roi914033"
+    },
+    "7445d218d3f4fdb55924": {
+      "roi_id": "roi86109",
+      "split": "development",
+      "source_group_id": "roi86109"
+    },
+    "b2507a336ef13e6327b6": {
+      "roi_id": "roi107896",
+      "split": "development",
+      "source_group_id": "roi107896"
+    },
+    "cc229b6d6e12bf97f996": {
+      "roi_id": "roi20251",
+      "split": "development",
+      "source_group_id": "roi20251"
+    },
+    "ff6b70d17e87e7568bc6": {
+      "roi_id": "roi43662",
+      "split": "development",
+      "source_group_id": "roi43662"
+    }
+  }
+}

@@ -1,5 +1,16 @@
 # 下一步行动
 
+## 2026-11-30 F 阶段结束后的行动
+
+1. **停止已测试配置：** 不在已完整使用的 AllClear F2/F5 screen 上调阈值、换 epoch、筛子组或重训。F5 `OPTICAL_UTILITY_NOT_SUPPORTED`；当前 Flow/DDIM 配置停止。
+2. **建立新 development 资格：** 候选数据必须先有可核验 source/scene 身份、影像 footprint/缓冲、SAR–Optical 配对时间与配准证据、目标与数据表示说明、许可和样本级 manifest。可只审计未用于本轮训练/选择的可用角色元数据；不得打开 confirmation/test。
+3. **优先做数据与确定性基线协议：** 在任何新模型训练前，确认新开发组与历史使用样本无已知来源/空间交叉，冻结 SAR-only 任务基线、matched/错配对照、来源组等权统计和失败门槛。AllClear 与历史 C1 的地理 footprint crosswalk 未解决，不能假定互相独立。
+4. **C2/C3 阶段约束：** C2 v2 保持 `UNJUDGED`；F5 不改变其历史 gate。C3-B 不启动。若未来新数据和 optical 效用门槛满足，另行形成正式方案并取得单独授权。
+5. **生成路线：** 不追加当前 Flow/DDIM 训练。只有新数据、可靠确定性基线、残差尺度诊断和可评价的生成分布/点估计增量假设均预先通过审查后，才提交新的有限实验建议。
+6. **交付与资源：** F4 checkpoint、F5 预测、F6 图表和终端日志均留在外置卷；该卷余量约 74 GiB、`/tmp` 约 5.8 GiB。清理本轮确认可重建的临时字体/绘图缓存，不删除任何模型、数据、运行结果或失败证据。
+
+详情见[F阶段最终研究决策审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)与[F7生成路线决策](PHASE_F7_GENERATIVE_METHOD_DECISION.md)。
+
 ## 2026-11-28 Phase E 候选停止后的下一步
 
 1. **SAR-NDIP 资格审计：** 作者仓库提供百度网盘数据/权重包，但未列包体量、数据专属许可、逐样本来源 manifest 或固定 split；本轮公开分享目录元数据接口返回 `errno=-12`，未取得清单，停止继续尝试该接口。只有获得作者数据包 manifest 和八个上游许可映射后，才核场景分组与本地 overlap；未通过前不下载、不训练。该资源只可能支持 SAR-only 预训练，不能回答 Optical 或 SR。材料不可得时记录缺口并继续其它一手来源；不重复尝试已用于 Task B 的 Mendeley files API。

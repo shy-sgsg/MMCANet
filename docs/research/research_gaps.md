@@ -1,3 +1,9 @@
+## 2026-11-30 F5 效用门槛失败后的剩余缺口
+
+AllClear 的受控 Optical screen 中，Matched−M1 ΔPSNR 为 +0.03069 dB，95% CI 为 [+0.02506,+0.03560]，未达预冻结 +0.05 dB 门槛。当前同一 screen 不再用于调参或选择。F6 的残差幅值/频率相关与云影覆盖相关不能证明错误残差可由 Optical 结构预测；其中一个预登记“解释量”实际与响应量 ΔPSNR 是单调等价变换，已排除其机制解释。
+
+关键缺口转为：取得来源、footprint、配对、时间差、数据表示与许可均可核验的新 development cohort；验证任务匹配 SAR-only 基线及配对的独立增量；若考虑生成方法，先证明残差结构可预测且存在可量化的分布级或点估计价值。AllClear 与历史 C1 的空间交叉、clean SAR 参照以及跨区域稳健性仍未知。不得从本轮子组中挽救 gate，也不启动 C3-B。结果见[F阶段最终审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)。
+
 ## 2026-11-28 生成候选停止；新 SAR 参考数据仍待资格审计
 
 两项表示域 Task B 生成方法都未达到冻结门槛；已复用的 70 个 development 组不再加候选或调参。AllClear 的角色差异已通过任务 JSON 交叉：额外 34 个 train 行没有样本，另有 334/13 个清单 ROI 未出现在已查 JSON；逐项原因未知。该数据仍输出 Optical 且无 clean SAR target。既有 Mendeley GT25 来源已进入 Task B，但真实单景 SAR 包缺少直接配对键而未使用；该代理不构成新 cohort 或真实 SAR 输入/目标实验。另发现 SAR-NDIP/DG-SARFM 的 FANS 去噪预训练资源，但其源数据许可、逐样本 provenance、固定 split、数据规模和本地交叉未核；其 noisy/denoised patch 也不能构成 SAR–Optical 配对或 SR 目标。当前缺口是先审该资源能否合法、可分组地支持 SAR-only 预训练，同时继续寻找不同的合格 restoration development 来源。多时相均值不能写作 clean truth。详见[广域数据路线](PHASE_E_BROAD_SAR_DATA_ROUTE_REVIEW_20261128.md)。

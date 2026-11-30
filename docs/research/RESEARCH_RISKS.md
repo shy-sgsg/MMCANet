@@ -1,5 +1,15 @@
 # 研究风险与证据边界
 
+## 2026-11-30 F 阶段实验风险更新
+
+- **F5 效用不达门槛：** Matched−M1 ΔPSNR 为 +0.03069 dB、95% CI [+0.02506,+0.03560]，低于预冻结 +0.05 dB；其他 12 项护栏通过也不能抵消该门槛失败。只适用于单 seed、160 个 AllClear development screen 来源组。
+- **均值与组内表现差异：** Matched−Permuted 均值 +0.05353 dB，但中位数 +0.00066 dB，正向组约 59.4%；均值区间通过不代表普遍获益或泛化。
+- **目标域与来源：** AllClear S1 是 noisy pseudo-target；固定 AvgPool2 产生受控 ×2 LR，不代表真实传感器降采样或 clean SAR。AllClear 与历史 C1 的地理 footprint crosswalk 未知。
+- **解释分析依赖：** F6 为同一 160 组上的探索性相关；M2 MSE 降低率与 ΔPSNR 严格单调对应，ρ=1 不能当作独立解释证据。F6 的 Optical 边缘改进相关区间跨零，不能声称已识别可迁移 Optical 机制。
+- **生成路线：** F1 的数值机制证据强，但归档历史脚本 hash 与当前代码不同，历史准确根因仍有不确定性；不同阶段的 Flow/DDIM 负结果仅否定各自冻结配置，不否定所有生成方法。
+- **受保护数据：** 本轮 F3–F6 flags 均为 AllClear confirmation/test 与 C1 v2 受保护载荷未访问；项目历史 C1 confirmation 已访问的累计事实不得覆盖。
+- **资源与磁盘：** F4/F5 无 CUDA OOM。外置卷约余 74 GiB、`/tmp` 约余 5.8 GiB；不得为节省空间删除 checkpoint、预测、源影像、固定输入或失败日志。
+
 ## 2026-11-28 Phase E 生成失败与广域来源风险
 
 - **当前生成负结果：** 两项 Task B 生成候选在同一 70 组表示域 synthetic proxy 上远低于 EDSR。候选 A 的样本残差方差过大、两端饱和；候选 B 的矩匹配高斯似然不是精确 Gamma 加权和密度，单位系数引导未恢复结构并增加重投影 MAE。两者使用已选择过的 development，不能提供独立泛化结论；失败原因未被完全定位，不据此泛化否定生成模型。

@@ -1,5 +1,13 @@
 # 总研究计划
 
+## 2026-11-30 F0–F8 实际执行与阶段决定
+
+F0–F8 已按独立工作树执行完成。F1 对既有残差 DDIM 与似然引导进行了数值诊断；F2 认定 AllClear 仅适合受控表示域 Optical 效用 screen；F3 完成 1,200 对冻结 train/development 载荷及固定输入；F4 三种确定性基线均完成 30 epoch 训练；F5/F6 完成 160 个 development screen 组的效用评价和解释分析。可追溯运行、资源和限制见[实验登记](EXPERIMENT_REGISTRY.md)。
+
+F5 Matched−SAR-only 主比较 ΔPSNR 为 +0.03069 dB，95% CI [+0.02506,+0.03560]；虽然区间下界大于零，但未达到冻结 +0.05 dB 均值门槛，状态为 `OPTICAL_UTILITY_NOT_SUPPORTED`。该判断仅适用于 AllClear、单 seed、归一化 8-bit 表示域和 noisy SAR pseudo-target，不改 C2 v2 的 `UNJUDGED` 状态，也不解锁 C3-B。
+
+F7 决定停止当前 Flow/DDIM 配置，不追加生成训练；F8 完成跨阶段审查。AllClear confirmation/test 与 C1 v2 受保护载荷本轮均未访问，历史 C1 confirmation 的累计状态不改写。下一步先建立新的来源组、footprint、配对、目标及许可均可核验的 development 数据协议，再设计匹配 SAR-only 确定性基线；正式 C3-B 训练需另行授权。
+
 ## 2026-11-28 AllClear 样本 JSON 覆盖复核与既有 Mendeley 来源纠正
 
 AllClear 的 train/validation 显式清单分别为 19,013/997 个互斥 ROI；全部五份相应任务 JSON 中，额外 34 个 train 角色 ROI 均无样本实例，另有 334/13 个清单 ROI 未被任何所查 JSON 覆盖。候选可执行队列按显式清单与 JSON 交集计为 18,679/984；具体缺失原因不推断。此结果只解决样本可执行性计数，不改变 AllClear 的 S2 输出任务与 SAR restoration 目标不匹配。

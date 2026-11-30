@@ -1,0 +1,532 @@
+{
+  "标题": "AllClear冻结角色载荷与栅格合同核验",
+  "来源清单": "experiments/phase_f_20261130_v1/f2_allclear_screen_run04/冻结样本清单.csv",
+  "来源清单SHA256": "a7d9213eb24f9e8a2a1ad1e13aafe7b5460e67cfa42ed9261c7655a35985dbdb",
+  "官方角色限制": [
+    "train",
+    "development"
+  ],
+  "受保护载荷访问": false,
+  "结果目录": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/f3_alignment_probe_dev_run01",
+  "样本": [
+    {
+      "sample_id": "f9c0c8f9836aa44e018d",
+      "split": "development",
+      "development_role": "final_screen_evaluation",
+      "source_group_id": "roi471951",
+      "roi_id": "roi471951",
+      "sar_path": "roi471951/2022_4/s1/roi471951_s1_2022_4_25_median.tif",
+      "optical_path": "roi471951/2022_4/s2_toa/roi471951_s2_toa_2022_4_27_median.tif",
+      "optical_cloud_shadow_mask_path": "roi471951/2022_4/cld_shdw/roi471951_cld_shdw_2022_4_27_median.tif",
+      "sar_representation": "AllClear裁剪并归一化的表示域GRD；数据载荷解码前不视为定标强度",
+      "time_gap_hours": 40.65972222222222,
+      "raster": {
+        "sar": {
+          "path": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/f3_alignment_probe_dev_run01/source_files/roi471951/2022_4/s1/roi471951_s1_2022_4_25_median.tif",
+          "bytes": 976327,
+          "sha256": "0b5941ab7449a7db91aab182734bc15732e4aa5c8abe4e17e1a9f8e95d517465",
+          "width": 256,
+          "height": 256,
+          "band_count": 2,
+          "crs_authority_code": "32632",
+          "projection_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+          "geotransform": [
+            598140.0,
+            10.0,
+            0.0,
+            2401210.0,
+            0.0,
+            -10.0
+          ],
+          "pixel_spacing_magnitude": [
+            10.0,
+            10.0
+          ],
+          "extent": {
+            "left": 598140.0,
+            "top": 2401210.0,
+            "right": 600700.0,
+            "bottom": 2398650.0
+          },
+          "bands": [
+            {
+              "index": 1,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": -36.28809121313668,
+              "maximum": -10.615271654919724,
+              "mean": -19.618705318734236,
+              "std": 2.7730825773502725,
+              "quantiles_01_05_50_95_99": [
+                -27.172451656375657,
+                -24.596719972990837,
+                -19.37765632242052,
+                -15.469741334412728,
+                -14.170989667235215
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 2,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": -43.422163419317236,
+              "maximum": -18.558080292319353,
+              "mean": -26.89527882547274,
+              "std": 2.1433350712423582,
+              "quantiles_01_05_50_95_99": [
+                -33.68855010685336,
+                -30.879748083547813,
+                -26.549736557799413,
+                -24.13015292431313,
+                -22.516224006731324
+              ],
+              "metadata": {}
+            }
+          ],
+          "archive_member": "roi471951/2022_4/s1/roi471951_s1_2022_4_25_median.tif"
+        },
+        "optical": {
+          "path": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/f3_alignment_probe_dev_run01/source_files/roi471951/2022_4/s2_toa/roi471951_s2_toa_2022_4_27_median.tif",
+          "bytes": 736046,
+          "sha256": "e255a7a0215e1f3a82a1e047d2d7f9dc7aa789b920928888d3788cab9ed2cabd",
+          "width": 256,
+          "height": 256,
+          "band_count": 13,
+          "crs_authority_code": "32632",
+          "projection_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+          "geotransform": [
+            598140.0,
+            10.0,
+            0.0,
+            2401210.0,
+            0.0,
+            -10.0
+          ],
+          "pixel_spacing_magnitude": [
+            10.0,
+            10.0
+          ],
+          "extent": {
+            "left": 598140.0,
+            "top": 2401210.0,
+            "right": 600700.0,
+            "bottom": 2398650.0
+          },
+          "bands": [
+            {
+              "index": 1,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 1875.0,
+              "maximum": 1916.0,
+              "mean": 1893.5034790039062,
+              "std": 7.607989445278004,
+              "quantiles_01_05_50_95_99": [
+                1879.0,
+                1881.0,
+                1894.0,
+                1906.0,
+                1911.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 2,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 1902.0,
+              "maximum": 2032.0,
+              "mean": 1968.703224182129,
+              "std": 14.508125453474042,
+              "quantiles_01_05_50_95_99": [
+                1937.0,
+                1945.0,
+                1968.0,
+                1993.0,
+                2003.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 3,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 2559.0,
+              "maximum": 2741.5,
+              "mean": 2654.2524490356445,
+              "std": 25.16663811831063,
+              "quantiles_01_05_50_95_99": [
+                2596.0,
+                2610.0,
+                2656.0,
+                2694.0,
+                2709.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 4,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 3972.0,
+              "maximum": 4270.0,
+              "mean": 4142.124244689941,
+              "std": 35.20029512793453,
+              "quantiles_01_05_50_95_99": [
+                4064.0,
+                4084.0,
+                4142.0,
+                4201.0,
+                4224.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 5,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 4253.0,
+              "maximum": 4535.0,
+              "mean": 4413.314758300781,
+              "std": 36.503068176444025,
+              "quantiles_01_05_50_95_99": [
+                4333.0,
+                4354.0,
+                4413.0,
+                4476.0,
+                4499.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 6,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 4605.0,
+              "maximum": 4891.0,
+              "mean": 4754.988143920898,
+              "std": 40.04251534041527,
+              "quantiles_01_05_50_95_99": [
+                4667.0,
+                4689.0,
+                4754.0,
+                4824.0,
+                4847.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 7,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 4923.0,
+              "maximum": 5224.0,
+              "mean": 5072.64453125,
+              "std": 42.53840212699083,
+              "quantiles_01_05_50_95_99": [
+                4978.0,
+                5001.0,
+                5072.0,
+                5145.0,
+                5169.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 8,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 4662.0,
+              "maximum": 5038.5,
+              "mean": 4875.694839477539,
+              "std": 46.09556315864321,
+              "quantiles_01_05_50_95_99": [
+                4772.0,
+                4800.0,
+                4875.0,
+                4953.0,
+                4981.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 9,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 4934.0,
+              "maximum": 5281.0,
+              "mean": 5114.398681640625,
+              "std": 46.30271559034361,
+              "quantiles_01_05_50_95_99": [
+                5013.0,
+                5039.0,
+                5114.0,
+                5193.0,
+                5223.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 10,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 2032.0,
+              "maximum": 2161.0,
+              "mean": 2095.8290100097656,
+              "std": 24.9891324298402,
+              "quantiles_01_05_50_95_99": [
+                2041.0,
+                2051.0,
+                2096.0,
+                2139.0,
+                2149.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 11,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 29.0,
+              "maximum": 34.0,
+              "mean": 31.476043701171875,
+              "std": 0.9769248438001552,
+              "quantiles_01_05_50_95_99": [
+                30.0,
+                30.0,
+                32.0,
+                33.0,
+                34.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 12,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 6463.0,
+              "maximum": 6751.0,
+              "mean": 6614.649688720703,
+              "std": 43.19021735753811,
+              "quantiles_01_05_50_95_99": [
+                6514.0,
+                6544.0,
+                6614.0,
+                6686.0,
+                6710.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 13,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 5721.0,
+              "maximum": 5991.0,
+              "mean": 5871.773010253906,
+              "std": 38.91906444898026,
+              "quantiles_01_05_50_95_99": [
+                5778.0,
+                5805.0,
+                5873.0,
+                5934.0,
+                5955.0
+              ],
+              "metadata": {}
+            }
+          ],
+          "archive_member": "roi471951/2022_4/s2_toa/roi471951_s2_toa_2022_4_27_median.tif"
+        },
+        "mask": {
+          "path": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/f3_alignment_probe_dev_run01/source_files/roi471951/2022_4/cld_shdw/roi471951_cld_shdw_2022_4_27_median.tif",
+          "bytes": 3385,
+          "sha256": "681fd6a2b6fb791a5ad38c94be45972b1a0791929a7b983450843c5fe1890fbb",
+          "width": 256,
+          "height": 256,
+          "band_count": 5,
+          "crs_authority_code": "32632",
+          "projection_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+          "geotransform": [
+            598140.0,
+            10.0,
+            0.0,
+            2401210.0,
+            0.0,
+            -10.0
+          ],
+          "pixel_spacing_magnitude": [
+            10.0,
+            10.0
+          ],
+          "extent": {
+            "left": 598140.0,
+            "top": 2401210.0,
+            "right": 600700.0,
+            "bottom": 2398650.0
+          },
+          "bands": [
+            {
+              "index": 1,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "mean": 0.012115478515625,
+              "std": 0.109157170787098,
+              "quantiles_01_05_50_95_99": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 2,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "quantiles_01_05_50_95_99": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 3,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "quantiles_01_05_50_95_99": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 4,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "quantiles_01_05_50_95_99": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "metadata": {}
+            },
+            {
+              "index": 5,
+              "description": "",
+              "data_type": "Float64",
+              "nodata": NaN,
+              "finite_percentage": 100.0,
+              "valid_percentage": 100.0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "std": 0.0,
+              "quantiles_01_05_50_95_99": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "metadata": {}
+            }
+          ],
+          "archive_member": "roi471951/2022_4/cld_shdw/roi471951_cld_shdw_2022_4_27_median.tif"
+        }
+      },
+      "合同状态": "PASS",
+      "合同错误": []
+    }
+  ],
+  "ROI包": {
+    "roi471951": {
+      "url": "https://allclear.cs.cornell.edu/dataset/allclear/data/roi471951.tar.gz",
+      "bytes": 94039043,
+      "sha256": "a53b137df48bae64b920ca12926ed8a03c5f341e0c88a0f09de1c3624e18cffe",
+      "保留官方归档": false
+    }
+  },
+  "合同错误": [],
+  "qualification": "PASS"
+}

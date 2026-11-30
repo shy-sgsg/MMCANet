@@ -1,5 +1,9 @@
 # 初步文献综述
 
+## 2026-11-30 Phase F 实验不新增外部文献主张
+
+F1–F8 是本地数值诊断、AllClear 数据资格、确定性基线与 Optical 效用实验，本轮没有新增外部论文检索。F5 的 Optical 效用未达到预冻结门槛；该结果用于限定本地数据/任务适用范围，不改变相关工作新颖性判断。AllClear 的外部论文记录已在[相关工作矩阵](related_work_matrix.csv)保留；本地 screen 证据见[F阶段最终审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)。不得把本地负结果外推为对外部生成方法或 SAR–Optical 方法的文献结论。
+
 ## 2026-11-28 数据资源更新，不新增 SAR 恢复方法主张
 
 AllClear train/validation JSON 覆盖审计显示 34 个额外 train 角色记录没有对应任务实例，清单内 334/13 个 ROI 也没有所查 train/validation 序列；其原任务仍是 Optical 云去除，不能作为 SAR restoration target。本轮复核发现，Díaz-Paz 等数据论文《Labeled dataset of Sentinel-1 SAR imagery Despeckled with multitemporal fusions》对应的数据已经用于 Phase E Task B：既有 GT25 VV 参考被用于表示域合成 pilot，而同源单景 SAR 包因缺直接配对键而排除。此来源不是新 cohort，也不能提供真实单景 SAR 配对、clean SAR 或 SR 基准。来源见[论文](https://pmc.ncbi.nlm.nih.gov/articles/PMC13333279/)和[Mendeley Data](https://data.mendeley.com/datasets/6nzd6x25vw/1)；该数据集条目已存在于相关工作矩阵，本轮未新增矩阵行。AllClear 交叉筛查见[报告](../../experiments/data_audits/allclear_train_val_eligibility_crosscheck_20261128_v2/筛查报告.md)。

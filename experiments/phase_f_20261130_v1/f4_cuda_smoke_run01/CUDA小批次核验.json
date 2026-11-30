@@ -1,0 +1,57 @@
+{
+  "标题": "F4固定模型配置CUDA正反向小批次核验",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "torch_cuda": "12.8",
+  "batch_size": 4,
+  "lr_size": [
+    64,
+    64
+  ],
+  "hr_size": [
+    128,
+    128
+  ],
+  "synthetic_inputs_only": true,
+  "test_set_accessed": false,
+  "confirmation_payload_accessed": false,
+  "方法": [
+    {
+      "method": "M0",
+      "状态": "FAIL",
+      "错误": "RuntimeError: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility",
+      "堆栈": "Traceback (most recent call last):\n  File \"<stdin>\", line 35, in <module>\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/JDSR_phaseE_20261128/experiments/phase_f4_train_allclear_model.py\", line 384, in forward\n    prediction = self.output(self.core(value))\n                             ~~~~~~~~~^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/JDSR_phaseE_20261128/BasicSR/basicsr/archs/swinir_arch.py\", line 904, in forward\n    x = self.conv_after_body(self.forward_features(x)) + x\n                             ~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/tmp/JDSR_phaseE_20261128/BasicSR/basicsr/archs/swinir_arch.py\", line 884, in forward_features\n    x = layer(x, x_size)\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/JDSR_phaseE_20261128/BasicSR/basicsr/archs/swinir_arch.py\", line 558, in forward\n    return self.patch_embed(self.conv(self.patch_unembed(self.residual_group(x, x_size), x_size))) + x\n                                                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/JDSR_phaseE_20261128/BasicSR/basicsr/archs/swinir_arch.py\", line 463, in forward\n    x = blk(x, x_size)\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/JDSR_phaseE_20261128/BasicSR/basicsr/archs/swinir_arch.py\", line 306, in forward\n    attn_windows = self.attn(x_windows, mask=self.calculate_mask(x_size).to(x.device))\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1773, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/site-packages/torch/nn/modules/module.py\", line 1784, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/tmp/JDSR_phaseE_20261128/BasicSR/basicsr/archs/swinir_arch.py\", line 155, in forward\n    attn = (q @ k.transpose(-2, -1))\n            ~~^~~~~~~~~~~~~~~~~~~~~\nRuntimeError: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility\n"
+    },
+    {
+      "method": "M1",
+      "状态": "PASS",
+      "参数量": 1368706,
+      "输出形状": [
+        4,
+        2,
+        128,
+        128
+      ],
+      "loss": 0.2522123157978058,
+      "耗时秒": 0.445230362995062,
+      "峰值分配MiB": 195.42333984375,
+      "峰值保留MiB": 250.0
+    },
+    {
+      "method": "M2",
+      "状态": "PASS",
+      "参数量": 1371010,
+      "输出形状": [
+        4,
+        2,
+        128,
+        128
+      ],
+      "loss": 0.2522123157978058,
+      "耗时秒": 0.21061875799205154,
+      "峰值分配MiB": 196.30712890625,
+      "峰值保留MiB": 250.0
+    }
+  ],
+  "free_bytes_after": 2264924160
+}

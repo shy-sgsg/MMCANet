@@ -1,5 +1,11 @@
 # 本项目的扩散方法可行性
 
+## 2026-11-30 F1/F7 数值诊断与生成路线停止决定
+
+F1 对既有残差 DDIM 与似然引导 DDIM 完成 11 项已知答案检查，未发现当前可见公式、条件拼接、DDIM 符号或 EMA 加载错误；但历史归档运行脚本 SHA 与当前源码不同，精确历史根因未唯一证明。当前强数值机制是：目标残差标准差仅约 0.044–0.066，初始扩散噪声标准差约 1；高噪声时间步的 ε 误差经 `1/sqrt(alpha_bar)` 放大，造成未裁剪 residual 标准差约 35–38 和近 99% 端点饱和。空间求和似然梯度再叠加硬裁剪可使引导步发生尺度爆炸并进入零梯度饱和区。
+
+结合 C3-A、SARptical Flow Bridge、Phase E 两项 DDIM 配置的冻结负结果，F7 停止当前 Flow/DDIM 配置，不追加同类训练。该决定针对已测设置，不等价于所有生成方法无效；未来重开需先有新独立 development、可靠确定性基线、明确生成增量目标和预登记数值停止条件。报告见[F1 数值诊断](PHASE_F1_DIFFUSION_FAILURE_ROOT_CAUSE_REPORT.md)和[F7 决策](PHASE_F7_GENERATIVE_METHOD_DECISION.md)。
+
 ## 2026-11-28 既有 Mendeley 来源不解锁新生成训练
 
 Díaz-Paz 等 Sentinel-1 多时相融合数据已用于 Phase E Task B；既有 GT25 VV 归档提供表示域 pseudo-reference，但同源单景 SAR 与 GT25 缺少直接配对键，单景包未用于训练。GT25 的多时相融合、配准误差、时间稳定和 8-bit 缩放限制物理解释，不能称 clean truth 或真实配对输入。官方 files API 匿名请求 401 不改变既有归档事实。本轮两个新候选训练名额已用完；需要不同来源和新协议才考虑后续生成实验。详见[广域数据路线](PHASE_E_BROAD_SAR_DATA_ROUTE_REVIEW_20261128.md)。

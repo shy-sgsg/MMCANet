@@ -8196,3 +8196,31 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **证据。** EDSR 运行标记 `complete`、`cuda_oom=false`，完成 30 轮/12,000 次更新及 200 张 development 评价；来源组等权 ΔPSNR 对 SwinIR 为 +0.0964 dB（19 组 bootstrap 95% CI [+0.0693,+0.1316]），结构指标区间跨零。AISAR 下完整项目 `tests/` 为 188 项通过。计时字段覆盖训练和开发评价，已修正结果表口径。官方 TUM 页与 ISPRS 公告确认 SEN1-2 发布规模/许可及官方 MediaTUM 记录；记录访问 HTTP 429、匿名 rsync 清单认证失败，未下载或访问任何新载荷。
 - **决定。** EDSR/SwinIR 比较仅保留为历史 development 上的单 seed 探索观察。继续遵循 D2 STOP，不追加同配置训练。未取得可核验的新来源组和独立 development 前，不开展 Optical 条件训练或 C3-B；等待官方数据访问方式或用户明确的认证授权。
 - **资源与保护。** 收尾可用空间为根分区 16.71 GiB、`/tmp` 2.93 GiB；保留 checkpoint、生成样本、历史结果和主工作区 6,075 项用户修改。
+
+
+## D-2026-11-30-001 — F5 Optical 效用 screen 未达到预冻结门槛
+
+- **事实：** F5 在160个 final_screen_evaluation development来源组和8个固定条件上完成评价。Matched−M1 ΔPSNR为+0.0306917 dB，来源组bootstrap 95% CI [+0.0250633,+0.0356010]；160组正向比例90%。其余12项门槛通过，但预冻结的组等权均值至少+0.05 dB未通过。
+- **配对控制：** Matched−Permuted均值+0.0535252 dB，95% CI [+0.0379916,+0.0712802]；中位数+0.0006604 dB，正向组59.375%。该结果不替代总体效用gate。
+- **决定：** 状态记为 OPTICAL_UTILITY_NOT_SUPPORTED；不调阈值、不改样本、不做子组挽救，不在当前screen上继续训练或选模。
+- **隔离与资源：** 最终运行 f5_optical_utility_run03，manifest SHA-256 9657bce89ddd9e7d8a2f08f2abe4ff661fb9354fd4fa581e100eae522f06ea76。AllClear confirmation/test、C1 v2受保护confirmation/test本轮均未访问；GPU推理无OOM。
+- **范围：** 仅是AllClear受控×2、noisy SAR pseudo-target、单seed开发集screen；不支持clean SAR或跨地理泛化。C2 v2不因本次结果改判，C3-B不解锁。
+
+## D-2026-11-30-002 — 停止当前 Flow/DDIM 配置
+
+- **事实：** F1的11项已知答案检查通过；当前公式的高噪声尺度放大、似然空间求和梯度和硬裁剪饱和存在可复核的强机制证据。历史归档脚本SHA与当前代码不一致，故原历史run的精确唯一根因仍未证明。
+- **综合证据：** C3-A SAR-only Flow、SARptical Flow Bridge、Phase E GT25 DDIM/似然引导配置均未达到各自冻结目标。结果各限于相应数据、seed和预算，不泛化否定全部生成方法。
+- **决定：** 不追加当前Flow/DDIM路线训练；先解决新独立development来源协议并验证确定性基线。只有新数据、可评价的生成增量假设及预登记数值条件通过审查后，才另提有限实验。
+- **范围：** 本决定不更改v1.8、C2 gate、C3-A历史协议或C3-B授权边界。
+
+## D-2026-11-30-003 — F6 相关性解释排除代数重复量
+
+- **事实：** F6按预登记计算的“M2 MSE降低率”与ΔPSNR由相同MSE构成，二者严格单调对应；Spearman rho=1是代数排序结果。
+- **决定：** 保留原数值和run文件用于审计，但不把它作为独立解释变量、预测证据或生成价值证据；在F6协议中记录该限制。
+- **限制：** F6其余相关和四分位结果仍属同一160组screen的探索描述，不作因果或跨数据集主张。
+
+## D-2026-11-30-004 — 完成 F 阶段研究决策审查
+
+- **状态：** F0–F8目标完成；F5按证据停止而非晋级。F4训练、F5 GPU推理均无OOM，数据/模型/预测/日志留在外置卷，未加入Git。
+- **决定：** C2 v2保持 UNJUDGED，C3-B继续关闭；研究后续先建立来源、footprint、配对、目标及许可可核验的新development协议。任何正式C3-B训练须另行授权。
+- **审查入口：** F阶段最终研究决策审查与实验登记。

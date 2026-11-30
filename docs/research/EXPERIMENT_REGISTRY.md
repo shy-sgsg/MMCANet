@@ -1,5 +1,16 @@
 # 实验登记
 
+## 2026-11-30 F 阶段执行总览与结果索引
+
+- **隔离与代码基线：** 在 `/tmp/JDSR_phaseE_20261128` 的独立 worktree 上，以提交 `71dcaadd2418ff683142bbc9fd29e30ab5cae061` 为代码基线；主工作区原有用户修改未覆盖。F0 资源与计划见[实施计划](PHASE_F_IMPLEMENTATION_PLAN.md)。
+- **F1 数值诊断：** `f1_diagnostic_run01..05` 均为小规模只读复核，不训练。最终 run05 的 11 项已知答案检查通过；强机制证据是小残差尺度与单位噪声不匹配、高噪声步误差放大，以及似然梯度/硬裁剪饱和。详细证据及历史脚本 SHA 限制见[F1报告](PHASE_F1_DIFFUSION_FAILURE_ROOT_CAUSE_REPORT.md)。
+- **F2/F3 数据与固定输入：** F2 清单为 1,000 train 对/250 组、200 development 对/200 组，其中 40 组选择、160 组 screen；清单 SHA-256 `a7d9213eb24f9e8a2a1ad1e13aafe7b5460e67cfa42ed9261c7655a35985dbdb`。F3 全量载荷核验 PASS manifest SHA-256 `ec02f8bafe51c727ae7f9c00b386b9b333f99725f5f7b17ec37af21315d52b53`；F3 固定输入 CSV SHA-256 `23d82320a8f4b58d37fb1768fc7e0152580d1932ab0324644fcbde9ea2252d0c`，JSON SHA-256 `8865df0333ae91f89ec8556f340275699b589297bad6efbf745e579112742831`。fractional cloud/shadow band 的二值化规则和全量结果见[F3协议](PHASE_F3_DATASET_AND_DEGRADATION_PROTOCOL.md)与[掩膜审计](PHASE_F3_MASK_SEMANTICS_AUDIT.md)。
+- **F4 确定性训练：** 外置 run `f4_m0_swinir_run01`、`f4_m1_edsr_sar_run01`、`f4_m2_edsr_optical_run02` 均完成 30 epoch/7,500 updates。最佳 epoch 分别为 29/24/29；无 OOM。M2 首次外置执行未留下训练 manifest，最终 run02 完成；失败与 preflight 证据保留在外置目录。协议见[F4基线](PHASE_F4_BASELINE_PROTOCOL.md)。
+- **F5 screen：** 首次 run 因角色标签映射错误在推理前退出；run02 因 checkpoint 路径错误在加载前退出；两次失败记录均保留。run03 使用 160 个 `final_screen_evaluation` 来源组、8 个固定条件完成。审查后增加 `best.pt` 与 `epoch==best_epoch` 失败即停校验，并以相同固定输入/权重完成 run04；1,280 个条件-样本对的11项数值指标与run03完全一致。Matched−M1 ΔPSNR +0.03069 dB，95% CI [+0.02506,+0.03560]，未达 +0.05 dB 门槛；其余 12 项通过，状态 `OPTICAL_UTILITY_NOT_SUPPORTED`。run04 manifest SHA-256 `c3ca7f9bb8810d8cb6612cc81d5626834567d5e675d11c433547700c2fa0f1ea`；逐图指标 SHA-256 `b2e29ca1e11d135513d08c354049db46ed8585007c97964283f628e83e9c15d2`；逐来源组配对差值 SHA-256 `4300ffe2b19f296bccc0e6c9096ffd6b8725a2f29cc053ac9541a55eba96412e`。AllClear confirmation/test和C1 v2受保护载荷 flags 均为 false。
+- **F6 描述性分析：** run01 因开发角色标签错误退出；run02/03 图中文字缺字的旧输出和日志保留。run04 对160组完成11变量与图表。审查后增加F5输入清单SHA-256和逐组 `sample_id` 绑定检查，并以 run05 复核；相关结果、残差统计及解释变量CSV与run04一致。run05摘要 SHA-256 `40c8a33439b2254c9c2894d6f0eb1ad1df81322acdc6a3c9a91d24813b6abe2f`；逐组解释变量 SHA-256 `1b20b634dd9a0a89146a1a3c1fe03a147b4352604ab7f0b4dad8393372d60e5c`。`M2 MSE降低率` 与 ΔPSNR 严格单调对应、非数值等价；`rho=1` 不作独立解释证据；中文图已目视检查。
+- **F7/F8 决策：** 停止当前 Flow/DDIM 配置、不增加训练；C2 v2 仍 `UNJUDGED`，C3-B 仍关闭。详见[F7生成路线决策](PHASE_F7_GENERATIVE_METHOD_DECISION.md)和[F阶段最终审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)。
+- **资源与归档位置：** F4及两次F5 GPU run均无OOM；F5 run03耗时115.73秒，复核run04耗时96.69秒，峰值分配232,423,424字节、峰值保留438,304,768字节。F6 run05耗时12.72秒。训练数据、固定输入、checkpoint、F5预测、F6图表及终端日志均保存在 `/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/`，不进入Git；复核后外置卷余量约74GiB、`/tmp`约5.8GiB。
+
 ## 2026-11-28 AllClear train/validation 样本可执行性复核（非模型实验）
 
 - **输入与范围：** 官方元数据归档 SHA-256 `7e941a8670b5cb9d7ac8d395521e1c7160838e5705b9751805b126ebcd701a63`；只读取显式 train/validation 清单、共享 ROI 角色字段和五份对应任务 JSON。未打开 test 专属清单/JSON，未保存 test ID/坐标，未读取 SAR/Optical 影像载荷。

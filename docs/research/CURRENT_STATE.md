@@ -1,4 +1,14 @@
-# 当前状态——权威快照（2026-11-28）
+# 当前状态——权威快照（2026-11-30）
+
+## 2026-11-30 Phase F 实验完成与研究决策
+
+- **本轮完成：** F0–F8 均完成。工作在独立 worktree `codex/phase-e-taskb-pilot-20261128` 上进行；主工作区既有用户修改未覆盖。研究计划与跨阶段决定见[F阶段最终研究决策审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)，生成路线判断见[F7决策](PHASE_F7_GENERATIVE_METHOD_DECISION.md)。
+- **F2/F3 数据资格：** AllClear 仅作为归一化表示域受控 ×2 Optical 效用 screen。冻结清单含 1,000 train 对/250 来源组、200 development 对/200 组；40 组选择 checkpoint，160 组 screen。1,200 对 train/development 载荷及固定输入合同通过。分数云/阴影 band 按 `>0.5` 二值化并取并集，原因与统计见[F3掩膜审计](PHASE_F3_MASK_SEMANTICS_AUDIT.md)。AllClear 与历史 C1 的地理 footprint crosswalk 仍未知；目标是 noisy SAR pseudo-target，不是 clean SAR 真值。
+- **F4/F5 Optical 效用：** SwinIR M0、SAR-only EDSR M1、匹配 Optical EDSR M2 均完成 30 epoch 训练。F5 在固定 160 个 screen 组上完成 8 条件评价，Matched−M1 ΔPSNR 为 +0.03069 dB，95% CI [+0.02506,+0.03560]；其余 12 项门槛通过，但均值未达冻结 +0.05 dB，故 `OPTICAL_UTILITY_NOT_SUPPORTED`。Matched−Permuted 均值 +0.05353 dB、CI [+0.03799,+0.07128]，中位数 +0.00066 dB；不可用该均值绕过总 gate。审查后使用同一冻结输入、权重和协议复跑 `run04`；1,280 个条件-样本对的 11 项数值指标与 `run03` 完全一致，最大绝对差为 0；新 manifest 记录评估脚本 SHA-256。
+- **F6 解释：** 160 组、11 个预登记解释变量和残差诊断已完成。可见若干组内相关，但不支持因果或可迁移机制；Optical 边缘相关区间跨零。M2 MSE 降低率与 ΔPSNR 严格单调对应，但并非数值等价；`ρ=1` 仅作代数排序检查。新增 fail-closed 检查核对 F5/F6 输入清单哈希与逐组 `sample_id`，并以 `run05` 复核后，相关与残差统计和原 run04 一致。中文图经视觉检查；摘要与代码指纹见外置 run `f6_optical_informativeness_run05`。
+- **生成路线：** F1 11 项已知答案检查通过，识别到小残差/单位噪声尺度失配、高噪声步误差放大及似然引导硬裁剪饱和等强机制；历史运行脚本 SHA 不同，精确历史根因仍未完全证明。结合 C3-A、SARptical、Phase E 的配置级负结果，停止当前 Flow/DDIM 配置，不追加训练；不将此结论外推为所有生成方法无效。
+- **阶段边界：** 本轮所有 F3–F6 manifest 的 AllClear confirmation/test 与 C1 v2 confirmation/test flags 均为 false；未读受保护载荷。项目历史 C1 confirmation 曾被访问的累计状态保持原样。C2 v2 仍为 `UNJUDGED`，C3-B 仍关闭。
+- **资源与后续：** F4 训练与两次 F5 GPU 推理均无 OOM；复核 run04 耗时 96.69 秒，峰值分配 232,423,424 字节、保留 438,304,768 字节；F6 run05 用时 12.72 秒。默认沙箱看不到 NVIDIA 驱动，F5 在已授权 GPU 提权环境完成。外置持久卷可用约 74 GiB，`/tmp` 约 5.8 GiB。后续先审计未用于本轮训练/选择的新 development 来源组、footprint、配对与许可，形成新基线协议；任何 C3-B 训练须另行授权。F5/F6 输出索引、资源及限制见[实验登记](EXPERIMENT_REGISTRY.md)。
 
 ## 2026-11-28 AllClear 样本队列、Mendeley 来源纠正与 SAR-NDIP 初筛
 

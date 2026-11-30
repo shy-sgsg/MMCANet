@@ -1,0 +1,84 @@
+{
+  "标题": "F4固定模型配置CUDA合成小批次正反向核验",
+  "状态": "PASS",
+  "开始Unix": 1796014023.32399,
+  "设备": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "驱动": "580.178.04",
+  "Python": "3.13.7",
+  "Python可执行文件": "/home/shy/anaconda3/envs/AISAR/bin/python",
+  "PyTorch": "2.8.0+cu128",
+  "CUDA": "12.8",
+  "cuDNN": 91002,
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "显存总量字节": 3942383616,
+  "启动前空闲显存字节": 2327183360,
+  "batch_size": 4,
+  "lr_shape": [
+    64,
+    64
+  ],
+  "hr_shape": [
+    128,
+    128
+  ],
+  "seed": 20261130,
+  "输入来源": "脚本生成的合成随机张量；不读取任何数据集、Optical、checkpoint或test/confirmation",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "confirmation_payload_accessed": false,
+  "command": [
+    "/home/shy/anaconda3/envs/AISAR/bin/python",
+    "/tmp/JDSR_phaseE_20261128/experiments/phase_f4_cuda_smoke.py",
+    "--output-dir",
+    "experiments/phase_f_20261130_v1/f4_cuda_smoke_run03"
+  ],
+  "方法": [
+    {
+      "方法": "M0",
+      "状态": "PASS",
+      "参数量": 255488,
+      "输出形状": [
+        4,
+        2,
+        128,
+        128
+      ],
+      "loss": 0.26563701033592224,
+      "耗时秒": 0.9604766549891792,
+      "峰值分配字节": 584352256,
+      "峰值保留字节": 666894336
+    },
+    {
+      "方法": "M1",
+      "状态": "PASS",
+      "参数量": 1368706,
+      "输出形状": [
+        4,
+        2,
+        128,
+        128
+      ],
+      "loss": 0.2522123157978058,
+      "耗时秒": 0.2335576940095052,
+      "峰值分配字节": 263505408,
+      "峰值保留字节": 310378496
+    },
+    {
+      "方法": "M2",
+      "状态": "PASS",
+      "参数量": 1371010,
+      "输出形状": [
+        4,
+        2,
+        128,
+        128
+      ],
+      "loss": 0.2522123157978058,
+      "耗时秒": 0.17291349597508088,
+      "峰值分配字节": 264432128,
+      "峰值保留字节": 312475648
+    }
+  ],
+  "结束Unix": 1796014025.9004118,
+  "CUDA释放后空闲显存字节": 2169896960
+}
