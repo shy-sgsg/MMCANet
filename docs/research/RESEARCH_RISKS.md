@@ -1,5 +1,17 @@
 # 研究风险与证据边界
 
+## 2026-12-01 Phase G 方向和证据边界
+
+- **合成到真实域差异：** Task A 使用程序参考、Gaussian PSF、area downsample 和 Gamma 强度噪声。新组复核来自同一生成器；它增加了场景实例和训练 seed，但不证明跨生成器、真实 SLC/GRD、定标精度或真实 SAR 泛化。
+- **强噪声稳定性：** L=1 三种子配置 M3−EDSR PSNR 区间跨零；SSIM 与已测亮点绝对平均偏差护栏未通过。M3 不支持强噪声稳健性主张，不能将 L=4 的正结果外推。
+- **成本与部署：** M3 有 83,761 参数，约为 EDSR 的 2.75 倍；当前 CPU 单场景中位延迟约为 EDSR 的 4.48 倍，并比等参数 M2 慢约 59%。该计时只来自一个 diagnostic 组；GPU latency、吞吐和峰值显存未测，效率是否值得尚未定。
+- **亮点指标定义：** 任务定义写“亮点均值偏差”，候选协议字段却命名为 MAE；实现计算 `abs(mean(pred-reference))`，不是 `mean(abs(pred-reference))`。L=4 已测绝对平均偏差差值上界 +0.00894，但不能据此声称 pixel-MAE 通过；完整候选 gate 未判定。L=1 的 +0.0198 护栏失败也只针对已测绝对平均偏差。原协议、CSV 与自动决策记录保持不变，解释修正见[指标语义勘误](PHASE_G_METRIC_SEMANTIC_ERRATUM.md)。
+- **训练 seed 独立性：** 三个配置 seed 中 `20261201` 与原 screen 训练 seed 相同，且 M2/M3 5,000 步轨迹逐步一致，只有两个新增训练随机轨迹。两向 seed/group bootstrap 按原冻结方案计算，但不能称为三个全新独立初始化；下一次复核应预登记三个未用于筛选的 seed。
+- **级联解释：** SR→DN 首阶段是 noisy-input HR 重建器，监督目标为已知 HR reference，因此可能已抑噪，不能解释成纯 SR。方法排序只适用于当前任务和训练预算；不支持 Joint 必然优于 Cascade。
+- **Task B/C 资格：** F5 AllClear 所有选定角色已用且目标是 noisy pseudo-target；SARptical development 已用于历史选择。没有新合格来源组或可信低散斑 reference，不能把旧开发组重新命名为独立 test/confirmation。
+- **历史路线边界：** Phase F 光学分支处于 LR 网格，故其效用结果不否定保留 HR 信息的 Optical。C2 v2 仍 `UNJUDGED`、C3-B 仍关闭；本次不改变它们。历史 C1/AllClear confirmation 与 test payload 不在本轮访问范围内。
+- **计算条件：** CUDA driver 不可访问。Task A 首轮与多种子复核实测 CPU 墙钟合计 11,363.07 秒，低于冻结 14,400 秒上限；没有 GPU smoke、训练或显存数据。CPU 结果不能代替 GPU 成本测量。
+
 ## 2026-11-30 F 阶段实验风险更新
 
 - **F5 效用不达门槛：** Matched−M1 ΔPSNR 为 +0.03069 dB、95% CI [+0.02506,+0.03560]，低于预冻结 +0.05 dB；其他 12 项护栏通过也不能抵消该门槛失败。只适用于单 seed、160 个 AllClear development screen 来源组。

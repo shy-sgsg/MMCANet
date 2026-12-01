@@ -1,5 +1,31 @@
 # 决策记录
 
+## D-2026-12-01-004 — 完成 Phase G 可执行范围并转入 Phase H 验证
+
+- **依据：** Task A 基线、学习级联、候选 screen 和预登记新组三种子复核均已按冻结方案实际运行；完整摘要见[Phase G 最终研究报告](PHASE_G_FINAL_RESEARCH_REPORT.md)及[实验登记](EXPERIMENT_REGISTRY.md)。
+- **决定：** Phase G 状态记录为 `COMPLETE_WITH_LIMITED_TASK_A_EVIDENCE`。Task A 本轮实验执行完成，但候选完整 L=4 gate 因亮点 pixel-MAE 未验证而未判定。Phase H 先冻结新版指标合同，在原 Task A 生成器下用全新场景组和三个全新训练 seed 复核 EDSR、M2、M3；这是独立的新协议判断，不追溯判定 Phase G 旧 gate。只有复核达到新协议门槛后，才以独立 cohort 推进不同生成器验证和最小机制消融。Task B 继续等待新来源组/目标资格，Task C 继续等待可信参考。
+- **门槛：** C1–C6、B1/B1R/B1F、C2 v2=`UNJUDGED`、C3-B=`CLOSED` 均不改判。Task A 新 confirmation 是合成生成器新组，不是历史受保护数据角色，也不提供真实来源泛化证据。
+- **资源与边界：** 本轮 Task A 首轮及复核 CPU 墙钟合计 11,363.07 秒，低于预登记 14,400 秒上限；CUDA 不可用。新 run test 与历史受保护 payload flags 均为 false。
+
+## D-2026-12-01-003 — 保留 M3 作为有限的 Phase H 候选
+
+- **事实：** 首轮 128 组 L=4 screen 中 M3−EDSR 为 +0.1050647 dB（组 bootstrap 95% CI [+0.0531948,+0.1600826]），M3−M2 为 +0.1820049 dB（[+0.1371378,+0.2264417]）。新 128 组、三个 seed 值的复核分别为 +0.1117022 dB（双向 seed/group 95% CI [+0.0453485,+0.1815319]）和 +0.2118527 dB（[+0.1497688,+0.2803520]）；其中一个 seed 与原 screen 共用，只有两个新增训练随机轨迹。亮点 pixel-MAE 与实际公式不一致，故完整 L=4 护栏未判定。
+- **反证与边界：** L=1 的 M3−EDSR PSNR 区间跨零，SSIM 与已测亮点绝对平均偏差护栏失败。新组仍由同一程序生成器产生；结果不能证明跨生成器/真实 SAR 泛化，也不能将增益归因于单独的尺度交互机制。M3 约为 EDSR 参数量的 2.75 倍，CPU 单样本中位时延约 4.48 倍。指标定义见[语义勘误](PHASE_G_METRIC_SEMANTIC_ERRATUM.md)。
+- **决定：** 只保留 M3 作为有限探索候选；先在原 Task A 生成器下，用新组与全新训练 seed，按新冻结指标合同复核亮点绝对平均偏差及像素 MAE，并重新评估新协议门槛。之后仅在新协议结果达到预登记条件时，推进独立跨生成器 cohort 和单因素消融。新结果不追溯判定 Phase G 旧 gate。不据此宣称真实 SAR 去斑、强噪声稳健性或机制因果效应，不直接扩展到 Optical、生成、Mamba/Transformer 或蒸馏。
+
+## D-2026-12-01-001 — 采用任务与恢复质量导向的 v1.9 研究总纲
+
+- **依据：** 用户授权重置研究方向，要求 Task A/B/C 分开定义、比较经典/学习基线、完成受限实验并报告确切证据。Phase F source checkout 与 F5/F6 外置 group-level 运行记录已找到并只读核验。
+- **决定：** 正式题目改为“面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究”；不预设 Optical、生成方法、Mamba/Transformer、蒸馏或物理约束。完整 v1.8 文本归档，历史 gates 与结果不追溯更改。
+- **任务资格：** Phase G 先做 Task A 合成已知参考 ×2；AllClear F5 与 SARptical development 均已用作模型训练/选择或筛选，不复用为新的 Task B confirmation；没有合格低散斑参考时 Task C 保持开放。
+- **资源与边界：** CUDA driver 在当前容器不可访问，首轮只做 CPU 有界执行，预算上限 4 小时，训练更新数先由 train/selection 计时冻结。C2 v2 仍 `UNJUDGED`，C3-B 仍关闭；test/confirmation payload 不访问。
+
+## D-2026-12-01-002 — 更正 Phase F 饱和率和来源映射
+
+- **事实：** F5 评价调用 `metrics_for_prediction`，近端点率按 `<=1e-5` 或 `>=1-1e-5` 计算；严格相等于 0/1 的端点率未保存。F5 run03/run04 固定输入和 M0/M1/M2 checkpoint SHA 一致，run04 复核 1,280 条件-样本对的 11 指标最大绝对差为 0。
+- **复算：** `Matched−M1` 160 组 ΔPSNR +0.030691708 dB、95% bootstrap CI `[+0.025063324,+0.035600967]`，仍未达到 +0.05 dB；状态维持 `OPTICAL_UTILITY_NOT_SUPPORTED`。
+- **决定：** 只更正 Phase F5 协议和添加交叉核验/轻量 evidence package；不改历史数据、权重、阈值、结果或阶段资格。没有读取 confirmation/test 或预测载荷。
+
 ## D-2026-11-28-001 — 停止 Phase E Task B 两项冻结生成候选
 
 - **事实：** 候选 A 中心残差 DDIM 与候选 B 单位系数矩匹配似然引导 DDIM 均按各自冻结协议完成。候选 A 相对 EDSR 的 development 组等权 ΔPSNR 为 −19.21251 dB（95% CI [−19.71420,−18.70687]）；候选 B 为 −17.43683 dB（95% CI [−18.07555,−16.79369]）。两项的继续 gate 均为 false。

@@ -1,0 +1,73 @@
+{
+  "all_checkpoints_frozen": true,
+  "checkpoints": [
+    {
+      "checkpoint_sha256": "8f728c0a00d24b2b3f8f7c37020b8549085d7abdae733767f2d7292c7e435bab",
+      "method": "EDSR_joint",
+      "parameters": 30465,
+      "seed": 20261201,
+      "selected_update": 5000
+    },
+    {
+      "checkpoint_sha256": "386bed88c14e98952a3b675bdbcee8d716561c72695589b894f2ea02687a1add",
+      "method": "M2_single_path",
+      "parameters": 83785,
+      "seed": 20261201,
+      "selected_update": 4750
+    },
+    {
+      "checkpoint_sha256": "76be643096bd00f48146ec6bdb844616acd5f1ee1109a94e2bccb17f8728ee3c",
+      "method": "M3_multiscale",
+      "parameters": 83761,
+      "seed": 20261201,
+      "selected_update": 4750
+    },
+    {
+      "checkpoint_sha256": "0ce8fab9f152f26a60d2dc079aded8d2fc7e13cffe1737f91ba8e716f00969c3",
+      "method": "EDSR_joint",
+      "parameters": 30465,
+      "seed": 20261202,
+      "selected_update": 5000
+    },
+    {
+      "checkpoint_sha256": "11a723efebbadd28cc8cb3c6cf7181285c9da1907d54b37732a8ae6ba7154e20",
+      "method": "M2_single_path",
+      "parameters": 83785,
+      "seed": 20261202,
+      "selected_update": 5000
+    },
+    {
+      "checkpoint_sha256": "b3c33801585a0a18b753fe47931d2e9ddb6c602974701a5d133a93650a3d2447",
+      "method": "M3_multiscale",
+      "parameters": 83761,
+      "seed": 20261202,
+      "selected_update": 5000
+    },
+    {
+      "checkpoint_sha256": "0165874d7a7d1990c89b0eefecf0161c3b3360bcdbb49d1b35f4cc84c40e7105",
+      "method": "EDSR_joint",
+      "parameters": 30465,
+      "seed": 20261203,
+      "selected_update": 5000
+    },
+    {
+      "checkpoint_sha256": "6d3887443e7faf487fd88534bf5959662a24a5bc0ba929ff36388297dece2c05",
+      "method": "M2_single_path",
+      "parameters": 83785,
+      "seed": 20261203,
+      "selected_update": 4750
+    },
+    {
+      "checkpoint_sha256": "0deb65c2685b5b46d53e5ebee4d8d2c5a117c7873a22b1e61ac45a0b04eb3a01",
+      "method": "M3_multiscale",
+      "parameters": 83761,
+      "seed": 20261203,
+      "selected_update": 4750
+    }
+  ],
+  "confirmation_payload_accessed": false,
+  "confirmation_payload_used": false,
+  "protocol_sha256": "5059f963622b3e24707e03a7e3074f118d510531bf7e02680350aaea317f26ac",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

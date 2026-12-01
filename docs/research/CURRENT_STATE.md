@@ -1,4 +1,16 @@
-# 当前状态——权威快照（2026-11-30）
+# 当前状态——权威快照（2026-12-01）
+
+## 2026-12-01 Phase G 执行完成与研究状态
+
+- **正式方向：** 总纲 v1.9 已采用，题目为“面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究 / High-Fidelity Joint Despeckling and Super-Resolution for SAR Images”。不预设 Optical、生成模型、Transformer/Mamba、蒸馏或物理约束；v1.8 原文归档，历史阶段和门槛不追溯改判。
+- **Phase F 收尾：** 已只读交叉核验 F1–F7 文档、代码、manifest 与可用的 F5/F6 组级文件。F5 Matched−SAR-only 为 +0.030691708 dB，95% CI [+0.025063324,+0.035600967]，低于冻结 +0.05 dB；近端点饱和、LR Optical 网格、错位方向幅度、AllClear float32 NPY 和 noisy pseudo-target 术语均已修订。详见[Phase F evidence crosswalk](PHASE_F_EVIDENCE_CROSSWALK_20261201.md)。未读取预测、checkpoint 内容、确认集或测试集载荷。
+- **Task A 任务资格：** 已完成 ×2 已知参考合成归一化强度任务，退化为固定 Gaussian PSF、面积下采样和 `Gamma(L,rate=L)` 乘性强度噪声，主条件 L=4、压力条件 L=1。结果不代表真实 SAR 成像或物理斑点。
+- **经典基线与级联：** EDSR、SwinIR、Lee+Bicubic、Bicubic、学习 DN→SR 和 SR→DN 均在固定 split 和统一评价器下完成。原 128 组 L=4 screen 的最佳公开基线均值为 EDSR 23.674 dB；L=1 下 SwinIR 为 19.618 dB。EDSR 与 SR→DN 的 L=4 配对区间跨零；不支持 Joint 必然优于 Cascade。
+- **确定性候选：** M3 多尺度候选 83,761 参数，M2 等容量控制 83,785 参数。单 seed 原 screen 上 M3−EDSR +0.1051 dB（95% CI [+0.0532,+0.1601]），M3−M2 +0.1820 dB（[+0.1371,+0.2264]）；PSNR 和 M2 对照为正，但亮点像素 MAE 护栏未验证，故完整候选 gate 未判定。随后用新 selection 组 64 个、新 confirmation 组 128 个复核；M3−EDSR +0.1117 dB，双向 seed/group bootstrap 95% CI [+0.0453,+0.1815]；M3−M2 +0.2119 dB（[+0.1498,+0.2804]）。三个 seed 值中 `20261201` 与初筛复用且训练轨迹相同，只有两个新增训练随机轨迹。
+- **压力条件与成本：** L=1 的 M3−EDSR PSNR 平均 +0.0864 dB，但区间 [−0.1933,+0.2685] 跨零；SSIM 与已测亮点绝对平均偏差护栏失败，不声称强噪声稳健。亮点字段实际计算 `abs(mean(pred-reference))`，不是像素 MAE；完整门槛未判定，详见[指标语义勘误](PHASE_G_METRIC_SEMANTIC_ERRATUM.md)。CPU 单场景 batch=1 中位时延 M3 为 6.919 ms，EDSR 为 1.544 ms；M3 约 2.75 倍参数量、4.48 倍 CPU 中位时延。复核 CPU 墙钟 8,083.7 秒，Task A 累计含预检约 11,363.1 秒（189.4 分钟），低于 4 小时上限。当前环境无 CUDA，未做 GPU smoke、训练或显存测试。运行日志与轻量指标见[evidence package](../../experiments/phase_g_sar_jdsr_20261201/evidence/task_a_multiseed_replication/)。
+- **Task B/C 和历史阶段：** Task B 新 run 未解锁（现有候选来源组已用于训练/选择）；Task C 因缺可信低散斑参考继续开放。C2 v2 仍 `UNJUDGED`，C3-B 仍 `CLOSED`，B1/B1R/B1F 仍 `NOT_PROMOTED`，test/受保护 confirmation flags 均 false。
+- **Phase G 决策：** Task A 同生成器新组的 L=4 PSNR 与容量控制比较为正，足以保留 M3 为有限探索候选；完整 gate 因亮点 pixel-MAE 未验证而未判定，seed 复核也只有两个新增训练轨迹。M4 表示域观测一致性项在原理上适用，但本阶段未冻结、未实现、未运行，当前延期。结果不是 SAR 实测或论文结论。Optical 暂缓；当前 Flow/DDIM 配置停止、新生成配置延期；蒸馏和 Mamba/Transformer 机制主线延期。机器路由见[phase_g_decision.json](../../protocols/mmcanet_phase_g/phase_g_decision.json)，综合报告见[Phase G 最终研究报告](PHASE_G_FINAL_RESEARCH_REPORT.md)。
+- **下一步：** Phase H 先发布新版本指标合同，分别规定亮点绝对平均偏差与像素 MAE 的公式、门槛和用途；在原 Task A 生成器下，用全新场景组和 3 个完全新训练 seed 对 EDSR、M2、M3 做一次新协议复核。该复核不追溯判定 Phase G 的旧 gate。只有新协议复核达到预登记条件，才另设 cohort 开展不同生成器验证与最小机制消融。并行只读推进新的真实 SAR 来源/参考资格。不得重开已使用的 screen/confirmation 或把 Task A 扩写成真实 SAR 结果。
 
 ## 2026-11-30 Phase F 实验完成与研究决策
 

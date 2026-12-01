@@ -1,0 +1,151 @@
+{
+  "analysis": {
+    "bootstrap": {
+      "method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "resamples": 10000,
+      "seed": 20261201
+    },
+    "guardrails": {
+      "background_mae_ci95_upper_max": 0.005,
+      "bright_point_mean_absolute_error_ci95_upper_max": 0.01,
+      "edge_correlation_ci95_lower_min": -0.02,
+      "edge_strength_absolute_ratio_deviation_ci95_upper_max": 0.05,
+      "flat_region_mae_ci95_upper_max": 0.005,
+      "ssim_ci95_lower_min": -0.005
+    },
+    "pressure_condition": "Report L1 against the same guardrails; it is not a requirement to rank first among all methods. Any failure prevents a robustness claim.",
+    "primary_comparisons": [
+      "M3_multiscale_minus_EDSR_joint",
+      "M3_multiscale_minus_M2_single_path"
+    ],
+    "primary_gate": {
+      "L4_guardrails_vs_EDSR_required": true,
+      "M3_minus_EDSR_mean_psnr_db_min": 0.05,
+      "M3_minus_EDSR_two_way_ci95_lower_gt": 0.0,
+      "M3_minus_M2_two_way_ci95_lower_gt": 0.0
+    },
+    "primary_metric": "psnr_db",
+    "unit": "paired_source_group_with_model_seed_as_a_separate_cluster"
+  },
+  "basis": {
+    "baseline_manifest_sha256": "1024d1e772b029f711a8a0feb4a01c7a814cc9a5f1c544542972b9e4974b0cd2",
+    "baseline_run_id": "task_a_baselines_20261201_v1",
+    "candidate_run_manifest_sha256": "6c13765db1666cd7a5408faf26f5f6bcbbf52d557018a800eb2c8d6fb629a88b",
+    "original_screen_group_ids": [
+      640,
+      768
+    ],
+    "original_screen_reused": false,
+    "single_seed_decision_sha256": "ef7081902c0a7481ab322707a6d227f7f336344493ffee44a266c5f7f41c9b7c"
+  },
+  "freeze_date": "2026-12-01",
+  "groups": {
+    "confirmation": {
+      "allowed_use": "one predeclared multi-seed replication evaluation",
+      "fresh_group_ids": true,
+      "group_id_range_exclusive": [
+        832,
+        960
+      ],
+      "groups": 128,
+      "looks": [
+        4,
+        1
+      ],
+      "open_once_after_all_checkpoints_frozen": true,
+      "role": "replication_confirmation"
+    },
+    "group_overlap_forbidden": true,
+    "same_generator_distribution_as_initial_task_a": true,
+    "seed_rule": "phase-g-task-a-v1 splitmix64 group/noise seed keyed by unique group_id",
+    "selection": {
+      "allowed_use": "checkpoint selection only",
+      "fresh_group_ids": true,
+      "group_id_range_exclusive": [
+        768,
+        832
+      ],
+      "looks": 4,
+      "role": "replication_selection"
+    },
+    "training": {
+      "allowed_use": "parameter fitting only",
+      "group_id_range_exclusive": [
+        0,
+        512
+      ],
+      "reused_from_task_a_v1": true,
+      "role": "existing_train_only"
+    }
+  },
+  "methods": {
+    "EDSR_joint": {
+      "architecture": "vendored BasicSR EDSR adaptation",
+      "expected_parameters": 30465,
+      "num_blocks": 4,
+      "num_feat": 16,
+      "role": "selected_task_adapted_public_architecture_baseline",
+      "updates": 5000
+    },
+    "M2_single_path": {
+      "expected_parameters": 83785,
+      "num_feat": 24,
+      "residual_units": 8,
+      "role": "capacity_matched_control",
+      "updates": 5000
+    },
+    "M3_multiscale": {
+      "expected_parameters": 83761,
+      "num_feat": 24,
+      "role": "candidate",
+      "shared_residual_units": 7,
+      "updates": 5000
+    }
+  },
+  "protection": {
+    "C2_v2": "UNJUDGED",
+    "C3-B": "CLOSED",
+    "confirmation_payload_accessed": false,
+    "confirmation_payload_used": false,
+    "historical_gates_mutated": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "protocol_id": "phase_g_task_a_multiseed_replication_v1",
+  "purpose": "Use fresh synthetic groups to reproduce the one-seed M3 screen result without reopening the original 128-group screen.",
+  "resource": {
+    "cuda_required": false,
+    "cumulative_cpu_wall_clock_cap_seconds": 14400,
+    "device": "CPU",
+    "estimated_additional_training_seconds": 7779,
+    "output_policy": "unique_external_run_directory; fail_if_exists"
+  },
+  "schema_version": 1,
+  "task": {
+    "domain": "known_reference_synthetic_normalized_intensity_proxy",
+    "forward_model": "Gamma(L, rate=L) multiplicative intensity noise after fixed Gaussian PSF and 2x2 area downsampling",
+    "known_reference": true,
+    "pressure_looks": 1,
+    "primary_looks": 4,
+    "real_sar_claim_supported": false,
+    "scale": 2
+  },
+  "training": {
+    "augmentation": "none",
+    "batch_size": 16,
+    "checkpoint_tie_break": "earliest_update",
+    "learning_rate": 0.0003,
+    "loss": "L1",
+    "optimizer": "Adam",
+    "seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "selection_every_updates": 250,
+    "selection_metric": "equal_group_mean_PSNR_on_64_fresh_selection_groups_at_L4",
+    "train_groups_identical_for_all_methods_and_seeds": true,
+    "training_input_looks": 4,
+    "updates_per_model_per_seed": 5000
+  }
+}

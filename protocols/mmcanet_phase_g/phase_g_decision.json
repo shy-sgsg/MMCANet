@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "phase": "G",
+  "status": "COMPLETE_WITH_LIMITED_TASK_A_EVIDENCE",
+  "decision_date": "2026-12-01",
+  "project_level_decision": "PROCEED_WITH_SAR_ONLY_DETERMINISTIC_PHASE_H_AFTER_METRIC_CLARIFICATION; DO_NOT_CLAIM_REAL_SAR_RECOVERY",
+  "candidate_level_decision": {
+    "candidate": "M3_multiscale",
+    "single_seed_screen": "PSNR_AND_M2_CONTROL_THRESHOLD_MET; BRIGHT_POINT_PIXEL_MAE_UNVERIFIED",
+    "three_seed_fresh_group_L4_replication": "POSITIVE_PSNR_AND_M2_RESULTS; TWO_NEW_TRAINING_TRAJECTORIES; FULL_GATE_UNJUDGED",
+    "L1_robustness": "NOT_SUPPORTED",
+    "action": "RETAIN_AS_LIMITED_EXPLORATORY_CANDIDATE; DEFINE_METRICS_AND_REPLICATE_WITH_FRESH_SEEDS_AND_GROUPS",
+    "full_L4_candidate_gate": "NOT_ADJUDICATED"
+  },
+  "task_a": {
+    "task": "known_reference_synthetic_normalized_intensity_x2",
+    "training_groups": 512,
+    "selection_groups": 64,
+    "diagnostic_groups": 64,
+    "initial_screen_groups": 128,
+    "replication_seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "replication_selection_groups": 64,
+    "replication_confirmation_groups": 128,
+    "m3_minus_edsr_psnr_db": 0.1117022257310578,
+    "m3_minus_edsr_two_way_ci95": [
+      0.04534853067272367,
+      0.18153191583463743
+    ],
+    "m3_minus_m2_psnr_db": 0.21185273051283704,
+    "m3_minus_m2_two_way_ci95": [
+      0.14976881396416908,
+      0.28035199978401654
+    ],
+    "L1_ssim_guardrail_pass": false,
+    "L1_bright_point_absolute_mean_bias_guardrail_pass": false,
+    "L1_bright_point_pixel_mae_status": "NOT_ADJUDICATED",
+    "real_sar_claim_supported": false,
+    "l4_psnr_and_m2_control_thresholds_met": true,
+    "l4_full_candidate_gate_adjudicated": false,
+    "bright_point_pixel_mae_verified": false,
+    "bright_point_pixel_mae_status": "UNVERIFIED",
+    "M4_observation_consistency": "NOT_RUN_DEFERRED_UNTIL_FRESH_METRIC_PROTOCOL_REPLICATION",
+    "replication_seed_values": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "new_training_random_trajectories": 2,
+    "seed_20261201_reused_from_initial_screen": true
+  },
+  "route_decisions": {
+    "optical": "DEFER; PHASE_F_GATE_NOT_MET_AND_HR_OPTICAL_NOT_TESTED",
+    "flow_diffusion": "STOP_TESTED_CONFIGS; DEFER_NEW_CONFIG",
+    "knowledge_distillation": "DEFER",
+    "transformer_mamba_as_mechanism": "DEFER; KEEP_SWINIR_AS_ARCHITECTURE_BASELINE",
+    "next_priority_1": "PHASE_H_FREEZE_METRICS_AND_FRESH_SEED_SAME_GENERATOR_REPLICATION_THEN_CROSS_GENERATOR",
+    "next_priority_2": "QUALIFY_NEW_REAL_SAR_SOURCE_GROUPS_AND_TRUSTED_REFERENCE"
+  },
+  "historical_states": {
+    "C1_C6": "FROZEN_HISTORICAL_GATES",
+    "C2_v2": "UNJUDGED",
+    "C3-B": "CLOSED",
+    "B1_B1R_B1F": "NOT_PROMOTED"
+  },
+  "protection": {
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "protected_confirmation_payload_accessed": false,
+    "protected_confirmation_payload_used": false,
+    "historical_gates_mutated": false
+  },
+  "evidence": {
+    "report": "docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md",
+    "candidate_results": "docs/research/PHASE_G_CANDIDATE_METHOD_RESULTS.md",
+    "metric_semantic_erratum": "docs/research/PHASE_G_METRIC_SEMANTIC_ERRATUM.md",
+    "run_manifest": "experiments/phase_g_sar_jdsr_20261201/evidence/task_a_multiseed_replication/run_manifest.json",
+    "evidence_directory": "experiments/phase_g_sar_jdsr_20261201/evidence/task_a_multiseed_replication"
+  }
+}

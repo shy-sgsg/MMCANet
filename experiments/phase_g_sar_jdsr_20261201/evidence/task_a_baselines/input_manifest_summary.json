@@ -1,0 +1,6 @@
+{
+  "array_hash_encoding": "C-order little-endian float32 before display conversion",
+  "path": "/tmp/JDSR_phase_g_runs/task_a_baselines_20261201_v1/input_manifest.csv",
+  "rows": 1536,
+  "sha256": "eb88f56e58b9a3afa2d004a9b915e94abacb481147617d83d5b156c234568a77"
+}

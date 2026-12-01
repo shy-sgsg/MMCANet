@@ -1,19 +1,20 @@
-# JDSR / MMCANet：SAR 联合去斑与超分辨率
+# JDSR / MMCANet：面向高保真 SAR 的联合去斑与超分辨率
 
-> **当前研究状态（2026-11-30）：** Phase F0–F8 已完成，F4 三种确定性基线完成训练，F5 在 AllClear 160 个 development screen 来源组上的 Matched−SAR-only ΔPSNR 为 +0.03069 dB（95% CI [+0.02506,+0.03560]），未达到冻结的 +0.05 dB 门槛，决定为 `OPTICAL_UTILITY_NOT_SUPPORTED`。该 screen 使用 noisy SAR pseudo-target，仅是单 seed、单数据来源的表示域探索，不是 clean SAR 真值或独立泛化证据。F1 找到当前 Flow/DDIM 的强数值失稳机制，但未验证修复；停止当前生成配置，不追加训练。C2 v2 仍 `UNJUDGED`，C3-B 关闭；本轮未访问 AllClear confirmation/test 或 C1 v2 受保护载荷。详见[当前状态](docs/research/CURRENT_STATE.md)、[F阶段最终决策审查](docs/research/PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)、[F7生成路线决策](docs/research/PHASE_F7_GENERATIVE_METHOD_DECISION.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
+> **当前研究状态（2026-12-01）：** v1.9 将主线调整为任务、参考资格和恢复质量导向。Phase F AllClear 表示域 Optical screen 为 +0.03069 dB（95% CI [+0.02506,+0.03560]），低于冻结 +0.05 dB 门槛；它不否定保留 HR 信息的 Optical 路线，也不改变 C2 v2=`UNJUDGED`、C3-B 关闭。Phase G Task A 已完成：新组 L=4 复核中，M3−EDSR 为 +0.11170 dB（seed/group bootstrap 95% CI [+0.04535,+0.18153]），M3−M2 为 +0.21185 dB；其中一个 seed 复用初筛训练 seed，只有两个新增训练轨迹。亮点像素 MAE 护栏未验证，完整候选 gate 未判定；L=1 的 SSIM 与已测亮点平均偏差护栏失败。结果限于同一程序生成器的受控合成强度任务，不支持真实 SAR 或强噪声稳健性主张。Task B 新实验未解锁，Task C 缺合格参考；CUDA 不可用。详见[当前状态](docs/research/CURRENT_STATE.md)、[v1.9 总纲](docs/research/RESEARCH_CHARTER.md)、[Phase G 最终报告](docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md)、[指标语义勘误](docs/research/PHASE_G_METRIC_SEMANTIC_ERRATUM.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
 
 > **Phase D 执行记录：** 已完成 D0 Residual DDPM 失败分析、固定退化算子往返和零值支持审计；完成 EDSR 30 轮 SAR 任务适配及全 development 配对评价；完成 observation-aware diffusion 5 轮 Pilot 与 800 次后验 draw 评价并按结果 STOP。EDSR 与 D2 的全部运行限于 C1 v2 train/development SAR 输入；confirmation/test/Optical flags 均为 false。训练和评价过程无 CUDA OOM。已记录数据来源审计、配对限制与后续决策。
 
 
-**正式研究总纲：** [v1.8 研究总纲](docs/research/RESEARCH_CHARTER.md)，于 2026-11-09 获用户明确批准。正式题目为“光学先验引导与 SAR 物理一致性约束的生成式联合去斑和超分辨率重建方法研究”。v1.8 增补 SAR 两阶段潜扩散先例，并明确单次生成、像素均值点估计和样本分布是不同评价对象；沿用冻结 C1 v2，不改变历史 gate、数据权限或训练状态。对当前 8-bit PNG 表示域实验，不作未经验证的辐射物理解释。
+**正式研究总纲：** [v1.9 研究总纲](docs/research/RESEARCH_CHARTER.md)，2026-12-01 生效；完整 v1.8 已[归档](docs/research/RESEARCH_CHARTER_V1_8_ARCHIVE_2026-11-09.md)。正式题目为“面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究 / High-Fidelity Joint Despeckling and Super-Resolution for SAR Images”。不预设模态、生成模型或网络架构；v1.9 不追溯更改历史 gate、数据权限或实验资格。
 
 ## 项目目标
 
-研究匹配 optical 是否能在任务匹配的 SAR-only 联合恢复基线上提供可重复增益；识别光学线索的有效范围、负迁移情形、观测一致性与安全回退边界。生成模型、物理约束、错配抑制和局部回退均为待检验方向，不预设为已验证贡献。
+研究高保真 SAR 联合去斑与超分辨率重建，评估可信参考、退化与方法选择对误差、结构、亮回波和计算成本的影响。Optical、生成模型、观测约束、错配抑制、Transformer/Mamba 和蒸馏均为依赖数据资格与实验证据的候选路线，不是研究成立的前提。
 
 ## 当前阶段与运行状态
 
 - **F 阶段（2026-11-30）：** F0–F8 已完成；AllClear 表示域 screen 的 Optical 增量未通过 +0.05 dB 预设门槛，当前 Flow/DDIM 训练停止。该结果不改 C2 v2 `UNJUDGED` 或 C3-B 关闭状态。运行数据与研究边界见[F阶段最终审查](docs/research/PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
+- **G 阶段（2026-12-01）：** Task A 已完成基线、级联、候选 screen 与新组复核。M3 的 L=4 PSNR 与 M2 对照为正，但亮点像素 MAE 定义不一致、完整 gate 未判定；复核 seed 中一个与初筛相同，仅两个是新增训练轨迹。M3 仅作为有限探索候选。结果属于合成强度代理，缺真实来源、GPU 成本和跨生成器证据。详见[Phase G 最终报告](docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md)。
 - **C1 v2 划分：** train 1,600 对、development 200 对、confirmation 200 对，按来源场景文件夹划分；没有重新切分。官方 train/development 来源载荷已按冻结清单核验并暂存，见[暂存 manifest](experiments/data_staging/c1_v2_train_development_20261031_parallel_v1/manifest.json)。confirmation 已于 2026-11-05 用于一次访问后修订的描述性复核，结果 `inconclusive`，现已封存，不用于训练、调参或选模；详见[当前状态](docs/research/CURRENT_STATE.md)。
 - **数据来源限制：** 冻结 C1 v2 train/development 的 3,600 个文件已由暂存记录连接到 TUM MediaTUM 条目 1436631 和官方 SHA-512 文件索引；旧 `fixed_train_dev2k` / `fixed_val_dev2k` 哈希审计的零精确匹配只适用于那批历史文件。`./data/` 数字命名 2,000 对仍未映射到 C1 v2。坐标、采集日期、轨道与 patch footprint 交叉表仍缺，故只支持来源场景文件夹级隔离，不声称地理/采集独立。见[来源链核查](docs/research/C1_OFFICIAL_SOURCE_METADATA_AUDIT_20261107.md)。
 - **C2 v2 方法筛查：** 沿用冻结 C1 v2 来源场景划分完成四种固定退化条件、八组 ×30 epoch 训练。原 paired screen 因 2 个 development 样本的 target 背景中位数为零而 fail-closed，故 gate 未判定；另完成全 200 个 development 样本的非门槛诊断。matched optical 相对 SAR-only 的 PSNR 增益点估计为 −0.0055 至 +0.0061 dB，四个区间均跨零且低于预设 +0.05 dB 继续阈值。见[训练矩阵](experiments/phase_c2_c1_v2_20261031_v1/matrix/manifest.json)、[失败记录](experiments/phase_c2_c1_v2_20261031_v1/screen/execution_manifest.json)和[补充诊断报告](experiments/phase_c2_c1_v2_20261031_v1/non_gate_diagnostic_20261031_v1/diagnostic_report.md)。
@@ -28,31 +29,17 @@
 
 ## 核心科学问题
 
-1. 匹配 optical 是否相对匹配的 SAR-only joint baseline 提供可重复的增量价值？
-2. 光学几何、边缘、纹理、低频和语义信息分别何时可迁移、何时造成负迁移？
-3. 生成模型是否提供超出确定性方法及 SAR-only 生成控制的任务收益？
-4. 如何在已核验的数据表示与观测模型下评价输出一致性？
-5. optical 缺失、错位、过时或语义冲突时，方法如何限制损害并回退到 SAR 证据？
-6. 联合恢复相对级联方法的质量、鲁棒性和计算成本如何？
+v1.9 的当前问题包括：什么数据与参考能支撑联合恢复结论；哪些经典方法在公平任务下表现最好；Joint 与 DN→SR、SR→DN 的质量/成本差异是什么；主要误差瓶颈在哪里；确定性候选能否超过容量匹配控制；Optical 和生成方法是否有额外价值；下一阶段有限算力最值得投入何处。
 
-完整假设、阶段条件和决策规则见[正式总纲](docs/research/RESEARCH_CHARTER.md)与[研究假设表](docs/research/research_hypotheses.md)。
+完整 GQ1–GQ8、假设、阶段条件和决策规则见[正式总纲](docs/research/RESEARCH_CHARTER.md)、[Phase G 最终报告](docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md)与[研究假设表](docs/research/research_hypotheses.md)。
 
 ## 总体研究思路与技术路线
 
-研究按已批准的总纲 v1.8 分阶段推进：
-
-1. **C1 数据与观测审计：** 核实样本来源、数据表示、目标和可支持的观测/退化模型。
-2. **C2 光学效用：** 在匹配的 SAR-only 对照上测量光学信息的增量价值和失效条件。
-3. **C3 生成式模型：** 先建立 SAR-only Flow/Diffusion 基线，再在满足阶段条件后比较光学条件生成；不预设生成模型更优。
-4. **C4 观测一致性：** 只在观测模型有证据支持且生成基线具有研究价值后，验证数据一致性约束。
-5. **C5 光学可靠性：** 研究错配/缺失时的抑制与 SAR 回退，须先有光学收益或可复现负迁移证据。
-6. **C6 效率：** 仅在质量、结构和观测证据成立后优化少步推断、时间和显存。
-
-这些阶段是可检验路线，不是自动晋级，也不要求把所有候选模块组合进单一网络。
+研究按 v1.9 的问题和参考资格推进：先核对任务、表示、退化和参考；再建立任务匹配基线与联合/级联比较；按分区误差和成本提出单一候选及容量控制。Phase H 先冻结亮点指标合同，在原 Task A 生成器下用新组及全新 seed 复核；达到新协议门槛后，才以独立 cohort 做跨生成器验证和机制最小消融。之后再决定是否投入 Optical、生成模型、观测约束或先进骨干。历史 C1–C6 gate 独立保留，不因 v1.9 或 Phase G 自动晋级。
 
 ## 研究主张状态
 
-- **已有证据支持：** 用户已批准研究总纲 v1.8；C1 v2 的来源场景文件夹划分和 train/development/confirmation 身份数已有清单证据。地理与采集独立性仍未证实。
+- **已有证据支持：** 研究总纲 v1.9 已采用；C1 v2 的来源场景文件夹划分和 train/development/confirmation 身份数已有清单证据。地理与采集独立性仍未证实。
 - **已实现：** C2 固定筛查代码、C3-A SAR-only Flow 模型/入口，以及零背景对比差诊断代码已实现；代码测试不等同于方法效果证据。
 - **已停止当前 C3-A Flow 配置：** 冻结单 seed 实验已完成，但未达到追加第二 seed 条件；C3-A 不回答 Optical 效用，C2 v2 gate 仍未判定。详见[决策复核](docs/research/C3-A%20SAR-only%20Flow%20决策复核_20261123.md)。
 - **当前证据不支持：** 现有证据不支持“稳定 optical 增益”主张；C2 v2 gate 仍未判定，不能解释为 optical 无效。

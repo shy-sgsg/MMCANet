@@ -144,3 +144,11 @@
 现行 v1.6 已涵盖附件提出的主题、Q1–Q6 和 C1–C6；本次形成独立完整候选 [RESEARCH_CHARTER_REVISION_PROPOSAL_20261105.md](RESEARCH_CHARTER_REVISION_PROPOSAL_20261105.md) 与逐项差异 [RESEARCH_CHARTER_CHANGELOG_20261105.md](RESEARCH_CHARTER_CHANGELOG_20261105.md)。候选的实质修订为：沿用冻结 C1 v2、不重切 split；将已访问的 confirmation 标记为已消耗并封存；纳入两篇 2026 条件流逆问题一手文献并限定其 Gaussian/线性观测假设。v1.6 仍为正式生效版本；候选待用户审批，正式总纲、AGENTS.md 和 README.md 未修改。
 
 补充记录：本轮在 `AISAR` 环境启动 C3-A 预登记入口，因检测到 3 个其他 CUDA 计算进程在读图前停止。该结果只更新资源状态，不产生训练或方法指标；最新证据见[预检 v6](../../experiments/diagnostics/c3a_gpu_preflight_20261105_v6/manifest.json)。
+
+## v1.9 — 2026-12-01
+
+- 正式题目调整为“面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究 / High-Fidelity Joint Despeckling and Super-Resolution for SAR Images”。
+- 研究重心转为任务、参考资格、恢复质量和计算成本；Optical、Flow/Diffusion、Transformer/Mamba、蒸馏与物理约束不再是预设主线。
+- 新增 Task A/B/C 证据层级和 Phase G 问题、基线、级联、确定性候选及路线决策。
+- Phase F 的结果以只读交叉核验为依据；历史 C1–C6、B1/B1R/B1F、C2 v2 与 C3-B gate 不追溯改判。
+- Phase G 结果和证据范围见 [最终研究报告](PHASE_G_FINAL_RESEARCH_REPORT.md) 与 [Phase F 交叉核验](PHASE_F_EVIDENCE_CROSSWALK_20261201.md)。

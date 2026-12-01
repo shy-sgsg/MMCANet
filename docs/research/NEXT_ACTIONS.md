@@ -1,5 +1,16 @@
 # 下一步行动
 
+## 2026-12-01 Phase G 完成后的下一步
+
+1. **冻结亮点指标合同：** 分别定义 `bright_point_absolute_mean_bias = abs(mean(pred-reference))` 和 `bright_point_pixel_mae = mean(abs(pred-reference))`，用有正负残差抵消的 known case 测试区分两者，并预先确定哪个指标承担哪条护栏。现有候选亮点 MAE 未验证，不能在已揭示 screen/confirmation 上补算并重判。
+2. **Phase H 指标修复复核：** 冻结新版本指标合同，分别定义 `bright_point_absolute_mean_bias = abs(mean(pred-reference))` 与 `bright_point_pixel_mae = mean(abs(pred-reference))`、各自阈值和护栏用途；使用有正负残差抵消的 known case 验证实现。随后保持原 Task A 生成器和退化不变，预先声明全新 train/selection/confirmation 组、3 个完全新训练 seed、样本数、更新预算和停止门槛，用 EDSR、M2、M3 做一次新协议复核，同时报告两种亮点指标。不得复用已揭示 screen、confirmation 或 seed `20261201`。新协议结果不追溯判定 Phase G 旧 gate。
+3. **跨生成器与机制消融：** 仅当新协议的同生成器复核达到预登记条件后，再冻结独立的新生成器 cohort，比较 EDSR、M2、M3，并预登记 M3 尺度交互的单因素消融和容量/训练成本控制。若收益未复制或成本不合算，停止该结构主张；不得把指标修订和生成器变化放在同一批结果中解释。
+4. **Task B 资格审计：** 只查未用于既往训练/选择的可用角色元数据，先证明来源组、空间 footprint、目标、配准、表示和许可，再冻结新 development。AllClear 与 SARptical 已用 development 不重新命名为新 split。
+5. **Task C 参考审计：** 继续寻找可核验低散斑/独立参考；对多时相、跨模式和自监督目标逐项说明共享观测、时间变化、配准、残余散斑和量化域。没有合格参考时保持开放，不以平滑图代替 clean truth。
+6. **资源与治理：** 当前 CUDA 不可用。任何后续 GPU 训练需在协议冻结后重新预检；Phase G 的 11,363.07 秒 CPU 总耗时低于当轮 14,400 秒上限，不构成扩大 GPU 预算的依据。C2 v2 继续 `UNJUDGED`，C3-B 继续关闭；不得访问历史受保护 confirmation/test payload。
+
+Phase G 结果与边界见[最终研究报告](PHASE_G_FINAL_RESEARCH_REPORT.md)、[候选结果](PHASE_G_CANDIDATE_METHOD_RESULTS.md)和[实验登记](EXPERIMENT_REGISTRY.md)。
+
 ## 2026-11-30 F 阶段结束后的行动
 
 1. **停止已测试配置：** 不在已完整使用的 AllClear F2/F5 screen 上调阈值、换 epoch、筛子组或重训。F5 `OPTICAL_UTILITY_NOT_SUPPORTED`；当前 Flow/DDIM 配置停止。

@@ -1,5 +1,17 @@
 # 总研究计划
 
+## 2026-12-01 Phase G 方向与当前执行
+
+v1.9 将研究定位调整为任务、参考资格和恢复质量导向，正式题目为“面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究”。不预设 Optical、Flow/Diffusion、Transformer/Mamba、蒸馏或物理约束。历史 C1–C6、B1/B1R/B1F、C2 v2 与 C3-B gate 保持原样。
+
+当前按 Task A/B/C 分别研究：Task A 是 64×64 HR → 32×32 LR 的已知参考合成强度 ×2；Task B 新 run 未解锁，因为 AllClear 和 SARptical 的可用 development 组已分配/用于历史选择；Task C 缺少合格低散斑参考，保持开放。协议见 [任务与参考定义](PHASE_G_TASK_AND_REFERENCE_DEFINITION.md) 和 [基线协议](PHASE_G_BASELINE_PROTOCOL.md)。
+
+Phase F 已按只读 source checkout 和外置 F5/F6 组级文件交叉核验，见[交叉核验](PHASE_F_EVIDENCE_CROSSWALK_20261201.md)。F5 主 gate 复算未过 +0.05 dB；历史结论不改。F5/F6 轻量 evidence package 位于 `experiments/phase_g_sar_jdsr_20261201/phase_f_light_evidence/`，未复制影像/预测/权重。
+
+Phase G 可执行范围已完成，结果限于 Task A 同一程序生成器下的受控合成强度任务。基线、学习级联、M2/M3 候选、一次性 screen 与新组复核均已运行；详细结果见[最终研究报告](PHASE_G_FINAL_RESEARCH_REPORT.md)及[实验登记](EXPERIMENT_REGISTRY.md)。Task A 累计 CPU 墙钟 11,363.07 秒，低于冻结 14,400 秒上限；CUDA 不可用，故没有 GPU 验证。M3 在 L=4 新组复核的 PSNR 与近等参数 M2 比较为正；一个复核 seed 与初筛复用，只有两个新增训练轨迹。亮点 pixel-MAE 护栏未验证，完整候选 gate 未判定；L=1 的 SSIM 和已测亮点偏差护栏失败。Phase H 先修正指标定义并用三个未筛选 seed、新组复核，再做跨生成器验证与最小机制消融；Task B 仍未解锁、Task C 仍缺合格参考。新任务 test 和受保护 payload flags 均为 false。C2 v2=`UNJUDGED`、C3-B=`CLOSED`，历史门槛不变。
+
+Phase G 的可追溯代码、协议、组级结果和报告列于[实现计划](PHASE_G_IMPLEMENTATION_PLAN.md)。除轻量证据外，checkpoint 和完整运行目录保留在 `/tmp/JDSR_phase_g_runs/`；不以同一生成器新场景组替代独立真实来源或跨生成器证据。
+
 ## 2026-11-30 F0–F8 实际执行与阶段决定
 
 F0–F8 已按独立工作树执行完成。F1 对既有残差 DDIM 与似然引导进行了数值诊断；F2 认定 AllClear 仅适合受控表示域 Optical 效用 screen；F3 完成 1,200 对冻结 train/development 载荷及固定输入；F4 三种确定性基线均完成 30 epoch 训练；F5/F6 完成 160 个 development screen 组的效用评价和解释分析。可追溯运行、资源和限制见[实验登记](EXPERIMENT_REGISTRY.md)。

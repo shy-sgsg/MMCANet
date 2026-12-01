@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-01",
+  "source_root": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1",
+  "scope": "Only F5/F6 metadata and group-level development CSVs; no image, prediction NPY, checkpoint payload, confirmation/test measurement, or protected data copied or read.",
+  "phase_f5": {
+    "original_run": "f5_optical_utility_run03",
+    "review_run": "f5_optical_utility_run04",
+    "source_checkout_commit": "71dcaadd2418ff683142bbc9fd29e30ab5cae061",
+    "source_checkout_dirty": true,
+    "evaluator_sha256": "c8a93613a4c4f27350ed508f352e1fd8ec19853ec4ced72de0f80858a748a497",
+    "input_manifest_sha256": "23d82320a8f4b58d37fb1768fc7e0152580d1932ab0324644fcbde9ea2252d0c",
+    "checkpoint_sha256": {
+      "M1": "216acd1bafa4f19b5094c8572bc854a8d72f0171f8631956b1e96fb277cfa9f9",
+      "M2": "0fc3896178f82d7c0f2bba9778a9d0ee909ff8bc5d550f3d8c68a782bf0c8767",
+      "M0": "92f0cc355d248a949bc0b5585a79daf9543e9062fb1181a909014e0013d61fcd"
+    },
+    "groups": 160,
+    "sample_condition_pairs": 1280,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "confirmation_payload_accessed": false,
+    "optical_confirmation_or_test_accessed": false,
+    "review_consistency": {
+      "same_input_hash": true,
+      "same_code_fingerprint": true,
+      "all_numeric_metrics_identical": true,
+      "max_absolute_numeric_difference": {
+        "psnr_db": 0.0,
+        "rmse": 0.0,
+        "mae": 0.0,
+        "ssim": 0.0,
+        "epi_corr": 0.0,
+        "edge_strength_ratio": 0.0,
+        "bright_mean_ratio": 0.0,
+        "bright_mean_absolute_error": 0.0,
+        "background_mae": 0.0,
+        "lr_projection_mae": 0.0,
+        "saturation_fraction": 0.0
+      }
+    },
+    "source_hashes": {
+      "f5_run03_manifest_sha256": "9657bce89ddd9e7d8a2f08f2abe4ff661fb9354fd4fa581e100eae522f06ea76",
+      "f5_run04_manifest_sha256": "c3ca7f9bb8810d8cb6612cc81d5626834567d5e675d11c433547700c2fa0f1ea",
+      "f5_run03_per_image_metrics_sha256": "88bc476f96e52edbb030faa5fae5b246077a63172bddc579da8a92e2c82a11e0",
+      "f5_run04_per_image_metrics_sha256": "b2e29ca1e11d135513d08c354049db46ed8585007c97964283f628e83e9c15d2",
+      "f5_source_group_paired_differences_sha256": "4300ffe2b19f296bccc0e6c9096ffd6b8725a2f29cc053ac9541a55eba96412e",
+      "f5_input_manifest_sha256": "23d82320a8f4b58d37fb1768fc7e0152580d1932ab0324644fcbde9ea2252d0c",
+      "f5_evaluator_script_sha256": "c8a93613a4c4f27350ed508f352e1fd8ec19853ec4ced72de0f80858a748a497"
+    },
+    "registered_gate": {
+      "状态": "OPTICAL_UTILITY_NOT_SUPPORTED",
+      "门槛逐项": {
+        "ΔSAR_mean_ge_0.05dB": false,
+        "ΔSAR_CI95_lower_gt_0": true,
+        "ΔPair_mean_gt_0": true,
+        "ΔPair_CI95_lower_gt_0": true,
+        "ΔSAR_positive_groups_ge_50percent": true,
+        "single_group_positive_gain_share_lt_25percent": true,
+        "ΔSSIM_mean_ge_minus_0.002": true,
+        "ΔSSIM_CI95_lower_gt_minus_0.005": true,
+        "ΔEPI_mean_ge_minus_0.02": true,
+        "edge_strength_relative_drop_le_5percent": true,
+        "bright_top1_percent_retention_ge_0.95": true,
+        "LR_projection_MAE_degradation_le_0.005": true,
+        "saturation_increase_le_1_percentage_point": true
+      },
+      "全部通过": false,
+      "单组最大正向ΔPSNR占正向增益总量": 0.02027451390283791,
+      "Matched平均edge-strength ratio": 0.8076553541583162,
+      "M1平均edge-strength ratio": 0.8033268301971518,
+      "Matched平均top1_percent保持率": 0.9612614873119417,
+      "M1平均top1_percent保持率": 0.9659194304755309,
+      "决策边界": "单数据集角色、单seed development screen；不是独立test或跨地理泛化结论"
+    },
+    "group_bootstrap_recalculation": {
+      "method": "Resample 160 source groups with replacement; arithmetic mean; percentile interval.",
+      "rng": "numpy.default_rng",
+      "seed": 20261201,
+      "iterations": 10000,
+      "main_threshold_db": 0.05,
+      "main_threshold_passed": false,
+      "status": "OPTICAL_UTILITY_NOT_SUPPORTED",
+      "comparisons": {
+        "matched_minus_sar_only_psnr": {
+          "groups": 160,
+          "mean": 0.030691708102559678,
+          "median": 0.035598128256689066,
+          "std_sample": 0.034022362095803144,
+          "positive_fraction": 0.9,
+          "ci95_percentile": [
+            0.025063323897743323,
+            0.0356009670414642
+          ],
+          "bootstrap_seed": 20261201,
+          "bootstrap_iterations": 10000
+        },
+        "matched_minus_permuted_psnr": {
+          "groups": 160,
+          "mean": 0.05352524311672555,
+          "median": 0.0006603903334507777,
+          "std_sample": 0.10768411632822583,
+          "positive_fraction": 0.59375,
+          "ci95_percentile": [
+            0.03799159586649782,
+            0.0712801971255514
+          ],
+          "bootstrap_seed": 20261201,
+          "bootstrap_iterations": 10000
+        },
+        "matched_minus_missing_psnr": {
+          "groups": 160,
+          "mean": 3.474674503030576,
+          "median": 3.4240583771673982,
+          "std_sample": 0.748874505497568,
+          "positive_fraction": 1.0,
+          "ci95_percentile": [
+            3.3620924038290374,
+            3.593522488707745
+          ],
+          "bootstrap_seed": 20261201,
+          "bootstrap_iterations": 10000
+        },
+        "matched_minus_horizontal_shift_psnr": {
+          "groups": 160,
+          "mean": 0.05289686067031594,
+          "median": 0.04960906235547746,
+          "std_sample": 0.021643928126084757,
+          "positive_fraction": 1.0,
+          "ci95_percentile": [
+            0.04966122088260764,
+            0.056290588295890946
+          ],
+          "bootstrap_seed": 20261201,
+          "bootstrap_iterations": 10000
+        },
+        "matched_minus_vertical_shift_psnr": {
+          "groups": 160,
+          "mean": 0.06007493785490501,
+          "median": 0.05538940475549836,
+          "std_sample": 0.022742565222863227,
+          "positive_fraction": 1.0,
+          "ci95_percentile": [
+            0.0567708574515767,
+            0.06372004052088817
+          ],
+          "bootstrap_seed": 20261201,
+          "bootstrap_iterations": 10000
+        }
+      }
+    },
+    "corrections": {
+      "optical_grid": "Optical RGB and validity are mapped from HR to LR by fixed AvgPool2d area mean before fusion.",
+      "misalignment": "dx=+2 shifts content right by 2 LR samples; dy=+2 shifts down by 2 LR samples; zero fill; equivalent to 4 HR samples (nominally 40 m on a 10 m grid).",
+      "saturation": "Recorded rate is prediction <= 1e-5 or >= 1 - 1e-5 over valid pixels; exact 0/1 fraction was not separately recorded."
+    }
+  },
+  "phase_f6": {
+    "run": "f6_optical_informativeness_run05",
+    "source_group_count": 160,
+    "source_hashes": {
+      "f6_run05_summary_sha256": "40c8a33439b2254c9c2894d6f0eb1ad1df81322acdc6a3c9a91d24813b6abe2f",
+      "f6_group_explanatory_variables_sha256": "1b20b634dd9a0a89146a1a3c1fe03a147b4352604ab7f0b4dad8393372d60e5c"
+    },
+    "source_code": {
+      "Git提交": "71dcaadd2418ff683142bbc9fd29e30ab5cae061",
+      "工作区有改动": true,
+      "评估脚本": "/tmp/JDSR_phaseE_20261128/experiments/phase_f6_optical_informativeness.py",
+      "评估脚本SHA256": "a262521972a8c26324b4948e6f0e4d2253c3edca07f7c0f02835ab8c41fc699a"
+    },
+    "input_f5_run": "/run/media/shy/C61C9A341C9A200B/Codex_JDSR_runs/phase_f_20261130_allclear_optical_utility_v1/f5_optical_utility_run04",
+    "input_f5_manifest_sha256": "c3ca7f9bb8810d8cb6612cc81d5626834567d5e675d11c433547700c2fa0f1ea",
+    "summary_scope": "Exploratory group-level association only; M2 MSE-reduction is a strictly monotonic transform of ΔPSNR; no causal or transfer claim.",
+    "test_or_confirmation_payload_accessed": false
+  },
+  "package_files": {
+    "f5_source_group_paired_differences.csv": {
+      "sha256": "4300ffe2b19f296bccc0e6c9096ffd6b8725a2f29cc053ac9541a55eba96412e",
+      "bytes": 816388
+    },
+    "f6_group_explanatory_variables.csv": {
+      "sha256": "1b20b634dd9a0a89146a1a3c1fe03a147b4352604ab7f0b4dad8393372d60e5c",
+      "bytes": 82219
+    }
+  }
+}

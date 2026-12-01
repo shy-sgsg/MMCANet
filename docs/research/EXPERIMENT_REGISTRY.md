@@ -1,5 +1,16 @@
 # 实验登记
 
+## 2026-12-01 Phase G Task A 完成与 Phase F 轻量证据包
+
+- **隔离分支/代码基线：** `codex/phase-g-reconstruction-20261201`，基于已核验 Phase F commit `d1b3033e58a225515536a1cdcc82ba2d80929787`。主工作区与 `/tmp/JDSR_phaseE_20261128` 未修改。
+- **Phase F source closeout：** 交叉核验报告为[PHASE_F_EVIDENCE_CROSSWALK_20261201.md](PHASE_F_EVIDENCE_CROSSWALK_20261201.md)。外置 run03/run04 F5 manifest SHA 分别为 `9657bce89ddd9e7d8a2f08f2abe4ff661fb9354fd4fa581e100eae522f06ea76`、`c3ca7f9bb8810d8cb6612cc81d5626834567d5e675d11c433547700c2fa0f1ea`；固定输入 SHA `23d82320a8f4b58d37fb1768fc7e0152580d1932ab0324644fcbde9ea2252d0c`；M0/M1/M2 checkpoint SHA 与逐图复核边界见 crosswalk。组级重算 +0.030691708 dB，95% CI `[+0.025063324,+0.035600967]`，160 组正向占 90%，未达 +0.05 dB 门槛。
+- **轻量 evidence package：** `experiments/phase_g_sar_jdsr_20261201/phase_f_light_evidence/` 只含 run04 的 160 组配对差值、F6 的 160 组解释变量、摘要和来源 hash。F5/F6 test 与 confirmation payload flags 均 false；未读取预测/图像/checkpoint payload。
+- **任务资格：** Task A `phase_g_task_a_v1` 及多种子复核协议均已执行；Task B 新训练/评价未解锁（既有 development 组不复用）；Task C 参考开放。C2 v2=`UNJUDGED`、C3-B=`CLOSED`。
+- **Task A 首轮基线与候选：** baseline run 位于 `/tmp/JDSR_phase_g_runs/task_a_baselines_20261201_v1/`，M2/M3 候选 run 位于其 `candidate_run/` 子目录。原 128 组 screen 上 L=4 M3−EDSR 为 +0.1050647 dB（组 bootstrap 95% CI [+0.0531948,+0.1600826]），M3−M2 为 +0.1820049 dB（[+0.1371378,+0.2264417]）。PSNR 与容量控制条件为正；亮点 MAE 护栏因字段公式不一致未验证，完整 gate 未判定，见[指标语义勘误](PHASE_G_METRIC_SEMANTIC_ERRATUM.md)。
+- **新组多种子复核：** run 位于 `/tmp/JDSR_phase_g_runs/task_a_multiseed_20261201_v1/`，三模型各三个 seed 值、每 seed 5,000 更新；全部 checkpoint 冻结后仅打开一次新 confirmation 128 组合成组。`20261201` 与原 screen seed 相同且训练轨迹逐步复现，只有 `20261202`、`20261203` 是新增训练随机轨迹。L=4 M3−EDSR +0.1117022 dB，seed/group 双向 bootstrap 95% CI [+0.0453485,+0.1815319]；M3−M2 +0.2118527 dB，CI [+0.1497688,+0.2803520]。该区间是冻结三 seed 配置的探索统计，不等于三个新增独立 seed。L=1 的 SSIM 和已测亮点绝对平均偏差护栏未通过；亮点 pixel-MAE 未验证。首轮及复核累计实测 CPU 墙钟 11,363.07 秒，低于冻结 14,400 秒上限；CUDA 不可用。
+- **复核协议与证据：** 多种子 protocol SHA-256 `5059f963622b3e24707e03a7e3074f118d510531bf7e02680350aaea317f26ac`；新 confirmation 输入 manifest SHA-256 `c882af013f94760e4916cbfcdb84318d7b19a8a81606127b92fc1d38cb290c3c`。轻量 run manifests、逐组指标、seed 汇总、训练/selection 日志和 decision JSON 位于 `experiments/phase_g_sar_jdsr_20261201/evidence/task_a_multiseed_replication/`，无 checkpoint。详见[候选实测结果](PHASE_G_CANDIDATE_METHOD_RESULTS.md)。
+- **访问边界：** 本轮只评价 Task A 程序生成的新组；test 与历史受保护 confirmation payload flags 均 false。Task A 合成 confirmation 不属于 C1/AllClear 受保护集合。不得将同生成器复核解释为真实来源或跨生成器泛化。
+
 ## 2026-11-30 F 阶段执行总览与结果索引
 
 - **隔离与代码基线：** 在 `/tmp/JDSR_phaseE_20261128` 的独立 worktree 上，以提交 `71dcaadd2418ff683142bbc9fd29e30ab5cae061` 为代码基线；主工作区原有用户修改未覆盖。F0 资源与计划见[实施计划](PHASE_F_IMPLEMENTATION_PLAN.md)。

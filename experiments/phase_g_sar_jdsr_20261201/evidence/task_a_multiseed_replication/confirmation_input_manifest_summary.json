@@ -1,0 +1,6 @@
+{
+  "array_hash_encoding": "C-order little-endian float32 before display conversion",
+  "path": "/tmp/JDSR_phase_g_runs/task_a_multiseed_20261201_v1/confirmation_input_manifest.csv",
+  "rows": 256,
+  "sha256": "c882af013f94760e4916cbfcdb84318d7b19a8a81606127b92fc1d38cb290c3c"
+}

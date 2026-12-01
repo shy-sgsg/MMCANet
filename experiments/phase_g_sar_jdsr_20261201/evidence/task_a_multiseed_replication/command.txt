@@ -1,0 +1,1 @@
+conda run -n AISAR python -m experiments.phase_g_sar_jdsr_20261201.run_multiseed_replication --baseline-run /tmp/JDSR_phase_g_runs/task_a_baselines_20261201_v1 --candidate-run /tmp/JDSR_phase_g_runs/task_a_baselines_20261201_v1/candidate_run --protocol protocols/mmcanet_phase_g/task_a_multiseed_replication_v1.json --output /tmp/JDSR_phase_g_runs/task_a_multiseed_20261201_v1

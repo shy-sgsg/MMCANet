@@ -1,0 +1,23 @@
+{
+  "candidate_protocol_sha256": "16bda5fddad48d7f672e11b8de32473dfb5337fc05754aadfa1572c532865698",
+  "candidates_frozen_before_screen": true,
+  "confirmation_payload_accessed": false,
+  "confirmation_payload_used": false,
+  "models": [
+    {
+      "checkpoint_sha256": "5feae1c4ea7e9022c811550d25081f56ee6f4b367f592d40e1a6dbf930064b29",
+      "name": "M2_single_path",
+      "parameters": 83785,
+      "selected_update": 5000
+    },
+    {
+      "checkpoint_sha256": "1da517ef9d4b60e60ea634317838a1e31f47df177a27fb231ce61d096aacabcb",
+      "name": "M3_multiscale",
+      "parameters": 83761,
+      "selected_update": 4750
+    }
+  ],
+  "screen_predictions_generated": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,12 @@
+{
+  "calibration_path": "/tmp/JDSR_phase_g_runs/task_a_cpu_preflight_20261201/timing_preflight.json",
+  "calibration_sha256": "92de448b57a867b08f9599ba502bae9ba84010c05e00f787c17872191fabffd5",
+  "cuda_available": false,
+  "device": "cpu",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "protocol_path": "/tmp/JDSR-phase-g-20261201-phasef/protocols/mmcanet_phase_g/task_a_v1.json",
+  "protocol_sha256": "a99ba2da9ed6da9fa6b84f10ac24e08323ac64b74649e34fbceb804e97e9134b",
+  "python": "3.13.7",
+  "torch": "2.8.0+cu128",
+  "torch_threads": 6
+}

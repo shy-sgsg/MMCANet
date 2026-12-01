@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_g_task_a_v1",
+  "freeze_date": "2026-12-01",
+  "task": "known_reference_synthetic_controlled_intensity_x2",
+  "phase_route": "TASK_A",
+  "data": {
+    "hr_shape": [1, 64, 64],
+    "lr_shape": [1, 32, 32],
+    "scale": 2,
+    "reference_range": [0.02, 0.98],
+    "normalization": "fixed_unit_interval_reflectance_proxy",
+    "group_roles": {
+      "train": {"groups": 512, "id_start": 0},
+      "selection": {"groups": 64, "id_start": 512},
+      "diagnostic": {"groups": 64, "id_start": 576},
+      "screen": {"groups": 128, "id_start": 640}
+    },
+    "group_seed_rule": "splitmix64('phase-g-task-a-v1:' + zero-padded group_id)",
+    "scene_types": ["piecewise_regions", "continuous_geometry", "multiscale_texture", "sparse_bright_points", "mixed_structures"],
+    "role_overlap": "forbidden_by_group_id"
+  },
+  "degradation": {
+    "order": ["gaussian_psf", "area_downsample_2x", "multiplicative_gamma_intensity_noise"],
+    "psf": {
+      "kernel_size": 5,
+      "sigma_hr_pixels": 0.65,
+      "normalization": "sum_to_one_float64_then_float32",
+      "boundary": "reflect"
+    },
+    "downsample": {"operator": "2x2_block_area_mean", "boundary": "exact_divisible_blocks"},
+    "speckle": {
+      "distribution": "Gamma(shape=L, rate=L)",
+      "mean": 1.0,
+      "variance": "1/L",
+      "levels": {"train_main": 4, "pressure": 1},
+      "domain": "nonnegative_intensity_after_blur_and_downsample",
+      "clip_observation": false,
+      "seed_rule": "splitmix64('phase-g-task-a-v1:noise:' + group_id + ':L=' + L)"
+    }
+  },
+  "metrics": {
+    "primary": {"name": "psnr_db", "data_range": 1.0, "aggregation": "equal_weight_per_source_group"},
+    "secondary": ["rmse", "mae", "ssim", "edge_correlation", "edge_strength_ratio", "flat_region_mae", "bright_point_mean_absolute_error", "background_mae"],
+    "reference_mask_only": true,
+    "prediction_resize": false,
+    "per_image_adaptive_stretch": false,
+    "bootstrap": {"unit": "source_group", "iterations": 10000, "method": "percentile_95_two_sided"}
+  },
+  "screening_rule": {
+    "candidate_vs_best_baseline_min_mean_psnr_db": 0.05,
+    "paired_group_ci95_lower_gt": 0.0,
+    "candidate_vs_capacity_matched_m2_ci95_lower_gt": 0.0,
+    "guardrails_required": ["ssim", "edge", "flat_region", "bright_point"],
+    "screen_open_once": true,
+    "single_seed_claim_scope": "exploratory_only"
+  },
+  "guardrail_thresholds": {
+    "comparison_unit": "paired_source_group_candidate_minus_selected_baseline",
+    "ssim_delta_ci95_lower_min": -0.005,
+    "edge_correlation_delta_ci95_lower_min": -0.02,
+    "edge_strength_absolute_ratio_deviation_delta_ci95_upper_max": 0.05,
+    "flat_region_mae_delta_ci95_upper_max": 0.005,
+    "bright_point_mean_absolute_error_delta_ci95_upper_max": 0.01,
+    "background_mae_delta_ci95_upper_max": 0.005,
+    "bootstrap_seed": 20261201,
+    "bootstrap_resamples": 10000,
+    "confidence_level": 0.95
+  },
+  "training": {
+    "seed": 20261201,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "loss": "L1",
+    "batch_size": 16,
+    "sampling": "uniform_with_replacement_from_fixed_train_groups",
+    "augmentation": "none",
+    "selection_evaluation_every_updates": 250,
+    "selection_checkpoint_metric": "mean_per_group_psnr_db_on_64_selection_groups_L4",
+    "checkpoint_tie_break": "earliest_update",
+    "updates": {
+      "EDSR_joint": 5000,
+      "SwinIR_joint": 5000,
+      "DN_then_SR_total": 5000,
+      "DN_then_SR_stages": [2500, 2500],
+      "SR_then_DN_total": 5000,
+      "SR_then_DN_stages": [2500, 2500],
+      "M2_single_path": 5000,
+      "M3_multiscale": 5000
+    },
+    "architecture": {
+      "EDSR": {"num_feat": 16, "num_blocks": 4, "unit_range": true, "initialization": "vendored_BasicSR_default"},
+      "SwinIR": {"img_size": 32, "embed_dim": 16, "depths": [2, 2], "num_heads": [2, 2], "window_size": 4, "drop_path_rate": 0.0, "unit_range": true},
+      "batch_order_seeded": true
+    },
+    "calibration": {
+      "output": "/tmp/JDSR_phase_g_runs/task_a_cpu_preflight_20261201/timing_preflight.json",
+      "EDSR_updates_per_second": 34.10555277540172,
+      "SwinIR_updates_per_second": 16.61621350056334,
+      "EDSR_parameters": 30465,
+      "SwinIR_parameters": 21276,
+      "training_group_id_range_exclusive": [0, 64],
+      "selection_group_id_range_exclusive": [512, 528],
+      "diagnostic_and_screen_accessed": false
+    }
+  },
+  "protection": {
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "confirmation_payload_accessed": false,
+    "C2_v2": "UNJUDGED",
+    "C3-B": "CLOSED",
+    "historical_gates_mutated": false
+  },
+  "resource": {
+    "device": "CPU_only_current_environment",
+    "cuda_available": false,
+    "total_cpu_wall_clock_cap_hours": 4,
+    "updates_per_trainable_stage": "freeze_after_train_and_selection_cpu_timing_before_training",
+    "output_directory_policy": "unique_fail_if_exists"
+  }
+}

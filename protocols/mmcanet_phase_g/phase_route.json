@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "phase": "G",
+  "status": "COMPLETE_WITH_LIMITED_TASK_A_EVIDENCE",
+  "next_action": "PHASE_H_FREEZE_METRICS_AND_FRESH_SEED_SAME_GENERATOR_REPLICATION_THEN_CROSS_GENERATOR",
+  "formal_title_zh": "面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究",
+  "formal_title_en": "High-Fidelity Joint Despeckling and Super-Resolution for SAR Images",
+  "historical_states": {
+    "C1_C6": "FROZEN_HISTORICAL_GATES",
+    "C2_v2": "UNJUDGED",
+    "C3-B": "CLOSED",
+    "B1_B1R_B1F": "NOT_PROMOTED"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "phase_f_evidence_status": "CROSSWALK_COMPLETED",
+  "task_eligibility": {
+    "task_A_known_reference_synthetic": "AUTHORIZED_IN_PHASE_G",
+    "task_B_new_real_sar_run": "NOT_UNLOCKED_NO_UNUSED_INDEPENDENT_GROUPS",
+    "task_C_trusted_low_speckle_reference": "OPEN_NO_QUALIFIED_REFERENCE"
+  },
+  "task_a_results": {
+    "baseline_screen_complete": true,
+    "candidate": "M3_multiscale",
+    "L1_robustness_supported": false,
+    "real_sar_claim_supported": false,
+    "run_manifest": "experiments/phase_g_sar_jdsr_20261201/evidence/task_a_multiseed_replication/run_manifest.json",
+    "screen_psnr_and_m2_control_threshold_met": true,
+    "fresh_group_psnr_and_m2_replication_positive": true,
+    "full_l4_candidate_gate_adjudicated": false,
+    "bright_point_pixel_mae_verified": false,
+    "replication_seed_values": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "new_training_random_trajectories": 2,
+    "seed_20261201_reused_from_screen": true
+  }
+}

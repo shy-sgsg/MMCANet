@@ -1,0 +1,24 @@
+{
+  "confirmation_payload_accessed": false,
+  "confirmation_payload_used": false,
+  "diagnostic_group_id_range_inclusive": [
+    576,
+    639
+  ],
+  "protocol_id": "phase_g_task_a_candidates_v1",
+  "screen_evaluated_by_this_run": true,
+  "screen_group_id_range_inclusive": [
+    640,
+    767
+  ],
+  "selection_group_id_range_exclusive": [
+    512,
+    576
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_group_id_range_exclusive": [
+    0,
+    512
+  ]
+}

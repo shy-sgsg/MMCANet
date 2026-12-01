@@ -1,0 +1,105 @@
+{
+  "baseline_input_manifest_sha256": "eb88f56e58b9a3afa2d004a9b915e94abacb481147617d83d5b156c234568a77",
+  "baseline_protocol_sha256": "a99ba2da9ed6da9fa6b84f10ac24e08323ac64b74649e34fbceb804e97e9134b",
+  "baseline_run_id": "task_a_baselines_20261201_v1",
+  "candidates": {
+    "M2_single_path": {
+      "architecture": "HR single-path residual CNN with bicubic input skip",
+      "cross_scale_feature_fusion": false,
+      "num_feat": 24,
+      "parameter_count_expected": 83785,
+      "residual_units": 8
+    },
+    "M3_multiscale": {
+      "architecture": "shared encoder evaluated on LR observation and bicubic HR input; one feature-level fusion",
+      "cross_scale_feature_fusion": true,
+      "fusion": "bilinear-upsample LR features (align_corners=false), concatenate with HR features, 3x3 convolution and ReLU",
+      "num_feat": 24,
+      "parameter_count_expected": 83761,
+      "shared_residual_units": 7
+    }
+  },
+  "cpu_timing_preflight": {
+    "M2_updates_per_second": 5.136032165504596,
+    "M3_updates_per_second": 4.3936888721701735,
+    "budget_cap_seconds": 14400,
+    "diagnostic_and_screen_accessed": false,
+    "estimated_candidate_training_seconds_total": 2111.5100700020166,
+    "estimated_total_task_a_wall_seconds_including_completed_baselines": 2889.316348105978,
+    "path": "/tmp/JDSR_phase_g_runs/task_a_candidate_preflight_20261201/candidate_timing_preflight.json",
+    "selection_group_id_range_exclusive": [
+      512,
+      528
+    ],
+    "sha256": "74d17a74235343ee11567c271b2e76e32498d0180518e86f32e8b9c670dba3b7",
+    "training_group_id_range_exclusive": [
+      0,
+      64
+    ]
+  },
+  "diagnostic_frequency": {
+    "group_id_range_inclusive": [
+      576,
+      639
+    ],
+    "interpretation": "EDSR diagnostic high-frequency MAE approaches reference high-frequency energy for several textured scene types; candidate addresses structure/detail recovery, without asserting a physical SAR mechanism.",
+    "looks": 4,
+    "role": "diagnostic",
+    "summary_path": "/tmp/JDSR_phase_g_runs/task_a_baselines_20261201_v1/diagnostic_frequency_by_scene.csv",
+    "summary_sha256": "6bee99a866a8a157b1190eefb3df3d01755731b971ca73f1a5e50760c00d3dd3",
+    "used_for_screen_gate": false
+  },
+  "freeze_date": "2026-12-01",
+  "guardrails": {
+    "background_mae_delta_ci95_upper_max": 0.005,
+    "bright_point_mean_absolute_error_delta_ci95_upper_max": 0.01,
+    "edge_correlation_delta_ci95_lower_min": -0.02,
+    "edge_strength_absolute_ratio_deviation_delta_ci95_upper_max": 0.05,
+    "flat_region_mae_delta_ci95_upper_max": 0.005,
+    "ssim_delta_ci95_lower_min": -0.005
+  },
+  "protocol_id": "phase_g_task_a_candidates_v1",
+  "schema_version": 1,
+  "screen": {
+    "best_baseline_selected_without_screen": "EDSR_joint",
+    "confirmation_payload_accessed": false,
+    "confirmation_payload_used": false,
+    "group_id_range_inclusive": [
+      640,
+      767
+    ],
+    "groups": 128,
+    "looks": [
+      4,
+      1
+    ],
+    "opens": 1,
+    "primary_gate": {
+      "M3_minus_M2_group_bootstrap_ci95_lower_min": 0.0,
+      "M3_minus_best_baseline_group_bootstrap_ci95_lower_min": 0.0,
+      "M3_minus_best_baseline_mean_psnr_db_min": 0.05,
+      "interval": "two-sided percentile 95%",
+      "resamples": 10000,
+      "seed": 20261201,
+      "unit": "paired source group"
+    },
+    "role": "screen",
+    "screen_result_use": "one exploratory promotion decision only; no post-result tuning or repeated screen",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "shared_training": {
+    "augmentation": "none",
+    "batch_size": 16,
+    "inference_masks_used": false,
+    "input": "same fixed Task A L=4 y tensor",
+    "learning_rate": 0.0003,
+    "loss": "L1",
+    "optimizer": "Adam",
+    "seed": 20261201,
+    "selection": "mean per-group PSNR on the fixed 64 selection groups at L=4; earliest tie wins",
+    "selection_evaluation_every_updates": 250,
+    "target": "same known synthetic HR x",
+    "updates_per_candidate": 5000
+  }
+}
