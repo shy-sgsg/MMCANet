@@ -1,0 +1,234 @@
+{
+  "condition_matrix": {
+    "A": {
+      "evaluation_looks": [
+        4
+      ],
+      "training": "L4_only"
+    },
+    "B": {
+      "evaluation_looks": [
+        1
+      ],
+      "training": "L4_only"
+    },
+    "C": {
+      "evaluation_looks": [
+        1
+      ],
+      "training": "L1_only"
+    },
+    "D": {
+      "evaluation_looks": [
+        1,
+        4
+      ],
+      "training": "mixed_equal"
+    }
+  },
+  "decision_rules": {
+    "bootstrap": "two-way percentile bootstrap over paired training seed and source group",
+    "guardrails": {
+      "background_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005
+      },
+      "bright_point_absolute_mean_bias": {
+        "endpoint": "ci95_upper",
+        "max": 0.01
+      },
+      "bright_point_pixel_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.01
+      },
+      "edge_correlation": {
+        "endpoint": "ci95_lower",
+        "min": -0.02
+      },
+      "edge_strength_absolute_ratio_deviation": {
+        "endpoint": "ci95_upper",
+        "max": 0.05
+      },
+      "flat_region_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005
+      },
+      "ssim": {
+        "endpoint": "ci95_lower",
+        "min": -0.005
+      }
+    },
+    "l1_gain_ci95_lower_gt_db": 0.0,
+    "l1_gain_mean_min_db": 0.05,
+    "l4_retention_ci95_lower_gt_db": -0.05,
+    "l4_retention_contrast": "D mixed_equal minus A L4_only at L4",
+    "multiple_comparison_scope": "D-A L1 is primary; C-A L1 and D-A L4 are secondary and reported separately",
+    "noise_mismatch_contrast": "C L1_only minus A L4_only at L1",
+    "primary_contrast": "D mixed_equal minus A L4_only at L1",
+    "resamples": 10000,
+    "seed": 20261224
+  },
+  "domain": {
+    "blur": "Phase G 5x5 Gaussian PSF, sigma=0.65, reflect boundary",
+    "downsample": "Phase G area downsample by 2",
+    "generator_version": "phase_h_noise_adaptation_v1",
+    "hr_shape": [
+      64,
+      64
+    ],
+    "lr_shape": [
+      32,
+      32
+    ],
+    "name": "normalized synthetic intensity representation",
+    "noise": "Gamma(L, rate=L) multiplicative intensity noise; L in {1,4}",
+    "real_sar_claim_supported": false,
+    "scale": 2,
+    "training_target": "noisy synthetic HR reference, normalized [0,1]"
+  },
+  "freeze_date": "2026-12-02",
+  "groups": {
+    "all_regimes_share_inputs_within_each_look": true,
+    "all_regimes_share_scene_groups": true,
+    "diagnostic": {
+      "count": 64,
+      "group_ids_half_open": [
+        300576,
+        300640
+      ],
+      "looks": [
+        1,
+        4
+      ],
+      "use": "finite-value and metric pipeline diagnostics only"
+    },
+    "evaluation": {
+      "count": 128,
+      "group_ids_half_open": [
+        300640,
+        300768
+      ],
+      "looks": [
+        1,
+        4
+      ],
+      "model_selection_or_tuning_allowed": false,
+      "open_once_after_all_checkpoints_frozen": true
+    },
+    "historical_test_or_confirmation_payload_read": false,
+    "phase_h1_group_ids_reused": false,
+    "roles_disjoint": true,
+    "selection": {
+      "count": 64,
+      "group_ids_half_open": [
+        300512,
+        300576
+      ],
+      "looks": [
+        1,
+        4
+      ]
+    },
+    "train": {
+      "count": 512,
+      "group_ids_half_open": [
+        300000,
+        300512
+      ],
+      "looks": [
+        1,
+        4
+      ]
+    }
+  },
+  "protection": {
+    "h1_evaluation_groups_reused": false,
+    "h1_m3_candidate_promoted": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "historical_screen_payload_accessed": false,
+    "synthetic_looks_interpreted_as_real_enl": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "protocol_id": "phase_h_noise_adaptation_v1_cuda",
+  "purpose": "在 H1 M3 候选未晋级后，用合格 EDSR-Joint 确定性基线区分训练噪声分布错配与强噪声适应问题。",
+  "resources": {
+    "budget_basis": "H1 同环境实际 EDSR 3 seed 5000-update GPU 轨迹约 170-200 秒/轨迹，H4 预估 9 轨迹约 40 分钟；4 小时上限含诊断、评价与统计。",
+    "cuda_required": true,
+    "device": "cuda:0",
+    "torch_threads": 6,
+    "wall_clock_cap_seconds": 14400
+  },
+  "schema_version": 1,
+  "statistics": {
+    "interval": "95%",
+    "method": "two-way percentile bootstrap over paired model-seed and source-group clusters",
+    "report_absolute_metrics": true,
+    "report_per_seed_results": true,
+    "report_scene_categories": true
+  },
+  "training": {
+    "augmentation": "none",
+    "batch_size": 16,
+    "checkpoint_tie_break": "earliest update",
+    "historical_seeds_forbidden": [
+      20261201,
+      20261202,
+      20261203,
+      20261211,
+      20261212,
+      20261213
+    ],
+    "learning_rate": 0.0003,
+    "loss": "L1",
+    "model": {
+      "architecture": "vendored BasicSR EDSR adaptation",
+      "expected_parameters": 30465,
+      "method": "EDSR_joint",
+      "num_blocks": 4,
+      "num_feat": 16
+    },
+    "optimizer": "Adam",
+    "regimes": {
+      "L1_only": {
+        "selection_looks": [
+          1
+        ],
+        "training_looks": [
+          1
+        ]
+      },
+      "L4_only": {
+        "selection_looks": [
+          4
+        ],
+        "training_looks": [
+          4
+        ]
+      },
+      "mixed_equal": {
+        "selection_looks": [
+          1,
+          4
+        ],
+        "selection_score": "equal-weight mean of L1 and L4 per-group PSNR",
+        "training_draw_probability": {
+          "1": 0.5,
+          "4": 0.5
+        },
+        "training_looks": [
+          1,
+          4
+        ]
+      }
+    },
+    "seeds": [
+      20261221,
+      20261222,
+      20261223
+    ],
+    "selection_every_updates": 250,
+    "updates_per_regime_seed": 5000
+  }
+}

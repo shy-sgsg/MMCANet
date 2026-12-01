@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "phase": "H3",
+  "status": "NOT_ADJUDICATED",
+  "reason": "H1 L4 primary gate FAIL; H3 prerequisite not met.",
+  "h1_status": "FAIL",
+  "h2_status": "NOT_ADJUDICATED",
+  "evaluation_groups_generated": false,
+  "training_run": false,
+  "test_set_accessed": false,
+  "historical_confirmation_payload_accessed": false
+}

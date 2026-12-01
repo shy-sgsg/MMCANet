@@ -1,0 +1,101 @@
+{
+  "freeze_record_created_unix_seconds": 1796135664.078543,
+  "gate": {
+    "M3_minus_EDSR_psnr_db": {
+      "ci95_lower_gt": 0.0,
+      "mean_min": 0.05
+    },
+    "M3_minus_M2_psnr_db": {
+      "ci95_lower_gt": 0.0
+    },
+    "guardrails": {
+      "background_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005
+      },
+      "bright_point_absolute_mean_bias": {
+        "endpoint": "ci95_upper",
+        "max": 0.01
+      },
+      "bright_point_pixel_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.01
+      },
+      "edge_correlation": {
+        "endpoint": "ci95_lower",
+        "min": -0.02
+      },
+      "edge_strength_absolute_ratio_deviation": {
+        "endpoint": "ci95_upper",
+        "max": 0.05
+      },
+      "flat_region_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005
+      },
+      "ssim": {
+        "endpoint": "ci95_lower",
+        "min": -0.005
+      }
+    },
+    "pressure_condition_is_adjudicated_independently": true,
+    "pressure_failure_cannot_be_averaged_against_L4": true,
+    "pressure_looks": [
+      1
+    ],
+    "primary_looks": 4
+  },
+  "group_manifest": {
+    "all_methods_share_same_groups_and_inputs": true,
+    "diagnostic": {
+      "count": 64,
+      "group_ids_half_open": [
+        200576,
+        200640
+      ],
+      "looks": [
+        4
+      ],
+      "use": "shape, finite-value, metric-pipeline diagnostics only; no model or threshold selection"
+    },
+    "evaluation": {
+      "count": 128,
+      "group_ids_half_open": [
+        200640,
+        200768
+      ],
+      "looks": [
+        4,
+        1
+      ],
+      "model_selection_or_tuning_allowed": false,
+      "open_once_after_all_checkpoints_frozen": true
+    },
+    "historical_phase_g_screen_confirmation_payload_read": false,
+    "roles_disjoint": true,
+    "selection": {
+      "count": 64,
+      "group_ids_half_open": [
+        200512,
+        200576
+      ],
+      "looks": [
+        4
+      ]
+    },
+    "train": {
+      "count": 512,
+      "group_ids_half_open": [
+        200000,
+        200512
+      ],
+      "looks": [
+        4
+      ]
+    }
+  },
+  "historical_test_or_confirmation_payload_accessed": false,
+  "metric_contract_sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c",
+  "new_h1_evaluation_groups_generated": false,
+  "protocol_sha256": "3cc160a6ec918cc3799ba481343ae31255b5460fd059bcbcec088de227068759"
+}

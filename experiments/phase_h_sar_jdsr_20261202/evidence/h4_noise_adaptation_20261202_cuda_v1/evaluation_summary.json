@@ -1,0 +1,48 @@
+{
+  "conditions": {
+    "A": {
+      "evaluation_looks": [
+        4
+      ],
+      "training": "L4_only"
+    },
+    "B": {
+      "evaluation_looks": [
+        1
+      ],
+      "training": "L4_only"
+    },
+    "C": {
+      "evaluation_looks": [
+        1
+      ],
+      "training": "L1_only"
+    },
+    "D": {
+      "evaluation_looks": [
+        1,
+        4
+      ],
+      "training": "mixed_equal"
+    }
+  },
+  "evaluation_open_count": 1,
+  "groups": 128,
+  "historical_confirmation_payload_accessed": false,
+  "looks": [
+    1,
+    4
+  ],
+  "regimes": [
+    "L4_only",
+    "L1_only",
+    "mixed_equal"
+  ],
+  "rows": 1920,
+  "seeds": [
+    20261221,
+    20261222,
+    20261223
+  ],
+  "test_set_accessed": false
+}

@@ -1706,3 +1706,23 @@ train/development 的冻结 C1 原始相对路径与派生 x2_light 输入在 gr
 - **分布解释：** 每身份四个 draw 的标准差和 Energy/Variogram 分数未相对于已知 SAR 后验或真实分布校准；不得写成不确定性校准或分布真实性证明。
 - **资源记录：** 本轮用户显式豁免并行进程与 3 GiB 预检，实际显存峰值约 189 MB 分配且无 OOM。它是本次执行特例，不应自动推广为所有 GPU 任务默认规则。
 - **后续数据风险：** 当前 C1 v2 的来源组均已分配，confirmation 已访问，数字编号 2,000 对未核实映射。C3-B 需新且来源可核验的 development cohort；若不能取得，必须继续暂停正式 optical 增量验证。
+
+
+## 2026-12-02 Phase H 风险更新
+
+- **候选复现：** H1 L4 seed/group 区间下界仅略低于零但按冻结规则失败；不能事后用 group-only 区间替代。L1 SSIM 和两项亮点护栏实质失败，强噪声能力未建立。
+- **机制与基线：** H2/H3 未运行；没有容量/计算相配的强 EDSR 或 SwinIR 独立对照，M3 结构归因和强基线优越性仍未知。
+- **成本：** H1 完整 CUDA 矩阵约 152.8 分钟。H4 正在额外使用 GPU；其最终结果未知，不以训练完成推断鲁棒性。
+- **指标边界：** +0.01 的亮点偏差阈值是本轮表示域探索容忍线，不是 SAR 辐射精度标准；合成 L 不是实测 ENL。
+- **数据桥接：** Amieva IW/SM 源资格及参考残噪、许可/预处理数据包和 footprint groups 未建立；SLC/GRD/8-bit PNG 表示混淆风险仍高。当前不启动真实 pilot。
+
+
+## 2026-12-02 Phase H 终态风险
+
+- **H1 gate：** M3 L4 平均差为正但 seed/group CI 下界不大于零；L1 SSIM 与两项亮点护栏失败，不能按平均 PSNR 晋级。
+- **噪声适应：** H4 C/D 的 L1 PSNR 改善伴随 edge-strength 与亮点误差；mixed 模型在 L4 明显退化。专项 noise training 不是结构保真证明。
+- **机制和强基线：** H2/H3 未运行，没有强容量匹配对照、跨生成器、机制消融或因果归因。
+- **计算权衡：** H1 M3 对 EDSR 参数量约 2.75×、GPU 训练时间约 8.70×；没有 H1 可比 GPU 推理时延。
+- **真实数据：** 当前没有本地、许可可核验且按 acquisition/footprint group 隔离的 SAR 来源和可信参考；Amieva 的 Lee 参考仍含噪且跨模式/跨时相。
+- **结论边界：** H1/H4 均是受控 normalized synthetic intensity；合成 L 不代表真实 ENL，PSNR 对 noisy pseudo-target 的提升不等价于真实去斑质量。
+- **执行协议与审计完整性：** 独立审查发现 H1/H4 runner 接受保留 ID 的协议内容变更，且 H1 审计未检查逐 look manifest 和 run 记录的文件 hash。现已用 canonical protocol SHA、运行时哈希比对与 H1 v2/H4 v3 独立审计修复；关键 pre-fix runner 源码作为明确标记的运行后快照保存。审计修复没有修改训练/评价结果或门槛。

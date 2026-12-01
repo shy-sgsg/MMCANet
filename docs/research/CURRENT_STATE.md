@@ -1,4 +1,16 @@
-# 当前状态——权威快照（2026-12-01）
+# 当前状态——权威快照（2026-12-02）
+
+## 2026-12-02 Phase H 阶段收尾
+
+- **H0 指标与治理：** 新指标合同、fail-closed 决策接口、生成器亮点区域诊断及定向 known-answer tests 已实现；Phase G 原始评价与决策保持历史状态。合同见[PHASE_H_METRIC_CONTRACT.md](PHASE_H_METRIC_CONTRACT.md)。
+- **H1 新 seed 独立复核：** 已在 CUDA GPU 上完成 EDSR、M2、M3 × 3 个全新 seed、每条 5,000 steps 的训练，并在九个 checkpoint 冻结后一次性评价 128 个新组。L4 的 M3−EDSR 均值为 +0.11588 dB，但双向 seed/group 95% CI 下界为 −0.00099 dB，冻结 gate `FAIL`；L1 的 SSIM、亮点绝对平均偏差、亮点 pixel MAE 护栏也失败。独立核验 v2 状态 `PASS`，补核了 canonical protocol SHA、逐 look manifest key、run manifest/hash 与 freeze lock。未访问 test 或历史受保护 confirmation/screen payload。详见[H1 复核报告](PHASE_H_FRESH_SEED_REPLICATION.md)。
+- **H2/H3：** H1 前置 gate 未过，跨生成器和机制消融均 `NOT_ADJUDICATED`；没有生成新评价组或运行 checkpoint 推理。历史事后场景类型观察不能作为机制证据。分别见[H2](PHASE_H_CROSS_GENERATOR_EVALUATION.md)、[H3](PHASE_H_MECHANISM_ABLATION.md)。
+- **H4：** EDSR-Joint 三个新 seed 的 A/B/C/D 矩阵已完成。C−A@L1 PSNR +1.541 dB、D−A@L1 +1.546 dB，但两者的 edge-strength 与亮点两项护栏失败；D−A@L4 为 −0.428 dB，区间 [−0.564,−0.308]，L4 retention gate 失败。H4 独立审计 v3 核验 canonical protocol SHA、源码指纹、1,920 行、9 个 checkpoint hash 和一次性开门，并独立重算所有对比。mixed 训练不是已验证稳健解；不追加未经机制支持的新模块。详见[H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)。
+- **H5：** 已完成 Amieva IW/SM 先例、SAR2SAR、MERLIN 和 ESA/Copernicus 产品/目录资格审查。本轮未找到可立即执行的新本地来源与合格真实参考，未下载数据或启动 pilot。当前 2k normalized PNG 不提供可恢复的 SLC/物理量纲。详见[H5 资格报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。
+- **运行环境与资源：** H1 及 H4 使用 AISAR 提权环境中的 RTX 3050 Laptop 4 GB、Python 3.13.7、PyTorch 2.8.0+cu128、CUDA 12.8。较早 CPU v1 预检中断证据保留，但不代表 GPU 不可见。H1 GPU 矩阵约 152.8 分钟；H4 为 26 分钟。H4 前后 `df -h` 根分区可用约 43→44 GiB、`/tmp` 约 2.9→2.8 GiB，实验结果与历史证据均保留，checkpoint 排除 Git。
+- **阶段资格：** 不声称 M3 完整通过、优于强基线、跨生成器稳定、多尺度机制已证实或已实现真实 SAR 恢复。C2 v2 仍 `UNJUDGED`，C3-B 仍 `CLOSED`，B1/B1R/B1F 仍 `NOT_PROMOTED`；历史 test/confirmation 状态不变。
+- **Phase H 决策：** H1/H4 科学 gate 均未通过；H2/H3 按前置条件未判定，H5 未取得本地 pilot 资格。阶段执行完成不等于方法晋级。详见[Phase H 最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)和[机器决策](../../experiments/phase_h_sar_jdsr_20261202/phase_h_decision.json)。
+- **下一步：** 优先完成真实 Sentinel-1 来源、许可、参考和 footprint/source-group 资格；其次审计亮结构/边缘恢复失效，再决定是否冻结单因素新研究。独立审查指出的协议绑定与 H1 审计缺口已修复，H1 v2/H4 v3 审计通过，研究结果和 gate 均未改写。
 
 ## 2026-12-01 Phase G 执行完成与研究状态
 

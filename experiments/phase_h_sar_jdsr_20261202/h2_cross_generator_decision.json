@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "phase": "H2",
+  "status": "NOT_ADJUDICATED",
+  "reason": "H1 L4 primary gate FAIL; H2 prerequisite not met.",
+  "h1_protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+  "h1_status": "FAIL",
+  "evaluation_groups_generated": false,
+  "checkpoint_inference_run": false,
+  "test_set_accessed": false,
+  "historical_confirmation_payload_accessed": false
+}

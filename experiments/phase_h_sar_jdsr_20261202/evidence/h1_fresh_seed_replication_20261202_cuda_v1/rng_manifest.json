@@ -1,0 +1,86 @@
+{
+  "stages": [
+    {
+      "batch_generator_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41",
+      "method": "EDSR_joint",
+      "numpy_state_sha256": "e2af4b9d9e11a48baf9503495b677d9db82071faa4588eac363f72301fe3ec7b",
+      "python_state_sha256": "ec3c54cac6e44fa620eb1c8086a475ab5fd62c55b98c69e7b00621e738e8dc44",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261211,
+      "torch_cpu_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41"
+    },
+    {
+      "batch_generator_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41",
+      "method": "M2_single_path",
+      "numpy_state_sha256": "e2af4b9d9e11a48baf9503495b677d9db82071faa4588eac363f72301fe3ec7b",
+      "python_state_sha256": "ec3c54cac6e44fa620eb1c8086a475ab5fd62c55b98c69e7b00621e738e8dc44",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261211,
+      "torch_cpu_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41"
+    },
+    {
+      "batch_generator_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41",
+      "method": "M3_multiscale",
+      "numpy_state_sha256": "e2af4b9d9e11a48baf9503495b677d9db82071faa4588eac363f72301fe3ec7b",
+      "python_state_sha256": "ec3c54cac6e44fa620eb1c8086a475ab5fd62c55b98c69e7b00621e738e8dc44",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261211,
+      "torch_cpu_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41"
+    },
+    {
+      "batch_generator_state_sha256": "e22257829eecf3505b867f738bb25076af36cc51dfaa4a17f33bb346efb66555",
+      "method": "EDSR_joint",
+      "numpy_state_sha256": "5a1509a42281b92d0f345bc878ca8d04b3230eb2c59df33c3647eb3c135fe990",
+      "python_state_sha256": "124b3a82707cf9b1fecc495254cf441a9322c85e1308e766cb3dc97767f422b6",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261212,
+      "torch_cpu_state_sha256": "e22257829eecf3505b867f738bb25076af36cc51dfaa4a17f33bb346efb66555"
+    },
+    {
+      "batch_generator_state_sha256": "e22257829eecf3505b867f738bb25076af36cc51dfaa4a17f33bb346efb66555",
+      "method": "M2_single_path",
+      "numpy_state_sha256": "5a1509a42281b92d0f345bc878ca8d04b3230eb2c59df33c3647eb3c135fe990",
+      "python_state_sha256": "124b3a82707cf9b1fecc495254cf441a9322c85e1308e766cb3dc97767f422b6",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261212,
+      "torch_cpu_state_sha256": "e22257829eecf3505b867f738bb25076af36cc51dfaa4a17f33bb346efb66555"
+    },
+    {
+      "batch_generator_state_sha256": "e22257829eecf3505b867f738bb25076af36cc51dfaa4a17f33bb346efb66555",
+      "method": "M3_multiscale",
+      "numpy_state_sha256": "5a1509a42281b92d0f345bc878ca8d04b3230eb2c59df33c3647eb3c135fe990",
+      "python_state_sha256": "124b3a82707cf9b1fecc495254cf441a9322c85e1308e766cb3dc97767f422b6",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261212,
+      "torch_cpu_state_sha256": "e22257829eecf3505b867f738bb25076af36cc51dfaa4a17f33bb346efb66555"
+    },
+    {
+      "batch_generator_state_sha256": "ef08fff205446db343a4de8a9864fd6c5f65751a81335a2db4729195a842fd72",
+      "method": "EDSR_joint",
+      "numpy_state_sha256": "a08dc36fca8cc5e0af3b325bc5d100ec80482c133a8b36000c58a2cd67f1b6c7",
+      "python_state_sha256": "19496e362c33c74a5efdd8ccbe30e350f3bd877371736bc4ae86e80a96f64f99",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261213,
+      "torch_cpu_state_sha256": "ef08fff205446db343a4de8a9864fd6c5f65751a81335a2db4729195a842fd72"
+    },
+    {
+      "batch_generator_state_sha256": "ef08fff205446db343a4de8a9864fd6c5f65751a81335a2db4729195a842fd72",
+      "method": "M2_single_path",
+      "numpy_state_sha256": "a08dc36fca8cc5e0af3b325bc5d100ec80482c133a8b36000c58a2cd67f1b6c7",
+      "python_state_sha256": "19496e362c33c74a5efdd8ccbe30e350f3bd877371736bc4ae86e80a96f64f99",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261213,
+      "torch_cpu_state_sha256": "ef08fff205446db343a4de8a9864fd6c5f65751a81335a2db4729195a842fd72"
+    },
+    {
+      "batch_generator_state_sha256": "ef08fff205446db343a4de8a9864fd6c5f65751a81335a2db4729195a842fd72",
+      "method": "M3_multiscale",
+      "numpy_state_sha256": "a08dc36fca8cc5e0af3b325bc5d100ec80482c133a8b36000c58a2cd67f1b6c7",
+      "python_state_sha256": "19496e362c33c74a5efdd8ccbe30e350f3bd877371736bc4ae86e80a96f64f99",
+      "resume_rng_state_embedded_in_training_checkpoints": true,
+      "seed": 20261213,
+      "torch_cpu_state_sha256": "ef08fff205446db343a4de8a9864fd6c5f65751a81335a2db4729195a842fd72"
+    }
+  ],
+  "training_rng_state_embedded_in_checkpoints": true
+}

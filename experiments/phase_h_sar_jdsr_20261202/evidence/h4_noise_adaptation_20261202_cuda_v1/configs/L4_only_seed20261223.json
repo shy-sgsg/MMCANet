@@ -1,0 +1,29 @@
+{
+  "architecture": {
+    "architecture": "vendored BasicSR EDSR adaptation",
+    "expected_parameters": 30465,
+    "method": "EDSR_joint",
+    "num_blocks": 4,
+    "num_feat": 16
+  },
+  "batch_size": 16,
+  "config_sha256": "171e1a616cead90e2ce55fdbad22cae725bb04dee2b2a63b15f6a2aa51444396",
+  "learning_rate": 0.0003,
+  "loss": "L1",
+  "method": "EDSR_joint",
+  "optimizer": "Adam",
+  "protocol_id": "phase_h_noise_adaptation_v1_cuda",
+  "protocol_sha256": "1ef2aa13f61c630aeda3562e7835af0db56bcd70e97da94495515cedff684cbb",
+  "regime": "L4_only",
+  "seed": 20261223,
+  "selection_every_updates": 250,
+  "selection_looks": [
+    4
+  ],
+  "selection_manifest_sha256": "aeee5f9ef1683670a3b289e38d5d3960b267e8210afc59eb335d14172139e5ae",
+  "train_manifest_sha256": "02c4c47ba8d49aad91110b080cdaeb2679fe71a407e409c313e3210b0a45bcaa",
+  "training_looks": [
+    4
+  ],
+  "updates": 5000
+}

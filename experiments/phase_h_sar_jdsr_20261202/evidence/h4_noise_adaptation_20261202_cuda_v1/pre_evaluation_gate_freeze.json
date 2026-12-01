@@ -1,0 +1,210 @@
+{
+  "all_checkpoints_required_before_evaluation": true,
+  "condition_matrix": {
+    "A": {
+      "evaluation_looks": [
+        4
+      ],
+      "training": "L4_only"
+    },
+    "B": {
+      "evaluation_looks": [
+        1
+      ],
+      "training": "L4_only"
+    },
+    "C": {
+      "evaluation_looks": [
+        1
+      ],
+      "training": "L1_only"
+    },
+    "D": {
+      "evaluation_looks": [
+        1,
+        4
+      ],
+      "training": "mixed_equal"
+    }
+  },
+  "decision_rules": {
+    "bootstrap": "two-way percentile bootstrap over paired training seed and source group",
+    "guardrails": {
+      "background_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005
+      },
+      "bright_point_absolute_mean_bias": {
+        "endpoint": "ci95_upper",
+        "max": 0.01
+      },
+      "bright_point_pixel_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.01
+      },
+      "edge_correlation": {
+        "endpoint": "ci95_lower",
+        "min": -0.02
+      },
+      "edge_strength_absolute_ratio_deviation": {
+        "endpoint": "ci95_upper",
+        "max": 0.05
+      },
+      "flat_region_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005
+      },
+      "ssim": {
+        "endpoint": "ci95_lower",
+        "min": -0.005
+      }
+    },
+    "l1_gain_ci95_lower_gt_db": 0.0,
+    "l1_gain_mean_min_db": 0.05,
+    "l4_retention_ci95_lower_gt_db": -0.05,
+    "l4_retention_contrast": "D mixed_equal minus A L4_only at L4",
+    "multiple_comparison_scope": "D-A L1 is primary; C-A L1 and D-A L4 are secondary and reported separately",
+    "noise_mismatch_contrast": "C L1_only minus A L4_only at L1",
+    "primary_contrast": "D mixed_equal minus A L4_only at L1",
+    "resamples": 10000,
+    "seed": 20261224
+  },
+  "evaluation_group_ids": [
+    300640,
+    300641,
+    300642,
+    300643,
+    300644,
+    300645,
+    300646,
+    300647,
+    300648,
+    300649,
+    300650,
+    300651,
+    300652,
+    300653,
+    300654,
+    300655,
+    300656,
+    300657,
+    300658,
+    300659,
+    300660,
+    300661,
+    300662,
+    300663,
+    300664,
+    300665,
+    300666,
+    300667,
+    300668,
+    300669,
+    300670,
+    300671,
+    300672,
+    300673,
+    300674,
+    300675,
+    300676,
+    300677,
+    300678,
+    300679,
+    300680,
+    300681,
+    300682,
+    300683,
+    300684,
+    300685,
+    300686,
+    300687,
+    300688,
+    300689,
+    300690,
+    300691,
+    300692,
+    300693,
+    300694,
+    300695,
+    300696,
+    300697,
+    300698,
+    300699,
+    300700,
+    300701,
+    300702,
+    300703,
+    300704,
+    300705,
+    300706,
+    300707,
+    300708,
+    300709,
+    300710,
+    300711,
+    300712,
+    300713,
+    300714,
+    300715,
+    300716,
+    300717,
+    300718,
+    300719,
+    300720,
+    300721,
+    300722,
+    300723,
+    300724,
+    300725,
+    300726,
+    300727,
+    300728,
+    300729,
+    300730,
+    300731,
+    300732,
+    300733,
+    300734,
+    300735,
+    300736,
+    300737,
+    300738,
+    300739,
+    300740,
+    300741,
+    300742,
+    300743,
+    300744,
+    300745,
+    300746,
+    300747,
+    300748,
+    300749,
+    300750,
+    300751,
+    300752,
+    300753,
+    300754,
+    300755,
+    300756,
+    300757,
+    300758,
+    300759,
+    300760,
+    300761,
+    300762,
+    300763,
+    300764,
+    300765,
+    300766,
+    300767
+  ],
+  "evaluation_groups_generated": false,
+  "evaluation_looks": [
+    1,
+    4
+  ],
+  "historical_confirmation_payload_accessed": false,
+  "protocol_sha256": "1ef2aa13f61c630aeda3562e7835af0db56bcd70e97da94495515cedff684cbb",
+  "test_set_accessed": false
+}

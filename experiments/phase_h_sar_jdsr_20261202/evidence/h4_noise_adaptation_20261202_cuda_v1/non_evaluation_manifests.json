@@ -1,0 +1,26 @@
+{
+  "h4_diagnostic": {
+    "input_path": "manifests/h4_diagnostic_input_manifest.csv",
+    "input_rows": 128,
+    "input_sha256": "b4242e476b0be917da782fe40318341cbbb758cf6d2e7e488481a68ff9362616",
+    "mask_path": "manifests/h4_diagnostic_mask_manifest.csv",
+    "mask_rows": 128,
+    "mask_sha256": "4050562b8f524e9512701c20914159ef0833e3eb2c8746f2ac4f356399e314ef"
+  },
+  "h4_selection": {
+    "input_path": "manifests/h4_selection_input_manifest.csv",
+    "input_rows": 128,
+    "input_sha256": "aeee5f9ef1683670a3b289e38d5d3960b267e8210afc59eb335d14172139e5ae",
+    "mask_path": "manifests/h4_selection_mask_manifest.csv",
+    "mask_rows": 128,
+    "mask_sha256": "9f6e0000f7ba8b7ca05ceaf69351278a1fe211507f4ca7b2c654c22be4fa6079"
+  },
+  "h4_train": {
+    "input_path": "manifests/h4_train_input_manifest.csv",
+    "input_rows": 1024,
+    "input_sha256": "02c4c47ba8d49aad91110b080cdaeb2679fe71a407e409c313e3210b0a45bcaa",
+    "mask_path": "manifests/h4_train_mask_manifest.csv",
+    "mask_rows": 1024,
+    "mask_sha256": "2214078b88ce55524bf23c0c37445beee9f2c54dd2a35c5ffddb0f437814d60c"
+  }
+}

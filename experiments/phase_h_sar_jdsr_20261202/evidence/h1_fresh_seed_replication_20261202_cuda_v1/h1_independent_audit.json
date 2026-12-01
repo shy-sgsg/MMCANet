@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "audit_status": "PASS",
+  "audit_script_sha256": "0270aeead41970bad157dda3275c16828f09df601e0bc12de4e21ec4f4ffda6b",
+  "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+  "protocol_sha256": "0cb488292400b5bdea1cead29e7eb53a0c56fdab06b9274b44e7b1c99a784841",
+  "evaluation_integrity": {
+    "expected_rows": 2304,
+    "observed_rows": 2304,
+    "seeds": [
+      20261211,
+      20261212,
+      20261213
+    ],
+    "groups": 128,
+    "looks": [
+      4,
+      1
+    ],
+    "unique_keys": 2304,
+    "input_manifest_sha256": "702a5fedc42c4f3c5184ea72cb2d948e03cce42fdbaa2fd934bb5c924304c89b",
+    "mask_manifest_sha256": "ec850a3c0bd9544dadb550dc506b61785d744ca7911c3366f0c324945c2da4a2",
+    "evaluation_open_count": 1,
+    "historical_confirmation_payload_accessed": false,
+    "test_set_accessed": false
+  },
+  "checkpoint_integrity": {
+    "count": 9,
+    "all_hashes_match": true,
+    "checkpoints": [
+      {
+        "method": "EDSR_joint",
+        "seed": 20261211,
+        "sha256": "ff748c08a9d52fe45669223ffadf060a923dfc38fce4561bda82caf5db83579c"
+      },
+      {
+        "method": "M2_single_path",
+        "seed": 20261211,
+        "sha256": "63b58156d361e4fe989eb1ebfc0b88f9a5b5e6ea5f3ca7ba9b0ac5bde926a874"
+      },
+      {
+        "method": "M3_multiscale",
+        "seed": 20261211,
+        "sha256": "4a6de29c99e408de2dd6ce2d6677e4f7748abe96292b4b085ce530013c8e6d42"
+      },
+      {
+        "method": "EDSR_joint",
+        "seed": 20261212,
+        "sha256": "0d1bfeea02b5f5c5fca2d2381ab23a7e2ab54c1255d9ce767f1cceefae66a973"
+      },
+      {
+        "method": "M2_single_path",
+        "seed": 20261212,
+        "sha256": "bd10215f4ed23230e6267b0e9040f82cbc4477b1b53cbbda4111f48cd1e79ab8"
+      },
+      {
+        "method": "M3_multiscale",
+        "seed": 20261212,
+        "sha256": "42bf222f268fd5089cd932acfe8559681e8fdeab8da5f3ab04804e367832b065"
+      },
+      {
+        "method": "EDSR_joint",
+        "seed": 20261213,
+        "sha256": "bd94db5434c06b3b3cba9b364de811e3c8c0907aa15622849f001e4383cf09b2"
+      },
+      {
+        "method": "M2_single_path",
+        "seed": 20261213,
+        "sha256": "0445a4e4334a9ee220a3a8a6a1cdb12ba995cd5077ed3efc6eb287527ded4d06"
+      },
+      {
+        "method": "M3_multiscale",
+        "seed": 20261213,
+        "sha256": "f86cbcae24452166fc9bc682eec0936938cdc30e660a3bec1493e66d734b4892"
+      }
+    ]
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261214,
+    "method": "two_way_percentile bootstrap over model-seed and source-group clusters"
+  },
+  "comparisons": {
+    "4": {
+      "EDSR_joint": {
+        "psnr_db": {
+          "mean_difference": 0.11587546927374065,
+          "ci95_lower": -0.0009946734879368237,
+          "ci95_upper": 0.24690028491330648
+        },
+        "ssim": {
+          "mean_difference": 0.003947250821356863,
+          "ci95_lower": 0.00138695632751301,
+          "ci95_upper": 0.006704897520903064
+        },
+        "edge_correlation": {
+          "mean_difference": 0.011230696332497375,
+          "ci95_lower": 0.0027485882557030518,
+          "ci95_upper": 0.020194141219386296
+        },
+        "edge_strength_absolute_ratio_deviation": {
+          "mean_difference": -0.01247906398389091,
+          "ci95_lower": -0.02823757577270217,
+          "ci95_upper": -0.0010337962997908985
+        },
+        "flat_region_mae": {
+          "mean_difference": -0.00039258946569494646,
+          "ci95_lower": -0.0007739098584046276,
+          "ci95_upper": -5.044998042437159e-05
+        },
+        "background_mae": {
+          "mean_difference": -0.0014273355476885853,
+          "ci95_lower": -0.002204396110008906,
+          "ci95_upper": -0.0007023908435693963
+        },
+        "bright_point_absolute_mean_bias": {
+          "mean_difference": -0.005298417271682766,
+          "ci95_lower": -0.009811295320720479,
+          "ci95_upper": -0.0010010682218906876
+        },
+        "bright_point_pixel_mae": {
+          "mean_difference": -0.003969373329110989,
+          "ci95_lower": -0.007512824950319514,
+          "ci95_upper": -0.0006613130425670903
+        }
+      },
+      "M2_single_path": {
+        "psnr_db": {
+          "mean_difference": 0.18446694372851924,
+          "ci95_lower": 0.1143816365198511,
+          "ci95_upper": 0.27097055327759356
+        }
+      }
+    },
+    "1": {
+      "EDSR_joint": {
+        "psnr_db": {
+          "mean_difference": -0.37732346974386016,
+          "ci95_lower": -0.511138033227376,
+          "ci95_upper": -0.19593531260010347
+        },
+        "ssim": {
+          "mean_difference": -0.026763991522470748,
+          "ci95_lower": -0.03324011106652058,
+          "ci95_upper": -0.017870675697056027
+        },
+        "edge_correlation": {
+          "mean_difference": -0.006451109596984403,
+          "ci95_lower": -0.015711923366016196,
+          "ci95_upper": 0.0034821239462402486
+        },
+        "edge_strength_absolute_ratio_deviation": {
+          "mean_difference": -0.059936658797645405,
+          "ci95_lower": -0.08615079903246435,
+          "ci95_upper": -0.03604640246619978
+        },
+        "flat_region_mae": {
+          "mean_difference": 0.0025641256208185615,
+          "ci95_lower": 0.0006490366191237175,
+          "ci95_upper": 0.0043487406164376685
+        },
+        "background_mae": {
+          "mean_difference": 0.0016556430878937806,
+          "ci95_lower": 4.66875794085147e-05,
+          "ci95_upper": 0.0029514010267787773
+        },
+        "bright_point_absolute_mean_bias": {
+          "mean_difference": 0.007737529816624626,
+          "ci95_lower": -0.00036992046801511433,
+          "ci95_upper": 0.01685914927330464
+        },
+        "bright_point_pixel_mae": {
+          "mean_difference": 0.0062972998546580285,
+          "ci95_lower": -0.001536053099018348,
+          "ci95_upper": 0.013380766743879264
+        }
+      },
+      "M2_single_path": {
+        "psnr_db": {
+          "mean_difference": 0.12754065148600724,
+          "ci95_lower": 0.062452810832281117,
+          "ci95_upper": 0.18050465810706795
+        }
+      }
+    }
+  },
+  "independent_gate_decision": {
+    "L4": {
+      "status": "FAIL",
+      "checks": {
+        "M3_minus_EDSR_psnr_mean": true,
+        "M3_minus_EDSR_psnr_ci95_lower": false,
+        "M3_minus_M2_psnr_ci95_lower": true,
+        "ssim": true,
+        "edge_correlation": true,
+        "edge_strength_absolute_ratio_deviation": true,
+        "flat_region_mae": true,
+        "background_mae": true,
+        "bright_point_absolute_mean_bias": true,
+        "bright_point_pixel_mae": true
+      }
+    },
+    "L1": {
+      "status": "FAIL",
+      "checks": {
+        "ssim": false,
+        "edge_correlation": true,
+        "edge_strength_absolute_ratio_deviation": true,
+        "flat_region_mae": true,
+        "background_mae": true,
+        "bright_point_absolute_mean_bias": false,
+        "bright_point_pixel_mae": false
+      }
+    },
+    "matches_machine_decision": true
+  }
+}

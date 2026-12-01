@@ -1,0 +1,138 @@
+{
+  "L1_is_not_averaged_against_L4": true,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_replication_pass_used_for_promotion": false,
+  "historical_screen_payload_accessed": false,
+  "l1_pressure_guardrails": {
+    "checks": {
+      "background_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005,
+        "observed": 0.0029514010267787773,
+        "passed": true
+      },
+      "bright_point_absolute_mean_bias": {
+        "endpoint": "ci95_upper",
+        "max": 0.01,
+        "observed": 0.01685914927330464,
+        "passed": false
+      },
+      "bright_point_pixel_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.01,
+        "observed": 0.013380766743879264,
+        "passed": false
+      },
+      "edge_correlation": {
+        "endpoint": "ci95_lower",
+        "min": -0.02,
+        "observed": -0.015711923366016196,
+        "passed": true
+      },
+      "edge_strength_absolute_ratio_deviation": {
+        "endpoint": "ci95_upper",
+        "max": 0.05,
+        "observed": -0.03604640246619978,
+        "passed": true
+      },
+      "flat_region_mae": {
+        "endpoint": "ci95_upper",
+        "max": 0.005,
+        "observed": 0.0043487406164376685,
+        "passed": true
+      },
+      "ssim": {
+        "endpoint": "ci95_lower",
+        "min": -0.005,
+        "observed": -0.03324011106652058,
+        "passed": false
+      }
+    },
+    "ranking_claim": "L=1 是独立压力条件；其失败不能由 L=4 结果抵消。",
+    "reasons": [
+      "L=1 压力护栏失败：ssim, bright_point_absolute_mean_bias, bright_point_pixel_mae"
+    ],
+    "robustness_claim_eligible": false,
+    "status": "FAIL"
+  },
+  "l4_primary_gate": {
+    "candidate_eligible_for_H2_H3": false,
+    "checks": {
+      "M3_minus_EDSR_psnr_ci95_lower": {
+        "observed": -0.0009946734879368237,
+        "passed": false,
+        "strict_minimum": 0.0
+      },
+      "M3_minus_EDSR_psnr_mean": {
+        "minimum": 0.05,
+        "observed": 0.11587546927374065,
+        "passed": true
+      },
+      "M3_minus_M2_psnr_ci95_lower": {
+        "observed": 0.1143816365198511,
+        "passed": true,
+        "strict_minimum": 0.0
+      },
+      "background_mae": {
+        "endpoint": "ci95_upper",
+        "maximum": 0.005,
+        "observed": -0.0007023908435693963,
+        "passed": true
+      },
+      "bright_point_absolute_mean_bias": {
+        "endpoint": "ci95_upper",
+        "maximum": 0.01,
+        "observed": -0.0010010682218906876,
+        "passed": true
+      },
+      "bright_point_pixel_mae": {
+        "endpoint": "ci95_upper",
+        "maximum": 0.01,
+        "observed": -0.0006613130425670903,
+        "passed": true
+      },
+      "edge_correlation": {
+        "endpoint": "ci95_lower",
+        "minimum": -0.02,
+        "observed": 0.0027485882557030518,
+        "passed": true
+      },
+      "edge_strength_absolute_ratio_deviation": {
+        "endpoint": "ci95_upper",
+        "maximum": 0.05,
+        "observed": -0.0010337962997908985,
+        "passed": true
+      },
+      "flat_region_mae": {
+        "endpoint": "ci95_upper",
+        "maximum": 0.005,
+        "observed": -5.044998042437159e-05,
+        "passed": true
+      },
+      "ssim": {
+        "endpoint": "ci95_lower",
+        "minimum": -0.005,
+        "observed": 0.00138695632751301,
+        "passed": true
+      }
+    },
+    "failed_checks": [
+      "M3_minus_EDSR_psnr_ci95_lower"
+    ],
+    "historical_phase_g_replication_pass_ignored": true,
+    "promotion_source": "phase_h_evidence_only",
+    "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+    "reasons": [
+      "冻结门槛未通过：M3_minus_EDSR_psnr_ci95_lower"
+    ],
+    "schema_version": 1,
+    "status": "FAIL"
+  },
+  "metric_contract_sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c",
+  "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+  "protocol_sha256": "0cb488292400b5bdea1cead29e7eb53a0c56fdab06b9274b44e7b1c99a784841",
+  "schema_version": 1,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

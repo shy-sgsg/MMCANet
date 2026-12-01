@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "phase": "H5",
+  "status": "NOT_QUALIFIED_FOR_LOCAL_PILOT",
+  "new_local_source_qualified": false,
+  "pilot_started": false,
+  "historical_phase_e_data_reused_as_new": false,
+  "historical_phase_d_sarptical_reused_as_new": false,
+  "phase_f_allclear_reused_as_new": false,
+  "test_set_accessed": false,
+  "historical_confirmation_payload_accessed": false,
+  "primary_blockers": [
+    "本地没有新 source/product 清单与适用许可记录",
+    "参考的 residual speckle/共享观测关系未核验",
+    "采集/轨道/footprint 级独立分组与历史来源 crosswalk 缺失",
+    "本地 2k PNG 为 normalized 8-bit 表示域而非原始 SLC/定标物理量"
+  ],
+  "report": "docs/research/PHASE_H_REAL_SAR_DATA_QUALIFICATION.md"
+}

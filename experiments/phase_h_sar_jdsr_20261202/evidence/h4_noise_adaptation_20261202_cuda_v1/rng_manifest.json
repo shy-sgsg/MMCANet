@@ -1,0 +1,77 @@
+{
+  "stages": [
+    {
+      "batch_generator_state_sha256": "0282d5b515ead2f648f21536b5d6e59812c428e0387a23e39cfa95a77e263ec1",
+      "numpy_state_sha256": "49f0209ea45bb56ea6c8147274718a59ac32f1b6a400682541de95659faf8f91",
+      "python_state_sha256": "0e277d885d58a290b3548729bfce8af59fe07e9928a25f7dfce68fd8931ac527",
+      "regime": "L4_only",
+      "seed": 20261221,
+      "torch_cpu_state_sha256": "0282d5b515ead2f648f21536b5d6e59812c428e0387a23e39cfa95a77e263ec1"
+    },
+    {
+      "batch_generator_state_sha256": "0282d5b515ead2f648f21536b5d6e59812c428e0387a23e39cfa95a77e263ec1",
+      "numpy_state_sha256": "49f0209ea45bb56ea6c8147274718a59ac32f1b6a400682541de95659faf8f91",
+      "python_state_sha256": "0e277d885d58a290b3548729bfce8af59fe07e9928a25f7dfce68fd8931ac527",
+      "regime": "L1_only",
+      "seed": 20261221,
+      "torch_cpu_state_sha256": "0282d5b515ead2f648f21536b5d6e59812c428e0387a23e39cfa95a77e263ec1"
+    },
+    {
+      "batch_generator_state_sha256": "0282d5b515ead2f648f21536b5d6e59812c428e0387a23e39cfa95a77e263ec1",
+      "numpy_state_sha256": "49f0209ea45bb56ea6c8147274718a59ac32f1b6a400682541de95659faf8f91",
+      "python_state_sha256": "0e277d885d58a290b3548729bfce8af59fe07e9928a25f7dfce68fd8931ac527",
+      "regime": "mixed_equal",
+      "seed": 20261221,
+      "torch_cpu_state_sha256": "0282d5b515ead2f648f21536b5d6e59812c428e0387a23e39cfa95a77e263ec1"
+    },
+    {
+      "batch_generator_state_sha256": "d95f4c4e98c0c9c9297edfdec07978f1e8e506dc0bbc2fd362c8baabe9e62ba5",
+      "numpy_state_sha256": "b17468c2b47c5e28da365d99467c46fd540297ca0c61e5ffa93dad240240beeb",
+      "python_state_sha256": "cae779b79a3f644e42bd75223b711a6b1c0a5b218a7470e21aee6a2d42363b10",
+      "regime": "L4_only",
+      "seed": 20261222,
+      "torch_cpu_state_sha256": "d95f4c4e98c0c9c9297edfdec07978f1e8e506dc0bbc2fd362c8baabe9e62ba5"
+    },
+    {
+      "batch_generator_state_sha256": "d95f4c4e98c0c9c9297edfdec07978f1e8e506dc0bbc2fd362c8baabe9e62ba5",
+      "numpy_state_sha256": "b17468c2b47c5e28da365d99467c46fd540297ca0c61e5ffa93dad240240beeb",
+      "python_state_sha256": "cae779b79a3f644e42bd75223b711a6b1c0a5b218a7470e21aee6a2d42363b10",
+      "regime": "L1_only",
+      "seed": 20261222,
+      "torch_cpu_state_sha256": "d95f4c4e98c0c9c9297edfdec07978f1e8e506dc0bbc2fd362c8baabe9e62ba5"
+    },
+    {
+      "batch_generator_state_sha256": "d95f4c4e98c0c9c9297edfdec07978f1e8e506dc0bbc2fd362c8baabe9e62ba5",
+      "numpy_state_sha256": "b17468c2b47c5e28da365d99467c46fd540297ca0c61e5ffa93dad240240beeb",
+      "python_state_sha256": "cae779b79a3f644e42bd75223b711a6b1c0a5b218a7470e21aee6a2d42363b10",
+      "regime": "mixed_equal",
+      "seed": 20261222,
+      "torch_cpu_state_sha256": "d95f4c4e98c0c9c9297edfdec07978f1e8e506dc0bbc2fd362c8baabe9e62ba5"
+    },
+    {
+      "batch_generator_state_sha256": "f159182fd864adc07255c8a2272f630bd5df51fa83a94d6c1eaf34037e44ee44",
+      "numpy_state_sha256": "ab40669f0927e003eacdea34d0876ea57e77b5c4bfa701ffefa9df293b0897d6",
+      "python_state_sha256": "52cc3b4a0e437b27f17ec1153d7b818ff566f5f2ee03716066f853ad04a668d6",
+      "regime": "L4_only",
+      "seed": 20261223,
+      "torch_cpu_state_sha256": "f159182fd864adc07255c8a2272f630bd5df51fa83a94d6c1eaf34037e44ee44"
+    },
+    {
+      "batch_generator_state_sha256": "f159182fd864adc07255c8a2272f630bd5df51fa83a94d6c1eaf34037e44ee44",
+      "numpy_state_sha256": "ab40669f0927e003eacdea34d0876ea57e77b5c4bfa701ffefa9df293b0897d6",
+      "python_state_sha256": "52cc3b4a0e437b27f17ec1153d7b818ff566f5f2ee03716066f853ad04a668d6",
+      "regime": "L1_only",
+      "seed": 20261223,
+      "torch_cpu_state_sha256": "f159182fd864adc07255c8a2272f630bd5df51fa83a94d6c1eaf34037e44ee44"
+    },
+    {
+      "batch_generator_state_sha256": "f159182fd864adc07255c8a2272f630bd5df51fa83a94d6c1eaf34037e44ee44",
+      "numpy_state_sha256": "ab40669f0927e003eacdea34d0876ea57e77b5c4bfa701ffefa9df293b0897d6",
+      "python_state_sha256": "52cc3b4a0e437b27f17ec1153d7b818ff566f5f2ee03716066f853ad04a668d6",
+      "regime": "mixed_equal",
+      "seed": 20261223,
+      "torch_cpu_state_sha256": "f159182fd864adc07255c8a2272f630bd5df51fa83a94d6c1eaf34037e44ee44"
+    }
+  ],
+  "training_rng_state_embedded_in_checkpoints": true
+}

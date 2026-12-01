@@ -1,0 +1,93 @@
+{
+  "contract_id": "phase_h_metric_contract_v1",
+  "contract_version": "phase_h_bright_point_metrics_v1",
+  "freeze_date": "2026-12-02",
+  "generator_defined_point_diagnostics": {
+    "gate_role": "supplementary diagnostic; not a replacement for the all-scene high-intensity pixel ROI gate",
+    "local_structure_error": "mean of per-point 7x7 local RMSE values; windows clipped to image boundaries",
+    "model_input": false,
+    "peak_error": "absolute error at each rounded true center; report mean and maximum",
+    "population": "only scenes whose generator returns true point centers and scales",
+    "support": "union of radius-2*sigma disks centered at generator point coordinates",
+    "support_metrics": [
+      "signed mean bias after common clip",
+      "absolute mean bias after common clip",
+      "pixel MAE after common clip"
+    ]
+  },
+  "high_intensity_pixel_roi": {
+    "count": "max(1, ceil(reference_pixel_count * fraction))",
+    "fraction": 0.01,
+    "historical_name_correction": "The Phase G top 1% mask is a high-intensity pixel ROI, not a generator-defined bright-point support.",
+    "mask_is_model_input": false,
+    "selection": "stable ascending argsort; retain final count indices",
+    "source": "reference_only"
+  },
+  "history_governance": {
+    "authoritative_phase_g_full_gate": "NOT_ADJUDICATED",
+    "phase_g_authoritative_decision_sha256": "c69cb4810890ba622e712ea3d4e14cabb4eece625a333869bd8e73095aced50a",
+    "phase_g_metric_erratum_sha256": "36f350fb5f052cc12e1aa151aa265743377872245fa060cce71cd1018fdb1267",
+    "phase_g_metric_evaluator_sha256": "5863366abd3e11ee87ee77d3e6e3ff57ee21e34a82813a5dbab841cd1ed1764a",
+    "phase_g_raw_replication_decision_sha256": "1c263b394bb918e4101401a6d2eb3ce4be7ff5acda18f63863fbf7d41e8bdfb8",
+    "raw_phase_g_replication_pass": true,
+    "resolution": "The Phase G authoritative decision and metric erratum take precedence for interpretation. The raw historical boolean and all Phase G source files remain unchanged and cannot promote an H gate."
+  },
+  "input_validation": {
+    "invalid_input_action": "raise ValueError; never silently intersect or resize",
+    "mask": "boolean, same shape, non-empty",
+    "prediction_reference": "finite numeric 2D arrays with equal shape"
+  },
+  "metrics": {
+    "bright_point_absolute_mean_bias": {
+      "direction": "lower_is_better",
+      "formula": "abs(mean(clip(prediction, 0, 1)[roi] - reference[roi]))",
+      "h1_guardrail": "upper endpoint of paired M3-minus-EDSR 95% CI <= +0.01"
+    },
+    "bright_point_absolute_mean_bias_preclip": {
+      "formula": "abs(mean(prediction[roi] - reference[roi]))",
+      "role": "preclip_diagnostic"
+    },
+    "bright_point_pixel_mae": {
+      "direction": "lower_is_better",
+      "formula": "mean(abs(clip(prediction, 0, 1)[roi] - reference[roi]))",
+      "h1_guardrail": "upper endpoint of paired M3-minus-EDSR 95% CI <= +0.01"
+    },
+    "bright_point_pixel_mae_preclip": {
+      "formula": "mean(abs(prediction[roi] - reference[roi]))",
+      "role": "preclip_diagnostic"
+    },
+    "bright_point_signed_mean_bias": {
+      "direction": "descriptive; signed",
+      "formula": "mean(clip(prediction, 0, 1)[roi] - reference[roi])"
+    },
+    "bright_point_signed_mean_bias_preclip": {
+      "formula": "mean(prediction[roi] - reference[roi])",
+      "role": "preclip_diagnostic"
+    },
+    "bright_roi_out_of_range_fraction": {
+      "formula": "mean((prediction < 0 or prediction > 1)[roi])",
+      "scope": "high_intensity_pixel_roi"
+    },
+    "prediction_out_of_range_fraction": {
+      "formula": "mean(prediction < 0 or prediction > 1)",
+      "scope": "whole_image"
+    }
+  },
+  "prediction": {
+    "out_of_range_fraction_scope": [
+      "whole_image",
+      "roi"
+    ],
+    "preclip_diagnostics_required": true,
+    "primary_metric_domain": "common_clip_to_[0,1]"
+  },
+  "reference": {
+    "expected_range": [
+      0.0,
+      1.0
+    ],
+    "out_of_range_action": "fail"
+  },
+  "schema_version": 1,
+  "task_domain": "known_reference_synthetic_normalized_intensity_proxy"
+}

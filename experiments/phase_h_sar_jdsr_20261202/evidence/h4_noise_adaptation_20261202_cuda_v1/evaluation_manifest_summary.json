@@ -1,0 +1,8 @@
+{
+  "input_path": "manifests/h4_evaluation_input_manifest.csv",
+  "input_rows": 256,
+  "input_sha256": "18dafd4dd9ef52815871420067cc6fd80936a8f472c6cc6f2c83b0523aa9f1df",
+  "mask_path": "manifests/h4_evaluation_mask_manifest.csv",
+  "mask_rows": 256,
+  "mask_sha256": "252766ec6bfb318f02ac0af8dff80bb07dea45ace7a9bcca24b19aad5a1a4de3"
+}

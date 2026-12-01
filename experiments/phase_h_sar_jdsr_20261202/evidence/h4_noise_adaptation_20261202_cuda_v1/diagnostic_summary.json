@@ -1,0 +1,19 @@
+{
+  "groups": 64,
+  "looks": [
+    1,
+    4
+  ],
+  "regimes": [
+    "L4_only",
+    "L1_only",
+    "mixed_equal"
+  ],
+  "rows": 1152,
+  "seeds": [
+    20261221,
+    20261222,
+    20261223
+  ],
+  "used_for_model_selection": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "added_during_postrun_audit": true,
+  "purpose": "保留与运行时 source_hashes.json 一致的执行器源码，以便后续审计代码更新后的历史 run。",
+  "files": [
+    {
+      "path": "experiments/phase_h_sar_jdsr_20261202/run_h1_replication.py",
+      "sha256": "c9d30cdc25950227caa081d2c8e870bedccc14ee6386af0dd54afbb745023d6a"
+    },
+    {
+      "path": "experiments/phase_h_sar_jdsr_20261202/phase_h_governance.py",
+      "sha256": "c17e1a3507c018ed6cc6464bb1dcc9403a609b3afcff7d649b406c507493b6ac"
+    }
+  ]
+}

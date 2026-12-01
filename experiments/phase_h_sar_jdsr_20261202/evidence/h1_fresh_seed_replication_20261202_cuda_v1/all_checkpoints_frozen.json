@@ -1,0 +1,94 @@
+{
+  "all_checkpoints_frozen": true,
+  "checkpoint_count": 9,
+  "checkpoints": [
+    {
+      "config_sha256": "d1872d75ea0608c0d7576883ffb210a1d595cfec60532c4d6840ddcd32d57494",
+      "method": "EDSR_joint",
+      "parameters": 30465,
+      "path": "checkpoints/EDSR_joint_seed20261211/selected_best.pt",
+      "seed": 20261211,
+      "selected_update": 5000,
+      "sha256": "ff748c08a9d52fe45669223ffadf060a923dfc38fce4561bda82caf5db83579c"
+    },
+    {
+      "config_sha256": "20a378c34e53eae669f2014a877fa8a65c52695d24d3bf62a741fbb9644c8340",
+      "method": "M2_single_path",
+      "parameters": 83785,
+      "path": "checkpoints/M2_single_path_seed20261211/selected_best.pt",
+      "seed": 20261211,
+      "selected_update": 5000,
+      "sha256": "63b58156d361e4fe989eb1ebfc0b88f9a5b5e6ea5f3ca7ba9b0ac5bde926a874"
+    },
+    {
+      "config_sha256": "6e2c185b3b5dc4d6d0af1264dd67720eb851282b24fec670f42a2ea124be9b0f",
+      "method": "M3_multiscale",
+      "parameters": 83761,
+      "path": "checkpoints/M3_multiscale_seed20261211/selected_best.pt",
+      "seed": 20261211,
+      "selected_update": 5000,
+      "sha256": "4a6de29c99e408de2dd6ce2d6677e4f7748abe96292b4b085ce530013c8e6d42"
+    },
+    {
+      "config_sha256": "aea8ebbcf5d1b9e1f6bc5ed264ba188d59c216c30b3dd710bb3e17f7bd8dc71c",
+      "method": "EDSR_joint",
+      "parameters": 30465,
+      "path": "checkpoints/EDSR_joint_seed20261212/selected_best.pt",
+      "seed": 20261212,
+      "selected_update": 5000,
+      "sha256": "0d1bfeea02b5f5c5fca2d2381ab23a7e2ab54c1255d9ce767f1cceefae66a973"
+    },
+    {
+      "config_sha256": "1de464717ac6e2657b1346c3589ea5734c9fea206b97ed05f52fbcb739533548",
+      "method": "M2_single_path",
+      "parameters": 83785,
+      "path": "checkpoints/M2_single_path_seed20261212/selected_best.pt",
+      "seed": 20261212,
+      "selected_update": 5000,
+      "sha256": "bd10215f4ed23230e6267b0e9040f82cbc4477b1b53cbbda4111f48cd1e79ab8"
+    },
+    {
+      "config_sha256": "b8e07fdb8a608c829ea701b833e76c57224ca7e7809f9b401b2938b1370047e7",
+      "method": "M3_multiscale",
+      "parameters": 83761,
+      "path": "checkpoints/M3_multiscale_seed20261212/selected_best.pt",
+      "seed": 20261212,
+      "selected_update": 4500,
+      "sha256": "42bf222f268fd5089cd932acfe8559681e8fdeab8da5f3ab04804e367832b065"
+    },
+    {
+      "config_sha256": "188ef0bc42d5fb52465578a4f6838c8b1675137814cf2cf5150126cd5e77038d",
+      "method": "EDSR_joint",
+      "parameters": 30465,
+      "path": "checkpoints/EDSR_joint_seed20261213/selected_best.pt",
+      "seed": 20261213,
+      "selected_update": 4000,
+      "sha256": "bd94db5434c06b3b3cba9b364de811e3c8c0907aa15622849f001e4383cf09b2"
+    },
+    {
+      "config_sha256": "22400ccdc7bba5e5ded132d5a310be18d759666702836eb6ff9ca2e8a82363d5",
+      "method": "M2_single_path",
+      "parameters": 83785,
+      "path": "checkpoints/M2_single_path_seed20261213/selected_best.pt",
+      "seed": 20261213,
+      "selected_update": 4750,
+      "sha256": "0445a4e4334a9ee220a3a8a6a1cdb12ba995cd5077ed3efc6eb287527ded4d06"
+    },
+    {
+      "config_sha256": "411790d9578785cd2349d6ff903e5b06ce3379cac35195057fd150ddf9a17aeb",
+      "method": "M3_multiscale",
+      "parameters": 83761,
+      "path": "checkpoints/M3_multiscale_seed20261213/selected_best.pt",
+      "seed": 20261213,
+      "selected_update": 5000,
+      "sha256": "f86cbcae24452166fc9bc682eec0936938cdc30e660a3bec1493e66d734b4892"
+    }
+  ],
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+  "protocol_sha256": "0cb488292400b5bdea1cead29e7eb53a0c56fdab06b9274b44e7b1c99a784841",
+  "schema_version": 1,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -2696,3 +2696,20 @@ Historical continuation snapshot: the pending seed-2 and aggregation lines below
 1. 查找或取得 `data/` 数字文件到 C1 v2 冻结官方身份的可核验交叉表；若不存在，则准备 C1 v2 训练与开发角色的匹配影像，并按官方文件校验值验证。无需获取或打开确认集影像。
 2. 映射/载荷核验通过后，只暂存 1,600 对训练和 200 对开发数据，沿用冻结 C1 v2 角色，接入已完成 CUDA 预检的 C2 探索流程。
 3. 在映射解决前，不随机重划本地 2k，不继续全量训练；旧 `test_100` 中已用于优化的 13 个样本不作评价或选模。
+
+
+## 2026-12-02 Phase H 执行中下一步
+
+1. **完成 H4：** 让已冻结的三 seed × 三噪声训练矩阵结束；核对九个 checkpoint 和 gate freeze 后只评价一次。
+2. **独立复核 H4：** 检查完整样本键、manifest/checkpoint SHA、评价锁、访问 flags，并独立重算预登记对比区间。
+3. **形成阶段收尾：** 写 H4 与 H-Q1–H-Q7 总报告，回答九项终局研究决策；将 CURRENT_STATE、MASTER_RESEARCH_PLAN、EXPERIMENT_REGISTRY、DECISION_LOG、RESEARCH_RISKS 和本文件同步为最终状态。
+4. **验证与审查：** 运行 H0/H1/H4 定向 pytest、适用 py_compile、JSON/CSV/hash/链接核验；请求独立增量审查并处理发现。
+5. **交付：** 检查干净的 Phase H 变更范围，commit/push 到 `codex/phase-h-research-20261202`，核验远端 HEAD。
+
+
+## 2026-12-02 Phase H 收尾后的优先行动
+
+1. **真实 SAR 资格：** 为 Sentinel-1 候选落实产品 ID、访问/许可、SLC/GRD 表示与强度转换、参考残余 speckle、配准和 acquisition/footprint/source-group crosswalk；在形成独立组前不下载受限载荷或启动 pilot。
+2. **结构误差诊断：** 以 H1/H4 已揭示的新合成指标为动机，先在不打开已用评价组的前提下设计独立误差归因协议；重点审查亮结构与 edge-strength 损失是否来自 L1 target、L1 objective 或输出平滑。只有明确单因素假设与新组/停止规则后，才提出新的训练实验。
+
+M3 当前 promotion、H2/H3 和 H4 自适应追加均停止；H1/H4 结果不回写历史 gate。

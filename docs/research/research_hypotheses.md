@@ -413,3 +413,11 @@ ICMLA 2025 的对数正态乘性噪声 SDE 工作没有检验本项目的光学�
 ## 2026-11-24 Conditional/Residual DDPM 实验只支持配置级负向观察
 
 同一历史 development 上的单 seed 观察显示：Conditional DDPM 表示域输出严重压低；Residual DDPM 较其改善，但 PSNR/SSIM/EPI 及结构比值仍低于确定性 SwinIR。故停止这两种具体实现配置，不将其结果提升为“生成模型普遍无用”的结论。四 draws 的经验样本 spread 和评分没有真分布或已知后验参照，不足以接受生成分布价值假设。由于完全不含 Optical，对 H1/Q1 不作任何更新；对测量/物理一致性假设也无检验。单 seed 与重复使用 development 限制可见于[决策复核](SAR-only%20Published%20Baseline%20与%20Diffusion%20决策复核_20261124.md)。
+
+
+## 2026-12-02 Phase H H1/H4 假设状态
+
+- **H1 新 seed 复核：** M3 对 EDSR 的 L4 PSNR 点均值假设得到正方向观察（+0.11588 dB），但双向 seed/group 区间下界未越过零，L4 完整 gate `FAIL`；对 M2 的 PSNR 区间为正。不得将其写为稳定 superiority。
+- **强噪声分布：** H4 支持“训练噪声分布影响 EDSR 的 L1 PSNR”这一受限观察；L1 专项与 mixed 训练相对 L4-trained 的 PSNR 提升均约 +1.54 dB。它们均未满足亮结构/边缘护栏，mixed 对 L4 的 retention 失败，因此“mixed noise training yields robust restoration”假设不受支持。
+- **机制：** 共享权重、跨尺度、label conditioning、优化目标和输出平滑均未被 H3 或后续单因素实验区分；均维持开放，不构成已证贡献。
+- **真实 SAR：** 新 pilot 资格仍未建立；不对真实产品、物理 ENL、辐射一致性或跨地点泛化作主张。

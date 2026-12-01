@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -m experiments.phase_h_sar_jdsr_20261202.phase_h_noise --protocol /home/shy/AIR/SAR+AI/project/JDSR-phase-h-20261202/protocols/mmcanet_phase_h/phase_h_noise_robustness_v1_cuda.json --output /home/shy/AIR/SAR+AI/project/JDSR-phase-h-20261202/experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1

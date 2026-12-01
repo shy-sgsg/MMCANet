@@ -1,0 +1,48 @@
+{
+  "architecture": {
+    "architecture": "vendored BasicSR EDSR adaptation",
+    "expected_parameters": 30465,
+    "num_blocks": 4,
+    "num_feat": 16
+  },
+  "batch_size": 16,
+  "code_source_sha256": {
+    "BasicSR/basicsr/archs/edsr_arch.py": "01ecc3318df88a2ddd629fa8b6bd96a67bf45b46b8ba1d2ed7151b402a2ca36d",
+    "experiments/phase_g_sar_jdsr_20261201/runner.py": "69baf86d1ea6a23e1026a05db6ce5260b39f9002e38078abf6dc61c04ca8ef8c",
+    "experiments/phase_g_sar_jdsr_20261201/statistics.py": "d4e2a62b56885ac067815d40d41b5ad275060d5e8d57e7935e2a965ee0e8d344",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_data.py": "424c4f3419852cc1d61f66c3ef2955a4f0a236e301c6748daf6c69e079734853",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_metrics.py": "5863366abd3e11ee87ee77d3e6e3ff57ee21e34a82813a5dbab841cd1ed1764a",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models.py": "fcd480d93055fc4b2c8efe6f3fc48b9c28f4ccb72fdcb3a45b50e8fcd9f73c48",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_data.py": "b18029ac30349bd29454f42c25d26804df08073387d03a772c5f54c056634aa1",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_governance.py": "c17e1a3507c018ed6cc6464bb1dcc9403a609b3afcff7d649b406c507493b6ac",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_metrics.py": "3de4a7f00560d6b632a7225110442da0cb8e208eab1c6e5d1517d8fdd83aebcf",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_replication.py": "8cb4805d2aa6d7d8df74e08d925fb46af3b85fffcf2126c204cdb5ab0ab7b29e",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_statistics.py": "7bd5c0f939f44c1698dab0ee39e8b5df7352a5eddd8b0f45009088c5172d13a5",
+    "experiments/phase_h_sar_jdsr_20261202/run_h1_replication.py": "c9d30cdc25950227caa081d2c8e870bedccc14ee6386af0dd54afbb745023d6a",
+    "phase_g_generator_degradation_sha256": "424c4f3419852cc1d61f66c3ef2955a4f0a236e301c6748daf6c69e079734853",
+    "phase_h_data_sha256": "b18029ac30349bd29454f42c25d26804df08073387d03a772c5f54c056634aa1"
+  },
+  "config_sha256": "d1872d75ea0608c0d7576883ffb210a1d595cfec60532c4d6840ddcd32d57494",
+  "device": "cuda:0",
+  "learning_rate": 0.0003,
+  "loss": "L1",
+  "method": "EDSR_joint",
+  "optimizer": "Adam",
+  "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+  "protocol_sha256": "0cb488292400b5bdea1cead29e7eb53a0c56fdab06b9274b44e7b1c99a784841",
+  "rng_fingerprint": {
+    "batch_generator_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41",
+    "numpy_state_sha256": "e2af4b9d9e11a48baf9503495b677d9db82071faa4588eac363f72301fe3ec7b",
+    "python_state_sha256": "ec3c54cac6e44fa620eb1c8086a475ab5fd62c55b98c69e7b00621e738e8dc44",
+    "resume_rng_state_embedded_in_training_checkpoints": true,
+    "seed": 20261211,
+    "torch_cpu_state_sha256": "4469b5db22ef48f296174f5bf9636e4f9ba3c338ad77fd13741c58341502dd41"
+  },
+  "seed": 20261211,
+  "selection_every_updates": 250,
+  "selection_input_manifest_sha256": "8eaf506bee14c3631e08d1d107643a1c84e70137c32ae74a4cc132977724ef0a",
+  "train_input_manifest_sha256": "cb490fa96e91a0f03ee73ffbd381c1221ea1a134798eb89848ba01372007c9d5",
+  "training_looks": 4,
+  "updates": 5000
+}

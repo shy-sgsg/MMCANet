@@ -686,3 +686,8 @@ ICLR 2026 后验统计基准表明，分布采样质量可在精确后验可得�
 ## 2026-11-24 SAR-only DDPM 探索新增的实证缺口
 
 本地 30 轮 Conditional DDPM 和 SwinIR-centered Residual DDPM 在复用的 C1 v2 development 上均未超过确定性 SwinIR 任务适配；Residual 条件显著改善直接 SAR 条件的退化，但其 pixel-mean 仍落后于 SwinIR。4 draws 的 spread/CRPS/energy/variogram 没有已知后验或可信真分布作校准参照，因此“随机样本对任务有额外价值”仍未验证。当前负结果只停止这两个具体设置，不否定所有生成参数化。C3-B 的首要缺口仍是来源组与配准可核验的新 development，以及未判定的 C2 v2 gate；完整结果见[决策复核](SAR-only%20Published%20Baseline%20与%20Diffusion%20决策复核_20261124.md)。
+
+
+## 2026-12-02 Phase H：真实 SAR 参考与来源组资格仍未建立
+
+IW→SM 联合恢复已有直接先例，但跨模式观测、1–12 天时间差、Lee 参考残余 speckle、公开处理数据可得性和独立 footprint 分组限制了其作为干净 ground truth 或可直接复现 benchmark 的用途。项目当前已知 2k PNG 不含可恢复的 SLC/定标物理量；现有历史数据源也不能作为新 cohort。值得继续的窄问题是：在已授权、来源组可审计的真实 SAR 产品上，controlled operator 的结构恢复与多时相 noisy pseudo-target 是否能提供互补证据；在此之前不声称真实 SAR 联合去斑质量。详见[H5 数据资格报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。

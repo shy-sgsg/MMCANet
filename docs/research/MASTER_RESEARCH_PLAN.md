@@ -1352,3 +1352,13 @@ IEEE 官方摘要为一篇 2024 ICSP SAR 单模态扩散超分论文提供了题
 ## 指标错误消息的中文一致性（2026-11-07）
 
 纯 CPU 指标已知样例发现 SSIM 窗口尺寸异常仍为英文；已用 TDD 将该单条用户可见 `ValueError` 提示改为中文。25 条合成断言及既有评价器测试 26 项通过。只改错误消息，不改公式、协议或 gate。见[核验记录](../../experiments/diagnostics/metric_known_case_cpu_20261107_v1/report.md)。
+
+
+## 2026-12-02 Phase H 中期决策与执行记录
+
+H0 完成新版亮点指标合同和 fail-closed gate。H1 在 CUDA 上用新场景及三个全新训练 seed 完成复核：M3−EDSR L4 平均 PSNR +0.11588 dB，但双向 seed/group 95% CI 下界 −0.00099 dB，未过冻结 gate；L1 三项护栏失败。因此 H2/H3 不解锁且不生成评价组。H4 当前只用 EDSR-Joint 开展冻结的 L4/L1/mixed 噪声 A/B/C/D 实验；结果待评价。H5 未取得具备产品来源、许可、足迹分组和可信参考的本地新数据，不运行真实 SAR pilot。Phase G 历史 gate 与受保护数据访问记录不变。详见[H1](PHASE_H_FRESH_SEED_REPLICATION.md)、[H5](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。
+
+
+## 2026-12-02 Phase H 收尾决策
+
+Phase H H0–H5 的有资格工作已完成。H1 新 seed L4 主 gate `FAIL`，L1 另有 SSIM/亮点护栏失败；H2/H3 `NOT_ADJUDICATED`。H4 EDSR 的 L1 专项/mixed 训练均提高 L1 PSNR，但亮结构与 edge-strength 护栏失败；mixed 对 L4 的差值为 −0.428 dB 且不满足 retention。H5 未建立新真实 SAR pilot 资格。独立审查提出的协议内容绑定与 H1 manifest/hash 完整性问题已修复，H1 v2/H4 v3 audit 重新计算后 `PASS`，原结果和科学 gate 未变。当前停止 M3 晋级及以 mixed 训练作为稳健解的主张；优先取得 footprint/source-group/参考资格可审计的真实 Sentinel-1 数据，再做亮结构和边缘损失根因审计。见[Phase H 最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)。

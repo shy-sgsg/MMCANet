@@ -8250,3 +8250,29 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **状态：** F0–F8目标完成；F5按证据停止而非晋级。F4训练、F5 GPU推理均无OOM，数据/模型/预测/日志留在外置卷，未加入Git。
 - **决定：** C2 v2保持 UNJUDGED，C3-B继续关闭；研究后续先建立来源、footprint、配对、目标及许可可核验的新development协议。任何正式C3-B训练须另行授权。
 - **审查入口：** F阶段最终研究决策审查与实验登记。
+
+
+## D-2026-12-02-001 — H1 新 seed 复核未通过候选晋级门槛
+
+- **事实：** H1 使用三个全新 seed、128 个新生成组和新版指标合同；L4 M3−EDSR 平均 PSNR +0.11588 dB，双向 seed/group 95% CI [−0.00099,+0.24690] dB；L4 其余门槛通过，CI 严格正向条件失败。L1 的 SSIM、亮点 absolute mean bias 和 pixel MAE 三项失败。独立证据审计及 NumPy 统计复算通过。
+- **决定：** M3 不晋级 H2/H3；不追加 seed、不调 gate、不重开评价。H2/H3 标记 `NOT_ADJUDICATED`，不生成其评价组。H1 结果仅支持本协议下的探索性观察。
+- **边界：** 不是强基线胜出、跨生成器稳定、多尺度机制或真实 SAR 结论；test/历史受保护 confirmation 与 Phase G 历史 gate 均未访问/未改写。详见[H1 报告](PHASE_H_FRESH_SEED_REPLICATION.md)。
+
+## D-2026-12-02-002 — H5 暂无具备资格的本地真实 SAR pilot 来源
+
+- **事实：** Amieva IW/SM 论文是直接联合恢复先例，但 SM 参考经 Lee 滤波、跨模式且有 1–12 天时间差；其处理数据释放、许可及独立 footprint group 映射未核实。本地已知 2k PNG 为 normalized 8-bit 表示域，不能作为定标 SLC/功率来源。SAR2SAR 与 MERLIN 需要各自的多时相/复数 SLC 前提。
+- **决定：** 本轮不下载或启动真实 SAR pilot。等待可核验产品 ID/许可、representation、参考残噪、配准、footprint 来源组交叉表和独立 cohort。
+- **记录：** [H5 资格报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。
+
+
+## D-2026-12-02-003 — H4 mixed-noise 提升 L1 PSNR 但未满足质量 gate
+
+- **事实：** EDSR H4 C−A@L1 ΔPSNR +1.5412 dB（95% CI [+1.3159,+1.7591]），D−A@L1 +1.5458 dB（[+1.3579,+1.7313]）；但两者 edge-strength、bright-point absolute mean bias 和 pixel MAE 护栏均失败。D−A@L4 为 −0.4280 dB（[−0.5642,−0.3083]），低于冻结 retention 下限，且结构/亮点护栏失败。独立复算 1,920 行、9 个 checkpoint hashes、一把 evaluation lock 均通过。
+- **决定：** 不把专项或 mixed 训练认定为 L1 高保真解；本轮不追加噪声自适应模块，因为 L1 specialist 仍共享结构/亮点失败，当前证据不足以把根因归为缺少噪声标签。H4 停止于冻结矩阵。
+- **范围：** 只描述受控 normalized synthetic intensity；L 不是真实产品 ENL。见[H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)。
+
+## D-2026-12-02-004 — Phase H 终态与下一步研究优先级
+
+- **状态：** H0–H5 有资格工作完成；H1/H4 科学 gate 失败，H2/H3 未判定，H5 未取得本地真实 SAR pilot 资格。审查后 H1 audit v2 与 H4 audit v3 通过，另核验 canonical protocol SHA、逐 look manifest、run artifact hashes 与 freeze lock；这只认证证据/统计可复核，不改变科学 gate。
+- **决定：** 不晋级 M3，不宣称强 baseline 优越性、跨生成器泛化、机制归因或真实 SAR 恢复；不将 mixed-noise 写成稳健解。历史 Phase G gate、C2/C3 状态及受保护载荷访问记录保持不变。
+- **下一步（最多两项）：** 取得有许可且可按 acquisition/footprint 分组、参考噪声和表示链核验的 Sentinel-1 来源；审计亮结构/边缘误差机制，完成后再决定是否冻结新的单因素协议。见[最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)。

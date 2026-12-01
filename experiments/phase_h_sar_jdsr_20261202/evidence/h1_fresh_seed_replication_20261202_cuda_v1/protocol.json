@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+  "freeze_date": "2026-12-02",
+  "purpose": "在未使用过的合成场景与训练随机种子上独立复核 Phase G 的 Task A 候选；本修订只因提权环境确认 CUDA 可用而调整执行设备与资源上限，指标、组 ID、模型、训练预算和晋级门槛均沿用 v1；不构成真实 SAR 证据或正式优越性结论。",
+  "domain": {
+    "name": "known_reference_synthetic_normalized_intensity_proxy",
+    "hr_shape": [64, 64],
+    "lr_shape": [32, 32],
+    "scale": 2,
+    "blur": {"kernel": "5x5 Gaussian", "sigma": 0.65, "boundary": "reflect"},
+    "downsample": "2x2 area average",
+    "noise": "multiplicative Gamma(L, rate=L) on normalized LR intensity",
+    "training_looks": 4,
+    "pressure_evaluation_looks": 1,
+    "real_sar_claim_supported": false
+  },
+  "generator": {
+    "version": "phase_h_same_generator_v1",
+    "same_mechanisms_as_phase_g": true,
+    "seed_namespace": "phase-h-task-a-v1",
+    "historical_phase_g_group_outputs_modified": false,
+    "scene_types": [
+      "piecewise_regions",
+      "continuous_geometry",
+      "multiscale_texture",
+      "sparse_bright_points",
+      "mixed_structures"
+    ]
+  },
+  "groups": {
+    "train": {"group_ids_half_open": [200000, 200512], "count": 512, "looks": [4]},
+    "selection": {"group_ids_half_open": [200512, 200576], "count": 64, "looks": [4]},
+    "diagnostic": {
+      "group_ids_half_open": [200576, 200640],
+      "count": 64,
+      "looks": [4],
+      "use": "shape, finite-value, metric-pipeline diagnostics only; no model or threshold selection"
+    },
+    "evaluation": {
+      "group_ids_half_open": [200640, 200768],
+      "count": 128,
+      "looks": [4, 1],
+      "open_once_after_all_checkpoints_frozen": true,
+      "model_selection_or_tuning_allowed": false
+    },
+    "roles_disjoint": true,
+    "all_methods_share_same_groups_and_inputs": true,
+    "historical_phase_g_screen_confirmation_payload_read": false
+  },
+  "training": {
+    "seeds": [20261211, 20261212, 20261213],
+    "historical_seeds_forbidden": [20261201, 20261202, 20261203],
+    "updates_per_method_seed": 5000,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "loss": "L1",
+    "batch_size": 16,
+    "selection_every_updates": 250,
+    "selection_metric": "mean per-group PSNR on the fixed 64-group L4 selection set after common [0,1] clamp",
+    "checkpoint_tie_break": "earliest update",
+    "augmentation": "none",
+    "methods": {
+      "EDSR_joint": {
+        "architecture": "vendored BasicSR EDSR adaptation",
+        "num_feat": 16,
+        "num_blocks": 4,
+        "expected_parameters": 30465
+      },
+      "M2_single_path": {
+        "architecture": "Phase G M2 single path",
+        "num_feat": 24,
+        "residual_units": 8,
+        "expected_parameters": 83785
+      },
+      "M3_multiscale": {
+        "architecture": "Phase G shared-weight multiscale candidate",
+        "num_feat": 24,
+        "shared_residual_units": 7,
+        "expected_parameters": 83761
+      }
+    },
+    "optional_swinir": {
+      "included": false,
+      "reason": "固定 CPU 核心预算优先保障三种子三方法与全新评价。"
+    }
+  },
+  "metric_contract": {
+    "path": "phase_h_metric_contract_v1.json",
+    "sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c",
+    "primary_prediction_domain": "common clip to [0,1]",
+    "bright_roi": "reference-only stable top 1% high-intensity pixel ROI",
+    "bright_point_signed_mean_bias": "mean(clipped prediction - reference)",
+    "bright_point_absolute_mean_bias": "abs(mean(clipped prediction - reference))",
+    "bright_point_pixel_mae": "mean(abs(clipped prediction - reference))",
+    "preclip_diagnostics_required": true
+  },
+  "gate": {
+    "primary_looks": 4,
+    "M3_minus_EDSR_psnr_db": {"mean_min": 0.05, "ci95_lower_gt": 0.0},
+    "M3_minus_M2_psnr_db": {"ci95_lower_gt": 0.0},
+    "guardrails": {
+      "ssim": {"endpoint": "ci95_lower", "min": -0.005},
+      "edge_correlation": {"endpoint": "ci95_lower", "min": -0.02},
+      "edge_strength_absolute_ratio_deviation": {"endpoint": "ci95_upper", "max": 0.05},
+      "flat_region_mae": {"endpoint": "ci95_upper", "max": 0.005},
+      "background_mae": {"endpoint": "ci95_upper", "max": 0.005},
+      "bright_point_absolute_mean_bias": {"endpoint": "ci95_upper", "max": 0.01},
+      "bright_point_pixel_mae": {"endpoint": "ci95_upper", "max": 0.01}
+    },
+    "pressure_looks": [1],
+    "pressure_condition_is_adjudicated_independently": true,
+    "pressure_failure_cannot_be_averaged_against_L4": true
+  },
+  "statistics": {
+    "method": "two_way_percentile bootstrap over model-seed and source-group clusters",
+    "resamples": 10000,
+    "seed": 20261214,
+    "interval": "95%",
+    "direction": "positive differences favor M3 for M3-minus-baseline; guardrails follow each named metric"
+  },
+  "resources": {
+    "device": "cuda:0",
+    "wall_clock_cap_seconds": 28800,
+    "torch_threads": 6,
+    "cuda_required": true,
+    "checkpoint_and_evidence_storage": "persistent project worktree; large checkpoints excluded from Git"
+  },
+  "protection": {
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "historical_screen_payload_accessed": false,
+    "historical_gates_mutated": false,
+    "phase_g_old_replication_boolean_used_for_promotion": false
+  }
+}

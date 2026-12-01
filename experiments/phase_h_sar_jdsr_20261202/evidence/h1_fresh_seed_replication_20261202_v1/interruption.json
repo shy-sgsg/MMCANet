@@ -1,0 +1,17 @@
+{
+  "status": "INTERRUPTED_BEFORE_EVALUATION",
+  "reason": "切换到用户指出的提权 CUDA 环境，以遵循 GPU 可用时的执行预算；CPU 阶段未用于科学判定。",
+  "protocol_id": "phase_h_task_a_fresh_seed_replication_v1",
+  "protocol_sha256": "3cc160a6ec918cc3799ba481343ae31255b5460fd059bcbcec088de227068759",
+  "partial_stage": {
+    "method": "EDSR_joint",
+    "seed": 20261211,
+    "completed_updates": 3750,
+    "latest_checkpoint": "checkpoints/EDSR_joint_seed20261211/EDSR_joint_seed20261211_step_003750.pt"
+  },
+  "evaluation_groups_generated": false,
+  "evaluation_open_count": 0,
+  "partial_checkpoint_reused_in_gpu_run": false,
+  "historical_test_or_confirmation_payload_accessed": false,
+  "historical_gate_changed": false
+}

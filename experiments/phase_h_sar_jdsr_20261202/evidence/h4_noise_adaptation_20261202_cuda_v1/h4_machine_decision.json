@@ -1,0 +1,12 @@
+{
+  "h1_m3_promotion": "NOT_PROMOTED",
+  "historical_confirmation_payload_accessed": false,
+  "l_interpretation": "受控合成分布参数；不等同于实测 ENL 或真实产品视数。",
+  "mixed_training_l1_gain_supported": false,
+  "mixed_training_l4_retention_supported": false,
+  "protocol_id": "phase_h_noise_adaptation_v1_cuda",
+  "protocol_sha256": "1ef2aa13f61c630aeda3562e7835af0db56bcd70e97da94495515cedff684cbb",
+  "schema_version": 1,
+  "test_set_accessed": false,
+  "training_noise_mismatch_supported": false
+}

@@ -1,6 +1,6 @@
 # JDSR / MMCANet：面向高保真 SAR 的联合去斑与超分辨率
 
-> **当前研究状态（2026-12-01）：** v1.9 将主线调整为任务、参考资格和恢复质量导向。Phase F AllClear 表示域 Optical screen 为 +0.03069 dB（95% CI [+0.02506,+0.03560]），低于冻结 +0.05 dB 门槛；它不否定保留 HR 信息的 Optical 路线，也不改变 C2 v2=`UNJUDGED`、C3-B 关闭。Phase G Task A 已完成：新组 L=4 复核中，M3−EDSR 为 +0.11170 dB（seed/group bootstrap 95% CI [+0.04535,+0.18153]），M3−M2 为 +0.21185 dB；其中一个 seed 复用初筛训练 seed，只有两个新增训练轨迹。亮点像素 MAE 护栏未验证，完整候选 gate 未判定；L=1 的 SSIM 与已测亮点平均偏差护栏失败。结果限于同一程序生成器的受控合成强度任务，不支持真实 SAR 或强噪声稳健性主张。Task B 新实验未解锁，Task C 缺合格参考；CUDA 不可用。详见[当前状态](docs/research/CURRENT_STATE.md)、[v1.9 总纲](docs/research/RESEARCH_CHARTER.md)、[Phase G 最终报告](docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md)、[指标语义勘误](docs/research/PHASE_G_METRIC_SEMANTIC_ERRATUM.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
+> **当前研究状态（2026-12-02）：** v1.9 继续以任务、参考资格和恢复质量为主线。Phase H 在 CUDA GPU 上完成 H1/H4：H1 的 M3−EDSR L4 PSNR 均值 +0.11588 dB，但双向 seed/group 95% CI 下界 −0.00099 dB，完整 gate `FAIL`；L1 的 SSIM 与两项亮点护栏也失败。H2/H3 未解锁。H4 中 mixed-noise EDSR 的 L1 PSNR 提高 +1.5458 dB，但亮点与 edge-strength 护栏失败，L4 retention 为 −0.4280 dB；未证明强噪声鲁棒性。H5 未取得本地真实 SAR pilot 资格。测试/历史受保护 payload 未访问，Phase G 历史决策保持不变。C2 v2=`UNJUDGED`、C3-B 关闭。详见[Phase H 最终报告](docs/research/PHASE_H_FINAL_RESEARCH_REPORT.md)、[当前状态](docs/research/CURRENT_STATE.md)、[v1.9 总纲](docs/research/RESEARCH_CHARTER.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
 
 > **Phase D 执行记录：** 已完成 D0 Residual DDPM 失败分析、固定退化算子往返和零值支持审计；完成 EDSR 30 轮 SAR 任务适配及全 development 配对评价；完成 observation-aware diffusion 5 轮 Pilot 与 800 次后验 draw 评价并按结果 STOP。EDSR 与 D2 的全部运行限于 C1 v2 train/development SAR 输入；confirmation/test/Optical flags 均为 false。训练和评价过程无 CUDA OOM。已记录数据来源审计、配对限制与后续决策。
 
@@ -14,7 +14,8 @@
 ## 当前阶段与运行状态
 
 - **F 阶段（2026-11-30）：** F0–F8 已完成；AllClear 表示域 screen 的 Optical 增量未通过 +0.05 dB 预设门槛，当前 Flow/DDIM 训练停止。该结果不改 C2 v2 `UNJUDGED` 或 C3-B 关闭状态。运行数据与研究边界见[F阶段最终审查](docs/research/PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
-- **G 阶段（2026-12-01）：** Task A 已完成基线、级联、候选 screen 与新组复核。M3 的 L=4 PSNR 与 M2 对照为正，但亮点像素 MAE 定义不一致、完整 gate 未判定；复核 seed 中一个与初筛相同，仅两个是新增训练轨迹。M3 仅作为有限探索候选。结果属于合成强度代理，缺真实来源、GPU 成本和跨生成器证据。详见[Phase G 最终报告](docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md)。
+- **G 阶段（2026-12-01）：** Task A 已完成基线、级联、候选 screen 与当时的新组复核；这些记录保持历史解释，不再作为 Phase H 晋级结果。详见[Phase G 最终报告](docs/research/PHASE_G_FINAL_RESEARCH_REPORT.md)。
+- **H 阶段（2026-12-02）：** 新指标合同下 H1 L4 gate 失败，L1 三项护栏失败；H2/H3 未运行。H4 噪声训练分布改变 L1 PSNR，但亮点/边缘护栏和 L4 retention 未满足；H5 没有合格本地新来源。M3 不晋级，mixed-noise 不作为稳健解决方案。详情见[最终研究报告](docs/research/PHASE_H_FINAL_RESEARCH_REPORT.md)、[H1](docs/research/PHASE_H_FRESH_SEED_REPLICATION.md)、[H4](docs/research/PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)和[H5](docs/research/PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。
 - **C1 v2 划分：** train 1,600 对、development 200 对、confirmation 200 对，按来源场景文件夹划分；没有重新切分。官方 train/development 来源载荷已按冻结清单核验并暂存，见[暂存 manifest](experiments/data_staging/c1_v2_train_development_20261031_parallel_v1/manifest.json)。confirmation 已于 2026-11-05 用于一次访问后修订的描述性复核，结果 `inconclusive`，现已封存，不用于训练、调参或选模；详见[当前状态](docs/research/CURRENT_STATE.md)。
 - **数据来源限制：** 冻结 C1 v2 train/development 的 3,600 个文件已由暂存记录连接到 TUM MediaTUM 条目 1436631 和官方 SHA-512 文件索引；旧 `fixed_train_dev2k` / `fixed_val_dev2k` 哈希审计的零精确匹配只适用于那批历史文件。`./data/` 数字命名 2,000 对仍未映射到 C1 v2。坐标、采集日期、轨道与 patch footprint 交叉表仍缺，故只支持来源场景文件夹级隔离，不声称地理/采集独立。见[来源链核查](docs/research/C1_OFFICIAL_SOURCE_METADATA_AUDIT_20261107.md)。
 - **C2 v2 方法筛查：** 沿用冻结 C1 v2 来源场景划分完成四种固定退化条件、八组 ×30 epoch 训练。原 paired screen 因 2 个 development 样本的 target 背景中位数为零而 fail-closed，故 gate 未判定；另完成全 200 个 development 样本的非门槛诊断。matched optical 相对 SAR-only 的 PSNR 增益点估计为 −0.0055 至 +0.0061 dB，四个区间均跨零且低于预设 +0.05 dB 继续阈值。见[训练矩阵](experiments/phase_c2_c1_v2_20261031_v1/matrix/manifest.json)、[失败记录](experiments/phase_c2_c1_v2_20261031_v1/screen/execution_manifest.json)和[补充诊断报告](experiments/phase_c2_c1_v2_20261031_v1/non_gate_diagnostic_20261031_v1/diagnostic_report.md)。
@@ -35,7 +36,7 @@ v1.9 的当前问题包括：什么数据与参考能支撑联合恢复结论；
 
 ## 总体研究思路与技术路线
 
-研究按 v1.9 的问题和参考资格推进：先核对任务、表示、退化和参考；再建立任务匹配基线与联合/级联比较；按分区误差和成本提出单一候选及容量控制。Phase H 先冻结亮点指标合同，在原 Task A 生成器下用新组及全新 seed 复核；达到新协议门槛后，才以独立 cohort 做跨生成器验证和机制最小消融。之后再决定是否投入 Optical、生成模型、观测约束或先进骨干。历史 C1–C6 gate 独立保留，不因 v1.9 或 Phase G 自动晋级。
+研究按 v1.9 的问题和参考资格推进：先核对任务、表示、退化和参考；再建立任务匹配基线与联合/级联比较；按分区误差和成本提出单一候选及容量控制。Phase H 已完成：新合同下的 H1 未通过晋级门槛，故 H2/H3 不运行；H4 发现 mixed-noise 对 L1 PSNR 的改善伴随亮结构损失和 L4 退化；H5 尚无真实 SAR pilot 资格。下一步先完成真实来源/参考/footprint 分组资格，再审计亮结构与边缘损失。历史 C1–C6 gate 独立保留，不因 v1.9 或 Phase G/H 自动晋级。
 
 ## 研究主张状态
 
@@ -62,6 +63,7 @@ v1.9 的当前问题包括：什么数据与参考能支撑联合恢复结论；
 
 ## 重要研究记录
 
+- [Phase H 最终研究报告](docs/research/PHASE_H_FINAL_RESEARCH_REPORT.md)、[H1 新 seed 复核](docs/research/PHASE_H_FRESH_SEED_REPLICATION.md)、[H4 噪声适应](docs/research/PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)、[H5 真实 SAR 资格](docs/research/PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)
 - [Phase D D0 残差失败分析](docs/research/PHASE_D0_DIFFUSION_FAILURE_ANALYSIS.md)、[D2 Research Decision Review](docs/research/PHASE_D2_RESEARCH_DECISION_REVIEW_20261124.md)
 - [发表架构基线比较](experiments/published_baselines_sar_only_20261123_v1/baseline_comparison.md)、[基线复现报告](experiments/published_baselines_sar_only_20261123_v1/baseline_reproduction_report.md)、[D1 配对来源审计](docs/research/PHASE_D1_PAIRED_BASELINE_PROVENANCE_AUDIT_20261124.md)
 - [新 Optical 数据获取记录](docs/research/PHASE_D_NEW_OPTICAL_DATA_ACQUISITION_20261124.md)

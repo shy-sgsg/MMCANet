@@ -911,3 +911,12 @@ ICLR 2026 的 *A Statistical Benchmark for Diffusion-Posterior-Sampling Algorith
 ## 2026-11-24 本地 SwinIR/DDPM 实验不新增文献主张
 
 本轮完成 SwinIR 架构的 SAR 任务适配和两个 SAR-only DDPM 候选，没有新增文献来源；[related_work_matrix.csv](related_work_matrix.csv) 保持不变。SwinIR 数值只属于本地单通道任务适配，不是原论文 SAR 结果；Conditional/Residual DDPM 的负结果也不改变已发表方法的证据等级。模型决策、成本、分布评价边界见[本地 Research Decision Review](SAR-only%20Published%20Baseline%20与%20Diffusion%20决策复核_20261124.md)。
+
+
+## 2026-12-02 Phase H：真实 Sentinel-1 联合恢复的数据资格边界
+
+Amieva et al. 的已发表 IW→SM 工作是直接 SAR 联合超分与去斑先例：10 个升轨 VV/VH 区域，IW/SM 时间差 1–12 天，SM 经 Lee 滤波且仍不是 clean reference；按整景 5/2/3 划分。公开可复现的数据包、许可和每个配对区域到独立 footprint/acquisition group 的交叉表仍未核实，因此本地 H5 不启动 pilot，也不将论文结果当作本地基线。[论文 DOI](https://doi.org/10.1016/j.actaastro.2025.07.071)，[机构仓储全文](https://academica-e.unavarra.es/server/api/core/bitstreams/05cc73a9-ba52-4b8c-af6e-8c51d8011f28/content)。
+
+官方 Sentinel-1 产品定义区分 IW GRD HR 的约 20×22 m 空间分辨率与 10×10 m 像元间距；SLC 则保留复数 I/Q 和相位。目录 OData 可查询 acquisition、footprint/geofootprint、长度和 checksum，下载还需要目录授权。该差异意味着 PNG/GRD/SLC 不能按同一物理表示评价。[ESA 产品定义](https://sentinels.copernicus.eu/documents/247904/1877131/Sentinel-1-Product-Definition.pdf)，[OData 文档](https://documentation.dataspace.copernicus.eu/APIs/OData.html)。
+
+SAR2SAR 的多时相路线要求 co-registration 与时间变化补偿；MERLIN 依赖复数 single-look 数据和 transfer-function 统计假设。二者只提供候选方法资格，不构成现成本地来源或 SAR-O/超分 baseline。[SAR2SAR](https://arxiv.org/abs/2006.15037)，[MERLIN](https://arxiv.org/abs/2110.13148)。完整路线与解锁清单见[Phase H5 资格报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。

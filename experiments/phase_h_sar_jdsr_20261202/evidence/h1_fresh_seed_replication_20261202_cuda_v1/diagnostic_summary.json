@@ -1,0 +1,18 @@
+{
+  "groups": 64,
+  "historical_confirmation_payload_accessed": false,
+  "looks": 4,
+  "methods": [
+    "EDSR_joint",
+    "M2_single_path",
+    "M3_multiscale"
+  ],
+  "purpose": "shape, finite-value, metric-pipeline diagnostics only; no model or threshold selection",
+  "seeds": [
+    20261211,
+    20261212,
+    20261213
+  ],
+  "test_set_accessed": false,
+  "used_for_model_selection": false
+}

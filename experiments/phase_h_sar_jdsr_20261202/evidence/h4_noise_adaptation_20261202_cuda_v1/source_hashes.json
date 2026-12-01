@@ -1,0 +1,13 @@
+{
+  "code_source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/runner.py": "69baf86d1ea6a23e1026a05db6ce5260b39f9002e38078abf6dc61c04ca8ef8c",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_data.py": "424c4f3419852cc1d61f66c3ef2955a4f0a236e301c6748daf6c69e079734853",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_metrics.py": "5863366abd3e11ee87ee77d3e6e3ff57ee21e34a82813a5dbab841cd1ed1764a",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models.py": "fcd480d93055fc4b2c8efe6f3fc48b9c28f4ccb72fdcb3a45b50e8fcd9f73c48",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_data.py": "b18029ac30349bd29454f42c25d26804df08073387d03a772c5f54c056634aa1",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_metrics.py": "3de4a7f00560d6b632a7225110442da0cb8e208eab1c6e5d1517d8fdd83aebcf",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_noise.py": "bcb4cb171ff863c1296a8b445655acccc05e0cd9d86ef3747852b78e3874de0a"
+  },
+  "metric_contract_sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c",
+  "protocol_sha256": "1ef2aa13f61c630aeda3562e7835af0db56bcd70e97da94495515cedff684cbb"
+}

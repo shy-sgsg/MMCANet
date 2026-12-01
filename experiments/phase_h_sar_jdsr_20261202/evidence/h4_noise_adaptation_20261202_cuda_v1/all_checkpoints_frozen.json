@@ -1,0 +1,94 @@
+{
+  "all_checkpoints_frozen": true,
+  "checkpoint_count": 9,
+  "checkpoints": [
+    {
+      "config_sha256": "ddb0dcc7ffff2257db76b3876f37297f898e37bb8bd324064714bce9b8e80d0c",
+      "method": "L1_only",
+      "parameters": 30465,
+      "path": "checkpoints/L1_only_seed20261221/selected_best.pt",
+      "seed": 20261221,
+      "selected_update": 5000,
+      "sha256": "ec160a49aa34c431d4c5958fcf7c5ef7e9b91a7a12d058be07a52d480fd8d595"
+    },
+    {
+      "config_sha256": "726e9ddce2d4939c98660add21a1e8f43561c422bab53f655f357f7105c2a623",
+      "method": "L4_only",
+      "parameters": 30465,
+      "path": "checkpoints/L4_only_seed20261221/selected_best.pt",
+      "seed": 20261221,
+      "selected_update": 5000,
+      "sha256": "2074ea9edf5a8f13ce82ac4a901088efbd05d91dfbfcdda7308c038a02a73b46"
+    },
+    {
+      "config_sha256": "1fa7208a331a00a26f7674f3eb52a50c0e0514edf44e406f232e266fb7ae20eb",
+      "method": "mixed_equal",
+      "parameters": 30465,
+      "path": "checkpoints/mixed_equal_seed20261221/selected_best.pt",
+      "seed": 20261221,
+      "selected_update": 5000,
+      "sha256": "c0af6fdded8f4f5e6149a058ceb91768a649a43d36166d0bb05fc6d8c106fea2"
+    },
+    {
+      "config_sha256": "91686c951e272a4c809ac1dd80e6731cf93e75d8f880bd961ca32e44b1af6681",
+      "method": "L1_only",
+      "parameters": 30465,
+      "path": "checkpoints/L1_only_seed20261222/selected_best.pt",
+      "seed": 20261222,
+      "selected_update": 4500,
+      "sha256": "5bbbff4a84c082d3c8137718d2170098b0ce80975d6dda8fb3d468df4bfc3f81"
+    },
+    {
+      "config_sha256": "d4803de7e1e3f8c8decf3655cc7d0bfb877ab5654232fdfa9aaec5a334942623",
+      "method": "L4_only",
+      "parameters": 30465,
+      "path": "checkpoints/L4_only_seed20261222/selected_best.pt",
+      "seed": 20261222,
+      "selected_update": 4500,
+      "sha256": "759b346dccca121ce0214e5cc14284d929d04b60b717d6c6f4e4caaad9f4bd42"
+    },
+    {
+      "config_sha256": "3c6f43117c6a5f6f29d0ffed13094a4e09320b845ba26303321364e8547977bf",
+      "method": "mixed_equal",
+      "parameters": 30465,
+      "path": "checkpoints/mixed_equal_seed20261222/selected_best.pt",
+      "seed": 20261222,
+      "selected_update": 4750,
+      "sha256": "c2a1f6b61f38f2a57afae7f20dd76ca9597673a19b3e665ae8e3dec544b9feac"
+    },
+    {
+      "config_sha256": "6307abf1b8342bffb8862e5db2e9cf4d49fc521b01c8f2ad4ad159c7de54a9c2",
+      "method": "L1_only",
+      "parameters": 30465,
+      "path": "checkpoints/L1_only_seed20261223/selected_best.pt",
+      "seed": 20261223,
+      "selected_update": 4000,
+      "sha256": "59312623823e5e9860ff717919a8109dedab6e861dc7be28c23743b73d711e94"
+    },
+    {
+      "config_sha256": "171e1a616cead90e2ce55fdbad22cae725bb04dee2b2a63b15f6a2aa51444396",
+      "method": "L4_only",
+      "parameters": 30465,
+      "path": "checkpoints/L4_only_seed20261223/selected_best.pt",
+      "seed": 20261223,
+      "selected_update": 5000,
+      "sha256": "098cbd950669780060f688676a90095435584dd5836b3b125be5e0a1aa334716"
+    },
+    {
+      "config_sha256": "8a6cb4918768fa816e392c005e3cf5d529d42999744d1081d83d8a5a2de2ca4f",
+      "method": "mixed_equal",
+      "parameters": 30465,
+      "path": "checkpoints/mixed_equal_seed20261223/selected_best.pt",
+      "seed": 20261223,
+      "selected_update": 5000,
+      "sha256": "e36e0d5f64fc69c59aaf183a882c3af8ad4aa8fcc8090476858771de64362a14"
+    }
+  ],
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "protocol_id": "phase_h_noise_adaptation_v1_cuda",
+  "protocol_sha256": "1ef2aa13f61c630aeda3562e7835af0db56bcd70e97da94495515cedff684cbb",
+  "schema_version": 1,
+  "test_set_accessed": false,
+  "test_set_used": false
+}
