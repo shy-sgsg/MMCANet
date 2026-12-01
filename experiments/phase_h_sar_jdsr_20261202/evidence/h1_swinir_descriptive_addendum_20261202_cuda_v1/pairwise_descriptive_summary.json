@@ -1,0 +1,2600 @@
+{
+  "comparisons": [
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.4563126146645974,
+      "ci95_upper": -0.21945303857018036,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.32808042316223124,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "psnr_db",
+      "per_seed": [
+        {
+          "mean_difference": -0.2572060929177291,
+          "median_difference": -0.137487662844757,
+          "positive_fraction": 0.3125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.4159012630742547,
+          "median_difference": -0.21722925583779862,
+          "positive_fraction": 0.296875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.3111339134947099,
+          "median_difference": -0.16813667959914902,
+          "positive_fraction": 0.2421875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.08069341608945364,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0013794124793688896,
+      "ci95_upper": 0.002712849878651702,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0020107504982330754,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "rmse",
+      "per_seed": [
+        {
+          "mean_difference": 0.0015894684183799031,
+          "median_difference": 0.0011309707649592854,
+          "positive_fraction": 0.6875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.002509445158910908,
+          "median_difference": 0.0018470240901607843,
+          "positive_fraction": 0.703125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0019333379174084153,
+          "median_difference": 0.0014785661456547146,
+          "positive_fraction": 0.7578125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00046484818116452166,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0005124754772894017,
+      "ci95_upper": 0.0015904252395208059,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0010529142436443983,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.0005026730032557936,
+          "median_difference": 0.0004994921916932071,
+          "positive_fraction": 0.65625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0015085431609538347,
+          "median_difference": 0.001303538217825917,
+          "positive_fraction": 0.7578125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0011475265667235668,
+          "median_difference": 0.0010462549171279534,
+          "positive_fraction": 0.78125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0005095658076202702,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.013641582412442515,
+      "ci95_upper": -0.007631815737967582,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.010559863288049288,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "ssim",
+      "per_seed": [
+        {
+          "mean_difference": -0.00799508401477424,
+          "median_difference": -0.009251906787677289,
+          "positive_fraction": 0.2421875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.0131777657286586,
+          "median_difference": -0.013715598771117832,
+          "positive_fraction": 0.15625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.010506740120715022,
+          "median_difference": -0.011175531999754185,
+          "positive_fraction": 0.15625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0025917492143412617,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.020546381312254874,
+      "ci95_upper": 5.900841211649778e-05,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.009351591763284144,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "edge_correlation",
+      "per_seed": [
+        {
+          "mean_difference": -0.0021434498388162217,
+          "median_difference": -0.0003201815038249914,
+          "positive_fraction": 0.5,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.020018134877307494,
+          "median_difference": -0.009994357231785489,
+          "positive_fraction": 0.3671875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.005893190573728713,
+          "median_difference": -0.0025526475954825156,
+          "positive_fraction": 0.46875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.009425841893287556,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.01936449647469637,
+      "ci95_upper": 0.04521236071389066,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.032041705725928384,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "edge_strength_absolute_ratio_deviation",
+      "per_seed": [
+        {
+          "mean_difference": 0.02151739346969196,
+          "median_difference": 0.005651906812969454,
+          "positive_fraction": 0.578125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.04016223566274342,
+          "median_difference": 0.01378988914988516,
+          "positive_fraction": 0.734375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.03444548804534979,
+          "median_difference": 0.01737234962498757,
+          "positive_fraction": 0.796875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.009552023983445611,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.000361287092690027,
+      "ci95_upper": 0.0013096668668477675,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0008655895357408716,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "flat_region_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.00038141946988947995,
+          "median_difference": 0.00023873849792955398,
+          "positive_fraction": 0.5859375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0010571578954435262,
+          "median_difference": 0.0010962679474005995,
+          "positive_fraction": 0.7265625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0011581912418896086,
+          "median_difference": 0.0014499086173104612,
+          "positive_fraction": 0.765625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00042233567665238655,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -1.5501953042618818e-05,
+      "ci95_upper": 0.003027966157542042,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0016039989800324718,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "background_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.00011154083196315678,
+          "median_difference": -0.0004075418516165663,
+          "positive_fraction": 0.3984375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0018946789048672474,
+          "median_difference": 0.001071772478106952,
+          "positive_fraction": 0.6953125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0030288588671933256,
+          "median_difference": 0.002579819738037054,
+          "positive_fraction": 0.828125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.001590251137915642,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.030900496695303297,
+      "ci95_upper": -0.010433726436628894,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.019872300169710828,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "bright_point_signed_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": -0.016381170315293188,
+          "median_difference": -0.005420635386211112,
+          "positive_fraction": 0.2578125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.029986402139113084,
+          "median_difference": -0.014752606066261845,
+          "positive_fraction": 0.1171875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.013249328054726214,
+          "median_difference": 0.0016354598650118249,
+          "positive_fraction": 0.546875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.008897943749646222,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.010432010498020903,
+      "ci95_upper": 0.030900496695303294,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.019866924757531625,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "bright_point_absolute_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": 0.01636504407875558,
+          "median_difference": 0.005420635386211112,
+          "positive_fraction": 0.7421875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.029986402139113084,
+          "median_difference": 0.014752606066261845,
+          "positive_fraction": 0.8828125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.013249328054726214,
+          "median_difference": -0.0016354598650118249,
+          "positive_fraction": 0.453125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.008901111640848707,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0074904118409608415,
+      "ci95_upper": 0.026357928164645446,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.016309612375737085,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "bright_point_pixel_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.014200510626102277,
+          "median_difference": 0.004850626718707202,
+          "positive_fraction": 0.734375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.025648849959507947,
+          "median_difference": 0.014087959942294337,
+          "positive_fraction": 0.875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.009079476541601031,
+          "median_difference": -0.0016354598650118249,
+          "positive_fraction": 0.4453125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.008483647005164968,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.0002803961435953776,
+      "ci95_upper": 0.00017547607421875,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -4.5140584309895836e-05,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "prediction_clipped_fraction",
+      "per_seed": [
+        {
+          "mean_difference": 4.38690185546875e-05,
+          "median_difference": 0.0,
+          "positive_fraction": 0.078125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 5.340576171875e-05,
+          "median_difference": 0.0,
+          "positive_fraction": 0.078125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.000232696533203125,
+          "median_difference": 0.0,
+          "positive_fraction": 0.0390625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00016249819334833855,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.3772919316439083,
+      "ci95_upper": -0.1604259475109867,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.2641246494547724,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "psnr_db",
+      "per_seed": [
+        {
+          "mean_difference": -0.22893737122938762,
+          "median_difference": -0.08809490659274033,
+          "positive_fraction": 0.34375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.2986862412465477,
+          "median_difference": -0.1469256215348853,
+          "positive_fraction": 0.40625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.26475033588838187,
+          "median_difference": -0.11938586948067709,
+          "positive_fraction": 0.3203125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.03487864432288868,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0008457379664385861,
+      "ci95_upper": 0.002240037894122146,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0015331577473118767,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "rmse",
+      "per_seed": [
+        {
+          "mean_difference": 0.0014080874791372222,
+          "median_difference": 0.0007166970103076459,
+          "positive_fraction": 0.65625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0016843827879989637,
+          "median_difference": 0.001141347911452345,
+          "positive_fraction": 0.59375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0015070029747994446,
+          "median_difference": 0.0010214385712515803,
+          "positive_fraction": 0.6796875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00013999224449459368,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0002171375041130741,
+      "ci95_upper": 0.0009515696268456385,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0005816558926693046,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.00035806733068000085,
+          "median_difference": 0.00047499662764494133,
+          "positive_fraction": 0.6328125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0007134319744253048,
+          "median_difference": 0.0005710326745429484,
+          "positive_fraction": 0.59375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0006734683729026081,
+          "median_difference": 0.0006154668301405763,
+          "positive_fraction": 0.6640625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0001946616453002485,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.011187195741430303,
+      "ci95_upper": -0.004589537690907225,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.007716146452299934,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "ssim",
+      "per_seed": [
+        {
+          "mean_difference": -0.006244241580946914,
+          "median_difference": -0.006168169873568274,
+          "positive_fraction": 0.2734375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.010780661871617359,
+          "median_difference": -0.012816981480654022,
+          "positive_fraction": 0.2421875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0061235359043355295,
+          "median_difference": -0.0072244062178756785,
+          "positive_fraction": 0.296875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002654634349871417,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.013753246418676182,
+      "ci95_upper": 0.0015467268209026907,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.005991363070693077,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "edge_correlation",
+      "per_seed": [
+        {
+          "mean_difference": -0.002427386068139379,
+          "median_difference": -0.0023695322173338806,
+          "positive_fraction": 0.4765625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.008454870982008887,
+          "median_difference": -0.006937060743185522,
+          "positive_fraction": 0.4375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.007091832161930965,
+          "median_difference": -0.006640459926914449,
+          "positive_fraction": 0.4453125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0031608413060937725,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.018649658121439455,
+      "ci95_upper": 0.05300004702539394,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.03432437595271675,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "edge_strength_absolute_ratio_deviation",
+      "per_seed": [
+        {
+          "mean_difference": 0.022418187931029496,
+          "median_difference": 0.006136557858960778,
+          "positive_fraction": 0.6171875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.05220751319805279,
+          "median_difference": 0.030877321632318266,
+          "positive_fraction": 0.9140625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.028347426729067947,
+          "median_difference": 0.015502896159747315,
+          "positive_fraction": 0.7421875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.015768446863362453,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -9.231503743646604e-05,
+      "ci95_upper": 0.000608666360173682,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0002579753941541278,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "flat_region_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.0001094269761901072,
+          "median_difference": 0.00026491769356137927,
+          "positive_fraction": 0.6328125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 9.830804197118271e-05,
+          "median_difference": 0.00042139919728533676,
+          "positive_fraction": 0.578125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0005661911643010935,
+          "median_difference": 0.0005207530453362821,
+          "positive_fraction": 0.640625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00026698057682162307,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.00035103574655736137,
+      "ci95_upper": 0.0029612112886984224,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0015344258696812028,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "background_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.0004979378400870368,
+          "median_difference": -0.0001912669651210272,
+          "positive_fraction": 0.453125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0010443634792236304,
+          "median_difference": 0.00027087299567130074,
+          "positive_fraction": 0.5078125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.003060976289732941,
+          "median_difference": 0.0023478000362714135,
+          "positive_fraction": 0.796875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0013499675490531479,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.03976632057694098,
+      "ci95_upper": -0.007738285790560995,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.021523120102748972,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "bright_point_signed_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": -0.0116130468881371,
+          "median_difference": -0.0015050114654913196,
+          "positive_fraction": 0.4609375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.04063226118337408,
+          "median_difference": -0.027219773792639006,
+          "positive_fraction": 0.015625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.01232405223673573,
+          "median_difference": 0.0007366269100003119,
+          "positive_fraction": 0.5234375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.016552819602136056,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.007738285790560995,
+      "ci95_upper": 0.0395939267229462,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.021443141391027598,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "bright_point_absolute_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": 0.0116130468881371,
+          "median_difference": 0.0015050114654913196,
+          "positive_fraction": 0.5390625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.04039232504820996,
+          "median_difference": 0.026970174981326596,
+          "positive_fraction": 0.984375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.01232405223673573,
+          "median_difference": -0.0007366269100003119,
+          "positive_fraction": 0.4765625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.016414324631450858,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.004920043152100617,
+      "ci95_upper": 0.03395799202457632,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.017060899928617253,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "bright_point_pixel_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.008373433850398968,
+          "median_difference": 0.0014018343716132864,
+          "positive_fraction": 0.546875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.03475205689276818,
+          "median_difference": 0.02620480409482631,
+          "positive_fraction": 0.9765625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.008057209042684605,
+          "median_difference": -0.0008569897674932658,
+          "positive_fraction": 0.46875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.015321807190404237,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.00011444091796875,
+      "ci95_upper": 0.0003026326497395833,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 7.883707682291667e-05,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "prediction_clipped_fraction",
+      "per_seed": [
+        {
+          "mean_difference": 0.0002231597900390625,
+          "median_difference": 0.0,
+          "positive_fraction": 0.1171875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 9.5367431640625e-05,
+          "median_difference": 0.0,
+          "positive_fraction": 0.1015625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -8.20159912109375e-05,
+          "median_difference": 0.0,
+          "positive_fraction": 0.0625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00015325796500732504,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.5802118111843597,
+      "ci95_upper": -0.3376610874470276,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.45453655653358266,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "psnr_db",
+      "per_seed": [
+        {
+          "mean_difference": -0.49502320082140716,
+          "median_difference": -0.16046074354040485,
+          "positive_fraction": 0.2890625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.4334212295675581,
+          "median_difference": -0.15838681111604203,
+          "positive_fraction": 0.2421875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.43516523921178296,
+          "median_difference": -0.17602527481328067,
+          "positive_fraction": 0.234375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.03507330418817718,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0022316785551765254,
+      "ci95_upper": 0.003827983644641001,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.00300137176396815,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "rmse",
+      "per_seed": [
+        {
+          "mean_difference": 0.0031879843351803683,
+          "median_difference": 0.001310080607219155,
+          "positive_fraction": 0.7109375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0029037184095592593,
+          "median_difference": 0.001417994008560311,
+          "positive_fraction": 0.7578125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0029124125471648226,
+          "median_difference": 0.0013981493015949656,
+          "positive_fraction": 0.765625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00016166968116503022,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0013511943932892566,
+      "ci95_upper": 0.0021541581934617156,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.001753544565816186,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.001644781762628611,
+          "median_difference": 0.001037568629726593,
+          "positive_fraction": 0.765625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.00176493542624101,
+          "median_difference": 0.0012710677046925412,
+          "positive_fraction": 0.78125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.001850916508578937,
+          "median_difference": 0.0015406256161440979,
+          "positive_fraction": 0.8515625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00010353838490103429,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.016448671381880487,
+      "ci95_upper": -0.011479331720451404,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.01398197734066299,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "ssim",
+      "per_seed": [
+        {
+          "mean_difference": -0.013636027344357012,
+          "median_difference": -0.01322801881481439,
+          "positive_fraction": 0.234375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.014105446010380275,
+          "median_difference": -0.014155218738473252,
+          "positive_fraction": 0.125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.014204458667251684,
+          "median_difference": -0.016328356165956848,
+          "positive_fraction": 0.1875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0003036641673185425,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.025260510013615033,
+      "ci95_upper": -0.01030581553031957,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.017728510153466617,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "edge_correlation",
+      "per_seed": [
+        {
+          "mean_difference": -0.017341534887752637,
+          "median_difference": -0.012172364177451128,
+          "positive_fraction": 0.4140625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.01717515186120937,
+          "median_difference": -0.012277366845389381,
+          "positive_fraction": 0.3359375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.018668843711437844,
+          "median_difference": -0.01805205285086836,
+          "positive_fraction": 0.3359375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0008185910017008149,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.033146380050979106,
+      "ci95_upper": 0.05818030268179276,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.04538691527896491,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "edge_strength_absolute_ratio_deviation",
+      "per_seed": [
+        {
+          "mean_difference": 0.04989976403616103,
+          "median_difference": 0.013475926953488537,
+          "positive_fraction": 0.65625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.048167533802479914,
+          "median_difference": 0.026425921696926813,
+          "positive_fraction": 0.9140625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.03809344799825376,
+          "median_difference": 0.016146177249875493,
+          "positive_fraction": 0.7421875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.006375433642249186,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0007524485831110144,
+      "ci95_upper": 0.0013885283907518202,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.0010679866981221982,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "flat_region_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.0009195347046735546,
+          "median_difference": 0.0007921126284802871,
+          "positive_fraction": 0.7421875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.001012457991601751,
+          "median_difference": 0.001137205993262694,
+          "positive_fraction": 0.7265625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0012719673980912892,
+          "median_difference": 0.0014612758148813366,
+          "positive_fraction": 0.71875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0001826602824461169,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.002062785007204012,
+      "ci95_upper": 0.00430627378059922,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.003115509935704292,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "background_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.0022218323790086513,
+          "median_difference": 0.001598317761802014,
+          "positive_fraction": 0.7890625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.002794213104324957,
+          "median_difference": 0.0020646080830031,
+          "positive_fraction": 0.7421875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.004330484323779266,
+          "median_difference": 0.002968788122137387,
+          "positive_fraction": 0.921875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0010904251448114284,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.03496770009511326,
+      "ci95_upper": -0.016185453538302565,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": -0.025659621572519494,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "bright_point_signed_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": -0.02236239918047653,
+          "median_difference": 0.0013491467731754983,
+          "positive_fraction": 0.5390625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.032715086772663104,
+          "median_difference": -0.02044568410733852,
+          "positive_fraction": 0.046875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.02190137876441884,
+          "median_difference": -0.006750517502063652,
+          "positive_fraction": 0.3359375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.006114558598037447,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.016085417950334222,
+      "ci95_upper": 0.03489006099766035,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.025551023603912926,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "bright_point_absolute_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": 0.022036605274656833,
+          "median_difference": -0.0013491467731754983,
+          "positive_fraction": 0.4609375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.032715086772663104,
+          "median_difference": 0.02044568410733852,
+          "positive_fraction": 0.953125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.02190137876441884,
+          "median_difference": 0.006750517502063652,
+          "positive_fraction": 0.6640625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.006204629107904027,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.01224229687230228,
+      "ci95_upper": 0.029436483279881406,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 0.020846931576611463,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "bright_point_pixel_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.016448914560364424,
+          "median_difference": -0.0007905298616827997,
+          "positive_fraction": 0.46875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.028376999105292757,
+          "median_difference": 0.01980244495519777,
+          "positive_fraction": 0.953125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.017714881064177197,
+          "median_difference": 0.00656700206965935,
+          "positive_fraction": 0.6640625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.006551878016040084,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -7.82012939453125e-05,
+      "ci95_upper": 0.0002899169921875,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 4,
+      "mean_difference": 9.72747802734375e-05,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "prediction_clipped_fraction",
+      "per_seed": [
+        {
+          "mean_difference": 0.00017547607421875,
+          "median_difference": 0.0,
+          "positive_fraction": 0.109375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -3.814697265625e-05,
+          "median_difference": 0.0,
+          "positive_fraction": 0.0625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0001544952392578125,
+          "median_difference": 0.0,
+          "positive_fraction": 0.09375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0001177469202732136,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.01244767425215179,
+      "ci95_upper": 0.38837670858174794,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.20661984520524715,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "psnr_db",
+      "per_seed": [
+        {
+          "mean_difference": -0.02871874947509273,
+          "median_difference": -0.028648364351367306,
+          "positive_fraction": 0.453125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.33468892183497767,
+          "median_difference": 0.38803764516661765,
+          "positive_fraction": 0.8203125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.3138893632558565,
+          "median_difference": 0.3518526982891004,
+          "positive_fraction": 0.8671875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.20407436394329284,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.005145694598102276,
+      "ci95_upper": 0.0001817931282330701,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0028855304623833828,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "rmse",
+      "per_seed": [
+        {
+          "mean_difference": 0.0003975541481842863,
+          "median_difference": 0.00037677635717747737,
+          "positive_fraction": 0.546875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.0046026571390549425,
+          "median_difference": -0.004909854970368249,
+          "positive_fraction": 0.1796875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.004451488396279493,
+          "median_difference": -0.0048318802676906025,
+          "positive_fraction": 0.1328125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002844239163169612,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.004715836027188176,
+      "ci95_upper": -0.0010616642640711943,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0031610692645444396,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.0009280177430781578,
+          "median_difference": -0.0008562845248434314,
+          "positive_fraction": 0.390625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.004362996931565277,
+          "median_difference": -0.004261014368921678,
+          "positive_fraction": 0.140625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.004192193118989884,
+          "median_difference": -0.004008340993550519,
+          "positive_fraction": 0.1171875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0019357641407825826,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.007666058074478521,
+      "ci95_upper": 0.017369086582904487,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.01243403227154144,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "ssim",
+      "per_seed": [
+        {
+          "mean_difference": 0.008175081002300692,
+          "median_difference": 0.008637343829110355,
+          "positive_fraction": 0.65625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.016643519715081365,
+          "median_difference": 0.013968090642169584,
+          "positive_fraction": 0.796875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.012483496097242256,
+          "median_difference": 0.011451665715738635,
+          "positive_fraction": 0.8125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.004234436038077599,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.003890411886259201,
+      "ci95_upper": 0.012927215905511397,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.004434790177618387,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "edge_correlation",
+      "per_seed": [
+        {
+          "mean_difference": 0.007571094525941358,
+          "median_difference": 0.009957021423608992,
+          "positive_fraction": 0.5625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.00028884880464201705,
+          "median_difference": 0.0021372231564691577,
+          "positive_fraction": 0.53125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0054444272022717895,
+          "median_difference": 0.0027194034553686824,
+          "positive_fraction": 0.53125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0037446362810704147,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.052026050276666284,
+      "ci95_upper": 0.0957082385285599,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.07422662562310324,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "edge_strength_absolute_ratio_deviation",
+      "per_seed": [
+        {
+          "mean_difference": 0.054036124734926194,
+          "median_difference": 0.030996083213695735,
+          "positive_fraction": 0.796875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.09001425837409084,
+          "median_difference": 0.060518327531855265,
+          "positive_fraction": 0.953125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.07862949376029271,
+          "median_difference": 0.05588370424674022,
+          "positive_fraction": 0.9375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.018388731900664233,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.006255527516188315,
+      "ci95_upper": -0.0026990487104627463,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.004652106066478235,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "flat_region_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.0025421394609888206,
+          "median_difference": -0.0024581614088416553,
+          "positive_fraction": 0.234375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.005808285991415895,
+          "median_difference": -0.005206896659653279,
+          "positive_fraction": 0.0703125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.005605892747029988,
+          "median_difference": -0.0054274651711053515,
+          "positive_fraction": 0.1328125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0018300847148571165,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.002422179104543863,
+      "ci95_upper": -0.0007761023305780457,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0016492967607484327,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "background_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.0021088656084330784,
+          "median_difference": -0.0023754558639807882,
+          "positive_fraction": 0.28125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.001863589884388717,
+          "median_difference": -0.0019368475054701087,
+          "positive_fraction": 0.3125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0009754347894235035,
+          "median_difference": -0.001106669337300907,
+          "positive_fraction": 0.421875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0005963283596306749,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.03227837315024202,
+      "ci95_upper": -0.01035153291506903,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.02086072241105669,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "bright_point_signed_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": -0.015074833273524192,
+          "median_difference": 0.00125500668839712,
+          "positive_fraction": 0.53125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.028393609924156717,
+          "median_difference": -0.009728862745005902,
+          "positive_fraction": 0.3359375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.019113724035489166,
+          "median_difference": -0.0021896060647034043,
+          "positive_fraction": 0.46875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.006829088911453358,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.009397000353659144,
+      "ci95_upper": 0.030174024742710918,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.01927154428255555,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "bright_point_absolute_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": 0.014666193891770957,
+          "median_difference": -0.00125500668839712,
+          "positive_fraction": 0.46875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.026460464828698783,
+          "median_difference": 0.009606719743914714,
+          "positive_fraction": 0.6640625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.016687974127196907,
+          "median_difference": 0.0021896060647034043,
+          "positive_fraction": 0.53125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.006307323742615406,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0017029510193402183,
+      "ci95_upper": 0.01725480658498146,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.009133034072933734,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "bright_point_pixel_mae",
+      "per_seed": [
+        {
+          "mean_difference": 0.0066952670061188515,
+          "median_difference": -0.0033554391163151676,
+          "positive_fraction": 0.4453125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.014004302487237288,
+          "median_difference": 0.00684956297641847,
+          "positive_fraction": 0.6171875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.006699532725445061,
+          "median_difference": -0.0011654677914410133,
+          "positive_fraction": 0.4765625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.004218642734604809,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.003911987940470377,
+      "ci95_upper": -0.0015696525573730483,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0026880900065104165,
+      "method_a": "SwinIR_joint",
+      "method_b": "EDSR_joint",
+      "metric": "prediction_clipped_fraction",
+      "per_seed": [
+        {
+          "mean_difference": -0.001621246337890625,
+          "median_difference": -0.000732421875,
+          "positive_fraction": 0.125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.0034389495849609375,
+          "median_difference": -0.0009765625,
+          "positive_fraction": 0.0859375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0030040740966796875,
+          "median_difference": -0.0013427734375,
+          "positive_fraction": 0.0546875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0009491552731416318,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.5370702299834368,
+      "ci95_upper": 0.9601301421606311,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.7264778872691916,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "psnr_db",
+      "per_seed": [
+        {
+          "mean_difference": 0.5591726000519919,
+          "median_difference": 0.5478976871977679,
+          "positive_fraction": 0.921875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.9607208549563625,
+          "median_difference": 1.0688613394193336,
+          "positive_fraction": 0.9296875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.6595402067992209,
+          "median_difference": 0.7235362499470224,
+          "positive_fraction": 0.921875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.20897545323365443,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.01353600792443192,
+      "ci95_upper": -0.007556461540926809,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.010235637187351572,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "rmse",
+      "per_seed": [
+        {
+          "mean_difference": -0.0076179838980140096,
+          "median_difference": -0.007820579069678493,
+          "positive_fraction": 0.078125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.013596432367530324,
+          "median_difference": -0.015280340340517777,
+          "positive_fraction": 0.0703125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.009492495296510386,
+          "median_difference": -0.009719773296614019,
+          "positive_fraction": 0.078125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.003057720789756277,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.010480963372145425,
+      "ci95_upper": -0.006016174156782357,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.007919948205014885,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.006097118366493959,
+          "median_difference": -0.005850083186487609,
+          "positive_fraction": 0.015625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.010588893836755098,
+          "median_difference": -0.01135143778856218,
+          "positive_fraction": 0.0234375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0070738324117956,
+          "median_difference": -0.007020233555067534,
+          "positive_fraction": 0.078125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002362402520837896,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.03467389036163603,
+      "ci95_upper": 0.0493379245138286,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.04197056403072122,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "ssim",
+      "per_seed": [
+        {
+          "mean_difference": 0.04254544613501228,
+          "median_difference": 0.03980153528023944,
+          "positive_fraction": 0.9921875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.04891240875312916,
+          "median_difference": 0.048887518324363555,
+          "positive_fraction": 1.0,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.03445383720402222,
+          "median_difference": 0.03386935705276589,
+          "positive_fraction": 0.953125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.00724640875782872,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.017346942504518414,
+      "ci95_upper": 0.03602582909753278,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.026717230105347958,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "edge_correlation",
+      "per_seed": [
+        {
+          "mean_difference": 0.029145522915859163,
+          "median_difference": 0.023314075939966282,
+          "positive_fraction": 0.71875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.028102081731165594,
+          "median_difference": 0.02655673255732611,
+          "positive_fraction": 0.703125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.02290408566901912,
+          "median_difference": 0.020546734778577908,
+          "positive_fraction": 0.671875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0033432387359726297,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.09543352947763999,
+      "ci95_upper": 0.15175670904766422,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.1203673097185598,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "edge_strength_absolute_ratio_deviation",
+      "per_seed": [
+        {
+          "mean_difference": 0.1053235328343877,
+          "median_difference": 0.08991714448575511,
+          "positive_fraction": 0.9453125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.15231171566768836,
+          "median_difference": 0.14101485875581404,
+          "positive_fraction": 1.0,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.10346668065360343,
+          "median_difference": 0.09676824033292947,
+          "positive_fraction": 0.953125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.027680241664179154,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.011588408271918127,
+      "ci95_upper": -0.006616015775387362,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.008753241982416811,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "flat_region_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.006842230437269771,
+          "median_difference": -0.006386522542980829,
+          "positive_fraction": 0.0703125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.011701216045571686,
+          "median_difference": -0.010720847093623663,
+          "positive_fraction": 0.0,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0077162794644089795,
+          "median_difference": -0.007683451144949449,
+          "positive_fraction": 0.078125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002590155156209014,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.006938344629291015,
+      "ci95_upper": -0.00248153353217965,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.004719215568479875,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "background_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.0049044403504845124,
+          "median_difference": -0.004785140347149634,
+          "positive_fraction": 0.0546875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.006908822068308678,
+          "median_difference": -0.00739744254543135,
+          "positive_fraction": 0.1484375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0023443842866464333,
+          "median_difference": -0.0028110162789622903,
+          "positive_fraction": 0.3515625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0022878492587073865,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.029925835749079532,
+      "ci95_upper": 0.0045906184635319544,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.012885941609662646,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "bright_point_signed_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": 0.00318228244631006,
+          "median_difference": 0.021477527371266986,
+          "positive_fraction": 0.71875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.02804668488764636,
+          "median_difference": -0.016538674511560575,
+          "positive_fraction": 0.2890625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.013793422387651643,
+          "median_difference": -0.002180231053654738,
+          "positive_fraction": 0.484375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.015634248981263664,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.005638695358794667,
+      "ci95_upper": 0.02755692371229827,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.011313252880501114,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "bright_point_absolute_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": -0.00423552624798925,
+          "median_difference": -0.021477527371266986,
+          "positive_fraction": 0.28125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.025633669830290827,
+          "median_difference": 0.016214335110129388,
+          "positive_fraction": 0.703125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.012541615059201764,
+          "median_difference": 0.002180231053654738,
+          "positive_fraction": 0.515625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.01497243713702723,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.012070105318388213,
+      "ci95_upper": 0.013478429027310357,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.0005470178630941255,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "bright_point_pixel_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.01069359764351691,
+          "median_difference": -0.01959323810368049,
+          "positive_fraction": 0.28125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.012709158890108327,
+          "median_difference": 0.010489078920062012,
+          "positive_fraction": 0.6328125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.00037450765730904145,
+          "median_difference": -0.004295723830781348,
+          "positive_fraction": 0.4453125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.011728561732224477,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.003996038436889648,
+      "ci95_upper": 0.0002804279327392571,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0019582112630208335,
+      "method_a": "SwinIR_joint",
+      "method_b": "M2_single_path",
+      "metric": "prediction_clipped_fraction",
+      "per_seed": [
+        {
+          "mean_difference": 0.000370025634765625,
+          "median_difference": 0.0,
+          "positive_fraction": 0.3046875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.0022296905517578125,
+          "median_difference": -0.0010986328125,
+          "positive_fraction": 0.0703125,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0040149688720703125,
+          "median_difference": -0.002685546875,
+          "positive_fraction": 0.015625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0022050668832044955,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.42249993654135615,
+      "ci95_upper": 0.7924312393662906,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.5880357583982508,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "psnr_db",
+      "per_seed": [
+        {
+          "mean_difference": 0.49006242132599864,
+          "median_difference": 0.5136572189362703,
+          "positive_fraction": 0.8515625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.7906473942389664,
+          "median_difference": 0.9432910197678837,
+          "positive_fraction": 0.90625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.48339745962978725,
+          "median_difference": 0.5566892294514982,
+          "positive_fraction": 0.8828125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.17549846626720433,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.011346291676673047,
+      "ci95_upper": -0.005771222800071981,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.008121592791916009,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "rmse",
+      "per_seed": [
+        {
+          "mean_difference": -0.0061494568147697085,
+          "median_difference": -0.0063459351888201995,
+          "positive_fraction": 0.1484375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.011515276956014751,
+          "median_difference": -0.012973215451650227,
+          "positive_fraction": 0.09375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.00670004460496357,
+          "median_difference": -0.007440749731538139,
+          "positive_fraction": 0.1171875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0029518817528685947,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.008979503048823589,
+      "ci95_upper": -0.004741450363087219,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.006480338366544676,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.00497744813429124,
+          "median_difference": -0.004933243384130037,
+          "positive_fraction": 0.1015625,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.009097822853998405,
+          "median_difference": -0.009461142209545415,
+          "positive_fraction": 0.046875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.005365744111344384,
+          "median_difference": -0.00538414035452206,
+          "positive_fraction": 0.09375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002275107079456832,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.02984114510261311,
+      "ci95_upper": 0.04672375075336466,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.038577902130095904,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "ssim",
+      "per_seed": [
+        {
+          "mean_difference": 0.040309328777998296,
+          "median_difference": 0.03876026035172764,
+          "positive_fraction": 0.953125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.04608052049942478,
+          "median_difference": 0.04619126229364956,
+          "positive_fraction": 0.9921875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.029343857112864632,
+          "median_difference": 0.028964626669246485,
+          "positive_fraction": 0.9453125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.008501608906939653,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.002969774584196736,
+      "ci95_upper": 0.022637231731124276,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.012577691135357408,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "edge_correlation",
+      "per_seed": [
+        {
+          "mean_difference": 0.011002107290694639,
+          "median_difference": 0.010777611583466368,
+          "positive_fraction": 0.6171875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.019403253062175666,
+          "median_difference": 0.017450821735328637,
+          "positive_fraction": 0.65625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.007327713053201916,
+          "median_difference": 0.009279819686225967,
+          "positive_fraction": 0.5625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0061900335189523144,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.10607463441143544,
+      "ci95_upper": 0.15455957579146393,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.13161107390632906,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "edge_strength_absolute_ratio_deviation",
+      "per_seed": [
+        {
+          "mean_difference": 0.14034617168759075,
+          "median_difference": 0.10993287380821992,
+          "positive_fraction": 0.9921875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.14746353044573463,
+          "median_difference": 0.14186854942180155,
+          "positive_fraction": 1.0,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.10702351958566184,
+          "median_difference": 0.08556558471780207,
+          "positive_fraction": 0.96875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.021588771839242113,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.010805434042593121,
+      "ci95_upper": -0.005609956627460958,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.00776100928554262,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "flat_region_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.005904091833358849,
+          "median_difference": -0.006122687469437,
+          "positive_fraction": 0.0859375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.010954216913216472,
+          "median_difference": -0.010694805824939615,
+          "positive_fraction": 0.046875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.006424719110052539,
+          "median_difference": -0.006053069640476701,
+          "positive_fraction": 0.09375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0027776238775948816,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.004732187280166568,
+      "ci95_upper": -0.0007139337668958334,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0029185222942412505,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "background_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.0043508407220705595,
+          "median_difference": -0.00523805927588708,
+          "positive_fraction": 0.203125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.003861592683249246,
+          "median_difference": -0.004569597145956415,
+          "positive_fraction": 0.296875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.0005431334774039459,
+          "median_difference": -0.0008785066613927542,
+          "positive_fraction": 0.453125,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002071640638295991,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.022770114784633904,
+      "ci95_upper": -0.0019629382580420287,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0121624893056914,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "bright_point_signed_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": -0.009719587761692974,
+          "median_difference": 0.01359544258292128,
+          "positive_fraction": 0.6875,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.012727646823694204,
+          "median_difference": 0.001172052650916862,
+          "positive_fraction": 0.5234375,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": -0.01404023333168702,
+          "median_difference": 0.0015188855368916676,
+          "positive_fraction": 0.5234375,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002215072640003847,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": 0.0008722784861719254,
+      "ci95_upper": 0.021137580632092996,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.010847344146748034,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "bright_point_absolute_mean_bias",
+      "per_seed": [
+        {
+          "mean_difference": 0.008015769435853765,
+          "median_difference": -0.01359544258292128,
+          "positive_fraction": 0.3125,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.011470269459362213,
+          "median_difference": -0.001172052650916862,
+          "positive_fraction": 0.4765625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.013055993545028132,
+          "median_difference": -0.0015188855368916676,
+          "positive_fraction": 0.4765625,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0025772061862600823,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.0059233938256393155,
+      "ci95_upper": 0.009478450317893598,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": 0.0017652627900791751,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "bright_point_pixel_mae",
+      "per_seed": [
+        {
+          "mean_difference": -0.0009588885856451602,
+          "median_difference": -0.013537172864123093,
+          "positive_fraction": 0.2734375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": 0.0020748209456697376,
+          "median_difference": -0.004947600204770156,
+          "positive_fraction": 0.4296875,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.004179856010212948,
+          "median_difference": -0.005012338117855342,
+          "positive_fraction": 0.4296875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.002583320284853332,
+      "seeds": 3
+    },
+    {
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261225,
+      "ci95_lower": -0.002138185501098633,
+      "ci95_upper": 0.00022826194763183572,
+      "groups_per_seed": 128,
+      "interpretation": "描述性配对比较；不构成 gate 或方法晋级",
+      "interval_method": "two_way_percentile_95_percent_seed_and_group_cluster_bootstrap",
+      "looks": 1,
+      "mean_difference": -0.0007692972819010416,
+      "method_a": "SwinIR_joint",
+      "method_b": "M3_multiscale",
+      "metric": "prediction_clipped_fraction",
+      "per_seed": [
+        {
+          "mean_difference": -0.000274658203125,
+          "median_difference": 0.0,
+          "positive_fraction": 0.2734375,
+          "seed": 20261211
+        },
+        {
+          "mean_difference": -0.0021800994873046875,
+          "median_difference": -0.0009765625,
+          "positive_fraction": 0.0625,
+          "seed": 20261212
+        },
+        {
+          "mean_difference": 0.0001468658447265625,
+          "median_difference": 0.0,
+          "positive_fraction": 0.2421875,
+          "seed": 20261213
+        }
+      ],
+      "seed_mean_std": 0.0012398357866298807,
+      "seeds": 3
+    }
+  ],
+  "descriptive_only": true,
+  "gate": null,
+  "protocol_id": "phase_h_h1_swinir_descriptive_addendum_v1_cuda",
+  "protocol_sha256": "eb58ab9996bb6514e674436c0c571d223316b02cc8c6796c811dfb5303a65acd"
+}

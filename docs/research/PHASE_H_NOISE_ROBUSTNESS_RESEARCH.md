@@ -51,3 +51,7 @@ H4 机器决策和独立复算均为三个布尔结论 `false`。`D−A@L1` 的 
 ## 解释边界
 
 这些结果只适用于新生成的 normalized synthetic intensity、固定 PSF/面积下采样和 `Gamma(L, rate=L)` 表示域退化。`L` 是受控合成分布参数，不等于真实 SAR 的实测 ENL 或产品视数；参考仍是合成 noisy pseudo-target。不能外推到 Sentinel-1 真实产品、任意网络或真实去斑质量。
+
+## 运行后源码快照补充（2026-12-02）
+
+SwinIR 补充为扩展 `phase_h_data.py` 的 evaluation ID 范围后，H4 的源码哈希审计不再能从当前源文件验证原运行字节。已从与 H4 `source_hashes.json` 中 `b18029ac30349bd29454f42c25d26804df08073387d03a772c5f54c056634aa1` 完全匹配的 H1 源快照补存原 H4 数据模块字节，并更新 H4 `source_snapshot_manifest.json`。H4 audit v4 随后重新通过，完整重算 1,920 行和原三个 `false` 决策。该补存未修改 H4 训练、评价、指标或 gate；原 audit v3 保留。

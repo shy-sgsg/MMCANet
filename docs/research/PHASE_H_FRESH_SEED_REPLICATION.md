@@ -44,7 +44,11 @@ L1 不与 L4 平均。M3−EDSR 的 SSIM 差值 95% CI 下界为 −0.03324（�
 
 - **观察：** M3 对 M2 有稳定正的 L4 PSNR 差值；对 EDSR 的平均差值超过 +0.05 dB，但联合 seed/group 区间下界略小于零，未达到预登记的完整晋级 gate。
 - **观察：** L1 下结构与亮点偏差护栏失败。L4 结果不能抵消 L1 失败。
-- **不能回答：** 本轮没有强容量匹配、充分训练的 EDSR/SwinIR 参照，因此不能得出 M3 优于更强基线。没有 H2 新生成器评价，不能判断跨生成器稳定性。当前数据为受控表示域合成，不支持真实 SAR 恢复或物理散斑主张。
+- **不能回答：** 原 H1 主矩阵没有 SwinIR 基线，因此其自身结果不能回答 M3 与强基线的关系。后续单独协议的轻量 SwinIR 新组描述性比较见[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)；它不改本 gate，也不足以证明普遍或跨生成器的强基线优势。没有 H2 新生成器评价，不能判断跨生成器稳定性。当前数据为受控表示域合成，不支持真实 SAR 恢复或物理散斑主张。
 - **决策：** M3 不晋级 H2/H3；不增 seed、不调门槛、不重开评价组。M3 保留为受限研究候选和已完成观察，不作为已验证优越方法。
 
 证据目录：[`h1_fresh_seed_replication_20261202_cuda_v1`](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_cuda_v1/)。CPU v1 的中断证据单独保留于 [`h1_fresh_seed_replication_20261202_v1`](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_v1/)。
+
+## 运行后补充：轻量 SwinIR 描述性比较
+
+最初 GPU 预检曾按过时的 CPU 资源预算排除 H1 原计划中的可选 SwinIR。复核实际 CUDA 用时与剩余资源后，另冻结新协议和新 evaluation IDs，正式 SwinIR 比较限定在新 IDs 200768–200895；之后兼容性测试重建 200640/L4、父 H1 audit v3 读取旧记录，以及终稿递归搜索可能触及旧 H1 文本记录的范围见追加访问披露。新三 seed SwinIR 比较及[post-run 访问披露](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json)、输入/掩膜哈希复核及 72 项统计复算均记录于[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)和[独立审计](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/h1_swinir_independent_audit_v3.json)。它仅提供本配置的描述性对照；本报告的 H1 gate 及 H2/H3 状态均未改变。

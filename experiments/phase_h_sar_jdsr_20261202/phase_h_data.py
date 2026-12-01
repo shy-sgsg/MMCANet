@@ -19,7 +19,9 @@ PHASE_H_GROUP_RANGES = {
     "train": (200000, 200512),
     "selection": (200512, 200576),
     "diagnostic": (200576, 200640),
-    "evaluation": (200640, 200768),
+    # Extend only the evaluation ID namespace for the frozen SwinIR addendum;
+    # original H1 IDs and generated tensors remain unchanged.
+    "evaluation": (200640, 200896),
 }
 SCENE_TYPES = phase_g_data.SCENE_TYPES
 HR_SIZE = phase_g_data.HR_SIZE

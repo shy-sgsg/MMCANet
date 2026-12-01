@@ -1361,4 +1361,8 @@ H0 完成新版亮点指标合同和 fail-closed gate。H1 在 CUDA 上用新场
 
 ## 2026-12-02 Phase H 收尾决策
 
-Phase H H0–H5 的有资格工作已完成。H1 新 seed L4 主 gate `FAIL`，L1 另有 SSIM/亮点护栏失败；H2/H3 `NOT_ADJUDICATED`。H4 EDSR 的 L1 专项/mixed 训练均提高 L1 PSNR，但亮结构与 edge-strength 护栏失败；mixed 对 L4 的差值为 −0.428 dB 且不满足 retention。H5 未建立新真实 SAR pilot 资格。独立审查提出的协议内容绑定与 H1 manifest/hash 完整性问题已修复，H1 v2/H4 v3 audit 重新计算后 `PASS`，原结果和科学 gate 未变。当前停止 M3 晋级及以 mixed 训练作为稳健解的主张；优先取得 footprint/source-group/参考资格可审计的真实 Sentinel-1 数据，再做亮结构和边缘损失根因审计。见[Phase H 最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)。
+Phase H H0–H5 的有资格工作已完成。H1 新 seed L4 主 gate `FAIL`，L1 另有 SSIM/亮点护栏失败；H2/H3 `NOT_ADJUDICATED`。H4 EDSR 的 L1 专项/mixed 训练均提高 L1 PSNR，但亮结构与 edge-strength 护栏失败；mixed 对 L4 的差值为 −0.428 dB 且不满足 retention。H5 未建立新真实 SAR pilot 资格。独立审查提出的协议内容绑定与 H1 manifest/hash 完整性问题已修复，H1 v2/v3 与 H4 v3/v4 独立审计 `PASS`，原结果和科学 gate 未变。当前停止 M3 晋级及以 mixed 训练作为稳健解的主张；优先取得 footprint/source-group/参考资格可审计的真实 Sentinel-1 数据，再做亮结构和边缘损失根因审计。见[Phase H 最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)。
+
+## 2026-12-02 Phase H SwinIR 描述性补充
+
+确认 GPU 可用并完成资源校准后，补做 H1 原计划中可选的轻量 SwinIR-Joint：三个全新 seed、每个 5,000 updates，使用 128 个全新 evaluation groups，并对同组上的父 H1 三方法冻结权重做配对描述。L4 SwinIR 的 PSNR/SSIM 低于 EDSR/M2/M3；L1 相对 M2/M3 的 PSNR/SSIM 更高，但 edge-strength 绝对偏差恶化。补充没有 gate，不改 H1 `FAIL`，也不解除 H2/H3 的前置阻塞。独立参考 audit v3 核验 manifest、checkpoint 和配对统计；post-run 测试重建父 H1 200640/L4、父 H1 audit v3 复核旧结果、终稿递归搜索可能触及旧 H1 文本的访问另见[追加披露](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json)。详见[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)。

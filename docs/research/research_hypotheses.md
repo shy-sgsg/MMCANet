@@ -421,3 +421,7 @@ ICMLA 2025 的对数正态乘性噪声 SDE 工作没有检验本项目的光学�
 - **强噪声分布：** H4 支持“训练噪声分布影响 EDSR 的 L1 PSNR”这一受限观察；L1 专项与 mixed 训练相对 L4-trained 的 PSNR 提升均约 +1.54 dB。它们均未满足亮结构/边缘护栏，mixed 对 L4 的 retention 失败，因此“mixed noise training yields robust restoration”假设不受支持。
 - **机制：** 共享权重、跨尺度、label conditioning、优化目标和输出平滑均未被 H3 或后续单因素实验区分；均维持开放，不构成已证贡献。
 - **真实 SAR：** 新 pilot 资格仍未建立；不对真实产品、物理 ENL、辐射一致性或跨地点泛化作主张。
+
+### H-Q2 补充观察：轻量 SwinIR-Joint（2026-12-02）
+
+在同训练组/新评价组的独立描述协议中，80,556 参数 SwinIR 三 seed 各训练 5,000 updates。L4 下它的 PSNR/SSIM 低于 EDSR、M2、M3；L1 下其 PSNR/SSIM 高于 M2/M3，但 edge-strength 绝对偏差更高。该观察削弱“当前轻量 SwinIR 在 L4 优于 M3”的可能性，但不能确认 M3 普遍胜过强 baseline：没有跨生成器验证、没有完整调参搜索、该补充不设 gate，也未匹配实测计算量。父 H1 `FAIL`、H2/H3 未判定均不变。见[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)。

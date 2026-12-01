@@ -1,0 +1,14 @@
+{
+  "evaluation_group_ids_half_open": [
+    200768,
+    200896
+  ],
+  "freeze_record_created_unix_seconds": 1796156987.1224303,
+  "historical_confirmation_payload_accessed": false,
+  "new_addendum_evaluation_generated": false,
+  "parent_h1_evaluation_reopened": false,
+  "parent_h1_evidence_audit_status": "PASS",
+  "parent_h1_status": "FAIL",
+  "protocol_sha256": "eb58ab9996bb6514e674436c0c571d223316b02cc8c6796c811dfb5303a65acd",
+  "test_set_accessed": false
+}

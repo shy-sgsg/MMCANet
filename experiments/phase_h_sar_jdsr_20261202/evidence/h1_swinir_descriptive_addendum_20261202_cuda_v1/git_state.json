@@ -1,0 +1,6 @@
+{
+  "branch": "codex/phase-h-research-20261202",
+  "commit": "0c3ff592d84de3ffdf47c2a2fa242f051cefe94e",
+  "dirty": true,
+  "status_short": "M experiments/phase_h_sar_jdsr_20261202/evidence/.gitignore\n M experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_cuda_v1/source_snapshot_manifest.json\n M experiments/phase_h_sar_jdsr_20261202/phase_h_data.py\n M experiments/phase_h_sar_jdsr_20261202/phase_h_protocols.py\n M tests/test_phase_h_data.py\n?? experiments/phase_h_sar_jdsr_20261202/audit_h1_swinir_addendum.py\n?? experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_cuda_v1/h1_independent_audit_v3.json\n?? experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_cuda_v1/source_snapshot/experiments/phase_h_sar_jdsr_20261202/phase_h_data.py\n?? experiments/phase_h_sar_jdsr_20261202/phase_h_swinir_addendum.py\n?? protocols/mmcanet_phase_h/phase_h_swinir_descriptive_addendum_v1_cuda.json\n?? tests/test_phase_h_swinir_addendum.py"
+}

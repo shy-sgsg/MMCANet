@@ -1,0 +1,102 @@
+{
+  "additional_postrun_content_search": {
+    "command": "rg -n \"not reopened|never reopened|PASS_WITH_ACCESS|1,582|1,583|SWinIR|parent_h1_evaluation_reopened|D007|postrun_access_amendment\" docs experiments/phase_h_sar_jdsr_20261202 tests",
+    "exact_file_and_row_scope": "无法从该宽范围搜索输出恢复精确旧文件/行数；按可能触及旧 H1 文本记录披露。",
+    "formal_addendum_evaluation_ids_unchanged": true,
+    "legacy_h1_record_scope": "旧 H1 manifests/逐组指标是否被 rg 的 ignore 规则排除无法从持久化命令日志确认；因此无法排除其文本内容被搜索。没有重新生成旧样本数组、模型推理、统计复算、模型选择或 gate 更新。",
+    "occurred": true,
+    "operation": "递归文本模式搜索；搜索根覆盖整个 Phase H 实验目录，而非仅限代码/文档。",
+    "scope": [
+      "docs",
+      "experiments/phase_h_sar_jdsr_20261202 (recursive)",
+      "tests"
+    ],
+    "test_set_or_historical_confirmation_payload_accessed": false
+  },
+  "amendment_id": "phase_h_h1_swinir_postrun_access_amendment_v2",
+  "date": "2026-12-02",
+  "prior_disclosures_preserved": {
+    "amendment_id": "phase_h_h1_swinir_postrun_access_amendment_v1",
+    "date": "2026-12-02",
+    "formal_addendum_model_evaluation": {
+      "group_ids_half_open": [
+        200768,
+        200896
+      ],
+      "parent_h1_models_reinferred": false,
+      "reused_parent_h1_evaluation_ids": false,
+      "row_count": 3072
+    },
+    "impact": {
+      "h2_h3": "NOT_ADJUDICATED",
+      "historical_confirmation_payload_accessed_or_used": false,
+      "old_parent_h1_group_used_for_new_model_selection": false,
+      "old_parent_h1_group_used_in_formal_swinir_evaluation": false,
+      "parent_h1_gate": "FAIL",
+      "phase_g_historical_decisions_modified": false,
+      "phase_g_historical_screen_payload_accessed_or_used": false,
+      "test_set_accessed_or_used": false
+    },
+    "postrun_parent_h1_access": {
+      "evaluation_group_ids_half_open": [
+        200640,
+        200768
+      ],
+      "parent_h1_audit_v3": {
+        "operation": "校验记录覆盖并重算 bootstrap 汇总与 H1 gate。",
+        "records_read": [
+          "evaluation_input_manifest.csv（256 个 group/look 键）",
+          "evaluation_mask_manifest.csv（256 个 group/look 键）",
+          "evaluation_per_group_metrics.csv（2304 条逐组指标）"
+        ],
+        "regenerated_parent_sample_arrays": false,
+        "reran_parent_model_inference": false
+      },
+      "unit_tests": {
+        "exact_lifetime_count": "无法从持久化运行清单重建；可能存在更早的未记录测试调用。",
+        "known_successful_suite_invocations": [
+          {
+            "result": "20 passed",
+            "scope": "Phase H 定向套件"
+          },
+          {
+            "result": "395 passed, 1 existing warning",
+            "scope": "tests/ 全集（此前）"
+          },
+          {
+            "result": "395 passed, 1 existing warning",
+            "scope": "tests/ 全集（本次审查发现前）"
+          }
+        ],
+        "materialized_group_looks": [
+          {
+            "group_id": 200640,
+            "looks": 4
+          }
+        ],
+        "minimum_materializations_in_known_invocations": 6,
+        "operations": [
+          "读取父 H1 evaluation_input_manifest.csv 中 200640/L4 的 hash 行并重生成 reference、speckle、observation 与 generator point mask 比较 hash。",
+          "为测试预生成 evaluation sample 的 manifest writer，再次生成 200640/L4 并以预生成对象写入临时 manifest。"
+        ]
+      }
+    },
+    "reason": "独立代码审查发现，原 run/audit access flags 只反映正式补充运行，未包含后续兼容性测试和父 H1 统计复核。",
+    "remediation": [
+      "删除会读取或重建 200640/L4 的兼容性回归测试。",
+      "将预生成 manifest writer 测试移到 train group 200003。",
+      "未来测试与 addendum audit 只允许使用 train/selection 或新保留的 200768–200895 group；不再读取父 H1 manifests/metrics 做调参或选择。"
+    ],
+    "schema_version": 1,
+    "superseded_run_manifest_sha256": "0a386e069820dc65687f2d3152668f8844641a676e9708596d699a910351f387"
+  },
+  "remediation": [
+    "不再对 Phase H 实验目录递归搜索内容；仅搜索指定的文档、代码文件或本次新组证据文件。",
+    "该访问边界偏离纳入最终研究报告、run manifest 和独立审计；父 H1 旧组不再用于任何选择或评价。"
+  ],
+  "schema_version": 2,
+  "supersedes": {
+    "path": "postrun_access_amendment_v1.json",
+    "sha256": "b79e98c05cd1e0101f112df51b8f5800efa6b334e547a4c23ae7b4b6678522ac"
+  }
+}

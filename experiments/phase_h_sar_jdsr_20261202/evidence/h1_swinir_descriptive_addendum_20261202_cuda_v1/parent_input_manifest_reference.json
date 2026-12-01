@@ -1,0 +1,6 @@
+{
+  "parent_h1_run_id": "h1_fresh_seed_replication_20261202_cuda_v1",
+  "same_fixed_training_and_selection_groups": true,
+  "selection_input_manifest_sha256": "8eaf506bee14c3631e08d1d107643a1c84e70137c32ae74a4cc132977724ef0a",
+  "train_input_manifest_sha256": "cb490fa96e91a0f03ee73ffbd381c1221ea1a134798eb89848ba01372007c9d5"
+}

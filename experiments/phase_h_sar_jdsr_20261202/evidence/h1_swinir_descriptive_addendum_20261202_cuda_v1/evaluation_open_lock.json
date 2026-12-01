@@ -1,0 +1,17 @@
+{
+  "checkpoint_count": 12,
+  "checkpoint_freeze_manifest_sha256": "a8ee257a79dda66b079b18a413ade635c3e9207fbb2a8589484d415647ec9ff0",
+  "evaluation_generated_after_open": true,
+  "evaluation_group_ids_half_open": [
+    200768,
+    200896
+  ],
+  "historical_confirmation_payload_accessed": false,
+  "model_selection_or_tuning_after_open_allowed": false,
+  "open_count": 1,
+  "parent_h1_evaluation_reopened": false,
+  "protocol_id": "phase_h_h1_swinir_descriptive_addendum_v1_cuda",
+  "protocol_sha256": "eb58ab9996bb6514e674436c0c571d223316b02cc8c6796c811dfb5303a65acd",
+  "schema_version": 1,
+  "test_set_accessed": false
+}

@@ -16,10 +16,12 @@ def test_h1_roles_are_disjoint_from_phase_g_ranges():
     assert phase_h_group_role(200639) == "diagnostic"
     assert phase_h_group_role(200640) == "evaluation"
     assert phase_h_group_role(200767) == "evaluation"
+    assert phase_h_group_role(200768) == "evaluation"
+    assert phase_h_group_role(200895) == "evaluation"
     with pytest.raises(ValueError):
         phase_h_group_role(959)
     with pytest.raises(ValueError):
-        phase_h_group_role(200768)
+        phase_h_group_role(200896)
 
 
 def test_phase_g_generator_source_hash_stays_at_frozen_result_commit():
@@ -133,21 +135,21 @@ def test_manifest_writes_separate_reference_and_generator_mask_manifest(tmp_path
     assert result["mask_manifest_sha256"] == hashlib.sha256(mask_manifest.read_bytes()).hexdigest()
 
 
-def test_manifest_can_fingerprint_the_exact_pre_generated_evaluation_samples(tmp_path, monkeypatch):
+def test_manifest_can_fingerprint_exact_pre_generated_train_samples(tmp_path, monkeypatch):
     from experiments.phase_h_sar_jdsr_20261202 import phase_h_data
 
-    sample = phase_h_data.make_phase_h_sample(200640, looks=4)
+    sample = phase_h_data.make_phase_h_sample(200003, looks=4)
     monkeypatch.setattr(
         phase_h_data,
         "make_phase_h_sample",
         lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("sample was generated twice")),
     )
     result = phase_h_data.write_phase_h_manifest(
-        tmp_path / "evaluation.csv",
-        [200640],
+        tmp_path / "train.csv",
+        [200003],
         [4],
-        role="evaluation",
-        samples={(200640, 4): sample},
+        role="train",
+        samples={(200003, 4): sample},
     )
 
     assert result["rows"] == 1

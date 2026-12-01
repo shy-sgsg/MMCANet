@@ -1726,3 +1726,11 @@ train/development 的冻结 C1 原始相对路径与派生 x2_light 输入在 gr
 - **真实数据：** 当前没有本地、许可可核验且按 acquisition/footprint group 隔离的 SAR 来源和可信参考；Amieva 的 Lee 参考仍含噪且跨模式/跨时相。
 - **结论边界：** H1/H4 均是受控 normalized synthetic intensity；合成 L 不代表真实 ENL，PSNR 对 noisy pseudo-target 的提升不等价于真实去斑质量。
 - **执行协议与审计完整性：** 独立审查发现 H1/H4 runner 接受保留 ID 的协议内容变更，且 H1 审计未检查逐 look manifest 和 run 记录的文件 hash。现已用 canonical protocol SHA、运行时哈希比对与 H1 v2/H4 v3 独立审计修复；关键 pre-fix runner 源码作为明确标记的运行后快照保存。审计修复没有修改训练/评价结果或门槛。
+
+## 2026-12-02 H1 SwinIR 描述性补充风险
+
+- **强基线解释：** 新增轻量任务适配 SwinIR（80,556 参数、三 seed × 5,000 updates）在同生成机制的新评价组上接受比较。L4 的 PSNR/SSIM 低于三个核心方法；L1 对 M2/M3 的 PSNR/SSIM 更高但 edge-strength 绝对偏差显著更差。它是预算固定的本地描述性 baseline，不是作者权重、全面超参优化或跨生成器证据；不能据此宣称 M3 普遍优于 SwinIR。
+- **父 gate 与访问披露：** SwinIR 正式评价组与父 H1 evaluation 完全不重叠，SwinIR 补充 audit v3 的 artifact integrity 通过；post-run 单测重建了 200640/L4，父 H1 audit v3 读取旧 manifests/逐组指标复核 gate，终稿递归搜索可能触及旧 H1 文本，均由 v2 amendment 披露。旧组不再用于模型选择，父 H1 L4/L1 仍 `FAIL`，H2/H3 不运行。
+- **成本观察：** 轻量 SwinIR 参数约 80.6k，三 seed 训练合计约 1,583 秒，补充总墙钟 1,605.1 秒；M3 相似参数量的原 H1 训练耗时更长。该比较未统一训练 FLOPs 或 inference latency，不作部署效率排名。
+- **数据域：** 所有结论针对 controlled normalized synthetic intensity 和 noisy pseudo-target，不能解释为真实 SAR 去斑或辐射精度。新评价组不应继续用于模型选择或门槛调整。
+- **历史 H4 源码复核：** 当前 Phase H 数据模块扩展 evaluation ID 范围后，H4 运行源码 hash 曾无法由工作树当前文件复现；已补存与 H4 runtime hash 一致的 H1 原始字节快照，并由 H4 audit v4 通过独立复核。该补档没有重写 H4 输出或决策。

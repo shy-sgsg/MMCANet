@@ -1,0 +1,22 @@
+{
+  "code_source_sha256": {
+    "BasicSR/basicsr/archs/arch_util.py": "be2cec6482fba5455cc1f03ff40da84a89e27feadf886018a4fa7b97b8a1bb55",
+    "BasicSR/basicsr/archs/swinir_arch.py": "ef8eac7d6d2183cc3fa699d00ca8ddcc0df7db2eafb886e2aabc372e9f1edb95",
+    "experiments/phase_g_sar_jdsr_20261201/runner.py": "69baf86d1ea6a23e1026a05db6ce5260b39f9002e38078abf6dc61c04ca8ef8c",
+    "experiments/phase_g_sar_jdsr_20261201/statistics.py": "d4e2a62b56885ac067815d40d41b5ad275060d5e8d57e7935e2a965ee0e8d344",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_data.py": "424c4f3419852cc1d61f66c3ef2955a4f0a236e301c6748daf6c69e079734853",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_metrics.py": "5863366abd3e11ee87ee77d3e6e3ff57ee21e34a82813a5dbab841cd1ed1764a",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models.py": "fcd480d93055fc4b2c8efe6f3fc48b9c28f4ccb72fdcb3a45b50e8fcd9f73c48",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "experiments/phase_h_sar_jdsr_20261202/audit_h1_swinir_addendum.py": "cfb03715785fff1523143ea1fc3a0406678daa36c5cb96f3d3318ae1a4f3461d",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_data.py": "15bc6a163020342dce79265a26c4e1861dccf2e7f03ee6bbe337b3fa5ad9c0f4",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_metrics.py": "3de4a7f00560d6b632a7225110442da0cb8e208eab1c6e5d1517d8fdd83aebcf",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_protocols.py": "0ab0f7eaaef89fbbd80d884ddaebf8dd38a1010c0c1af8368d36ad2eb27f0317",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_replication.py": "8cb4805d2aa6d7d8df74e08d925fb46af3b85fffcf2126c204cdb5ab0ab7b29e",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_statistics.py": "7bd5c0f939f44c1698dab0ee39e8b5df7352a5eddd8b0f45009088c5172d13a5",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_swinir_addendum.py": "7e317c9e88a963b0d6af25d773315798a69918afbd1ff02d70c978b2e6fc2032",
+    "experiments/phase_h_sar_jdsr_20261202/run_h1_replication.py": "af4aa054326f03d19083452a448dc2b57f9a6269bd5dd0258301ecc89df563af"
+  },
+  "metric_contract_sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c",
+  "protocol_sha256": "eb58ab9996bb6514e674436c0c571d223316b02cc8c6796c811dfb5303a65acd"
+}

@@ -1,47 +1,62 @@
 {
-  "schema_version": 1,
-  "phase": "H",
-  "execution_status": "COMPLETE",
-  "scientific_status": "H1_FAIL_H4_FAIL_H2_H3_NOT_ADJUDICATED_H5_NO_LOCAL_PILOT",
-  "stages": {
-    "H0": {
-      "status": "PASS",
-      "metric_contract_sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c"
-    },
-    "H1": {
-      "status": "FAIL",
-      "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
-      "reason": "L4 M3−EDSR two-way CI lower is not > 0; L1 SSIM and two bright-point guardrails fail."
-    },
-    "H2": {
-      "status": "NOT_ADJUDICATED",
-      "reason": "H1 primary gate failed; no H2 groups generated or evaluated."
-    },
-    "H3": {
-      "status": "NOT_ADJUDICATED",
-      "reason": "H1/H2 prerequisites not met; no H3 groups generated or trained."
-    },
-    "H4": {
-      "status": "FAIL",
-      "protocol_id": "phase_h_noise_adaptation_v1_cuda",
-      "reason": "L1 PSNR gains failed bright/edge guardrails; mixed-noise L4 retention failed."
-    },
-    "H5": {
-      "status": "NOT_QUALIFIED_FOR_LOCAL_PILOT",
-      "reason": "No new local source with verified access, footprint-level independent groups and a qualified reference."
-    }
+  "H1_descriptive_swinir_addendum": {
+    "access_amendment": "experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json",
+    "artifact_integrity_status": "PASS",
+    "audit_file": "experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/h1_swinir_independent_audit_v3.json",
+    "audit_status": "PASS_WITH_ACCESS_DISCLOSURE",
+    "changes_parent_h1_gate": false,
+    "formal_evaluation_uses_new_ids_only": true,
+    "new_evaluation_rows": 3072,
+    "parent_h1_evaluation_reopened_in_postrun_checks": true,
+    "parent_h1_gate_remains": "FAIL",
+    "promotes_h2_or_h3": false,
+    "protocol_id": "phase_h_h1_swinir_descriptive_addendum_v1_cuda",
+    "protocol_sha256": "eb58ab9996bb6514e674436c0c571d223316b02cc8c6796c811dfb5303a65acd",
+    "status": "COMPLETE_DESCRIPTIVE_ONLY"
   },
-  "test_set_accessed": false,
-  "test_set_used": false,
-  "historical_confirmation_payload_accessed": false,
-  "historical_confirmation_payload_used": false,
-  "historical_screen_payload_accessed": false,
-  "historical_phase_g_decisions_rewritten": false,
+  "b1_b1r_b1f": "NOT_PROMOTED",
   "c2_v2": "UNJUDGED",
   "c3_b": "CLOSED",
-  "b1_b1r_b1f": "NOT_PROMOTED",
+  "execution_status": "COMPLETE",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_decisions_rewritten": false,
+  "historical_screen_payload_accessed": false,
   "next_priorities": [
     "获得许可及 acquisition/footprint 级分组可审计的 Sentinel-1 来源与参考",
     "对亮结构/边缘损失做独立误差机制审计，再决定是否另设单因素新协议"
-  ]
+  ],
+  "phase": "H",
+  "schema_version": 1,
+  "scientific_status": "H1_FAIL_H4_FAIL_H2_H3_NOT_ADJUDICATED_H5_NO_LOCAL_PILOT",
+  "stages": {
+    "H0": {
+      "metric_contract_sha256": "a4392679c531fb937d9c2b2ae6306a6a20c5014f19f45d3006a466f33536c14c",
+      "status": "PASS"
+    },
+    "H1": {
+      "protocol_id": "phase_h_task_a_fresh_seed_replication_v2_cuda",
+      "reason": "L4 M3−EDSR two-way CI lower is not > 0; L1 SSIM and two bright-point guardrails fail.",
+      "status": "FAIL"
+    },
+    "H2": {
+      "reason": "H1 primary gate failed; no H2 groups generated or evaluated.",
+      "status": "NOT_ADJUDICATED"
+    },
+    "H3": {
+      "reason": "H1/H2 prerequisites not met; no H3 groups generated or trained.",
+      "status": "NOT_ADJUDICATED"
+    },
+    "H4": {
+      "protocol_id": "phase_h_noise_adaptation_v1_cuda",
+      "reason": "L1 PSNR gains failed bright/edge guardrails; mixed-noise L4 retention failed.",
+      "status": "FAIL"
+    },
+    "H5": {
+      "reason": "No new local source with verified access, footprint-level independent groups and a qualified reference.",
+      "status": "NOT_QUALIFIED_FOR_LOCAL_PILOT"
+    }
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
 }

@@ -2958,9 +2958,10 @@ OpenAlex reports the IOP PDF as the only location and no repository full text, t
 |---|---|---|---|
 | H0 指标合同 | `phase_h_metric_contract_v1`；完成 | signed mean bias、absolute mean bias、pixel MAE 分离；fail-closed gate；原 Phase G 文件保留 | [指标合同](PHASE_H_METRIC_CONTRACT.md) |
 | H1 新 seed 复核 | `phase_h_task_a_fresh_seed_replication_v2_cuda`；L4 `FAIL`，L1 `FAIL` | 3 seeds × 3 methods × 5,000 steps；新评价 128 组；H1 审计 v2 PASS（protocol、逐 look manifest、run hash、lock、统计复核） | [H1 报告](PHASE_H_FRESH_SEED_REPLICATION.md)，[audit v2](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_cuda_v1/h1_independent_audit_v2.json)，[run evidence](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_fresh_seed_replication_20261202_cuda_v1/) |
+| H1 SwinIR 描述性补充 | phase_h_h1_swinir_descriptive_addendum_v1_cuda；完成，无 gate | 三 seed × 5,000 updates；80,556 参数；正式评价仅用新组 128 组，L4/L1 共 3,072 行；训练约 1,583 秒、总墙钟 26.8 分钟；audit v3 artifact integrity PASS、总体 PASS_WITH_ACCESS_DISCLOSURE；父 H1 gate 仍 FAIL | [补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)，[run manifest](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/run_manifest.json)，[audit v3](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/h1_swinir_independent_audit_v3.json)，[访问披露](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json) |
 | H2 跨生成器 | `NOT_ADJUDICATED` | H1 gate 未过；未生成数据组、未运行推理 | [H2 报告](PHASE_H_CROSS_GENERATOR_EVALUATION.md) |
 | H3 机制消融 | `NOT_ADJUDICATED` | H1/H2 前置条件不满足；未训练、未生成评价组 | [H3 报告](PHASE_H_MECHANISM_ABLATION.md) |
-| H4 噪声适应 | `phase_h_noise_adaptation_v1_cuda`；训练进行中 | EDSR-Joint，三 seed，L4-only/L1-only/mixed-equal；评价集尚未打开 | [协议](../../protocols/mmcanet_phase_h/phase_h_noise_robustness_v1_cuda.json) |
+| H4 噪声适应 | phase_h_noise_adaptation_v1_cuda；完成，三个完整决策均 false | EDSR-Joint 三 seed、A/B/C/D 有界矩阵；L1 PSNR 改善伴随亮点/edge-strength 护栏失败，mixed 的 L4 retention 失败；audit v4 与运行快照 SHA 一致 | [H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)，[audit v4](../../experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1/h4_independent_audit_v4.json) |
 | H5 真实 SAR 资格 | 本轮未获得可执行新来源 | Amieva/SAR2SAR/MERLIN 与官方 Sentinel-1 目录资格审查；没有下载或 pilot | [H5 报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md) |
 
 
@@ -2968,5 +2969,5 @@ OpenAlex reports the IOP PDF as the only location and no repository full text, t
 
 | Run/阶段 | 状态 | 结果 | 证据 |
 |---|---|---|---|
-| H4 A/B/C/D | `FAIL`（三项完整决策均 false） | C−A@L1 +1.541 dB、D−A@L1 +1.546 dB，但亮点与 edge-strength 护栏失败；D−A@L4 −0.428 dB，retention 失败 | [H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)、[独立审计 v3](../../experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1/h4_independent_audit_v3.json) |
+| H4 A/B/C/D | `FAIL`（三项完整决策均 false） | C−A@L1 +1.541 dB、D−A@L1 +1.546 dB，但亮点与 edge-strength 护栏失败；D−A@L4 −0.428 dB，retention 失败；audit v4 用原始源码快照复核后结论不变 | [H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)、[独立审计 v4](../../experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1/h4_independent_audit_v4.json) |
 | Phase H 汇总 | 执行完成；科学晋级未通过 | H1/H4 FAIL；H2/H3 NOT_ADJUDICATED；H5 未获本地 pilot 资格 | [最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)、[phase_h_decision.json](../../experiments/phase_h_sar_jdsr_20261202/phase_h_decision.json) |

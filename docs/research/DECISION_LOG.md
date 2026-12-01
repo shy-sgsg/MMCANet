@@ -8276,3 +8276,23 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **状态：** H0–H5 有资格工作完成；H1/H4 科学 gate 失败，H2/H3 未判定，H5 未取得本地真实 SAR pilot 资格。审查后 H1 audit v2 与 H4 audit v3 通过，另核验 canonical protocol SHA、逐 look manifest、run artifact hashes 与 freeze lock；这只认证证据/统计可复核，不改变科学 gate。
 - **决定：** 不晋级 M3，不宣称强 baseline 优越性、跨生成器泛化、机制归因或真实 SAR 恢复；不将 mixed-noise 写成稳健解。历史 Phase G gate、C2/C3 状态及受保护载荷访问记录保持不变。
 - **下一步（最多两项）：** 取得有许可且可按 acquisition/footprint 分组、参考噪声和表示链核验的 Sentinel-1 来源；审计亮结构/边缘误差机制，完成后再决定是否冻结新的单因素协议。见[最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)。
+
+## D-2026-12-02-005 — 补做 H1 轻量 SwinIR 描述性比较，不改晋级 gate
+
+- **事实：** 经 CUDA 实测校准确认可行后，按独立冻结协议使用 200768–200895 新 evaluation groups，训练 SwinIR-Joint 三个 seed 各 5,000 updates，并与父 H1 九个冻结 checkpoint 同评。运行墙钟 26.8 分钟；12 个 checkpoint、256 条输入/掩膜清单、3,072 行逐组评价及 72 项配对 bootstrap 经独立参考 audit v3 核验：artifact integrity 为 `PASS`，总体状态为 `PASS_WITH_ACCESS_DISCLOSURE`。
+- **观察：** L4 SwinIR−EDSR/M2/M3 的 PSNR 差值均为负，分别 −0.3281/−0.2641/−0.4545 dB，且 95% CI 均低于零；SSIM 也更低，边缘/亮点误差更高。L1 下 SwinIR 对 M2/M3 的 PSNR 差值为 +0.7265/+0.5880 dB、SSIM 为正，但 edge-strength 绝对偏差显著更高；对 EDSR 的 PSNR 区间跨零。结果只描述这组模型、预算和相同 Phase G 生成机制的新场景。
+- **决定：** 将补充结果作为 H-Q2 的局部描述证据；不追加 gate、不改变父 H1 `FAIL`、不解锁 H2/H3，也不据此声称 SwinIR 或 M3 的一般优越性、跨生成器稳定性或高噪声高保真。
+- **保护：** 正式模型比较仅用新 IDs；post-run 兼容性测试重建父 H1 200640/L4，父 H1 audit v3 重读旧 manifests/逐组指标并复核 gate；test、历史 confirmation/screen payload flags 均为 false；Phase G 历史 decision 不变。详情见[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)、[协议](../../protocols/mmcanet_phase_h/phase_h_swinir_descriptive_addendum_v1_cuda.json)和[独立审计 v3](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/h1_swinir_independent_audit_v3.json)、[v2 访问披露](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json)。
+
+## D-2026-12-02-006 — 补存 H4 数据模块运行快照并重核审计
+
+- **事实：** SwinIR 补充扩展了当前 `phase_h_data.py` 的 evaluation ID 范围，导致 H4 原 `source_hashes.json` 无法由当前文件复核。已从 H1 运行后快照复制与 H4 runtime SHA 完全一致的历史字节至 H4 `source_snapshot/`，并登记 snapshot manifest。H4 audit v4 随后通过，复核 1,920 行、9 个 checkpoint、canonical protocol SHA 和原统计。
+- **决定：** 将 H4 v4 作为当前源码变动后的最新证据审计；保留 audit v3 与原运行文件。该操作是证据补存，不改变 H4 数据、指标、机器决策或科学 gate。
+- **边界：** H4 三项决策仍为 `false`；没有新模型运行或评价组访问。详见[H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)与[独立审计 v4](../../experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1/h4_independent_audit_v4.json)。
+
+
+## 2026-12-02 决策 D008：披露终稿递归搜索的访问范围
+
+- **事实：** 最终文档核对时，一条递归 `rg` 命令的搜索根包括整个 `experiments/phase_h_sar_jdsr_20261202`。命令未限定为源码/文档；由于无法从持久化日志恢复所有 ignore 命中，不能排除旧 H1 manifest/逐组指标文本被搜索。访问范围不精确，已由 `postrun_access_amendment_v2.json` 追加记录。
+- **操作边界：** 这条命令只执行文本模式搜索；未生成旧样本、重跑模型推理、复算旧 gate、选模或改动科学判定。正式 SwinIR 比较仍只用 200768–200895 新组，父 H1 `FAIL`、H2/H3 `NOT_ADJUDICATED` 不变。
+- **决定：** 将该可能访问作为研究记录边界偏离披露；不再递归搜索实验目录，后续审计限定到明确的新组证据文件。SwinIR 补充 audit v3 仅核验新补充组与其 checkpoint/统计，结果为 `PASS_WITH_ACCESS_DISCLOSURE`。
