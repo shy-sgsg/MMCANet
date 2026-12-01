@@ -2718,7 +2718,8 @@ M3 当前 promotion、H2/H3 和 H4 自适应追加均停止；H1/H4 结果不回
 
 - [x] CUDA 复核和资源校准确认轻量 SwinIR 在剩余预算内可运行；新协议、新评价组和三条新训练轨迹已完成。正式模型比较仅用新 IDs；兼容性测试曾重建父 H1 200640/L4，父 H1 audit v3 曾重读旧 manifest/指标，之后终稿递归搜索的根目录也覆盖整个实验目录，无法排除旧 H1 文本被搜索，未作统计/选模；两次访问边界均已在[访问 amendment](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json)披露；没有旧模型推理或选模。
 - [x] 独立参考 audit v3 检查新组输入/掩膜 hash、12 个 checkpoint、3,072 逐组行及 72 个配对 bootstrap 统计。L4 SwinIR 低于三核心方法；L1 PSNR/SSIM 对 M2/M3 提升但 edge-strength 偏差更大。不修改父 H1 `FAIL`，H2/H3 仍 `NOT_ADJUDICATED`。
-- [ ] 完成当前目标最后核验：全套 `tests/`、Python 编译、JSON/CSV/链接、改动范围和增量独立审查；随后按授权 commit/push 并验证目标远端 HEAD。
+- [x] 完成最终核验：项目 `tests/` 全集 395 项通过；Python 编译、指定 JSON/hash 链、证据链接、`git diff --check` 与独立审查均通过。
+- [x] Phase H 分支已按授权创建并推送；远端 HEAD 与最终本地 commit SHA 完全一致，主工作区状态保持原样。
 - [ ] 后续研究维持两项优先级：取得有许可与 acquisition/footprint 来源组审计的真实 Sentinel-1 数据/参考；在不重开已用评价集的前提下设计亮结构/边缘失败机制诊断。
 
 详见[Phase H SwinIR 描述性补充](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)和[独立审计](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/h1_swinir_independent_audit_v3.json)。
