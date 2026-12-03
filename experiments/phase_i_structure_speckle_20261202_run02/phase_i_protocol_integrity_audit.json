@@ -1,0 +1,26 @@
+{
+  "audit_date": "2026-12-03",
+  "protocol_root": "protocols/mmcanet_phase_i",
+  "protocol_files_checked": 81,
+  "canonical_self_hash_valid": 80,
+  "invalid_or_superseded": [
+    {
+      "path": "protocols/mmcanet_phase_i/phase_i_i5_swinir_screen_seed202612101_rep01_v1.json",
+      "stored_protocol_sha256": "e8e82358c85ffe4b68569efc0c695815aa367d4d700a47e4367930b4bc4fa5a3",
+      "canonical_protocol_sha256": "f68dcae123b383b5c5c9ed0a461c26e275dcd5864256701f6272aa9354dc9e65",
+      "file_sha256": "5415fe8419ce896481fcbcca2afe1798a631ee916726b2d9344db25564667b85",
+      "status": "SUPERSEDED_HASH_MISMATCH; RETAINED_LOCALLY; EXCLUDED_FROM_COMMIT",
+      "run_evidence_references": 0
+    }
+  ],
+  "authoritative_swinir_screen_rep01": {
+    "evaluation_manifest": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_swinir_eval_seed202612101_rep01_v3/manifest.json",
+    "protocol": "protocols/mmcanet_phase_i/phase_i_i5_swinir_screen_seed202612101_rep01_v3.json",
+    "protocol_sha256": "3a0157308eb750519c072f61f8a1a70e8f85cad7d6b0f1d6fd232809e0beafe6",
+    "analysis_manifest": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_swinir_screen_analysis_v2/analysis_manifest.json"
+  },
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

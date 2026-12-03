@@ -1,0 +1,43 @@
+{
+  "best_checkpoint_sha256": "ef7895a4f88abc84e5dc5b2ff2bce2ed0cbc8edaf542da275d2a1d40e2f62ce3",
+  "failure_record_present": false,
+  "failure_type": "external_SIGTERM",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "kernel_log_access": "dmesg denied with Operation not permitted",
+  "last_selection_log_row": {
+    "elapsed_s": "1613.9409363539999",
+    "mean_mse": "0.001326193102716644",
+    "mean_psnr_db": "28.7739323510286",
+    "mean_ssim": "0.8642957424398576",
+    "n_scene_looks": "1024",
+    "step": "28500"
+  },
+  "last_train_log_row": {
+    "bright": "0.01972313751466572",
+    "edge": "0.007531013488769531",
+    "elapsed_s": "1610.3506799319985",
+    "looks": "1,2,4,8,1,2,4,8",
+    "lr": "5.92937656714266e-05",
+    "pixel": "0.018539144187234343",
+    "radiometric": "0.015799661772325634",
+    "samples": "8",
+    "step": "28500",
+    "total": "0.018539144187234343"
+  },
+  "observed_at_utc": "2026-12-02T12:13:39.092415+00:00",
+  "post_termination_observation": {
+    "gpu_memory_free_mib": 3049,
+    "phase_i_cuda_process_present": false,
+    "system_memory_available_bytes": 8100000000,
+    "training_code_nonfinite_failure_record": false
+  },
+  "process_exit_code": 143,
+  "retry_decision": "Restart D0 from the initial seed and weights under the same frozen effective training settings; do not resume because optimizer, scheduler, scaler, and RNG state were not saved. Use detached launcher and append-only console log.",
+  "root_cause": "SIGTERM is confirmed; its sender is not identified. Available evidence does not establish OOM, NaN/Inf, or application-level failure.",
+  "runtime_json_present": false,
+  "signal": "SIGTERM",
+  "status": "FAILED_EXTERNAL_TERMINATION",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,22 @@
+{
+  "analysis_code_sha256": "a5950acad8ac0d478d663aca013729fe47a314f5d731fe13904c02065e2ee4bd",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261210,
+  "estimator_run_manifest_sha256": "bf0721cd1fa4e7b5e07d9312ebcfed96014b0a395435484da5981c4cf24a87d4",
+  "group_rows": 3072,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "outputs": {
+    "n4_group_summary.csv": "f4272b6a4851b2be539e7ddefd778b1ca3f33925110f85a06bda4223ed59e22b",
+    "n4_look_bootstrap_summary.csv": "91f68abf4042f0c7199563a9b289f2e8f330df73370eaeb2d6b542780bef0b87",
+    "summary.json": "89311f14dab8dafc7afb9aa7a99d7400c33defd5809ff3154e9a4c17066d835a"
+  },
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_n4_look_estimator_v6.json",
+  "protocol_sha256": "a5eb631a226639ebb645e232ee1fd06a1f523f57a46098a8e9f970f68efc63f3",
+  "replicates_averaged_within_group": 3,
+  "screen_estimator_eval_sha256": "b108cff4828d01938ed8b2362c1b9fa0de8083913e5f9332c62e8706a6446eea",
+  "screen_group_count": 512,
+  "selection_or_model_choice": true,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

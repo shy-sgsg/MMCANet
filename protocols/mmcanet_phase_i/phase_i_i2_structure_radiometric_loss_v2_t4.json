@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "id": "T4",
+    "loss_name": "pixel_edge_bright_radiometric",
+    "loss_weights": {
+      "bright": 0.2,
+      "edge": 0.05,
+      "radiometric": 0.0
+    },
+    "name": "i2_t4_edge0p05_bright0p2_5k_s20261204"
+  },
+  "data": {
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "historical_phase_g_or_h_evaluation_payload_accessed": false,
+    "historical_phase_g_or_h_evaluation_payload_used": false,
+    "hr": [
+      128,
+      128
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "lr": [
+      64,
+      64
+    ],
+    "role": "i1_train_v2",
+    "scale": 2,
+    "selection_count": 256,
+    "selection_fixed_noise_bank": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy",
+    "selection_fixed_noise_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy.manifest.json",
+    "selection_noise": "fixed identical realization per selection scene/look for every candidate.",
+    "selection_role": "i1_selection_v2",
+    "selection_scene_bank": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy",
+    "selection_scene_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy.manifest.json",
+    "sha256": {
+      "selection_noise": "965fe97e5f6edde2d6af95ef2b37f331f1d2f07cf31cc9a60f47d4be5c1dca74",
+      "selection_noise_manifest": "bc7efd4455580333c057e5be907473329949b9aa398c97dc32b4a82c597e85be",
+      "selection_scene": "ea55cfc13ac2fe26aa3d7293321dd7a16f4e72a853c1156ded307ca747149101",
+      "selection_scene_manifest": "7e52d6c5227f0030b677255e862f6b94bfa367031b34feb91eed22d8b22f049b",
+      "train_scene": "2264825a32b8ebb9f35dc51abf1eacf1d6ac88e006301734e6184a20bba7eff2",
+      "train_scene_manifest": "6c7ee3ca11116d981b5a2f691aeb0bc09940441a8f5af0b667bdaaf4102b3208"
+    },
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "train_count": 8192,
+    "train_scene_bank": "experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy",
+    "train_scene_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy.manifest.json",
+    "training_noise": "online Gamma(shape=L, scale=1/L), deterministic key binds seed, update, sampled group IDs, and looks."
+  },
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_h_gates_modified": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "objective": "基于 I2 单因素 Selection 结果，对边缘与亮区项的唯一预登记组合 T4 进行等预算探索性筛选。",
+  "phase": "I2",
+  "protocol_id": "phase_i_i2_structure_radiometric_loss_v2_t4",
+  "protocol_sha256": "24247746893b63b96acf1c0de16dea189bbfe524d17459c5ffec7e327f7403eb",
+  "schema_version": 1,
+  "selection_rule": {
+    "purpose": "exploratory composite screen only; not independent validation.",
+    "same_8192_train_groups": true,
+    "same_online_noise_sequence": true,
+    "same_seed_as_t0_t3": true,
+    "updates": 5000
+  },
+  "source_code_sha256": {
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_data.py": "26ce522109a3b9d04732a790ca674a4be382fd868c07f63846e1b8617f98b150",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_governance.py": "64c3265e3b9cb1f17ad73f16e7b2746a4837845949231b673d25398a294931b5",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_models.py": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_runner.py": "2bfe7f29dcb4e3c42ad3d83a4dfd96e7136fbb3a83c3b0a7d80f7ab289d386fb",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_training.py": "21095c58dd38b68c93c37b5b13566c34907f9859bc8f2e18208b8b068b904cdc"
+  },
+  "status": "FROZEN_BEFORE_T4_TRAINING",
+  "supersedes_for_t4": "phase_i_i2_structure_radiometric_loss_v1 conditional T4 clause only; T0-T3 v1 runs and outcomes unchanged.",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training": {
+    "all_terms_logged": "未加权损失、加权损失贡献、总损失；所声明 step 的输出空间梯度范数。",
+    "amp": true,
+    "amp_growth_interval": 5000,
+    "amp_initial_scale": 32768,
+    "architecture": "EDSR, 32 features, 8 residual blocks",
+    "batch_size": 8,
+    "diagnostic_definition": "每个损失项对 prediction 张量的 L2 梯度范数及乘以损失权重后的范数；不是参数梯度范数。",
+    "gradient_diagnostic_steps": [
+      1,
+      2500,
+      5000
+    ],
+    "learning_rate": 0.0003,
+    "online_noise": true,
+    "optimizer": "Adam",
+    "same_initialization_and_sample_noise_sequence": true,
+    "schedule": "cosine to 1e-6",
+    "seed": 20261204,
+    "selection_every": 500,
+    "updates_per_candidate": 5000,
+    "warmup_updates": 500
+  },
+  "trigger_evidence": {
+    "TB2_bright02": {
+      "ci95_bright_peak_abs_error": [
+        -0.0017198592821194125,
+        -0.0008208825945024125
+      ],
+      "ci95_bright_point_pixel_mae": [
+        -0.00085186799341189,
+        -0.0005456680131629102
+      ],
+      "delta_bright_peak_abs_error": -0.0012440245411836975,
+      "delta_bright_point_pixel_mae": -0.0006922255531052778,
+      "delta_false_bright_structure_rate": -1.981987559785665e-05,
+      "delta_flat_residual_noise_energy": -1.6026133511898654e-07,
+      "group_bootstrap_95_ci_psnr_db": [
+        0.0009750704869458068,
+        0.014380788972073249
+      ],
+      "selection_delta_psnr_db": 0.007675036618845693
+    },
+    "TE1_edge005": {
+      "ci95_edge_amplitude_mae": [
+        -0.006418028121411643,
+        -0.003094128112309636
+      ],
+      "ci95_false_bright_structure_rate": [
+        -4.728405471781346e-05,
+        9.981067637195459e-05
+      ],
+      "delta_bright_point_pixel_mae": -0.005710271906115472,
+      "delta_edge_amplitude_mae": -0.0046860899325354075,
+      "delta_false_bright_structure_rate": 2.4470818962897844e-05,
+      "group_bootstrap_95_ci_psnr_db": [
+        0.16169311715267487,
+        0.29567447120999363
+      ],
+      "selection_delta_psnr_db": 0.22533066497469212
+    },
+    "analysis_manifest": "experiments/phase_i_structure_speckle_20261202_run02/runs/i2_selection_eval_v1/analysis_v1/analysis_manifest.json",
+    "analysis_manifest_sha256": "83d9f7101172054f935016ff78084747a72fccc4649e29e1b36d5584da599bcf",
+    "interpretation": "两个单因素均在其预登记目标指标上呈正向选择集差异，且本次观察未见明显 PSNR、边缘、平坦区或虚假亮结构护栏恶化，因此触发唯一 T4。该证据来自已用于 checkpoint 选择的 Selection，同 seed，不能视为独立验证或晋级。",
+    "paired_bootstrap_csv": "experiments/phase_i_structure_speckle_20261202_run02/runs/i2_selection_eval_v1/analysis_v1/i2_paired_group_bootstrap.csv",
+    "paired_bootstrap_csv_sha256": "3a7117de820a0c594d812fadc51392d78eae97867cdb00c5e33a09072849265a",
+    "selection_evaluation_manifest_sha256": "42667363c4087251d4dcdf4c2602b6eaca9dee846ef077a3c04fe35cd81a4e28",
+    "summary_csv_sha256": "f6b6a3b4ef4de809db7454f1c3f62e48ae930e81fc9bdcb48374e6c5ffd3b8d7"
+  }
+}

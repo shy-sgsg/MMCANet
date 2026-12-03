@@ -1,0 +1,13 @@
+{
+  "attempt": 2,
+  "config_directory_contents_at_failure": [],
+  "failure_message": "The first failed attempt had already created the empty config directory; the retry used exclusive mkdir.",
+  "failure_type": "FileExistsError",
+  "final_payload_accessed": false,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i5_swinir_screen_v1.json",
+  "protocol_source_snapshot_verified": true,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_configs_created": false,
+  "training_started": false
+}

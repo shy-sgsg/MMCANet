@@ -1,5 +1,20 @@
 # 实验登记
 
+## 2026-12-03 Phase I I0–I7 实际执行
+
+| Run/阶段 | 协议/状态 | 结果与范围 | 记录 |
+|---|---|---|---|
+| I0 机制诊断 | 新合成 namespace；完成 | 384 个基础场景，6 类×64，L=1/2/4/8、16 noise draws；修正边缘位置统计后复核。仅限合成归一化强度。 | [诊断报告](PHASE_I_RESTORATION_ERROR_DIAGNOSIS.md)、[I0 artifacts](../../experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/) |
+| I1 数据/收敛 | D0–D3 v4 40k；单 seed Selection 完成 | 最后 5k PSNR 增量均低于冻结 0.05 dB 继续阈值；数据规模和噪声方案差值不作独立因果推断。 | [I1 报告](PHASE_I_DATA_AND_CONVERGENCE_STUDY.md)、[analysis](../../experiments/phase_i_structure_speckle_20261202_run02/runs/i1_convergence_analysis_v2/) |
+| I2 损失 | 单 seed×5k Selection screen 完成 | TE1 +0.2253 dB 并改善若干结构均值；T4 组合 −0.01691 dB。无独立晋级。 | [I2 报告](PHASE_I_STRUCTURE_RADIOMETRIC_LOSS_STUDY.md)、[analysis](../../experiments/phase_i_structure_speckle_20261202_run02/runs/i2_selection_eval_v2/analysis_v4/) |
+| I3/N4 | N0–N3 7k；估计器与盲恢复 screen 完成 | N3 对 N2 有条件 Screen 增益，但未达专项模型结构要求；N4 同一 512 组 Screen 对照 oracle/估计/固定/错误条件。 | [条件恢复报告](PHASE_I_NOISE_CONDITIONED_RESTORATION.md)、[N4 附注](../../experiments/phase_i_structure_speckle_20261202_run02/runs/i3_n4_blind_restoration_screen_v2/completion_addendum.json) |
+| I4 SSDC-Net | C0–C3 单 seed×7k screen 完成 | C0 194,817 参数；多尺度、双分支及 oracle 条件候选均未超过 C0，C4 未训练。 | [网络设计与结果](PHASE_I_SSDC_NETWORK_DESIGN.md)、[I4 analysis](../../experiments/phase_i_structure_speckle_20261202_run02/runs/i4_screen_analysis_v1/) |
+| I5 强基线/级联 | 固定 Screen 完成；Final 未开启 | D3 EDSR 40k 为本轮最强 EDSR 参照；级联差于 D3 且边缘/亮点误差高。所有比较为探索性。 | [I5 报告](PHASE_I_BASELINE_AND_ABLATION_RESULTS.md)、[cascade analysis v3](../../experiments/phase_i_structure_speckle_20261202_run02/runs/i5_cascade_screen_analysis_v3/) |
+| I6 真实 SAR | `BLOCKED_EXTERNAL_AUTH` | OPERA 60 个元数据候选来自5个时序；CDSE 有10个 SM 论文产品及 IW 候选。没有 raster、source-group 或 pilot。 | [获取报告](PHASE_I_REAL_SAR_DATA_ACQUISITION.md)、[pilot 状态](PHASE_I_REAL_SAR_PILOT_RESULTS.md) |
+| I7 总结决策 | `RECORDED; I6 OPEN` | 无 A/B 候选通过，不开启 Final；保留 TE1 探索信号，等待 I6 凭证及新 cohort 复核。 | [最终报告](PHASE_I_FINAL_RESEARCH_REPORT.md)、[机器决策](../../experiments/phase_i_structure_speckle_20261202_run02/phase_i_decision.json) |
+
+以上训练、指标与源/数据清单保存在 Phase I 唯一 run 路径；权重、合成输入和完整逐 draw 文件不进入 Git。I5 Screen 不是独立确认；没有候选进入独立 A/B Final 的充分证据，故 Final 未开且正式 A/B 规则未判定。test、历史 confirmation 图像与测量载荷未访问。46 个运行时记录合计29,390.103秒（8小时9分50秒），超过冻结的8小时GPU run总量上限590.103秒；5份预检及N4推理评价可分别定位，训练/诊断run elapsed合计28,770.483秒且包含Selection评价。该偏差保留、不追溯改预算；核对后没有再启动GPU工作。N4输出末尾manifest序列化失败由哈希绑定完成附注记录，原失败证据保留。
+
 ## 2026-12-01 Phase G Task A 完成与 Phase F 轻量证据包
 
 - **隔离分支/代码基线：** `codex/phase-g-reconstruction-20261201`，基于已核验 Phase F commit `d1b3033e58a225515536a1cdcc82ba2d80929787`。主工作区与 `/tmp/JDSR_phaseE_20261128` 未修改。

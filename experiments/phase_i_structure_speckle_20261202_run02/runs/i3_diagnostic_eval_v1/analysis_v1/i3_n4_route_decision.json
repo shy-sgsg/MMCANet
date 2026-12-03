@@ -1,0 +1,14 @@
+{
+  "decision": "N4_SCREEN_ELIGIBLE",
+  "checks": {
+    "N3_correct_PSNR_CI_positive_vs_N2_at_L1_and_L4": true,
+    "no_clear_deterioration_in_edge_bright_false_structure_guards_at_L1_L4": true,
+    "N3_correct_beats_fixed_or_wrong_PSNR_on_L1_or_L4": true
+  },
+  "protocol_sha256": "ea6fb3cdac38813a9b28de008f2510a7ee80e3b969b0b9c5e158a09d8ed72968",
+  "one_training_seed_per_model": true,
+  "selection_cohort_used_for_model_choice": true,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "interpretation": "N4 若满足以上探索性 screen 条件仍需新协议和 seed 复核；本结论不构成独立泛化或正式晋级。"
+}

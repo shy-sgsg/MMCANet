@@ -1,0 +1,23 @@
+{
+  "command": [
+    "conda",
+    "run",
+    "--no-capture-output",
+    "-n",
+    "AISAR",
+    "python",
+    "-m",
+    "experiments.phase_i_structure_speckle_20261202_code.phase_i_runner",
+    "train",
+    "--config",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/configs/phase_i/i1_v4_40k/d1_online.json"
+  ],
+  "config_path": "configs/phase_i/i1_v4_40k/d1_online.json",
+  "config_sha256": "57dd5e163b7aff13325a01f5fe96889242c92a4b5199e312590e551a87846cdf",
+  "console_log": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v4_d1_launcher01.log",
+  "created_utc": "2026-12-02T13:03:55.750065+00:00",
+  "pid": 187219,
+  "start_new_session": true,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

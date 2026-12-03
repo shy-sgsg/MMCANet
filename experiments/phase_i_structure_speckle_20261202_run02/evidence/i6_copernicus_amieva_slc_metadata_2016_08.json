@@ -1,0 +1,462 @@
+{
+  "aoi_point_lon_lat": [
+    -5.129049,
+    43.269661
+  ],
+  "created_utc": "2026-12-02T11:54:59.055397+00:00",
+  "endpoint": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+  "products": [
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-11T06:33:53.477919Z",
+        "Start": "2016-08-11T06:33:26.377465Z"
+      },
+      "ContentLength": 8152813886,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -5.328404,
+              42.213558
+            ],
+            [
+              -8.41826,
+              42.612465
+            ],
+            [
+              -8.068688,
+              44.238102
+            ],
+            [
+              -4.892627,
+              43.839417
+            ],
+            [
+              -5.328404,
+              42.213558
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "14dd8df1-4c79-53ce-97b3-f698bdde82d9",
+      "Name": "S1A_IW_SLC__1SDV_20160811T063326_20160811T063353_012549_013A6F_C3D8.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-24T18:20:22.738434Z",
+        "Start": "2016-08-24T18:19:55.769535Z"
+      },
+      "ContentLength": 7747097144,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -8.217234,
+              43.989902
+            ],
+            [
+              -5.067843,
+              44.385021
+            ],
+            [
+              -4.718145,
+              42.767258
+            ],
+            [
+              -7.782013,
+              42.372005
+            ],
+            [
+              -8.217234,
+              43.989902
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "7bee766a-dfb6-5b97-95e7-c2c135eee5d5",
+      "Name": "S1A_IW_SLC__1SDV_20160824T181955_20160824T182022_012746_014102_FD10.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-23T06:33:54.294174Z",
+        "Start": "2016-08-23T06:33:27.212220Z"
+      },
+      "ContentLength": 8152748056,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -5.329397,
+              42.213634
+            ],
+            [
+              -8.419211,
+              42.612526
+            ],
+            [
+              -8.069885,
+              44.237053
+            ],
+            [
+              -4.893924,
+              43.838383
+            ],
+            [
+              -5.329397,
+              42.213634
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "2ebae117-3031-5e30-9754-ada0955f9a4e",
+      "Name": "S1A_IW_SLC__1SDV_20160823T063327_20160823T063354_012724_01403A_B58D.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-06T06:25:44.386555Z",
+        "Start": "2016-08-06T06:25:17.409434Z"
+      },
+      "ContentLength": 7852488146,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -3.336128,
+              41.9389
+            ],
+            [
+              -6.387592,
+              42.335236
+            ],
+            [
+              -6.039814,
+              43.953648
+            ],
+            [
+              -2.904387,
+              43.557568
+            ],
+            [
+              -3.336128,
+              41.9389
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "66ae669d-1aec-5b4e-bb95-573e4b49cb0d",
+      "Name": "S1A_IW_SLC__1SDV_20160806T062517_20160806T062544_012476_013809_5ECB.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-07T18:12:04.715913Z",
+        "Start": "2016-08-07T18:11:37.740847Z"
+      },
+      "ContentLength": 7903831662,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -6.080522,
+              43.782505
+            ],
+            [
+              -2.93578,
+              44.177715
+            ],
+            [
+              -2.587662,
+              42.559513
+            ],
+            [
+              -5.647589,
+              42.16407
+            ],
+            [
+              -6.080522,
+              43.782505
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "e343e77e-2c80-51aa-8dc2-41491e4b66ce",
+      "Name": "S1A_IW_SLC__1SDV_20160807T181137_20160807T181204_012498_0138BF_E008.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-11T06:33:53.477919Z",
+        "Start": "2016-08-11T06:33:26.377465Z"
+      },
+      "ContentLength": 8152814538,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -5.328403,
+              42.213558
+            ],
+            [
+              -8.41826,
+              42.612465
+            ],
+            [
+              -8.068688,
+              44.238102
+            ],
+            [
+              -4.892627,
+              43.839417
+            ],
+            [
+              -5.328403,
+              42.213558
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "caa38de2-80d1-5b39-800d-feb9d38b8108",
+      "Name": "S1A_IW_SLC__1SDV_20160811T063326_20160811T063353_012549_013A6F_408A.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-18T06:25:38.577966Z",
+        "Start": "2016-08-18T06:25:10.636789Z"
+      },
+      "ContentLength": 8407838761,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -3.227808,
+              42.317047
+            ],
+            [
+              -6.325515,
+              42.716618
+            ],
+            [
+              -5.96421,
+              44.392643
+            ],
+            [
+              -2.776952,
+              43.993237
+            ],
+            [
+              -3.227808,
+              42.317047
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "bf3b08d2-f98e-5b04-8aa7-6df88450689c",
+      "Name": "S1A_IW_SLC__1SDV_20160818T062510_20160818T062538_012651_013DC9_2981.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-30T06:25:38.945418Z",
+        "Start": "2016-08-30T06:25:10.987796Z"
+      },
+      "ContentLength": 8407734441,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -3.22617,
+              42.31715
+            ],
+            [
+              -6.323862,
+              42.716763
+            ],
+            [
+              -5.962287,
+              44.393772
+            ],
+            [
+              -2.774987,
+              43.99432
+            ],
+            [
+              -3.22617,
+              42.31715
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "60c72ee7-2714-53e4-88b4-d5c75fe96cd5",
+      "Name": "S1A_IW_SLC__1SDV_20160830T062510_20160830T062538_012826_0143B4_9226.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-31T18:12:05.603348Z",
+        "Start": "2016-08-31T18:11:38.622116Z"
+      },
+      "ContentLength": 7903600351,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -6.078942,
+              43.783787
+            ],
+            [
+              -2.934134,
+              44.178974
+            ],
+            [
+              -2.585948,
+              42.560398
+            ],
+            [
+              -5.645914,
+              42.164982
+            ],
+            [
+              -6.078942,
+              43.783787
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "3a6bf07d-24f5-5eb6-a708-6a0baedc9947",
+      "Name": "S1A_IW_SLC__1SDV_20160831T181138_20160831T181205_012848_014470_098C.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-19T18:12:05.325153Z",
+        "Start": "2016-08-19T18:11:38.366533Z"
+      },
+      "ContentLength": 7903754424,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -6.079263,
+              43.782524
+            ],
+            [
+              -2.934637,
+              44.177666
+            ],
+            [
+              -2.586773,
+              42.56044
+            ],
+            [
+              -5.646633,
+              42.16507
+            ],
+            [
+              -6.079263,
+              43.782524
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "d1c17f44-9688-5f83-a04d-f9465613b8ae",
+      "Name": "S1A_IW_SLC__1SDV_20160819T181138_20160819T181205_012673_013E7E_27AD.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    },
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "ContentDate": {
+        "End": "2016-08-12T18:20:22.060269Z",
+        "Start": "2016-08-12T18:19:55.085204Z"
+      },
+      "ContentLength": 7923493514,
+      "GeoFootprint": {
+        "coordinates": [
+          [
+            [
+              -8.216611,
+              43.99044
+            ],
+            [
+              -5.049125,
+              44.387543
+            ],
+            [
+              -4.699855,
+              42.769421
+            ],
+            [
+              -7.781309,
+              42.372169
+            ],
+            [
+              -8.216611,
+              43.99044
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "Id": "f5831ceb-e568-5579-b176-69a089c06672",
+      "Name": "S1A_IW_SLC__1SDV_20160812T181955_20160812T182022_012571_013B22_1ADA.SAFE",
+      "Online": true,
+      "requested_type": "IW_SLC__1S"
+    }
+  ],
+  "queries": [
+    {
+      "count_returned": 11,
+      "http_status": 200,
+      "next_link": null,
+      "product_type": "IW_SLC__1S",
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27productType%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27IW_SLC__1S%27%29+and+ContentDate%2FStart+ge+2016-08-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2016-09-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentLength%2CGeoFootprint%2CContentDate%2COnline"
+    },
+    {
+      "count_returned": 0,
+      "http_status": 200,
+      "next_link": null,
+      "product_type": "SM_SLC__1S",
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27productType%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM_SLC__1S%27%29+and+ContentDate%2FStart+ge+2016-08-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2016-09-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentLength%2CGeoFootprint%2CContentDate%2COnline"
+    }
+  ],
+  "query_method": "official Copernicus Data Space OData point intersection + Sentinel-1 productType attribute",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "window_utc": [
+    "2016-08-01T00:00:00.000Z",
+    "2016-09-01T00:00:00.000Z"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "adequacy_rule": "If any of D0-D3 has >=0.05 dB Selection PSNR gain from 15k to20k, all four receive the same next 20k total budget before Screen.",
+  "checkpoint_resume_rationale": "The v3 runs saved best model weights but not optimizer, scheduler, GradScaler, or RNG state. To preserve a common 40k schedule and seed, v4 reruns every condition from the same initialized model under a 40k cosine horizon rather than claiming optimizer-state continuation.",
+  "decision": "D2 and D3 exceed the threshold. Freeze a new equal-budget 40,000-update-from-initialization protocol for all four. Do not use the 20k runs as final D0-D3 comparisons; retain them as convergence evidence. Screen/Final remain closed.",
+  "final_materialized": false,
+  "historical_phase_g_h_gates_modified": false,
+  "observations": [
+    {
+      "condition": "D0",
+      "exceeds_threshold": false,
+      "gain_15000_to_20000_db": 0.03466495224116528,
+      "manifest_sha256": "e504df0029a2f8e805c1a59cda252594a9f3c8592f16591365615fed4f58e534",
+      "run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed",
+      "runtime_sha256": "eb49f7ae30173ca5e52d98c22804173522ae5a4448d479d32f658db72d10168e",
+      "selection_15000_psnr_db": 28.753036812608816,
+      "selection_20000_psnr_db": 28.78770176484998,
+      "threshold_db": 0.05
+    },
+    {
+      "condition": "D1",
+      "exceeds_threshold": false,
+      "gain_15000_to_20000_db": 0.047172089733273026,
+      "manifest_sha256": "47333c8c1592de4f15ee10416bfbbb31ebde987bfc85a3a466ef5f4d21d356ef",
+      "run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed",
+      "runtime_sha256": "53f0aa4f3b847729a48f2705cdc8473474e2d70f1eb4a9fbc5800334e682a838",
+      "selection_15000_psnr_db": 28.775781609597555,
+      "selection_20000_psnr_db": 28.822953699330828,
+      "threshold_db": 0.05
+    },
+    {
+      "condition": "D2",
+      "exceeds_threshold": true,
+      "gain_15000_to_20000_db": 0.07331746251163906,
+      "manifest_sha256": "744a569262c944e3df24215d8261503d6b5f9b22cfa59af52016ac3fc0ee5565",
+      "run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed",
+      "runtime_sha256": "40312db4d28176517ff803b4c2ef875ad394b7bd02486d33bef309317cdd7f04",
+      "selection_15000_psnr_db": 28.754867294403844,
+      "selection_20000_psnr_db": 28.828184756915483,
+      "threshold_db": 0.05
+    },
+    {
+      "condition": "D3",
+      "exceeds_threshold": true,
+      "gain_15000_to_20000_db": 0.09010072919982548,
+      "manifest_sha256": "f0a281ecf4e973512424c26521f1814dd92d830d70da3cba64483c3b019de6c3",
+      "run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed",
+      "runtime_sha256": "4047e8d293b4d00903358570e07147a76e8b29d0dd210b7a1d714b545ca3b71c",
+      "selection_15000_psnr_db": 28.746583343379434,
+      "selection_20000_psnr_db": 28.83668407257926,
+      "threshold_db": 0.05
+    }
+  ],
+  "protocol_v3_sha256": "957a046bf909ca6d941d103319372a9e12ec8557541c7a4525278923ccbdff0e",
+  "screen_materialized": false,
+  "status": "UNIFORM_40K_RETRAIN_REQUIRED_BEFORE_SCREEN",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

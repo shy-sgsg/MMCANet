@@ -1,0 +1,17 @@
+{
+  "attempted_partial_checkpoint_used_for_resume": false,
+  "created_utc": "2026-12-02T12:13:42.700923+00:00",
+  "decision": "retry D0 from initialization before any other D0-D3 final comparison; use a detached launcher and preserve its console log",
+  "effective_training_parameters_unchanged": true,
+  "failed_parent_run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v4_d0_512_fixed_seed20261203_40000_amp32768fixed",
+  "failed_step": 28500,
+  "protocol_id": "phase_i_i1_data_convergence_v4_40k",
+  "protocol_sha256": "0e354ab96cf86751c9867107ad2af216dbb14f77958e3faa256883a025f9c89a",
+  "retry_config": "configs/phase_i/i1_v4_40k_retry/d0_fixed_retry01.json",
+  "retry_config_sha256": "400e69396f69f191c735e3c018feb2db4fd0de7fdf2e9a270596793426beba25",
+  "screen_and_final_materialized": false,
+  "seed_unchanged": true,
+  "termination": "SIGTERM 143",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

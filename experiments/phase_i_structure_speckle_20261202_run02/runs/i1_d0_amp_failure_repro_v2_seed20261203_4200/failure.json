@@ -1,0 +1,35 @@
+{
+  "amp_enabled": true,
+  "amp_growth_interval": 2000,
+  "amp_scale_at_failure": 131072.0,
+  "failure_type": "nonfinite_gradient",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "input_observation": {
+    "finite_element_count": 32768,
+    "finite_max": 4.833906173706055,
+    "finite_min": 7.618952167831594e-06,
+    "nonfinite_element_count": 0
+  },
+  "loss_components": {
+    "bright": 0.03288762643933296,
+    "edge": 0.0095977783203125,
+    "pixel": 0.03023569844663143,
+    "radiometric": 0.027411147952079773
+  },
+  "nonfinite_gradient_parameter_names": [
+    "network.conv_last.bias"
+  ],
+  "prediction": {
+    "finite_element_count": 131072,
+    "finite_max": 0.88525390625,
+    "finite_min": 0.11083984375,
+    "nonfinite_element_count": 0
+  },
+  "status": "FAILED",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "total_loss": 0.03023569844663143,
+  "train_config_sha256": "773d9868082074c3e1f86c1683ddcf52eca03a7a1f4f653695e1a7dc9e494d9b",
+  "update": 4107
+}

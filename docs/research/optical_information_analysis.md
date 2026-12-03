@@ -1,5 +1,9 @@
 # 光学信息效用分析
 
+## 2026-12-03 Phase I 状态
+
+Phase I I0–I6 使用 SAR-only 合成或真实产品候选，没有 optical 输入、matched/permuted optical 配对或 optical utility test；因此不更新 Q1/C2/C3-B，也不改变 AllClear F5 的 `OPTICAL_UTILITY_NOT_SUPPORTED` 或 C2 v2=`UNJUDGED`。真实 SAR I6 认证阻塞与光学数据效用是独立问题。
+
 ## 2026-11-30 AllClear 匹配 Optical 效用 screen 未通过门槛
 
 在 AllClear 官方 train/validation 角色中，F4 训练任务匹配的 SAR-only EDSR 与 matched Optical EDSR；F5 在独立于 40 组 checkpoint selection 的 160 个 development screen 来源组上评价，并与置换、缺失和 ±4 HR 像素错位控制比较。Matched−M1 组等权 ΔPSNR 为 +0.03069 dB（95% CI [+0.02506,+0.03560]），90% 组为正，但未达到预冻结 +0.05 dB 均值门槛，状态为 `OPTICAL_UTILITY_NOT_SUPPORTED`。Matched−Permuted 均值与区间为正、但中位数仅 +0.00066 dB，不能替代总体门槛。

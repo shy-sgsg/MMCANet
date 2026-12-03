@@ -1,0 +1,1681 @@
+{
+  "candidate_summary": {
+    "actual_raster_downloaded": false,
+    "independent_geographic_groups_verified": 0,
+    "land_cover_verified_from_raster": false,
+    "selected_product_acquisitions": 60,
+    "source_group_split_built": false,
+    "target_independent_geographic_groups": 60,
+    "time_series_candidates": 5
+  },
+  "created_utc": "2026-12-02T21:04:59.693097+00:00",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "interpretation": "Five exploratory burst/time-series candidates with 12 metadata-selected Sentinel-1A acquisitions each. They are not 60 independent geographic groups; actual footprints, overlap, land cover, quality masks, pixel grids, temporal stability, and independence remain unverified.",
+  "query": {
+    "api": "https://api.daac.asf.alaska.edu/services/search/param",
+    "dataset": "OPERA-S1",
+    "end_utc": "2026-12-03",
+    "five_narrow_AOIs": true,
+    "max_results_per_AOI": 500,
+    "polarization_filter": "VV",
+    "processing_level": "RTC",
+    "start_utc": "2023-04-14"
+  },
+  "schema_version": 1,
+  "sites": [
+    {
+      "asf_returned_product_rows": 432,
+      "candidate_group": "Houston",
+      "first_selected_utc": "2023-04-19T12:23:33Z",
+      "flight_direction": "DESCENDING",
+      "last_selected_utc": "2026-06-26T12:23:17Z",
+      "platform": "Sentinel-1A",
+      "products": [
+        {
+          "absolute_orbit": 48165,
+          "acquisition_start_utc": "2023-04-19T12:23:33Z",
+          "acquisition_stop_utc": "2023-04-19T12:23:36Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20230419T122333Z_20250201T053725Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20230419T122333Z_20250201T053725Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73491 29.64295, -95.60957 29.78683, -95.64507 29.62032, -94.77199 29.4764, -94.73491 29.64295))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-02-01T05:37:31Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20230419T122333Z_20250201T053725Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 49740,
+          "acquisition_start_utc": "2023-08-05T12:23:40Z",
+          "acquisition_stop_utc": "2023-08-05T12:23:43Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20230805T122340Z_20250211T042450Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20230805T122340Z_20250211T042450Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73711 29.64204, -95.6119 29.78597, -95.64738 29.61958, -94.77417 29.47562, -94.73711 29.64204))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-02-11T04:24:58Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20230805T122340Z_20250211T042450Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 51315,
+          "acquisition_start_utc": "2023-11-21T12:23:41Z",
+          "acquisition_stop_utc": "2023-11-21T12:23:44Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20231121T122341Z_20231206T011156Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20231121T122341Z_20231206T011156Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73553 29.64126, -95.61045 29.78522, -95.64585 29.61921, -94.77252 29.47521, -94.73553 29.64126))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2023-12-06T01:12:02Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20231121T122341Z_20231206T011156Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 52715,
+          "acquisition_start_utc": "2024-02-25T12:23:38Z",
+          "acquisition_stop_utc": "2024-02-25T12:23:41Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20240225T122338Z_20240225T191423Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20240225T122338Z_20240225T191423Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73664 29.64258, -95.61145 29.7865, -95.6469 29.62024, -94.77367 29.47627, -94.73664 29.64258))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-02-25T19:14:27Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20240225T122338Z_20240225T191423Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 54290,
+          "acquisition_start_utc": "2024-06-12T12:23:38Z",
+          "acquisition_stop_utc": "2024-06-12T12:23:41Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20240612T122338Z_20240615T083209Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20240612T122338Z_20240615T083209Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73665 29.64246, -95.61152 29.78634, -95.64704 29.6197, -94.77376 29.47578, -94.73665 29.64246))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-06-15T08:32:15Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20240612T122338Z_20240615T083209Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 55865,
+          "acquisition_start_utc": "2024-09-28T12:23:38Z",
+          "acquisition_stop_utc": "2024-09-28T12:23:41Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20240928T122338Z_20240929T015828Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20240928T122338Z_20240929T015828Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73396 29.64189, -95.6088 29.78584, -95.64418 29.61995, -94.77091 29.47596, -94.73396 29.64189))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-09-29T01:58:33Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20240928T122338Z_20240929T015828Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 57440,
+          "acquisition_start_utc": "2025-01-14T12:23:33Z",
+          "acquisition_stop_utc": "2025-01-14T12:23:36Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20250114T122333Z_20250114T171150Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20250114T122333Z_20250114T171150Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73632 29.64166, -95.61118 29.78557, -95.64666 29.61918, -94.77337 29.47524, -94.73632 29.64166))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-01-14T17:11:55Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20250114T122333Z_20250114T171150Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 59015,
+          "acquisition_start_utc": "2025-05-02T12:23:32Z",
+          "acquisition_stop_utc": "2025-05-02T12:23:35Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20250502T122332Z_20250502T162042Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20250502T122332Z_20250502T162042Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73709 29.64241, -95.61183 29.78629, -95.64735 29.61965, -94.7742 29.47573, -94.73709 29.64241))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-05-02T16:20:47Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20250502T122332Z_20250502T162042Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 60590,
+          "acquisition_start_utc": "2025-08-18T12:23:28Z",
+          "acquisition_stop_utc": "2025-08-18T12:23:31Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20250818T122328Z_20250818T155333Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20250818T122328Z_20250818T155333Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20250818T122328Z_20250818T155333Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20250818T122328Z_20250818T155333Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73614 29.64202, -95.61094 29.78594, -95.64637 29.61979, -94.77314 29.47584, -94.73614 29.64202))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-08-18T15:53:38Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20250818T122328Z_20250818T155333Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 61990,
+          "acquisition_start_utc": "2025-11-22T12:23:28Z",
+          "acquisition_stop_utc": "2025-11-22T12:23:31Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20251122T122328Z_20251124T103242Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20251122T122328Z_20251124T103242Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20251122T122328Z_20251124T103242Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20251122T122328Z_20251124T103242Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73756 29.64213, -95.61252 29.78606, -95.64794 29.61992, -94.77456 29.47595, -94.73756 29.64213))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-11-24T10:32:49Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20251122T122328Z_20251124T103242Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 63565,
+          "acquisition_start_utc": "2026-03-10T12:23:20Z",
+          "acquisition_stop_utc": "2026-03-10T12:23:23Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20260310T122320Z_20260310T163027Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20260310T122320Z_20260310T163027Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20260310T122320Z_20260310T163027Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20260310T122320Z_20260310T163027Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73546 29.64267, -95.6103 29.78661, -95.64576 29.62034, -94.77249 29.47636, -94.73546 29.64267))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-03-10T16:30:32Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20260310T122320Z_20260310T163027Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        },
+        {
+          "absolute_orbit": 65140,
+          "acquisition_start_utc": "2026-06-26T12:23:17Z",
+          "acquisition_stop_utc": "2026-06-26T12:23:20Z",
+          "burst_id": "T143_305905_IW1",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20260626T122317Z_20261021T204754Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20260626T122317Z_20261021T204754Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T143-305905-IW1_20260626T122317Z_20261021T204754Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T143-305905-IW1_20260626T122317Z_20261021T204754Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-94.73788 29.64308, -95.6127 29.78694, -95.64817 29.62055, -94.77492 29.47665, -94.73788 29.64308))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-10-21T20:48:02Z",
+          "product_name": "OPERA_L2_RTC-S1_T143-305905-IW1_20260626T122317Z_20261021T204754Z_S1A_30_v1.0",
+          "relative_orbit": 143,
+          "reported_size_mb": null,
+          "subswath": "IW1"
+        }
+      ],
+      "query_max_results": 500,
+      "query_result_may_be_truncated": false,
+      "relative_orbit": 143,
+      "selected_acquisitions": 12,
+      "selected_burst_id": "T143_305905_IW1",
+      "selection_rule": "One latest processing product per UTC acquisition; 12 indices evenly spaced across sorted returned acquisition starts; selection performed from metadata before image inspection.",
+      "source_metadata_file": "/tmp/phasei_opera_houston_narrow_2023_2026.json",
+      "unique_acquisitions_in_returned_metadata": 98
+    },
+    {
+      "asf_returned_product_rows": 493,
+      "candidate_group": "Yakima",
+      "first_selected_utc": "2023-04-17T14:14:02Z",
+      "flight_direction": "DESCENDING",
+      "last_selected_utc": "2026-06-24T14:13:46Z",
+      "platform": "Sentinel-1A",
+      "products": [
+        {
+          "absolute_orbit": 48137,
+          "acquisition_start_utc": "2023-04-17T14:14:02Z",
+          "acquisition_stop_utc": "2023-04-17T14:14:05Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20230417T141402Z_20250201T031155Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20230417T141402Z_20250201T031155Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39397 46.80991, -121.62007 46.95586, -121.65554 46.79008, -120.43479 46.64429, -120.39397 46.80991))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-02-01T03:23:53Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20230417T141402Z_20250201T031155Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 49537,
+          "acquisition_start_utc": "2023-07-22T14:14:08Z",
+          "acquisition_stop_utc": "2023-07-22T14:14:11Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20230722T141408Z_20250210T000301Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20230722T141408Z_20250210T000301Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39346 46.80972, -121.61969 46.95569, -121.6552 46.7898, -120.43432 46.64398, -120.39346 46.80972))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-02-10T00:14:45Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20230722T141408Z_20250210T000301Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 51637,
+          "acquisition_start_utc": "2023-12-13T14:14:09Z",
+          "acquisition_stop_utc": "2023-12-13T14:14:13Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20231213T141409Z_20231214T020536Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20231213T141409Z_20231214T020536Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39372 46.80915, -121.62011 46.95514, -121.65559 46.78937, -120.43455 46.64353, -120.39372 46.80915))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2023-12-14T02:05:42Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20231213T141409Z_20231214T020536Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 53037,
+          "acquisition_start_utc": "2024-03-18T14:14:07Z",
+          "acquisition_stop_utc": "2024-03-18T14:14:10Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20240318T141407Z_20240320T105944Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20240318T141407Z_20240320T105944Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39223 46.80958, -121.61838 46.95557, -121.65386 46.78979, -120.43307 46.64396, -120.39223 46.80958))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-03-20T11:09:54Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20240318T141407Z_20240320T105944Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 54612,
+          "acquisition_start_utc": "2024-07-04T14:14:06Z",
+          "acquisition_stop_utc": "2024-07-04T14:14:09Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20240704T141406Z_20240706T002745Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20240704T141406Z_20240706T002745Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39656 46.81002, -121.62281 46.95591, -121.65826 46.79014, -120.43736 46.6444, -120.39656 46.81002))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-07-06T00:37:03Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20240704T141406Z_20240706T002745Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 56012,
+          "acquisition_start_utc": "2024-10-08T14:14:08Z",
+          "acquisition_stop_utc": "2024-10-08T14:14:11Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20241008T141408Z_20241008T174209Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20241008T141408Z_20241008T174209Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39391 46.80942, -121.62016 46.95543, -121.65565 46.78966, -120.43475 46.64381, -120.39391 46.80942))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-10-08T17:52:07Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20241008T141408Z_20241008T174209Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 57587,
+          "acquisition_start_utc": "2025-01-24T14:14:01Z",
+          "acquisition_stop_utc": "2025-01-24T14:14:04Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20250124T141401Z_20250124T184032Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20250124T141401Z_20250124T184032Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.38887 46.80928, -121.61854 46.95568, -121.65405 46.78978, -120.42974 46.64354, -120.38887 46.80928))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-01-24T18:52:22Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20250124T141401Z_20250124T184032Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 58987,
+          "acquisition_start_utc": "2025-04-30T14:14:01Z",
+          "acquisition_stop_utc": "2025-04-30T14:14:04Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20250430T141401Z_20250430T195704Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20250430T141401Z_20250430T195704Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39834 46.78867, -121.62734 46.935, -121.66279 46.76922, -120.43915 46.62305, -120.39834 46.78867))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-04-30T20:06:30Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20250430T141401Z_20250430T195704Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 60562,
+          "acquisition_start_utc": "2025-08-16T14:13:57Z",
+          "acquisition_stop_utc": "2025-08-16T14:14:00Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20250816T141357Z_20250816T180350Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20250816T141357Z_20250816T180350Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20250816T141357Z_20250816T180350Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20250816T141357Z_20250816T180350Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39344 46.81023, -121.61967 46.95619, -121.65514 46.79041, -120.43426 46.64461, -120.39344 46.81023))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-08-16T18:15:06Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20250816T141357Z_20250816T180350Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 61962,
+          "acquisition_start_utc": "2025-11-20T14:13:57Z",
+          "acquisition_stop_utc": "2025-11-20T14:14:00Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20251120T141357Z_20251120T214608Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20251120T141357Z_20251120T214608Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20251120T141357Z_20251120T214608Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20251120T141357Z_20251120T214608Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39518 46.80988, -121.6216 46.95585, -121.65707 46.79008, -120.436 46.64427, -120.39518 46.80988))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-11-20T21:54:49Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20251120T141357Z_20251120T214608Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 63712,
+          "acquisition_start_utc": "2026-03-20T14:13:49Z",
+          "acquisition_stop_utc": "2026-03-20T14:13:52Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20260320T141349Z_20260322T022959Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20260320T141349Z_20260322T022959Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20260320T141349Z_20260322T022959Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20260320T141349Z_20260322T022959Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.39368 46.81038, -121.61995 46.95635, -121.65546 46.79045, -120.43454 46.64464, -120.39368 46.81038))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-03-22T02:38:48Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20260320T141349Z_20260322T022959Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 65112,
+          "acquisition_start_utc": "2026-06-24T14:13:46Z",
+          "acquisition_stop_utc": "2026-06-24T14:13:49Z",
+          "burst_id": "T115_245660_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20260624T141346Z_20261021T202159Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20260624T141346Z_20261021T202159Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245660-IW2_20260624T141346Z_20261021T202159Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245660-IW2_20260624T141346Z_20261021T202159Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-120.40034 46.81139, -121.62311 46.95684, -121.6586 46.79095, -120.44117 46.64565, -120.40034 46.81139))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-10-21T20:25:49Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245660-IW2_20260624T141346Z_20261021T202159Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        }
+      ],
+      "query_max_results": 500,
+      "query_result_may_be_truncated": false,
+      "relative_orbit": 115,
+      "selected_acquisitions": 12,
+      "selected_burst_id": "T115_245660_IW2",
+      "selection_rule": "One latest processing product per UTC acquisition; 12 indices evenly spaced across sorted returned acquisition starts; selection performed from metadata before image inspection.",
+      "source_metadata_file": "/tmp/phasei_opera_yakima_agri_narrow_2023_2026.json",
+      "unique_acquisitions_in_returned_metadata": 94
+    },
+    {
+      "asf_returned_product_rows": 500,
+      "candidate_group": "Oregon",
+      "first_selected_utc": "2023-11-19T14:14:58Z",
+      "flight_direction": "DESCENDING",
+      "last_selected_utc": "2026-06-24T14:14:34Z",
+      "platform": "Sentinel-1A",
+      "products": [
+        {
+          "absolute_orbit": 51287,
+          "acquisition_start_utc": "2023-11-19T14:14:58Z",
+          "acquisition_stop_utc": "2023-11-19T14:15:01Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20231119T141458Z_20231120T033046Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20231119T141458Z_20231120T033046Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23231 44.0773, -123.23792 44.19392, -123.27427 44.02864, -122.27339 43.91219, -122.23231 44.0773))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2023-11-20T03:39:05Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20231119T141458Z_20231120T033046Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 52512,
+          "acquisition_start_utc": "2024-02-11T14:14:54Z",
+          "acquisition_stop_utc": "2024-02-11T14:14:58Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20240211T141454Z_20240211T210209Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20240211T141454Z_20240211T210209Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23312 44.07694, -123.23864 44.19352, -123.27498 44.02824, -122.27419 43.91183, -122.23312 44.07694))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-02-11T21:26:28Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20240211T141454Z_20240211T210209Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 53737,
+          "acquisition_start_utc": "2024-05-05T14:14:56Z",
+          "acquisition_stop_utc": "2024-05-05T14:14:59Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20240505T141456Z_20240505T224246Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20240505T141456Z_20240505T224246Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.235 44.07922, -123.24054 44.19577, -123.27687 44.03049, -122.27606 43.9141, -122.235 44.07922))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-05-05T22:50:12Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20240505T141456Z_20240505T224246Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 54962,
+          "acquisition_start_utc": "2024-07-28T14:14:53Z",
+          "acquisition_stop_utc": "2024-07-28T14:14:56Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20240728T141453Z_20240728T185817Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20240728T141453Z_20240728T185817Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23303 44.07775, -123.23858 44.19431, -123.27488 44.02915, -122.27407 43.91276, -122.23303 44.07775))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-07-28T19:06:03Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20240728T141453Z_20240728T185817Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 56187,
+          "acquisition_start_utc": "2024-10-20T14:14:55Z",
+          "acquisition_stop_utc": "2024-10-20T14:14:58Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20241020T141455Z_20241020T174021Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20241020T141455Z_20241020T174021Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23217 44.07682, -123.23771 44.19342, -123.27405 44.02814, -122.27324 43.91171, -122.23217 44.07682))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-10-20T18:04:37Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20241020T141455Z_20241020T174021Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 57412,
+          "acquisition_start_utc": "2025-01-12T14:14:50Z",
+          "acquisition_stop_utc": "2025-01-12T14:14:53Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20250112T141450Z_20250112T184354Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20250112T141450Z_20250112T184354Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23367 44.07683, -123.23924 44.19339, -123.27557 44.02811, -122.27474 43.91171, -122.23367 44.07683))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-01-12T19:10:37Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20250112T141450Z_20250112T184354Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 58812,
+          "acquisition_start_utc": "2025-04-18T14:14:48Z",
+          "acquisition_stop_utc": "2025-04-18T14:14:51Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20250418T141448Z_20250419T021158Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20250418T141448Z_20250419T021158Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23044 44.07745, -123.23857 44.19434, -123.27491 44.02905, -122.27152 43.91234, -122.23044 44.07745))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-04-19T02:38:31Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20250418T141448Z_20250419T021158Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 60037,
+          "acquisition_start_utc": "2025-07-11T14:14:45Z",
+          "acquisition_stop_utc": "2025-07-11T14:14:48Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20250711T141445Z_20250715T012415Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20250711T141445Z_20250715T012415Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23637 44.07785, -123.24193 44.19436, -123.27824 44.02908, -122.27742 43.91273, -122.23637 44.07785))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-07-15T01:50:56Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20250711T141445Z_20250715T012415Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 61262,
+          "acquisition_start_utc": "2025-10-03T14:14:45Z",
+          "acquisition_stop_utc": "2025-10-03T14:14:48Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20251003T141445Z_20251004T202215Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20251003T141445Z_20251004T202215Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20251003T141445Z_20251004T202215Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20251003T141445Z_20251004T202215Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23026 44.07808, -123.23582 44.19468, -123.27219 44.02928, -122.27137 43.91285, -122.23026 44.07808))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-10-04T20:40:42Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20251003T141445Z_20251004T202215Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 62487,
+          "acquisition_start_utc": "2025-12-26T14:14:41Z",
+          "acquisition_stop_utc": "2025-12-26T14:14:44Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20251226T141441Z_20251229T180804Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20251226T141441Z_20251229T180804Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20251226T141441Z_20251229T180804Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20251226T141441Z_20251229T180804Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23253 44.07778, -123.23818 44.19437, -123.27454 44.02896, -122.27363 43.91254, -122.23253 44.07778))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-12-29T18:26:40Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20251226T141441Z_20251229T180804Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 63887,
+          "acquisition_start_utc": "2026-04-01T14:14:37Z",
+          "acquisition_stop_utc": "2026-04-01T14:14:40Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20260401T141437Z_20260402T193319Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20260401T141437Z_20260402T193319Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20260401T141437Z_20260402T193319Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20260401T141437Z_20260402T193319Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.233 44.07929, -123.23853 44.19584, -123.27489 44.03044, -122.27409 43.91405, -122.233 44.07929))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-04-02T20:01:48Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20260401T141437Z_20260402T193319Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 65112,
+          "acquisition_start_utc": "2026-06-24T14:14:34Z",
+          "acquisition_stop_utc": "2026-06-24T14:14:37Z",
+          "burst_id": "T115_245677_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20260624T141434Z_20261021T202804Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20260624T141434Z_20261021T202804Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T115-245677-IW3_20260624T141434Z_20261021T202804Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T115-245677-IW3_20260624T141434Z_20261021T202804Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-122.23865 44.07908, -123.24151 44.19527, -123.27783 44.02999, -122.27969 43.91397, -122.23865 44.07908))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-10-21T20:33:53Z",
+          "product_name": "OPERA_L2_RTC-S1_T115-245677-IW3_20260624T141434Z_20261021T202804Z_S1A_30_v1.0",
+          "relative_orbit": 115,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        }
+      ],
+      "query_max_results": 500,
+      "query_result_may_be_truncated": true,
+      "relative_orbit": 115,
+      "selected_acquisitions": 12,
+      "selected_burst_id": "T115_245677_IW3",
+      "selection_rule": "One latest processing product per UTC acquisition; 12 indices evenly spaced across sorted returned acquisition starts; selection performed from metadata before image inspection.",
+      "source_metadata_file": "/tmp/phasei_opera_oregon_forest_narrow_2023_2026.json",
+      "unique_acquisitions_in_returned_metadata": 79
+    },
+    {
+      "asf_returned_product_rows": 500,
+      "candidate_group": "Mojave",
+      "first_selected_utc": "2024-06-26T13:44:26Z",
+      "flight_direction": "DESCENDING",
+      "last_selected_utc": "2026-06-28T13:44:06Z",
+      "platform": "Sentinel-1A",
+      "products": [
+        {
+          "absolute_orbit": 54495,
+          "acquisition_start_utc": "2024-06-26T13:44:26Z",
+          "acquisition_stop_utc": "2024-06-26T13:44:29Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20240626T134426Z_20240628T235310Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20240626T134426Z_20240628T235310Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94724 35.26311, -116.86305 35.3888, -116.89682 35.22302, -115.9812 35.09699, -115.94724 35.26311))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-06-29T00:20:13Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20240626T134426Z_20240628T235310Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 55545,
+          "acquisition_start_utc": "2024-09-06T13:44:26Z",
+          "acquisition_stop_utc": "2024-09-06T13:44:29Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20240906T134426Z_20240906T183926Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20240906T134426Z_20240906T183926Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94588 35.26202, -116.86163 35.38775, -116.89541 35.22198, -115.97985 35.0959, -115.94588 35.26202))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-09-06T19:14:50Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20240906T134426Z_20240906T183926Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 56420,
+          "acquisition_start_utc": "2024-11-05T13:44:26Z",
+          "acquisition_stop_utc": "2024-11-05T13:44:29Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20241105T134426Z_20241105T174439Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20241105T134426Z_20241105T174439Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94503 35.26222, -116.86083 35.38796, -116.89461 35.22219, -115.97901 35.0961, -115.94503 35.26222))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-11-05T18:16:08Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20241105T134426Z_20241105T174439Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 57470,
+          "acquisition_start_utc": "2025-01-16T13:44:21Z",
+          "acquisition_stop_utc": "2025-01-16T13:44:24Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250116T134421Z_20250116T170141Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250116T134421Z_20250116T170141Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94609 35.26283, -116.86195 35.38856, -116.89573 35.22279, -115.98006 35.09671, -115.94609 35.26283))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-01-16T17:37:09Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20250116T134421Z_20250116T170141Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 58345,
+          "acquisition_start_utc": "2025-03-17T13:44:20Z",
+          "acquisition_stop_utc": "2025-03-17T13:44:23Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250317T134420Z_20250317T175646Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250317T134420Z_20250317T175646Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94637 35.26257, -116.86218 35.38831, -116.89596 35.22254, -115.98035 35.09645, -115.94637 35.26257))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-03-17T18:30:50Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20250317T134420Z_20250317T175646Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 59395,
+          "acquisition_start_utc": "2025-05-28T13:44:19Z",
+          "acquisition_stop_utc": "2025-05-28T13:44:23Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250528T134419Z_20250529T215006Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250528T134419Z_20250529T215006Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94874 35.26245, -116.86455 35.38812, -116.89831 35.22235, -115.9827 35.09633, -115.94874 35.26245))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-05-29T22:25:31Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20250528T134419Z_20250529T215006Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 60270,
+          "acquisition_start_utc": "2025-07-27T13:44:16Z",
+          "acquisition_stop_utc": "2025-07-27T13:44:20Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250727T134416Z_20250727T165205Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20250727T134416Z_20250727T165205Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94753 35.26249, -116.86334 35.38818, -116.89711 35.2224, -115.98149 35.09636, -115.94753 35.26249))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-07-27T17:25:54Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20250727T134416Z_20250727T165205Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 61320,
+          "acquisition_start_utc": "2025-10-07T13:44:18Z",
+          "acquisition_stop_utc": "2025-10-07T13:44:21Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20251007T134418Z_20251007T175729Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20251007T134418Z_20251007T175729Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20251007T134418Z_20251007T175729Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20251007T134418Z_20251007T175729Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94674 35.2623, -116.86257 35.38804, -116.89635 35.22226, -115.98072 35.09618, -115.94674 35.2623))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-10-07T18:22:46Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20251007T134418Z_20251007T175729Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 62195,
+          "acquisition_start_utc": "2025-12-06T13:44:14Z",
+          "acquisition_stop_utc": "2025-12-06T13:44:18Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20251206T134414Z_20251206T174216Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20251206T134414Z_20251206T174216Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20251206T134414Z_20251206T174216Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20251206T134414Z_20251206T174216Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94833 35.26309, -116.86263 35.38858, -116.89643 35.22269, -115.98232 35.09685, -115.94833 35.26309))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-12-06T18:13:49Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20251206T134414Z_20251206T174216Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 63245,
+          "acquisition_start_utc": "2026-02-16T13:44:09Z",
+          "acquisition_stop_utc": "2026-02-16T13:44:12Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20260216T134409Z_20260216T193000Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20260216T134409Z_20260216T193000Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20260216T134409Z_20260216T193000Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20260216T134409Z_20260216T193000Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.9477 35.26361, -116.86188 35.3891, -116.89566 35.22333, -115.98167 35.09749, -115.9477 35.26361))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-02-16T19:44:46Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20260216T134409Z_20260216T193000Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 64120,
+          "acquisition_start_utc": "2026-04-17T13:44:09Z",
+          "acquisition_stop_utc": "2026-04-17T13:44:12Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20260417T134409Z_20260417T180415Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20260417T134409Z_20260417T180415Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20260417T134409Z_20260417T180415Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20260417T134409Z_20260417T180415Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.94987 35.26367, -116.86398 35.38913, -116.89773 35.22347, -115.98381 35.09767, -115.94987 35.26367))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-04-17T18:20:47Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20260417T134409Z_20260417T180415Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        },
+        {
+          "absolute_orbit": 65170,
+          "acquisition_start_utc": "2026-06-28T13:44:06Z",
+          "acquisition_stop_utc": "2026-06-28T13:44:09Z",
+          "burst_id": "T173_370310_IW3",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20260628T134406Z_20261021T210359Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20260628T134406Z_20261021T210359Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T173-370310-IW3_20260628T134406Z_20261021T210359Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T173-370310-IW3_20260628T134406Z_20261021T210359Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "DESCENDING",
+          "footprint_wkt": "POLYGON ((-115.95082 35.26333, -116.8518 35.387, -116.88559 35.22122, -115.98477 35.0972, -115.95082 35.26333))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-10-21T21:11:18Z",
+          "product_name": "OPERA_L2_RTC-S1_T173-370310-IW3_20260628T134406Z_20261021T210359Z_S1A_30_v1.0",
+          "relative_orbit": 173,
+          "reported_size_mb": null,
+          "subswath": "IW3"
+        }
+      ],
+      "query_max_results": 500,
+      "query_result_may_be_truncated": true,
+      "relative_orbit": 173,
+      "selected_acquisitions": 12,
+      "selected_burst_id": "T173_370310_IW3",
+      "selection_rule": "One latest processing product per UTC acquisition; 12 indices evenly spaced across sorted returned acquisition starts; selection performed from metadata before image inspection.",
+      "source_metadata_file": "/tmp/phasei_opera_mojave_bare_narrow_2023_2026.json",
+      "unique_acquisitions_in_returned_metadata": 62
+    },
+    {
+      "asf_returned_product_rows": 117,
+      "candidate_group": "Delaware",
+      "first_selected_utc": "2023-04-16T22:59:18Z",
+      "flight_direction": "ASCENDING",
+      "last_selected_utc": "2026-06-23T22:59:02Z",
+      "platform": "Sentinel-1A",
+      "products": [
+        {
+          "absolute_orbit": 48128,
+          "acquisition_start_utc": "2023-04-16T22:59:18Z",
+          "acquisition_stop_utc": "2023-04-16T22:59:21Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20230416T225918Z_20250201T013912Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20230416T225918Z_20250201T013912Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.87363 39.02398, -75.32583 39.09998, -74.80869 39.16922, -74.84496 39.33473, -75.41683 39.25825, -75.91262 39.18953, -75.87363 39.02398))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-02-01T01:54:32Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20230416T225918Z_20250201T013912Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 50053,
+          "acquisition_start_utc": "2023-08-26T22:59:25Z",
+          "acquisition_stop_utc": "2023-08-26T22:59:29Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20230826T225925Z_20250212T163520Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20230826T225925Z_20250212T163520Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.8748 39.0245, -75.32701 39.1005, -74.80987 39.16974, -74.84614 39.33526, -75.41801 39.25877, -75.91381 39.19004, -75.8748 39.0245))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-02-12T16:41:30Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20230826T225925Z_20250212T163520Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 51453,
+          "acquisition_start_utc": "2023-11-30T22:59:25Z",
+          "acquisition_stop_utc": "2023-11-30T22:59:28Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20231130T225925Z_20231201T092800Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20231130T225925Z_20231201T092800Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.87409 39.02469, -75.3262 39.10071, -74.809 39.16996, -74.84528 39.33547, -75.41722 39.25897, -75.91309 39.19024, -75.87409 39.02469))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2023-12-01T09:35:52Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20231130T225925Z_20231201T092800Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 53028,
+          "acquisition_start_utc": "2024-03-17T22:59:23Z",
+          "acquisition_stop_utc": "2024-03-17T22:59:26Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20240317T225923Z_20240320T024341Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20240317T225923Z_20240320T024341Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.8746 39.02421, -75.32679 39.10022, -74.80964 39.16947, -74.84589 39.33486, -75.41777 39.25836, -75.91358 39.18963, -75.8746 39.02421))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-03-20T03:00:26Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20240317T225923Z_20240320T024341Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 54603,
+          "acquisition_start_utc": "2024-07-03T22:59:22Z",
+          "acquisition_stop_utc": "2024-07-03T22:59:25Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20240703T225922Z_20240704T124125Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20240703T225922Z_20240704T124125Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.86924 39.02444, -75.32142 39.10039, -74.80427 39.1696, -74.8405 39.33499, -75.41242 39.25854, -75.90819 39.18986, -75.86924 39.02444))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-07-04T12:57:27Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20240703T225922Z_20240704T124125Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 56003,
+          "acquisition_start_utc": "2024-10-07T22:59:23Z",
+          "acquisition_stop_utc": "2024-10-07T22:59:26Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20241007T225923Z_20241008T085847Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20241007T225923Z_20241008T085847Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.87607 39.02442, -75.32831 39.10042, -74.8112 39.16966, -74.84747 39.33518, -75.41931 39.25869, -75.91508 39.18997, -75.87607 39.02442))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2024-10-08T09:05:12Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20241007T225923Z_20241008T085847Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 57578,
+          "acquisition_start_utc": "2025-01-23T22:59:17Z",
+          "acquisition_stop_utc": "2025-01-23T22:59:20Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20250123T225917Z_20250124T051250Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20250123T225917Z_20250124T051250Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.8732 39.02438, -75.32533 39.10038, -74.80814 39.16963, -74.84441 39.33514, -75.41638 39.25865, -75.9122 39.18992, -75.8732 39.02438))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-01-24T05:31:53Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20250123T225917Z_20250124T051250Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 58978,
+          "acquisition_start_utc": "2025-04-29T22:59:17Z",
+          "acquisition_stop_utc": "2025-04-29T22:59:20Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20250429T225917Z_20250430T105553Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20250429T225917Z_20250430T105553Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.8766 39.0434, -75.32865 39.11937, -74.81137 39.18858, -74.84761 39.35398, -75.41964 39.27752, -75.91557 39.20882, -75.8766 39.0434))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-04-30T11:13:58Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20250429T225917Z_20250430T105553Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 60553,
+          "acquisition_start_utc": "2025-08-15T22:59:12Z",
+          "acquisition_stop_utc": "2025-08-15T22:59:15Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20250815T225912Z_20250816T025901Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20250815T225912Z_20250816T025901Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20250815T225912Z_20250816T025901Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20250815T225912Z_20250816T025901Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.87232 39.02421, -75.33 39.09945, -74.8177 39.16807, -74.85402 39.33372, -75.42052 39.25792, -75.91135 39.18988, -75.87232 39.02421))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-08-16T03:18:31Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20250815T225912Z_20250816T025901Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 62128,
+          "acquisition_start_utc": "2025-12-01T22:59:11Z",
+          "acquisition_stop_utc": "2025-12-01T22:59:14Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20251201T225911Z_20251202T045345Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20251201T225911Z_20251202T045345Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20251201T225911Z_20251202T045345Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20251201T225911Z_20251202T045345Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.87234 39.02419, -75.32995 39.09943, -74.8176 39.16805, -74.85389 39.33357, -75.42045 39.25777, -75.91134 39.18973, -75.87234 39.02419))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2025-12-02T05:11:44Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20251201T225911Z_20251202T045345Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 63528,
+          "acquisition_start_utc": "2026-03-07T22:59:04Z",
+          "acquisition_stop_utc": "2026-03-07T22:59:08Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20260307T225904Z_20260308T024704Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20260307T225904Z_20260308T024704Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20260307T225904Z_20260308T024704Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20260307T225904Z_20260308T024704Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.87368 39.02358, -75.33131 39.09883, -74.81899 39.16747, -74.85535 39.33298, -75.42181 39.25717, -75.91268 39.18912, -75.87368 39.02358))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-03-08T03:05:06Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20260307T225904Z_20260308T024704Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        },
+        {
+          "absolute_orbit": 65103,
+          "acquisition_start_utc": "2026-06-23T22:59:02Z",
+          "acquisition_stop_utc": "2026-06-23T22:59:05Z",
+          "burst_id": "T106_225762_IW2",
+          "center_lat": null,
+          "center_lon": null,
+          "download_status": "NOT_DOWNLOADED",
+          "download_urls": {
+            "VV": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0_VV.tif",
+            "mask": "https://cumulus.asf.earthdatacloud.nasa.gov/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0_mask.tif"
+          },
+          "flight_direction": "ASCENDING",
+          "footprint_wkt": "POLYGON ((-75.86661 39.02389, -75.32573 39.09889, -74.81519 39.16724, -74.85148 39.33251, -75.41605 39.257, -75.90553 39.18919, -75.86661 39.02389))",
+          "mode": "IW",
+          "platform": "Sentinel-1A",
+          "polarizations": [
+            "VV",
+            "VH"
+          ],
+          "processing_date_utc": "2026-08-11T18:27:49Z",
+          "product_name": "OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0",
+          "relative_orbit": 106,
+          "reported_size_mb": null,
+          "subswath": "IW2"
+        }
+      ],
+      "query_max_results": 500,
+      "query_result_may_be_truncated": false,
+      "relative_orbit": 106,
+      "selected_acquisitions": 12,
+      "selected_burst_id": "T106_225762_IW2",
+      "selection_rule": "One latest processing product per UTC acquisition; 12 indices evenly spaced across sorted returned acquisition starts; selection performed from metadata before image inspection.",
+      "source_metadata_file": "/tmp/phasei_opera_delaware_mixed_narrow_2023_2026.json",
+      "unique_acquisitions_in_returned_metadata": 96
+    }
+  ],
+  "status": "EXPLORATORY_METADATA_ONLY_NO_RASTER_ACQUIRED",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,4 +1,15 @@
-# 当前状态——权威快照（2026-12-02）
+# 当前状态——权威快照（2026-12-03）
+
+## 2026-12-03 Phase I 实际筛查状态
+
+- **阶段范围：** 以 `d27c7833cfb150d9439bf2d22ab8bfde63b63b95` 为基线，在隔离分支 `codex/phase-i-structure-speckle-restoration` 执行 Phase I。I0–I5 的可执行合成研究已完成；I7 已形成结论。研究目标整体尚未完成，因为 I6 实际产品获取、参考构建和 pilot 受外部认证阻塞。
+- **研究观察：** I0 显示亮结构峰值/局部积分衰减、边缘幅值与高频结构偏差；I1 的单 seed Selection 观察提示数据规模与在线散斑存在交互；I2 TE1 edge=0.05 是待复核信号；I3 N3 oracle 有 Screen 增益，但 N4 与恢复器接入后仍只有同一 Screen 的单 seed 描述；I4 双分支/多尺度候选未胜过普通 EDSR；I5 学习级联未胜过 D3 40k EDSR。没有候选进入独立 A/B Final 的充分证据，因此 Final 未打开，正式 A/B 规则未判定。
+- **真实 SAR：** 2026-12-03 用户回复暂时无法配置 Earthdata 和 Copernicus Data Space 认证。OPERA 已得到 60 个元数据目录候选（5 个时序，非 60 个独立地理组）；CDSE 已得到 10 个 SM 产品及 IW 候选。匿名请求未取回 raster。当前没有真实 raster、有效 source group、低散斑参考或真实 SAR 恢复指标，状态 `BLOCKED_EXTERNAL_AUTH`。
+- **研究边界：** 合成结果只适用于全局归一化强度与受控 Gamma 散斑；不作真实 SAR、定标、物理一致或跨域结论。Phase I 的 test/历史 confirmation payload flags 为 false；Phase H 终稿递归搜索披露保留，未作为 Phase I 结果使用。
+- **资源偏差：** 46 份 `runtime.json` run elapsed 合计29,390.103秒，超过冻结的28,800秒 GPU run 总量上限590.103秒；训练/诊断项扣除预检与N4推理评价后为28,770.483秒，但包含Selection评价，不能拆成纯optimizer时间。按原冻结口径保留超限记录；未再运行GPU工作。
+- **历史状态：** H1 M3=`FAIL`，H2/H3=`NOT_ADJUDICATED`，H4=`FAIL`，B1/B1R/B1F=`NOT_PROMOTED`，C2 v2=`UNJUDGED`，C3-B=`CLOSED`；研究总纲 v1.9 未修改。
+- **权威入口：** [Phase I 最终研究报告](PHASE_I_FINAL_RESEARCH_REPORT.md)、[实施计划](PHASE_I_IMPLEMENTATION_PLAN.md)、[实验登记](EXPERIMENT_REGISTRY.md)、[决策日志](DECISION_LOG.md)、[真实 SAR 获取记录](PHASE_I_REAL_SAR_DATA_ACQUISITION.md)、[机器决策](../../experiments/phase_i_structure_speckle_20261202_run02/phase_i_decision.json)。
+- **下一步（最多两项）：** (1) 认证可用后下载并资格审查一个 OPERA VV 栈；(2) 只有在新 cohort、至少三个新 seed 和多重比较规则冻结后，独立复核 TE1。
 
 ## 2026-12-02 Phase H 阶段收尾
 
@@ -3216,3 +3227,7 @@ C1 v2 是冻结的 1,600/200/200 来源场景划分，但其官方路径与仓�
 误启动的全量训练 `local2k_train_v4_all_20261031_v1` 已于 307/2000 中断，无训练日志、无 checkpoint、无验证。固定 DataLoader 顺序复核显示其中 13 个属于旧 `test_100` 名单，故本地旧测试标记为已访问、已用于优化，不再用于评价或选模；C1 v2 官方确认载荷未访问。详见[对应关系及误启动记录](../../experiments/diagnostics/c1_v2_local2k_alignment_20261031_v1/report.md)。
 
 当前阶段仍停在 C1 数据身份与表示审计；需取得可验证的本地文件—C1 官方身份映射，或仅训练/开发的 C1 匹配载荷后，才继续真实数据实验。
+
+## 2026-12-03：Phase I 会话历史资料访问披露
+
+定位旧 SwinIR checkpoint 时，工作会话对 Phase H SwinIR supplementary evidence 目录运行了一次递归文本 `rg`。输出明确包含 run manifest 与训练日志命中；由于搜索覆盖整目录，不能排除逐组评价 CSV 文本也被搜索读取。本轮没有把 Phase H 数值用于 Phase I 训练或模型选择；不再使用该目录及其评价组。没有打开/解码图像、权重或张量载荷。项目累计历史评价资料访问披露标记为 `true`。Phase I I4 使用新生成的 I1 train/Selection/Screen 输入，Final cohort 仍封存。详见[Phase I 会话访问披露](PHASE_I_ACCESS_DISCLOSURE.md)。

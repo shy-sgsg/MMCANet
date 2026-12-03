@@ -1,0 +1,15 @@
+{
+  "best_selection_psnr_db": 22.505321952495486,
+  "best_step": 100,
+  "checkpoint_sha256": "40396adfc2f05e4ddb71f668ad496720b507bce386a3a2ff5524e7ee4c6ace01",
+  "elapsed_s": 34.51212313299766,
+  "parameters": {
+    "total": 352642,
+    "trainable": 352642
+  },
+  "peak_cuda_memory_bytes": 108199424,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "updates": 100,
+  "updates_per_s": 2.8975325457270467
+}

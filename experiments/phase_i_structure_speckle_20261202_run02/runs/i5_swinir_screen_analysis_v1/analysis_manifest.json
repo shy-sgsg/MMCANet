@@ -1,0 +1,104 @@
+{
+  "analysis_id": "i5_swinir_screen_analysis_v1",
+  "baseline_protocol_sha256": {},
+  "baseline_sha256": "af56e7756a88537407b0d742c3a3d66265e525a3e9504176b25d9f29d10402b5",
+  "baseline_source": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_screen_addendum_analysis_v4/i5_group_metrics_d3_i4_screen.csv",
+  "claims_boundary": "I5 Screen was previously consumed for method/model choice. SwinIR received only 5,000 updates; comparisons are not train-sufficient or independent-confirmation evidence. No success gate is adjudicated and Final remains sealed.",
+  "created_utc": "2026-12-02T22:56:04.637507+00:00",
+  "elapsed_s": 7.6171627290023025,
+  "evaluation_manifest_sha256": {
+    "seed202612101_rep01": "3d1486e53668372539a29e13c22e16b718844336f3abd147929d61cd92f8968b",
+    "seed202612101_rep02": "ab8ac4445e4a39ca53156fbb131d96eda501d9472a7a054aee8a4dac4868ceb7",
+    "seed202612101_rep03": "048c6082aa74fbdc36c761c4143433cd5a6fdddfd5bc50131c0183c6fc718f3e",
+    "seed202612102_rep01": "780e145b3acecbed0964e88ae6874656d22bba291d0d1933a714c09d4d25b7b1",
+    "seed202612102_rep02": "b49c6ae79892f6e6392635b44364654e6fe4666cb2dc770a7daa9ab26b9fcfa1",
+    "seed202612102_rep03": "ba7179f7216e1748309b4b529656795836db5b35c4c9c2214472eb3de7abc0c6",
+    "seed202612103_rep01": "7b73b92cb0a54f04d57dd8c6537b68df8b2400320ad9a6d13635b389d38f396a",
+    "seed202612103_rep02": "f3d4927531c95f2ad56a0966bf113172aa3caf54d3e7bf708ee4c6b028e9ca8a",
+    "seed202612103_rep03": "c98a2535a4c7c9dedd13f1de44949783e665b5775b79615338ab4f7084e863d8"
+  },
+  "evaluation_protocol_sha256": {
+    "seed202612101_rep01": "3a0157308eb750519c072f61f8a1a70e8f85cad7d6b0f1d6fd232809e0beafe6",
+    "seed202612101_rep02": "80f9d566e4b42ce27fe729ea49ca2bb2c9bbf83e61e756b173acd6acf3a040e1",
+    "seed202612101_rep03": "63c021f3f31f5322b5f5d9c18db17c6c7ab60ea9d2ae08956e8c50db959c4440",
+    "seed202612102_rep01": "e400ec33aa30ef74fa6fbff4ccd8520487e46d5407813be4a68a9a37b60bbcee",
+    "seed202612102_rep02": "c56b101b1bd34f924916e00271759eb6af8fd98b25fdb35f724edfb336f90a33",
+    "seed202612102_rep03": "8f31a4f1c585dc5942f7b315f7f6a96625508fef0a5d00289f4108d225cb4aa9",
+    "seed202612103_rep01": "b2b499555ad2f2045ac92ed515382ceab65b0757b2963e75defc64f67975b010",
+    "seed202612103_rep02": "2615dbdcd76dae10f90a22ed60424ee1282d25835fed627af4d6627a6058795e",
+    "seed202612103_rep03": "1f9be7599efd6708b564e28429c7dbb805ec5c674a97eaeb159eaf35bedc67dc"
+  },
+  "evaluation_result_sha256": {
+    "seed202612101_rep01": "3552231b0390513ebfbe7f5e62bd50d42f025366783d379bbf625aec2dc5641a",
+    "seed202612101_rep02": "b164c074491064eb6ff7fd869fe27170f6046e39dd0709df57982a4b2df8bf6a",
+    "seed202612101_rep03": "e29251b01b2b967463ac35a66a7b4fe2a6cf90de787e2a0784004e1f69380fd8",
+    "seed202612102_rep01": "74892a2946ede2ec534e2427b89f02757e91a333628b7f7f7dfe2241f233a1b7",
+    "seed202612102_rep02": "d89cb007ea936d827a7f8fc6a49d28ea4f62a2d3d954ade21da81e7f72b3026f",
+    "seed202612102_rep03": "21d7e96b28bef2f6d5ee5538a0e5d47cb1843fa430596b5d294f389ef663891b",
+    "seed202612103_rep01": "dcff1625737493842019800d79ca753172ac786afdaf3a073851f43f114aa072",
+    "seed202612103_rep02": "498eb7e67e5e712b1e3e189dd5b4e4da99dc41b67c272442418ae04a1acd39d0",
+    "seed202612103_rep03": "4458720b2ac0100766d7afb17f6aab07773e11aa19f70cd73cfec91a8ef1699b"
+  },
+  "final_payload_accessed": false,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "independent_validation": false,
+  "result_sha256": {
+    "across_seed_summary.csv": "fbed89b113eaf99566d7e9bd765cee5399711f767df4affd5ca22ce2e5e4b502",
+    "failure_cases_l1_l4.csv": "f5a6b71be3668f5d7dbeee5929d66c261adf2cf9a07c17ec48da3bc8c69f2078",
+    "i5_swinir_screen_metrics.png": "31f83bbf500a3797b623d2db2d6b32db71a6e1de7ae3aff4279d195902b06ba4",
+    "paired_group_bootstrap.csv": "73556f6dcd288f2255e66246306cce121e151e5ccdffac189339ad2c3224ec9c",
+    "per_group_seed_metrics.csv": "74458a246528acd0bc3112a741b7a94418600839b0895c5d140e39a7a74e723e",
+    "seed_summary.csv": "1f47e9f2476a0f60d823fe1a7dff99b9d347956d3d689acc0bf83e1775e94dab",
+    "subgroup_summary.csv": "a8db55674221316bd5be9ad8f53ef276c963b5ccce031398aedbbf4df33fff90"
+  },
+  "rows": {
+    "across_seed_group_metrics": 3072,
+    "failure_cases_l1_l4": 60,
+    "paired_group_bootstrap": 168,
+    "per_group_seed_metrics": 9216,
+    "subgroup_summary": 216
+  },
+  "selection_or_model_choice": true,
+  "source_sha256": "3550bebaab2613b8c7489e83050b4ad6c1b1ccf3abe3b1923f857776ed539655",
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_scope": "paired Screen group resampling conditional on the three trained seeds",
+    "multiple_comparisons_adjustment": "none; exploratory descriptive Screen",
+    "noise_replicates_averaged_within_seed_group_look": 3,
+    "seed_uncertainty": "reported as mean and sample SD across three training seeds; no seed-level CI",
+    "training_seeds": [
+      202612101,
+      202612102,
+      202612103
+    ]
+  },
+  "status": "DESCRIPTIVE_SCREEN_COMPLETE_NOT_PROMOTED",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_assets_by_seed": {
+    "seed202612101": {
+      "checkpoint_sha256": "2119121e8e57da2c4b64307aaf74769e2a1b5676234037fd4230430ec1711b5f",
+      "effective_config_sha256": "122103de93243c50f67828cf33537fa837b93c31476aa28ef5216c1bd89c100f",
+      "runtime_sha256": "2f36759cd7a0ea00a99d2a00076aad4a45387595dedd6147dbbec8a18dbfe504",
+      "training_manifest_sha256": "5f5ec8762cb60989fd22e86442d2df3281ee5844338d60f92e0671e9f1d175d1",
+      "training_protocol_sha256": "b81c9d7f6667e330a52c629e842869bfba76c74176cc91f94a8908bbd4e2428b"
+    },
+    "seed202612102": {
+      "checkpoint_sha256": "d94fabc92a87f581b929858fc2b9d6cde74c8111f342d960f496e37b10743dbb",
+      "effective_config_sha256": "876927c5d43629a9c8391902bcee0a38dbda91d576eb0dce705d5563a9bb6b3f",
+      "runtime_sha256": "32381e8603e5c707ae9bf73125f6b61dcb8893b62478349828b98a9f64c87dda",
+      "training_manifest_sha256": "e93f212903680a0d4d556a20679008268b6a224556783efebb3dde76c9dd2c07",
+      "training_protocol_sha256": "b81c9d7f6667e330a52c629e842869bfba76c74176cc91f94a8908bbd4e2428b"
+    },
+    "seed202612103": {
+      "checkpoint_sha256": "ba746127aed3bab9f532fb271bf7c95939ca8baff109ffecb7307ac0e09b3b79",
+      "effective_config_sha256": "48d41f9998774fd39f0e95aeeed7aca24721c8dcb0d616b50ed1800aa7297825",
+      "runtime_sha256": "db2f5667d30ad2a305e3c1b1ced989d27b2270111f4e563a3d9c507af7a64cb2",
+      "training_manifest_sha256": "4d8cd6185bdbc3ef53248bc614e03407b41c1f8889682e11b33e26caecb919cd",
+      "training_protocol_sha256": "b81c9d7f6667e330a52c629e842869bfba76c74176cc91f94a8908bbd4e2428b"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+conda run --no-capture-output -n AISAR python -m experiments.phase_i_structure_speckle_20261202_code.phase_i_n4_estimator

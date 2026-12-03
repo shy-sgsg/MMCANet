@@ -1,0 +1,25 @@
+{
+  "elapsed_s": 520.081997981004,
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "group_rows": 12288,
+  "groups": 512,
+  "looks": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "methods": [
+    "N3_oracle",
+    "N4_estimated",
+    "N3_fixed_l4",
+    "N3_wrong"
+  ],
+  "noise_replicates": 3,
+  "peak_cuda_memory_bytes": 80888320,
+  "rows": 36864,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,11 @@
+{
+  "command": "conda run --no-capture-output -n AISAR python -m pytest tests/test_phase_i_loss_diagnostics.py -q",
+  "created_utc": "2026-12-02T13:23:24.006735+00:00",
+  "exit_code": 1,
+  "purpose": "I2 test-driven development red result for weighted loss and per-component gradient diagnostics",
+  "result": "1 failed as expected: TypeError train_model() got an unexpected keyword argument gradient_diagnostic_steps",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "test_sha256": "2840d3a75611df9e952a8ec688c3f382423d918276d82392f2b78ce8032492fe",
+  "training_run_created": false
+}

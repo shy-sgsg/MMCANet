@@ -1,5 +1,12 @@
 # 研究假设
 
+## 2026-12-03 Phase I 探索性更新
+
+- **观察到但未确认：** 单因素边缘项 TE1 在 I2 Selection 上同时改善 PSNR 与若干结构均值；在新 cohort、至少三个训练 seed 和冻结多重比较规则下仍能改善边缘/亮点质量，是可证伪假设。
+- **观察到但未确认：** N4 观测驱动 looks 估计在已见噪声级别接近 oracle，未见 L=3/6 的恢复差距约0.045 dB；其结构误差随噪声条件变化。新 cohort 上估计条件在 L1–L8 可否接近 oracle 且不损害边缘/亮点护栏仍未知。
+- **未获支持的当前配置：** SSDC C1/C2/C3 未胜过 C0；学习 DN→SR 和 SR→DN 未胜过 D3 40k EDSR。停止当前配置，不据此普遍否定该类方法。
+- **真实 SAR 假设：** Phase I 无 raster 与合格参考，不能更新任何合成到真实 SAR 迁移假设。
+
 ## 2026-11-30 F5/F6 AllClear screen 的有限假设更新
 
 本地 F5 screen 对当前 AllClear 受控 ×2、单 seed 配置未达到预冻结 Optical 增量门槛：Matched−SAR-only ΔPSNR +0.03069 dB，低于 +0.05 dB。该观察不支持“此配置已证明 Optical 有足够增量价值”，但也不否定所有配对 Optical 在不同数据/任务下的价值；C2 v2 原 gate 仍 `UNJUDGED`。

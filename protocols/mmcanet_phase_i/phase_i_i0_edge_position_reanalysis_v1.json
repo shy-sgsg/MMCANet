@@ -1,0 +1,58 @@
+{
+  "claims": {
+    "candidate_promotion": false,
+    "model_selection": false,
+    "real_sar_physics": false
+  },
+  "conditions": {
+    "degradation_methods": [
+      "downsample_only_bicubic",
+      "blur_downsample_clean_bicubic",
+      "speckle_only_hr_mean16",
+      "combined_bicubic_mean16",
+      "combined_baseline_mean16",
+      "clean_lr_baseline"
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "noise_replicates_per_group_look": 16
+  },
+  "edge_metric": {
+    "amplitude": "mean absolute gradient-magnitude difference from reference edge pixels to nearest prediction edge pixels",
+    "direction": "absolute gradient-vector cosine at matched nearest edges",
+    "position": "symmetric Chamfer distance between thresholded reference and prediction edge maps",
+    "prediction_threshold": "90th percentile of positive interior prediction Scharr magnitudes, independently computed",
+    "rationale": "the original shared absolute threshold caused attenuated predictions to lose edge pixels, conflating edge amplitude with localization; this reanalysis preserves original outputs and separates the diagnostic channels",
+    "reference_threshold": "90th percentile of positive interior reference Scharr magnitudes",
+    "width": "difference of mean half-maximum profile widths using each image’s own edge pixels"
+  },
+  "freeze_date": "2026-12-02",
+  "groups": {
+    "count": 384,
+    "group_id_range_half_open": [
+      30000000,
+      30000384
+    ],
+    "role": "i0_diagnostic",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "parent_i0_diagnostic_run": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2",
+  "parent_i0_protocol_sha256": "80fa06f9b6f8f1efb94d4a915a7112d21d0a3c43cfb02c84903b00227b02afe6",
+  "protocol_id": "phase_i_i0_edge_position_reanalysis_v1",
+  "protocol_sha256": "0d979d2df305a7a9e56d075bea547f1bc96d2c7a9c380878b6be075553b7a3d7",
+  "purpose": "对 I0 已完成诊断组进行只读边缘定位指标敏感性复核；不新增场景、不选择模型、不改变 I0 结论门槛。",
+  "schema_version": 1,
+  "statistics": {
+    "bootstrap_resamples": 2000,
+    "interval": "descriptive percentile bootstrap within scene type; six scene types equally weighted",
+    "noise_draws_nested_within_group": true,
+    "unit": "base_scene_group"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

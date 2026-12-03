@@ -1,0 +1,17 @@
+{
+  "credential_source": "none; urllib request sent without Authorization header or netrc handler",
+  "host": "datapool.asf.alaska.edu",
+  "http_status": 403,
+  "layer": "VV",
+  "method": "HEAD",
+  "path": "/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_VV.tif",
+  "probe_utc": "2026-12-02T11:47:19.241946+00:00",
+  "product": "OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0",
+  "response_body_prefix": "",
+  "response_headers": {
+    "Content-Length": "0",
+    "Content-Type": "application/json",
+    "Location": null,
+    "WWW-Authenticate": null
+  }
+}

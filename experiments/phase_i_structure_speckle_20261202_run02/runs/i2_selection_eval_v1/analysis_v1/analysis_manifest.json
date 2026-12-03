@@ -1,0 +1,36 @@
+{
+  "analysis_script_sha256": "b6a86707419ec38840f5966b12c48de07c08d5fa26349bef40b520d87f63185c",
+  "analysis_status": "EXPLORATORY_SELECTION_ONLY",
+  "bootstrap": {
+    "independent_training_seeds": 1,
+    "method": "paired percentile bootstrap resampling base groups after averaging the four look-level metrics within each group",
+    "resamples": 10000,
+    "seed": 20261206
+  },
+  "candidate_count": 10,
+  "created_utc": "2026-12-02T16:40:36.079567+00:00",
+  "evaluation_protocol_sha256": "65ebdf8c45bfdbc56e72ead0ba8a019960b6326553a79e44d2272e9ae4a8669a",
+  "group_count": 256,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "input_sha256": {
+    "evaluation_manifest.json": "42667363c4087251d4dcdf4c2602b6eaca9dee846ef077a3c04fe35cd81a4e28",
+    "per_group_metrics.csv": "3d54e43445794f7bf300225a9974d1ab0a7eb1bb954558c9e0b13ff255427b1e",
+    "scene_manifest.json": "7e52d6c5227f0030b677255e862f6b94bfa367031b34feb91eed22d8b22f049b"
+  },
+  "looks": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "output_sha256": {
+    "i2_candidate_summary.csv": "f6b6a3b4ef4de809db7454f1c3f62e48ae930e81fc9bdcb48374e6c5ffd3b8d7",
+    "i2_paired_group_bootstrap.csv": "3a7117de820a0c594d812fadc51392d78eae97867cdb00c5e33a09072849265a",
+    "i2_selection_pareto.png": "5debfbc47da4d534a1caca390584840b0f2bc704286c074c31900eda98a669e3",
+    "i2_subgroup_summary.csv": "343baacfa8c1a1a714c1cf08e276503181ac5a50223f44f98c3013f1dcf6943e"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_protocol_sha256": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301"
+}

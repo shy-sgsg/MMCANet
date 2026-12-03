@@ -1,0 +1,224 @@
+{
+  "candidates": [
+    {
+      "blocks": 8,
+      "channels": 32,
+      "conditioned": false,
+      "dual_branch": false,
+      "mechanism": "容量匹配普通 EDSR",
+      "model_id": "C0",
+      "model_name": "edsr",
+      "multiscale": false,
+      "preflight": {
+        "macs_lr64_forward": 798621696,
+        "total": 194817,
+        "trainable": 194817
+      },
+      "run_name": "i4_c0_edsr_capacity_7k_s20261206"
+    },
+    {
+      "blocks": 8,
+      "channels": 35,
+      "conditioned": false,
+      "dual_branch": false,
+      "mechanism": "多尺度结构分支",
+      "model_id": "C1",
+      "model_name": "ssdc",
+      "multiscale": true,
+      "preflight": {
+        "macs_lr64_forward": 795508736,
+        "total": 195034,
+        "trainable": 195034
+      },
+      "run_name": "i4_c1_multiscale_only_7k_s20261206"
+    },
+    {
+      "blocks": 8,
+      "channels": 33,
+      "conditioned": false,
+      "dual_branch": true,
+      "mechanism": "双分支结构与观测统计量交互",
+      "model_id": "C2",
+      "model_name": "ssdc",
+      "multiscale": false,
+      "preflight": {
+        "macs_lr64_forward": 787230720,
+        "total": 192934,
+        "trainable": 192934
+      },
+      "run_name": "i4_c2_dual_branch_7k_s20261206"
+    },
+    {
+      "blocks": 8,
+      "channels": 33,
+      "conditioned": true,
+      "dual_branch": true,
+      "mechanism": "双分支及 oracle log-L 输入",
+      "model_id": "C3",
+      "model_name": "ssdc",
+      "multiscale": false,
+      "preflight": {
+        "macs_lr64_forward": 788447232,
+        "total": 193231,
+        "trainable": 193231
+      },
+      "run_name": "i4_c3_dual_branch_oracle_7k_s20261206"
+    }
+  ],
+  "claims_boundary": "7,000 更新、单 seed、Selection checkpoint 选择及 Screen 结构筛选；不作为充分训练强基线或独立 Final 晋级证据。输入是归一化 8-bit 表示域合成强度。",
+  "comparison_plan": {
+    "C0": "容量匹配 EDSR 对照",
+    "C0_vs_C1": "多尺度分支增量",
+    "C0_vs_C2": "双分支增量",
+    "C2_vs_C3": "oracle looks 条件输入增量；C3 不是盲恢复",
+    "bootstrap": {
+      "interval": "percentile 95% CI",
+      "method": "paired group bootstrap with replacement",
+      "resamples": 10000,
+      "seed": 20261211
+    },
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "RMSE",
+      "MAE",
+      "edge_amplitude_mae",
+      "edge_position_error_px",
+      "edge_width_abs_error_px",
+      "bright_point_pixel_mae",
+      "bright_peak_abs_error",
+      "false_bright_structure_rate",
+      "flat_residual_noise_energy"
+    ],
+    "primary_statistical_unit": "group after averaging 3 noise replicates within each look",
+    "screen_looks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "screen_noise_replicates": 3
+  },
+  "data": {
+    "screen_cohort_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/cohort_manifest.json",
+    "screen_cohort_manifest_sha256": "fba505bbef68e8614f5d6d244e3157a4f526a00ab9798c738d01356dbe0fab95",
+    "screen_group_count": 512,
+    "screen_noise_replicates": [
+      {
+        "bank_path": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_noise_rep01.npy",
+        "bank_sha256": "c7d2a7b6dde5b0151bcf2bac0ba7154e3b27361622e77f67a05f2cf4d5ae9023",
+        "manifest_path": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_noise_rep01.npy.manifest.json",
+        "manifest_sha256": "cc3442db32dc11accbcdbac4d67174ff8cc70804a26a3fb4f85dd753c5fa04d3",
+        "protocol_order_replicate": 1
+      },
+      {
+        "bank_path": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_noise_rep02.npy",
+        "bank_sha256": "0892f3b2633f116607d6d32934cefa3b6b6893889ce3dd700925a372cefe90ae",
+        "manifest_path": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_noise_rep02.npy.manifest.json",
+        "manifest_sha256": "7a5b1c31b2c72ec2dc3623635297b17b871305ad261bdea94774e6d3601e9b85",
+        "protocol_order_replicate": 2
+      },
+      {
+        "bank_path": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_noise_rep03.npy",
+        "bank_sha256": "34f29065184455fbf3c62a9e1421ce7a33517d253993b59fadfa52015e39c2e1",
+        "manifest_path": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_noise_rep03.npy.manifest.json",
+        "manifest_sha256": "761fbfeca9bee94ad8857be27c95bf6272e135778d60e1052181333a48ce0a4f",
+        "protocol_order_replicate": 3
+      }
+    ],
+    "screen_role": "i1_screen_v2",
+    "screen_scene_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/phase_i_i5_cohorts_v1/i1_screen_v2/i1_screen_v2_scenes.npy.manifest.json",
+    "screen_scene_manifest_sha256": "7f0c466ae59809cd94042884923c35f10a4280e36a708e636115c4d9f9da11ad",
+    "selection_noise_bank": {
+      "manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy.manifest.json",
+      "manifest_sha256": "bc7efd4455580333c057e5be907473329949b9aa398c97dc32b4a82c597e85be",
+      "path": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy",
+      "sha256": "965fe97e5f6edde2d6af95ef2b37f331f1d2f07cf31cc9a60f47d4be5c1dca74"
+    },
+    "selection_scene_bank": {
+      "manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy.manifest.json",
+      "manifest_sha256": "7e52d6c5227f0030b677255e862f6b94bfa367031b34feb91eed22d8b22f049b",
+      "path": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy",
+      "sha256": "ea55cfc13ac2fe26aa3d7293321dd7a16f4e72a853c1156ded307ca747149101"
+    },
+    "train_scene_bank": {
+      "manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy.manifest.json",
+      "manifest_sha256": "6c7ee3ca11116d981b5a2f691aeb0bc09940441a8f5af0b667bdaaf4102b3208",
+      "path": "experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy",
+      "sha256": "2264825a32b8ebb9f35dc51abf1eacf1d6ac88e006301734e6184a20bba7eff2"
+    }
+  },
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "objective": "在参数量匹配的 2× 联合去斑/超分合成任务上筛查多尺度、双分支和 oracle looks 条件机制。",
+  "phase": "I4",
+  "preflight": {
+    "all_variants_output_shape": [
+      1,
+      1,
+      128,
+      128
+    ],
+    "device": "cpu",
+    "finite_output": true,
+    "input_shape": [
+      1,
+      1,
+      64,
+      64
+    ],
+    "parameter_tolerance_relative": 0.02
+  },
+  "protocol_id": "phase_i_i4_structure_design_v1",
+  "protocol_sha256": "650781f385b6a7b84180ea86aefe3f172caabcc8f3dfedc000ecc8bc4b15f545",
+  "route_exclusions": {
+    "C4_not_included": "I2 结构/辐射损失尚无独立 cohort 复核，组合 T4 在 Selection 失败；不将其作为已验证目标加入 SSDC。",
+    "oracle_condition": "仅用于机制上界；N4 估计器尚未接入 SSDC。"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "phase_i_data.py": "26ce522109a3b9d04732a790ca674a4be382fd868c07f63846e1b8617f98b150",
+    "phase_i_governance.py": "64c3265e3b9cb1f17ad73f16e7b2746a4837845949231b673d25398a294931b5",
+    "phase_i_i4_protocol.py": "0e422437cbb82521a65431897652e8251d8e67c85df3d8aabecf1775f0c32ff7",
+    "phase_i_metrics.py": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991",
+    "phase_i_models.py": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+    "phase_i_runner.py": "2bfe7f29dcb4e3c42ad3d83a4dfd96e7136fbb3a83c3b0a7d80f7ab289d386fb",
+    "phase_i_training.py": "21095c58dd38b68c93c37b5b13566c34907f9859bc8f2e18208b8b068b904cdc"
+  },
+  "status": "FROZEN_BEFORE_TRAINING",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training": {
+    "batch_size": 8,
+    "checkpoint_selection_metric": "Selection PSNR",
+    "gamma_parameterization": "shape=L, scale=1/L",
+    "learning_rate": 0.0003,
+    "look_levels": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "loss": "pixel L1",
+    "online_gamma_resampling": true,
+    "schedule_horizon_updates": 7000,
+    "seed": 20261206,
+    "selection_group_count": 256,
+    "selection_looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "selection_reused_in_prior_I1_I2_I3_work": true,
+    "selection_role": "i1_selection_v2",
+    "train_group_count": 8192,
+    "train_role": "i1_train_v2",
+    "updates": 7000,
+    "warmup_updates": 500
+  }
+}

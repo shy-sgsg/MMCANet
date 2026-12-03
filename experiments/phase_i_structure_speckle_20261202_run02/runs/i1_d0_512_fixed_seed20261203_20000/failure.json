@@ -1,0 +1,21 @@
+{
+  "amp_growth_interval": "PyTorch GradScaler default 2000 updates; exact scale at failure was not captured by this original run.",
+  "best_checkpoint_step": 4000,
+  "checkpoint_sha256": "c260df1daecec38d7513dbd1236d62d7e56429ed05781b3ac199e4ec2c5fa65a",
+  "configured_amp_initial_scale": 32768,
+  "failure_type": "FloatingPointError",
+  "final_set_accessed": false,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "last_selection_update": 4000,
+  "last_training_log_update": 4100,
+  "message": "non-finite gradient at update 4107",
+  "screen_set_accessed": false,
+  "selection_log_sha256": "a715441057795e3f7da5b9c3855c61acffb53306a6850350586d146fe379387e",
+  "selection_set_accessed": true,
+  "source_snapshot_manifest_sha256": "39b2c8cff21359e07dacac930663ec9dee6cd1700013ae85060173a6bf1df641",
+  "status": "FAILED",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_log_sha256": "e3613c82b426242392d8f844c16030c220405d2b267546eb34a15dab78f995fb"
+}

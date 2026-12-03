@@ -1,0 +1,44 @@
+{
+  "affected_analysis_dir": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_screen_analysis_v1",
+  "affected_runs": [
+    {
+      "manifest_sha256": "9fc4ae35e4a1db626f9de77208f7a32ad1f37d8d727f3d8bc11b41617cd391ab",
+      "noise_bank_sha256": "c7d2a7b6dde5b0151bcf2bac0ba7154e3b27361622e77f67a05f2cf4d5ae9023",
+      "per_group_metrics_sha256": "c4ed35da55eb06beda4e26fdf2874d60af62522e49f01ce4889c1fa7f0cd4f54",
+      "protocol": "protocols/mmcanet_phase_i/phase_i_i5_edsr40k_screen_addendum_rep01_v1.json",
+      "protocol_sha256": "b71720649d395716663e81cf67793761aafd47e6959e96abba003b800e972c0c",
+      "run_dir": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_edsr40k_screen_addendum_rep01"
+    },
+    {
+      "manifest_sha256": "1f2d146d3de6a7cebcc450279ea19ee486bcbf137cf12bfbedbfdcab7fb72e3d",
+      "noise_bank_sha256": "c7d2a7b6dde5b0151bcf2bac0ba7154e3b27361622e77f67a05f2cf4d5ae9023",
+      "per_group_metrics_sha256": "c4ed35da55eb06beda4e26fdf2874d60af62522e49f01ce4889c1fa7f0cd4f54",
+      "protocol": "protocols/mmcanet_phase_i/phase_i_i5_edsr40k_screen_addendum_rep02_v1.json",
+      "protocol_sha256": "46f02c30364cc91214b076ec0628fb7f1f2090713ee9f714daab1f5e6ca8d6fa",
+      "run_dir": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_edsr40k_screen_addendum_rep02"
+    },
+    {
+      "manifest_sha256": "b49be6c07747cf6abb43ca4b05d45fc085dbf7de83a1b3787b8d071e940d466d",
+      "noise_bank_sha256": "c7d2a7b6dde5b0151bcf2bac0ba7154e3b27361622e77f67a05f2cf4d5ae9023",
+      "per_group_metrics_sha256": "c4ed35da55eb06beda4e26fdf2874d60af62522e49f01ce4889c1fa7f0cd4f54",
+      "protocol": "protocols/mmcanet_phase_i/phase_i_i5_edsr40k_screen_addendum_rep03_v1.json",
+      "protocol_sha256": "d1c5606cee511fa97090f5042bb2c809bdcf614a6e8343b87d1eda0e565de243",
+      "run_dir": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_edsr40k_screen_addendum_rep03"
+    }
+  ],
+  "corrective_action": "freeze v2 protocols using the corresponding I4 rep01/02/03 dataset fields, enforce distinct noise hashes, rerun all three replicates, and aggregate only v2 outputs.",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "reason": "rep02/rep03 v1 protocols were copied from rep01 without replacing dataset noise_bank/noise_manifest fields; all three evaluations used the identical rep01 noise bank. Result rows are preserved and must not be used as three independent noise realizations or for model comparison.",
+  "session_access_disclosure": {
+    "historical_phase_g_or_h_evaluation_text_scanned": true,
+    "path": "experiments/phase_i_structure_speckle_20261202_run02/phase_i_session_access_disclosure_20261203.json",
+    "phase_h_values_used_for_phase_i_selection_or_analysis": false,
+    "sha256": "90e622a28751b97c6ea764761f361a2b93216954592afeeb4b51ddef4a234c52"
+  },
+  "status": "INVALID_FOR_REPLICATE_AGGREGATION",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

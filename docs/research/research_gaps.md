@@ -691,3 +691,11 @@ ICLR 2026 后验统计基准表明，分布采样质量可在精确后验可得�
 ## 2026-12-02 Phase H：真实 SAR 参考与来源组资格仍未建立
 
 IW→SM 联合恢复已有直接先例，但跨模式观测、1–12 天时间差、Lee 参考残余 speckle、公开处理数据可得性和独立 footprint 分组限制了其作为干净 ground truth 或可直接复现 benchmark 的用途。项目当前已知 2k PNG 不含可恢复的 SLC/定标物理量；现有历史数据源也不能作为新 cohort。值得继续的窄问题是：在已授权、来源组可审计的真实 SAR 产品上，controlled operator 的结构恢复与多时相 noisy pseudo-target 是否能提供互补证据；在此之前不声称真实 SAR 联合去斑质量。详见[H5 数据资格报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。
+## 2026-12-03 Phase I 结果后的研究缺口
+
+- **独立算法证据：** TE1 edge=0.05 与观测驱动 N4 都仅有单 seed/已消费 Selection 或 Screen 结果，没有新 cohort 的多 seed 复核。I4 双分支/多尺度和两种学习级联未通过当前 Screen；不得扩写成稳定机制结论。
+- **基线充分性：** 40k EDSR 的末段 Selection 曲线趋缓，但 D3 仍只有一个训练 seed；SwinIR 与级联训练预算较短。没有等成本、完整多 seed 的最终比较。
+- **真实 SAR 数据/参考：** OPERA 与 CDSE 目前只有元数据候选；无实际 raster、许可确认、来源组/footprint crosswalk、线性单位核验、时序稳定性和输入/参考成员独立性证据。I6 因用户暂不能配置两套认证而阻塞。
+- **跨域迁移：** 当前所有性能结果均为程序生成归一化强度与受控 Gamma 噪声，真实 SAR 适用性未知。
+
+## 2026-11-30 F5 效用门槛失败后的剩余缺口

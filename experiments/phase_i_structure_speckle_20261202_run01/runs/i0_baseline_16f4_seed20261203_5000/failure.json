@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "status": "FAILED_PRESERVED",
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i0_protocol_v1.json",
+  "protocol_sha256": "a6e6c2d2a4c36abd20f786d1721b7608400b126a58bc5aac27fc57d7ae736b03",
+  "run_id": "i0_baseline_16f4_seed20261203_5000",
+  "seed": 20261203,
+  "updates_requested": 5000,
+  "first_failure_update": 18,
+  "exception": "FloatingPointError: non-finite gradient at update 18",
+  "amp": true,
+  "amp_initial_scale": 65536.0,
+  "warmup_updates": 500,
+  "checkpoint_created": false,
+  "retry_run_id": "i0_baseline_16f4_seed20261203_5000_amp32768",
+  "retry_protocol_path": "protocols/mmcanet_phase_i/phase_i_i0_protocol_v2.json",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

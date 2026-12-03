@@ -55,3 +55,9 @@ H4 机器决策和独立复算均为三个布尔结论 `false`。`D−A@L1` 的 
 ## 运行后源码快照补充（2026-12-02）
 
 SwinIR 补充为扩展 `phase_h_data.py` 的 evaluation ID 范围后，H4 的源码哈希审计不再能从当前源文件验证原运行字节。已从与 H4 `source_hashes.json` 中 `b18029ac30349bd29454f42c25d26804df08073387d03a772c5f54c056634aa1` 完全匹配的 H1 源快照补存原 H4 数据模块字节，并更新 H4 `source_snapshot_manifest.json`。H4 audit v4 随后重新通过，完整重算 1,920 行和原三个 `false` 决策。该补存未修改 H4 训练、评价、指标或 gate；原 audit v3 保留。
+
+## 追加语义勘误（2026-12-02，Phase I I0 代码核验）
+
+H4 历史叙述中将训练参考称为“noisy pseudo-target”不符合实际生成代码。`make_h4_sample` 先生成并归一化已知的合成潜在强度场 `reference`，随后计算 `clean_lr = A(reference)`，最后仅在 LR 观测上乘以 `Gamma(L, rate=L)` 散斑：`observation = clean_lr * speckle`。H4 主训练中的 `x` 目标对应该合成 reference；它不是从真实 SAR 获取的 clean ground truth。独立的 HR-speckle 诊断条件也不能改写 H4 主训练监督目标的定义。
+
+本勘误只纠正术语与观测链描述；保留本报告此前文本、H4 原协议、逐组结果、checkpoint、独立审计和三个 `false` 机器决策，不重判 gate。实现依据见[`phase_h_noise.py`](../../experiments/phase_h_sar_jdsr_20261202/phase_h_noise.py) 中的 `make_h4_sample`；正式运行源码快照保存在[H4 evidence package](../../experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1/source_snapshot/)。

@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "failure_message": "write_frozen_protocol returned a path string; configuration builder treated it as a mapping",
+  "failure_type": "TypeError",
+  "final_payload_accessed": false,
+  "protocol_created": true,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i5_swinir_screen_v1.json",
+  "protocol_source_sha256": "e2edc40cb686143611758285adc31763f45f7c4737179f0e4dbc251fdd766d46",
+  "protocol_source_snapshot": "experiments/phase_i_structure_speckle_20261202_run02/evidence/i5_swinir_protocol_builder_v1.py",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_configs_created": false,
+  "training_started": false
+}

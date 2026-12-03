@@ -1,0 +1,15 @@
+{
+  "figure_files": [
+    "i0_edge_noise_tradeoff.png",
+    "i0_fixed_examples.png",
+    "i0_psnr_degradation_by_looks.png"
+  ],
+  "figure_sha256": {
+    "i0_edge_noise_tradeoff.png": "f10d42f2ee274261c0421816c4c45ab4fd8fc2eb9764dd7a56cd738691dd5660",
+    "i0_fixed_examples.png": "77862d91c234ebbe5a5f83a0f8183b29ee5bff3793624951bc4ab8f1660052ff",
+    "i0_psnr_degradation_by_looks.png": "104ae19ebc32161afcb296a46c1678dfeba5eb0893377df75b41061bb35cde8d"
+  },
+  "source_diagnostics": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,5 +1,13 @@
 # 总研究计划
 
+## 2026-12-03 Phase I 实际执行结论
+
+Phase I 在独立工作树完成 I0–I5 可执行的合成诊断、训练/噪声对照、损失及条件筛查、SSDC-Net 消融和强基线/级联 Screen；I7 已记录 13 项问题的回答。结果、实验边界与证据入口见[Phase I 最终报告](PHASE_I_FINAL_RESEARCH_REPORT.md)。当前没有候选具备进入独立 A/B Final 的充分证据，因此 Final 保持封存、正式 A/B 规则未判定。TE1 单因素边缘损失与观测驱动 N4 条件是待独立复核的筛查信号；当前不扩展 SSDC 双分支或学习级联。
+
+资源记录：46 个 runtime 的 GPU run elapsed 合计29,390.103秒，超过冻结总量上限约9分50秒；其中训练/诊断 run elapsed 合计7小时59分30秒，但含 Selection 评价，精确 optimizer kernel time 未拆分。该偏差已披露，后续不再启动 Phase I GPU 工作。
+
+I6 已从目录检索推进到具体 OPERA/CDSE 元数据候选与访问探测，但未取得 raster。用户暂时无法配置 Earthdata 和 Copernicus Data Space 凭证，故实际栅格资格、空间 source-group、参考分半/稳定性与真实 SAR pilot 仍未完成，Phase I 总体不能标记完成。认证恢复后先资格审查一个 OPERA VV 时间序列，再决定是否扩样。最多第二方向是在新冻结 cohort 和至少三个 seed 上复核 TE1。历史 Phase G/H gates 与 v1.9 总纲保持不变。
+
 ## 2026-12-01 Phase G 方向与当前执行
 
 v1.9 将研究定位调整为任务、参考资格和恢复质量导向，正式题目为“面向高保真 SAR 图像的联合去斑与超分辨率重建方法研究”。不预设 Optical、Flow/Diffusion、Transformer/Mamba、蒸馏或物理约束。历史 C1–C6、B1/B1R/B1F、C2 v2 与 C3-B gate 保持原样。

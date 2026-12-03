@@ -1,0 +1,78 @@
+{
+  "validation_by_true_looks": {
+    "1": {
+      "n": 1639,
+      "logL_rmse": 0.007008343195950651,
+      "logL_mae": 0.005723635840517782,
+      "L_mae": 0.005748282009460823
+    },
+    "2": {
+      "n": 1639,
+      "logL_rmse": 0.00447346381244495,
+      "logL_mae": 0.0029659935496373522,
+      "L_mae": 0.005937213508735547
+    },
+    "4": {
+      "n": 1639,
+      "logL_rmse": 0.016129427318894957,
+      "logL_mae": 0.012511754355784025,
+      "L_mae": 0.05001287686823341
+    },
+    "8": {
+      "n": 1639,
+      "logL_rmse": 0.01654848830657905,
+      "logL_mae": 0.010363932875179014,
+      "L_mae": 0.08182886689938346
+    }
+  },
+  "screen_by_true_looks": {
+    "1": {
+      "n": 1536,
+      "logL_rmse": 0.0068717845041516065,
+      "logL_mae": 0.005586800904568977,
+      "L_mae": 0.005610497590775291,
+      "exact_training_level_accuracy": 1.0,
+      "nearest_training_logL_distance_mean": 0.0
+    },
+    "2": {
+      "n": 1536,
+      "logL_rmse": 0.004272211259511513,
+      "logL_mae": 0.0029721512708131737,
+      "L_mae": 0.005945781711488962,
+      "exact_training_level_accuracy": 1.0,
+      "nearest_training_logL_distance_mean": 0.0
+    },
+    "3": {
+      "n": 1536,
+      "logL_rmse": 0.0871891898595696,
+      "logL_mae": 0.07910872253817562,
+      "L_mae": 0.2488865830625097,
+      "exact_training_level_accuracy": null,
+      "nearest_training_logL_distance_mean": 0.2885255707540075
+    },
+    "4": {
+      "n": 1536,
+      "logL_rmse": 0.016749507485778806,
+      "logL_mae": 0.013003201826593596,
+      "L_mae": 0.051975983971108995,
+      "exact_training_level_accuracy": 1.0,
+      "nearest_training_logL_distance_mean": 0.0
+    },
+    "6": {
+      "n": 1536,
+      "logL_rmse": 0.052188375246747215,
+      "logL_mae": 0.04412172178203208,
+      "L_mae": 0.27224086473385495,
+      "exact_training_level_accuracy": null,
+      "nearest_training_logL_distance_mean": 0.28883229740936267
+    },
+    "8": {
+      "n": 1536,
+      "logL_rmse": 0.017817745069691037,
+      "logL_mae": 0.010547682576003513,
+      "L_mae": 0.08313349292924006,
+      "exact_training_level_accuracy": 1.0,
+      "nearest_training_logL_distance_mean": 0.0
+    }
+  }
+}

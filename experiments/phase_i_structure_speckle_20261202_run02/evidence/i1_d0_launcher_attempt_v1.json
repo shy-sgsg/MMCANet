@@ -1,0 +1,14 @@
+{
+  "attempt": "shell-background-launcher-v1",
+  "command_kind": "nohup conda run backgrounded from exec shell",
+  "console_log": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v4_d0_512_fixed_seed20261203_40000_amp32768fixed_retry01_console.log",
+  "console_log_bytes": 0,
+  "created_utc": "2026-12-02T12:17:58.107790+00:00",
+  "pid_alive": false,
+  "run_directory": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v4_d0_512_fixed_seed20261203_40000_amp32768fixed_retry01",
+  "run_directory_created": true,
+  "shell_pid": 153295,
+  "status": "NO_TRAINING_OUTPUT_OBSERVED",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

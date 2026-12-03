@@ -1,0 +1,68 @@
+{
+  "baseline_checkpoint": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000_amp32768/best.pt",
+  "baseline_checkpoint_sha256": "0f9d9e44facdfe2d283b9863b962f6634399f6a011a6af1c64cbd1798b0f0364",
+  "baseline_training": {
+    "best_selection_psnr_db": 28.576660634070137,
+    "best_step": 4500,
+    "checkpoint_sha256": "0f9d9e44facdfe2d283b9863b962f6634399f6a011a6af1c64cbd1798b0f0364",
+    "elapsed_s": 124.76075250900067,
+    "parameters": {
+      "total": 30465,
+      "trainable": 30465
+    },
+    "peak_cuda_memory_bytes": 27829248,
+    "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000_amp32768",
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "updates": 5000,
+    "updates_per_s": 40.076706010884976
+  },
+  "degradation_conditions": [
+    "downsample_only_bicubic",
+    "blur_downsample_clean_bicubic",
+    "speckle_only_hr",
+    "combined_bicubic",
+    "combined_baseline",
+    "clean_lr_baseline"
+  ],
+  "diagnostic_group_count": 384,
+  "elapsed_s": 411.2374977220006,
+  "groups_are_primary_statistical_unit": true,
+  "groups_per_scene_type": 64,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "looks_levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "noise_realizations_are_nested_within_group": true,
+  "noise_replicates_per_group_look": 16,
+  "outputs": {
+    "figures": [
+      "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_psnr_degradation_by_looks.png",
+      "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_edge_noise_tradeoff.png",
+      "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_fixed_examples.png"
+    ],
+    "group_metrics_csv": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/group_metrics.csv",
+    "single_draw_metrics_csv": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/single_draw_metrics.csv",
+    "summary_csv": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/summary_by_scene_type_looks.csv"
+  },
+  "phase": "I0",
+  "protocol_path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/protocols/mmcanet_phase_i/phase_i_i0_protocol_v2.json",
+  "protocol_sha256": "80fa06f9b6f8f1efb94d4a915a7112d21d0a3c43cfb02c84903b00227b02afe6",
+  "scene_types": [
+    "clustered_bright",
+    "complex_mixed",
+    "isolated_bright",
+    "oriented_texture",
+    "step_edge",
+    "uniform_slow"
+  ],
+  "status": "COMPLETE_DESCRIPTIVE_DIAGNOSTIC",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

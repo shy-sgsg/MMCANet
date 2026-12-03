@@ -1,0 +1,129 @@
+{
+  "claims_boundary": "受控合成、归一化强度表示域；Gamma 乘性噪声只作用于固定 blur+downsample 后的 LR。不得解释为真实 SAR 物理、clean SAR ground truth 或真实分布泛化。",
+  "conditions": [
+    {
+      "groups": 512,
+      "id": "D0",
+      "noise": "fixed"
+    },
+    {
+      "groups": 512,
+      "id": "D1",
+      "noise": "online_resampled"
+    },
+    {
+      "groups": 8192,
+      "id": "D2",
+      "noise": "fixed"
+    },
+    {
+      "groups": 8192,
+      "id": "D3",
+      "noise": "online_resampled"
+    }
+  ],
+  "data": {
+    "diagnostic_groups": 256,
+    "diagnostic_role": "diagnostic",
+    "fixed_blur": "Phase G Gaussian PSF and area-downsample implementation; unchanged for all four conditions.",
+    "generator_modes": [
+      "phase_g_port",
+      "independent"
+    ],
+    "hr_shape": [
+      128,
+      128
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "lr_shape": [
+      64,
+      64
+    ],
+    "scale": 2,
+    "selection_fixed_noise_bank_sha256": "a1d408aa47bd5eef0e8d8cbf5720bf20338d1f6d604b029d28acc1a065599dce",
+    "selection_groups": 256,
+    "selection_role": "selection",
+    "selection_scene_bank_sha256": "4b8e62cc6e13e4e2bb0bbfc60a3c78ed0417e7f2b6fdb85c8f5aa605716d8921",
+    "small_cohort_count": 512,
+    "small_cohort_rule": "按 train group_id 从小到大取前 512 个；该 ID 序列按六类 scene_type 循环，且 generator_mode 交错，完整 512 子集在 scene_type × generator_mode 上均衡。",
+    "train_role": "train",
+    "train_scene_bank_sha256": "f67f039b28493b72702fc3a746a87a4626b23406fcd0451e6823b701489fc7ea",
+    "train_total_groups": 8192
+  },
+  "frozen_before_i1_training": true,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_h_gates_modified": false,
+  "objective": "比较训练场景数与固定/在线 Gamma 噪声对同一 EDSR 基线的影响，并检查 20,000 updates 的充分性。",
+  "phase": "I1",
+  "protocol_id": "phase_i_i1_data_convergence_v1",
+  "protocol_sha256": "bbbb1ee9bbbd80c78f8e3b07416eadfbba0dda15246f20f1e367939136946bba",
+  "resource_budget": {
+    "estimated_i1_training_minutes": "approximately 95-110 minutes including fixed selection evaluation; reallocated from later unstarted tasks before any Screen/Final access",
+    "gpu_model": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB total",
+    "i1_initial_allocation_minutes": 75,
+    "measured_peak_cuda_allocation_bytes_preflight": {
+      "EDSR": 68157440,
+      "SSDC": 82837504
+    },
+    "measured_preflight_updates_per_second": {
+      "EDSR": 14.234,
+      "SSDC": 8.192
+    },
+    "phase_i_gpu_total_cap_minutes": 480
+  },
+  "schema_version": 1,
+  "screen_final": {
+    "final_materialized": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "screen_materialized": false,
+    "screen_opening_requires": "I1 budget/adequacy decision and later I2-I4 candidate configuration freeze",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "seed": 20261203,
+  "selection": {
+    "adequacy_rule": "For each condition compute selection mean PSNR at 20,000 minus 15,000 updates. If any of D0-D3 gains >=0.05 dB, classify the shared 20,000-update budget as not demonstrably sufficient and do not open Screen; before Screen, either allocate the same additional 20,000-update budget to all four conditions from the same initialization/seed and rerun the complete four-way comparison, or record resource-limited non-adjudication. No model-specific extension.",
+    "auxiliary_recorded_metric": "mean SSIM over the same rows",
+    "fixed_inputs": true,
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "no_early_stopping": true,
+    "primary_checkpoint_metric": "arithmetic mean PSNR over all fixed group-look rows",
+    "purpose": "checkpoint selection and training adequacy only; no candidate promotion",
+    "samples": 256
+  },
+  "status": "TRAINING_AND_SELECTION_ONLY_SCREEN_CLOSED_FINAL_CLOSED",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training": {
+    "amp": true,
+    "amp_initial_scale": 32768,
+    "architecture": "EDSR",
+    "batch_size": 8,
+    "device": "cuda:0",
+    "features": 32,
+    "initialization_seed_shared": true,
+    "learning_rate": 0.0003,
+    "look_mixing": "two samples per L per update in fixed order L=1,2,4,8",
+    "loss": "mean_absolute_error_L1",
+    "noise_seed_rule": "phase_i_training.py deterministic key from seed, update, sampled group IDs, and looks",
+    "optimizer": "Adam",
+    "residual_blocks": 8,
+    "schedule": "cosine_decay_to_1e-6",
+    "selection_every_updates": 500,
+    "train_row_sequence_shared_within_group_size": true,
+    "updates": 20000,
+    "warmup_updates": 500
+  }
+}

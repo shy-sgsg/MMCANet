@@ -1,0 +1,8 @@
+{
+  "source_path": "experiments/phase_i_structure_speckle_20261202_code/phase_i_n4_estimator.py",
+  "source_sha256": "58323b810dd3db270f7ec89bcf5342757e3d9bda9695602329b18c3f135ae308",
+  "protocol_sha256": "79d56735b176443ab657712b91b34818e67595838c9e9b0ebe129eb8e1bb0b32",
+  "failure_preserved": true,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,39 @@
+{
+  "amp": true,
+  "amp_growth_interval": 7000,
+  "amp_initial_scale": 32768,
+  "batch_size": 8,
+  "blocks": 8,
+  "channels": 32,
+  "conditioned": false,
+  "data_files": {
+    "selection_fixed_noise": "selection_v2_fixed_speckle.npy",
+    "selection_scenes": "selection_v2_scenes.npy",
+    "train_fixed_noise": "train_v2_fixed_speckle.npy",
+    "train_scenes": "train_v2_scenes.npy"
+  },
+  "data_root": "experiments/phase_i_structure_speckle_20261202_run02/data",
+  "dual_branch": true,
+  "embed_dim": 32,
+  "learning_rate": 0.0003,
+  "look_levels": [
+    1
+  ],
+  "loss_name": "pixel",
+  "loss_weights": {},
+  "model_name": "edsr",
+  "multiscale": true,
+  "name": "i3_n0_l1_7k_s20261205",
+  "online_noise": true,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i3_noise_conditioned_restoration_v1.json",
+  "protocol_sha256": "62df453845eab5967d312a466f928172520ce53c646f7464b6cba84f472215a2",
+  "purpose": "i3_noise_conditioning_screen",
+  "run_root": "experiments/phase_i_structure_speckle_20261202_run02",
+  "schedule_horizon_updates": 7000,
+  "seed": 20261205,
+  "selection_every": 500,
+  "train_count": 8192,
+  "train_role": "i1_train_v2",
+  "updates": 7000,
+  "warmup_updates": 500
+}

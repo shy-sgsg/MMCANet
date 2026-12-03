@@ -1,0 +1,6 @@
+{
+  "status": "FAILED_BEFORE_ANALYSIS_OUTPUT",
+  "reason": "D0 runtime.json has no optional status field; initial analyzer incorrectly required it. D0 completion was subsequently checked via 80 selection rows, 40,000 update count, and checkpoint file/manifest/runtime hash agreement.",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

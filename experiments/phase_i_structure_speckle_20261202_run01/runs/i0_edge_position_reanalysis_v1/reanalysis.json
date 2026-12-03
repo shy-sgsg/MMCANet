@@ -1,0 +1,19 @@
+{
+  "elapsed_s": 82.10705457700169,
+  "gpu_peak_memory_bytes": 21506560,
+  "group_count": 384,
+  "group_metric_rows": 9216,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "outputs": {
+    "edge_metrics": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_edge_position_reanalysis_v1/edge_metrics.csv",
+    "summary": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run01/runs/i0_edge_position_reanalysis_v1/summary.csv"
+  },
+  "parent_i0_protocol_sha256": "80fa06f9b6f8f1efb94d4a915a7112d21d0a3c43cfb02c84903b00227b02afe6",
+  "protocol_sha256": "0d979d2df305a7a9e56d075bea547f1bc96d2c7a9c380878b6be075553b7a3d7",
+  "selection_or_promotion": false,
+  "status": "COMPLETE_DIAGNOSTIC_ONLY_REANALYSIS",
+  "summary_rows": 672,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

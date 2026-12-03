@@ -1,0 +1,40 @@
+{
+  "amp": true,
+  "amp_initial_scale": 32768,
+  "batch_size": 8,
+  "blocks": 8,
+  "channels": 32,
+  "condition_id": "D2",
+  "conditioned": false,
+  "data_files": {
+    "selection_fixed_noise": "selection_v2_fixed_speckle.npy",
+    "selection_scenes": "selection_v2_scenes.npy",
+    "train_fixed_noise": "train_v2_fixed_speckle.npy",
+    "train_scenes": "train_v2_scenes.npy"
+  },
+  "data_root": "experiments/phase_i_structure_speckle_20261202_run02/data",
+  "dual_branch": true,
+  "embed_dim": 32,
+  "learning_rate": 0.0003,
+  "look_levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "loss_name": "pixel",
+  "loss_weights": {},
+  "model_name": "edsr",
+  "multiscale": true,
+  "name": "i1_d2_8192_fixed_seed20261203_20000",
+  "online_noise": false,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v2.json",
+  "protocol_sha256": "b65c9ed2c3e5178fd88cbd7a6690910c5e9e62c8f7045db688c7e1349881ad89",
+  "purpose": "training_sufficiency_and_data_scale_comparison",
+  "run_root": "experiments/phase_i_structure_speckle_20261202_run02",
+  "seed": 20261203,
+  "selection_every": 500,
+  "train_count": 8192,
+  "train_role": "i1_train_v2",
+  "updates": 20000
+}

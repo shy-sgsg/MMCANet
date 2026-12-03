@@ -1,0 +1,11 @@
+{
+  "exception_message": "SwinIR_seed202612101 的 training manifest SHA-256 与冻结评价 protocol 不匹配",
+  "exception_type": "ValueError",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "status": "FAILED",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

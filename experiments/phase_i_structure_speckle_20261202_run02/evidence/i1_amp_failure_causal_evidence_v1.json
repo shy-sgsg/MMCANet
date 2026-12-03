@@ -1,0 +1,56 @@
+{
+  "faithful_reproduction_run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200",
+  "final_accessed": false,
+  "historical_phase_g_h_gates_modified": false,
+  "inference": "在相同 D0 训练序列前缀上，原 run 与 faithful reproduction 的全部已记录 loss/Selection 数值逐字段一致；非有限梯度发生时 scaler scale=131072。固定 scale 是针对已观察到的唯一变化项（动态增长）的预注册修复候选，仍须以完整四组训练验证。",
+  "original_failed_run": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000",
+  "original_failure_record_sha256": "366e8c707afb4b08f18484188dd9ff1a062f9a455f0b55df481a0c1784f2115c",
+  "original_protocol_sha256": "b65c9ed2c3e5178fd88cbd7a6690910c5e9e62c8f7045db688c7e1349881ad89",
+  "reproduced_failure": {
+    "amp_growth_interval": 2000,
+    "amp_initial_scale": 32768,
+    "amp_scale_at_failure": 131072.0,
+    "input_observation": {
+      "finite_element_count": 32768,
+      "finite_max": 4.833906173706055,
+      "finite_min": 7.618952167831594e-06,
+      "nonfinite_element_count": 0
+    },
+    "loss_components": {
+      "bright": 0.03288762643933296,
+      "edge": 0.0095977783203125,
+      "pixel": 0.03023569844663143,
+      "radiometric": 0.027411147952079773
+    },
+    "nonfinite_gradient_parameter_names": [
+      "network.conv_last.bias"
+    ],
+    "prediction": {
+      "finite_element_count": 131072,
+      "finite_max": 0.88525390625,
+      "finite_min": 0.11083984375,
+      "nonfinite_element_count": 0
+    },
+    "total_loss": 0.03023569844663143,
+    "update": 4107
+  },
+  "reproduction_failure_record_sha256": "c6ae307466aaf96454699278332e4ec0afe9059529f885c73b70e8f4f14785fb",
+  "reproduction_manifest_sha256": "e38ba7908e140c980d58cb35ea4fcb6209a91132dc2b323bebdebcfad13ebc6e",
+  "reproduction_protocol_sha256": "5756c222adf50950dbcd01f438925fd4fc0527ad2c0fffa49fa73f7e2c1d9cbc",
+  "screen_accessed": false,
+  "selection_curve_prefix_comparison": {
+    "common_rows": 8,
+    "field_mismatches": 0,
+    "first_mismatch": null,
+    "max_step": 4000
+  },
+  "status": "REPRODUCED_NONFINITE_GRADIENT_AT_IDENTICAL_D0_TRAINING_PREFIX",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_curve_prefix_comparison": {
+    "common_rows": 42,
+    "field_mismatches": 0,
+    "first_mismatch": null,
+    "max_step": 4100
+  }
+}

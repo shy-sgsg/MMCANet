@@ -1,0 +1,1 @@
+conda run --no-capture-output -n AISAR python -m experiments.phase_i_structure_speckle_20261202_code.phase_i_runner train --config configs/phase_i/i5_cascade_screen_v1/cascade_dn_sr_preflight100.json

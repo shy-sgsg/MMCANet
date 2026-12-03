@@ -1,0 +1,14 @@
+{
+  "attempt": 2,
+  "created_utc": "2026-12-02T22:34:42.491355+00:00",
+  "evaluation_started": false,
+  "failure_json_sha256": "7909fae0cebc44a6ec7aa83c321ca56d4569ff3252a718b03973a8f610af8156",
+  "failure_message": "training manifest SHA-256 与评价 protocol 不匹配；评测器在模型加载前退出。",
+  "failure_type": "ValueError",
+  "final_payload_accessed": false,
+  "output_root": "experiments/phase_i_structure_speckle_20261202_run02/runs/i5_swinir_eval_seed202612101_rep01",
+  "prediction_rows_written": false,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i5_swinir_screen_seed202612101_rep01_v2.json",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

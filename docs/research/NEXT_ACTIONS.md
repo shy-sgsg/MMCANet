@@ -1,5 +1,12 @@
 # 下一步行动
 
+## 2026-12-03 Phase I 未结事项（按依赖排序）
+
+1. **解除 I6 认证阻塞并完成一个 OPERA VV 小栈资格审查：** 用户目前暂不能配置 Earthdata/Copernicus 凭证。认证可用后按冻结候选取回一组产品，验证 raster/掩膜网格、单位、时间稳定性、配准与独立输入/参考成员，再决定是否扩到 36/12/12 来源组。当前没有 raster 或真实 pilot；不得将 I6 标为已完成。
+2. **仅在新数据与预注册条件齐备后复核 TE1：** 使用新的独立 cohort、至少三个全新训练 seed、训练充分的 EDSR 对照和预声明多重比较规则；主要终点/结构护栏冻结后再开 Screen。不得重用当前 Selection/Screen 或 I5 Final，不追加 SSDC/级联模块。
+
+I0–I5 与 I7 阶段结论见[Phase I 最终报告](PHASE_I_FINAL_RESEARCH_REPORT.md)及[机器决策](../../experiments/phase_i_structure_speckle_20261202_run02/phase_i_decision.json)。Phase G/H 历史门槛维持原状态。
+
 ## 2026-12-01 Phase G 完成后的下一步
 
 1. **冻结亮点指标合同：** 分别定义 `bright_point_absolute_mean_bias = abs(mean(pred-reference))` 和 `bright_point_pixel_mae = mean(abs(pred-reference))`，用有正负残差抵消的 known case 测试区分两者，并预先确定哪个指标承担哪条护栏。现有候选亮点 MAE 未验证，不能在已揭示 screen/confirmation 上补算并重判。

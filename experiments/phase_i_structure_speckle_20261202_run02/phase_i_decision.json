@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-2026-12-03-001",
+  "phase": "I",
+  "as_of": "2026-12-03",
+  "branch": "codex/phase-i-structure-speckle-restoration",
+  "base_commit": "d27c7833cfb150d9439bf2d22ab8bfde63b63b95",
+  "overall_status": "SCREENING_COMPLETE_WITH_I6_EXTERNAL_BLOCK",
+  "objective_complete": false,
+  "promotion": false,
+  "final_cohort_opened": false,
+  "stages": {
+    "I0": {"status": "COMPLETED_SYNTHETIC_DIAGNOSIS", "decision": "EDGE_AND_BRIGHT_STRUCTURE_ERRORS_OBSERVED; CLEAN_LR_NOT_AN_UPPER_BOUND"},
+    "I1": {"status": "COMPLETED_SINGLE_SEED_SELECTION_STUDY", "decision": "DATA_SCALE_AND_NOISE_SAMPLING_INTERACTION_UNRESOLVED"},
+    "I2": {"status": "COMPLETED_SELECTION_SCREEN", "decision": "TE1_REMAINS_UNCONFIRMED; T4_STOP"},
+    "I3": {"status": "COMPLETED_WITH_N4_SCREEN", "decision": "ORACLE_CONDITION_SCREEN_SIGNAL; N4_CLOSE_TO_ORACLE_AT_SEEN_LOOKS_BUT_NOT_INDEPENDENTLY_CONFIRMED"},
+    "I4": {"status": "COMPLETED_SINGLE_SEED_SCREEN", "decision": "NO_SSDC_CANDIDATE_PROMOTED"},
+    "I5": {"status": "COMPLETED_SCREEN_ONLY", "decision": "NO_CANDIDATE_ADVANCED_TO_INDEPENDENT_FINAL; FORMAL_A_B_UNADJUDICATED"},
+    "I6": {"status": "BLOCKED_EXTERNAL_AUTH", "decision": "NO_RASTER_QUALIFICATION_REFERENCE_OR_REAL_SAR_PILOT"},
+    "I7": {"status": "DECISION_RECORDED_WITH_I6_OPEN", "decision": "CONTINUE_ONLY_AFTER_EXTERNAL_AUTH_AND_NEW_INDEPENDENT_COHORT"}
+  },
+  "candidate_decisions": {
+    "TE1_edge_loss_0p05": "EXPLORATORY_SIGNAL; NOT_PROMOTED",
+    "N4_observation_estimated_look_conditioning": "SCREEN_SIGNAL; NOT_PROMOTED",
+    "SSDC_dual_branch": "STOP_CURRENT_CONFIGURATION",
+    "learned_dn_sr_and_sr_dn_cascades": "STOP_CURRENT_SCREEN_CANDIDATES",
+    "SwinIR_5000_updates": "DESCRIPTIVE_LOW_BUDGET_BASELINE_ONLY"
+  },
+  "real_sar": {
+    "earthdata_credentials_configured": false,
+    "copernicus_credentials_configured": false,
+    "raster_bytes_acquired": false,
+    "qualified_source_groups": 0,
+    "reference_constructed": false,
+    "pilot_run": false,
+    "access_state": "USER_REPORTED_TEMPORARILY_UNABLE_TO_CONFIGURE_CREDENTIALS"
+  },
+  "access_flags": {
+    "phase_i_test_set_accessed": false,
+    "phase_i_test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "historical_phase_g_or_h_evaluation_payload_accessed": false,
+    "historical_phase_g_or_h_evaluation_payload_used": false,
+    "historical_phase_g_or_h_evaluation_text_scanned": true,
+    "phase_h_values_used_for_phase_i_model_selection_or_analysis": false
+  },
+  "verification": {
+    "phase_i_pytest_passed": 110,
+    "phase_i_pytest_skipped": 1,
+    "python_sources_and_tests_py_compile": true,
+    "phase_i_json_files_parsed": 128,
+    "frozen_protocols_hash_valid": 80,
+    "frozen_protocols_checked": 81,
+    "protocol_hash_exception": "phase_i_i5_swinir_screen_seed202612101_rep01_v1.json; superseded and unreferenced by run evidence; preserved locally and excluded from commit",
+    "git_diff_check": true,
+    "phase_i_new_document_links": "checked"
+  },
+  "resource_budget": {
+    "frozen_gpu_run_elapsed_limit_s": 28800,
+    "runtime_records": 46,
+    "all_run_elapsed_s": 29390.103291,
+    "run_elapsed_over_limit_s": 590.103291,
+    "preflight_elapsed_s": 99.538137,
+    "n4_blind_restoration_evaluation_s": 520.081998,
+    "remaining_training_and_diagnostic_run_elapsed_s": 28770.483156,
+    "remaining_records_under_8h_by_s": 29.516844,
+    "training_records_include_selection_and_partial_failure_diagnostics": true,
+    "exact_optimizer_kernel_time_separately_recorded": false,
+    "deviation_status": "OVER_FROZEN_TOTAL_GPU_RUN_ELAPSED_LIMIT; NO_FURTHER_GPU_WORK_STARTED"
+  },
+  "preserved_historical_states": {
+    "phase_h_h1_m3": "FAIL",
+    "phase_h_h2_h3": "NOT_ADJUDICATED",
+    "phase_h_h4": "FAIL",
+    "b1_b1r_b1f": "NOT_PROMOTED",
+    "c2_v2": "UNJUDGED",
+    "c3_b": "CLOSED",
+    "research_charter": "v1.9_UNCHANGED"
+  },
+  "next_directions_max_2": [
+    "After credential configuration, acquire and qualify one OPERA VV stack before scaling I6.",
+    "If a new cohort can be frozen, independently replicate TE1 against training-matched EDSR with at least three new seeds and predeclared multiplicity control."
+  ],
+  "evidence": {
+    "final_report": "docs/research/PHASE_I_FINAL_RESEARCH_REPORT.md",
+    "acquisition_report": "docs/research/PHASE_I_REAL_SAR_DATA_ACQUISITION.md",
+    "pilot_report": "docs/research/PHASE_I_REAL_SAR_PILOT_RESULTS.md",
+    "n4_completion_addendum": "experiments/phase_i_structure_speckle_20261202_run02/runs/i3_n4_blind_restoration_screen_v2/completion_addendum.json",
+    "protocol_integrity_audit": "experiments/phase_i_structure_speckle_20261202_run02/phase_i_protocol_integrity_audit.json"
+  }
+}

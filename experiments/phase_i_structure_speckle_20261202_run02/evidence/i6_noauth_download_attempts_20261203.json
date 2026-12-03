@@ -1,0 +1,67 @@
+{
+  "attempted_utc": "2026-12-02T21:04:59.696112+00:00",
+  "attempts": [
+    {
+      "bytes_written": 0,
+      "final_response_host": "NOT_RECORDED",
+      "http_status": 401,
+      "interpretation": "This ASF metadata-listed Cumulus URL did not return the VV raster without credentials; no conclusion about credentialed access was tested.",
+      "layer": "VV",
+      "location_headers_recorded": false,
+      "path": "/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0_VV.tif",
+      "path_source": "ASF Search API additionalUrls",
+      "product": "OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0",
+      "redirect_count": "NOT_RECORDED",
+      "requested_host": "cumulus.asf.earthdatacloud.nasa.gov"
+    },
+    {
+      "bytes_written": 0,
+      "final_response_host": "NOT_RECORDED",
+      "http_status": 404,
+      "interpretation": "The constructed alternate legacy datapool path returned not found; this does not establish an authentication result.",
+      "layer": "VV",
+      "location_headers_recorded": false,
+      "path": "/RTC/OPERA-S1/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0/OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0_VV.tif",
+      "path_source": "constructed alternate datapool path; not the URL returned in the selected ASF metadata",
+      "product": "OPERA_L2_RTC-S1_T106-225762-IW2_20260623T225902Z_20260811T182745Z_S1A_30_v1.0",
+      "redirect_count": "NOT_RECORDED",
+      "requested_host": "datapool.asf.alaska.edu"
+    },
+    {
+      "bytes_written": 0,
+      "final_response_host": "NOT_RECORDED",
+      "http_status": 401,
+      "interpretation": "A URL that had previously produced a one-time successful HEAD observation was not reproducibly retrievable in this GET attempt; preserve the success as non-reproducible prior observation and do not treat it as acquisition.",
+      "layer": "VV",
+      "location_headers_recorded": false,
+      "path": "/OPERA/OPERA_L2_RTC-S1/OPERA_L2_RTC-S1_T106-225763-IW2_20261121T225827Z_20261122T102904Z_S1D_30_v1.0/OPERA_L2_RTC-S1_T106-225763-IW2_20261121T225827Z_20261122T102904Z_S1D_30_v1.0_VV.tif",
+      "path_source": "ASF Search API additionalUrls",
+      "product": "OPERA_L2_RTC-S1_T106-225763-IW2_20261121T225827Z_20261122T102904Z_S1D_30_v1.0",
+      "redirect_count": "NOT_RECORDED",
+      "requested_host": "cumulus.asf.earthdatacloud.nasa.gov"
+    }
+  ],
+  "attribution_limit": "http_status is the final status reported by curl after redirects; final response host and redirect count were not recorded, so responses are attributed only to the requested URL chain.",
+  "credential_source": "none; curl was given --netrc-file /dev/null; no Authorization header or token supplied",
+  "hdf5_metadata_attempted": false,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "mask_attempted": false,
+  "method": "GET with redirects enabled",
+  "output_directory": "data/phase_i_opera_probe_20261203",
+  "output_files_after_attempt": [],
+  "prior_head_observation": {
+    "counted_as_download": false,
+    "final_host_artifact": null,
+    "note": "An earlier session summary noted a HEAD 200 with a temporary redirect for the S1D candidate, but no durable response artifact was preserved; the current GET did not reproduce a retrievable raster.",
+    "repeated_GET_status": 401,
+    "reported_status": 200,
+    "response_header_artifact": null,
+    "status": "NONREPRODUCIBLE_SESSION_OBSERVATION"
+  },
+  "qualification_run": false,
+  "raster_downloaded": false,
+  "schema_version": 1,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

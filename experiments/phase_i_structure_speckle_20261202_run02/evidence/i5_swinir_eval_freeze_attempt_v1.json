@@ -1,0 +1,13 @@
+{
+  "attempt": 1,
+  "evaluation_output_created": false,
+  "evaluation_started": false,
+  "failure_message": "The builder copied protocol_sha256 from the D3 template, so the modified protocol did not pass frozen SHA verification.",
+  "failure_type": "ValueError",
+  "final_payload_accessed": false,
+  "protocol_file_created": true,
+  "protocol_file_sha256": "5415fe8419ce896481fcbcca2afe1798a631ee916726b2d9344db25564667b85",
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i5_swinir_screen_seed202612101_rep01_v1.json",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

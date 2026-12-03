@@ -1,0 +1,53 @@
+{
+  "analysis_code_sha256": "4d8af70ebab7370671a4e87952c7363c95c02b4a57f4e998d3c5a6fa36966c36",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261213,
+  "d3_group_metric_rows": 3072,
+  "evaluation_protocols": [
+    {
+      "manifest_sha256": "8398f55a845010fabc6b14ed0829378a43b1b29f6cce90415cf74abc605a2059",
+      "noise_manifest_sha256": "cc3442db32dc11accbcdbac4d67174ff8cc70804a26a3fb4f85dd753c5fa04d3",
+      "protocol_sha256": "8bcf757dfa7d0b4fa42dd593ce84041f4bfdb7cc5dd0ea14e0fca360389995fa",
+      "result_sha256": "c4ed35da55eb06beda4e26fdf2874d60af62522e49f01ce4889c1fa7f0cd4f54"
+    },
+    {
+      "manifest_sha256": "c8623931517865dd79895db715317e167e07407454cdc270ed00e5f99a578182",
+      "noise_manifest_sha256": "7a5b1c31b2c72ec2dc3623635297b17b871305ad261bdea94774e6d3601e9b85",
+      "protocol_sha256": "f152ac75b89148c1112dfe46d61d47d9ee1489de9aef7d766280d6bc4ec0bc90",
+      "result_sha256": "0ef8f6e5c7b14a9876f19ea4f70c62ed76a81781a349da433407377fc0548e56"
+    },
+    {
+      "manifest_sha256": "602e46ccc79c9924c9c1261fff0b979aa90e16392cf0bcef0bd8cd8edcecb897",
+      "noise_manifest_sha256": "761fbfeca9bee94ad8857be27c95bf6272e135778d60e1052181333a48ce0a4f",
+      "protocol_sha256": "bdb9beefd2aa8765ce28285c515e3e39ed4b91b887da14083eb3a13a268ad8b2",
+      "result_sha256": "0f41c6c638c16bcaf26e916b90f8fe624438dee70f120352cc707171aeadae71"
+    }
+  ],
+  "group_metric_rows": 15360,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "i4_group_metrics_sha256": "f7ac79ae2a184d864b900d277c85e359b174eb9c49046adaa17afa8ebb0817a7",
+  "independent_validation": false,
+  "noise_replicates_averaged_within_group": 3,
+  "one_training_seed_per_model": true,
+  "outputs_sha256": {
+    "i5_generator_subgroup_summary.csv": "8434592f66edaaae85651c8216061be5105da7e78b6030c6ef000d9853dd8f2b",
+    "i5_group_metrics_d3_i4_screen.csv": "7fe99260eab7d8ffc2175d7d0d78226dd20f4085e34b8a82b87c8346e4874f27",
+    "i5_paired_group_bootstrap.csv": "0b3723ce73b6f421d7bb1434d242c066bd201b16ade1b62f7b1cb4e77a1f10d4",
+    "i5_screen_psnr_edge.png": "62f6dc5c1948a88f02e7080fa52fef32c6c694fb7e26d255800be58d9e563a2d"
+  },
+  "paired_comparison_rows": 432,
+  "role": "posthoc_consumed_screen_descriptive_addendum",
+  "screen_group_count": 512,
+  "selection_or_model_choice": true,
+  "session_access_disclosure": {
+    "historical_phase_g_or_h_evaluation_text_scanned": true,
+    "path": "experiments/phase_i_structure_speckle_20261202_run02/phase_i_session_access_disclosure_20261203.json",
+    "phase_h_values_used_for_phase_i_model_selection_or_analysis": false,
+    "sha256": "90e622a28751b97c6ea764761f361a2b93216954592afeeb4b51ddef4a234c52"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

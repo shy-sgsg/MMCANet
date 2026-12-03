@@ -1,0 +1,33 @@
+{
+  "artifact": "protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v1.json",
+  "checkpoint_created": false,
+  "final_materialized": false,
+  "historical_g_h_gates_modified": false,
+  "observed_train_512_cells": {
+    "clustered_bright|independent": 0,
+    "clustered_bright|phase_g_port": 86,
+    "complex_mixed|independent": 0,
+    "complex_mixed|phase_g_port": 85,
+    "isolated_bright|independent": 85,
+    "isolated_bright|phase_g_port": 0,
+    "oriented_texture|independent": 86,
+    "oriented_texture|phase_g_port": 0,
+    "step_edge|independent": 0,
+    "step_edge|phase_g_port": 85,
+    "uniform_slow|independent": 85,
+    "uniform_slow|phase_g_port": 0
+  },
+  "protocol_sha256": "bbbb1ee9bbbd80c78f8e3b07416eadfbba0dda15246f20f1e367939136946bba",
+  "reason": "The prior builder assigned generator mode from group_id parity while scene_type is a deterministic function of group_id modulo six. In the first 512 train groups each scene type appeared with only one mode, making the claimed 12-cell balance false. Its Selection scene and fixed-noise hashes also disagreed with the manifests.",
+  "run_config_created": false,
+  "screen_materialized": false,
+  "selection_noise_hash_actual": "9320f925d8b2b841e7c9eb6bd4051f2739597c1e33aa3002b0daee634f0ae30f",
+  "selection_noise_hash_expected": "a1d408aa47bd5eef0e8d8cbf5720bf20338d1f6d604b029d28acc1a065599dce",
+  "selection_scene_hash_actual": "46d09a084f37eb94af6d18b6438248b2bb17105aef86f00c2a46ea2841195c74",
+  "selection_scene_hash_expected": "4b8e62cc6e13e4e2bb0bbfc60a3c78ed0417e7f2b6fdb85c8f5aa605716d8921",
+  "status": "SUPERSEDED_BEFORE_TRAINING_INVALID_STRATIFICATION_AND_SELECTION_HASHES",
+  "superseding_protocol": "protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v2.json",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_started": false
+}

@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-12-02T13:01:08.677429+00:00",
+  "maximum_response_bytes_read": 0,
+  "products": [
+    {
+      "authorization_header_sent": false,
+      "content_length": "96",
+      "content_range": null,
+      "error_body_prefix": "{\"trace-id\":\"ad8da8a49814297a1424d8e0ed47f95b\",\"code\":\"DAT-ZIP-604\",\"message\":\"Token not found\"}",
+      "expected_bytes": 2710397364,
+      "final_url": "https://download.dataspace.copernicus.eu/odata/v1/Products(ff4b30e5-14c4-55a1-b2d3-e6e72435c9ba)/$value",
+      "method": "GET",
+      "product_id": "ff4b30e5-14c4-55a1-b2d3-e6e72435c9ba",
+      "product_role": "SM",
+      "range_header": "bytes=0-0",
+      "status": 401,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(ff4b30e5-14c4-55a1-b2d3-e6e72435c9ba)/$value",
+      "www_authenticate": null
+    },
+    {
+      "authorization_header_sent": false,
+      "content_length": "96",
+      "content_range": null,
+      "error_body_prefix": "{\"trace-id\":\"23dadb18de1627ad0a920d03754fbff0\",\"code\":\"DAT-ZIP-604\",\"message\":\"Token not found\"}",
+      "expected_bytes": 8426733995,
+      "final_url": "https://download.dataspace.copernicus.eu/odata/v1/Products(694b2022-14ae-5a42-a97f-9d5f02bbf1f9)/$value",
+      "method": "GET",
+      "product_id": "694b2022-14ae-5a42-a97f-9d5f02bbf1f9",
+      "product_role": "IW",
+      "range_header": "bytes=0-0",
+      "status": 401,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(694b2022-14ae-5a42-a97f-9d5f02bbf1f9)/$value",
+      "www_authenticate": null
+    }
+  ],
+  "purpose": "Anonymous one-byte Range GET access probe for one OData-selected IW/SM pair under the 15 GiB cap. At most the first byte per product was read.",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

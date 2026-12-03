@@ -1,0 +1,35 @@
+{
+  "bytes_written": 0,
+  "created_utc": "2026-12-02T13:00:30.891505+00:00",
+  "products": [
+    {
+      "authorization_header_sent": false,
+      "content_length": null,
+      "error_body_prefix": "",
+      "expected_bytes": 2710397364,
+      "final_url": "https://download.dataspace.copernicus.eu/odata/v1/Products(ff4b30e5-14c4-55a1-b2d3-e6e72435c9ba)/$value",
+      "method": "HEAD",
+      "product_id": "ff4b30e5-14c4-55a1-b2d3-e6e72435c9ba",
+      "product_role": "SM",
+      "status": 405,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(ff4b30e5-14c4-55a1-b2d3-e6e72435c9ba)/$value",
+      "www_authenticate": null
+    },
+    {
+      "authorization_header_sent": false,
+      "content_length": null,
+      "error_body_prefix": "",
+      "expected_bytes": 8426733995,
+      "final_url": "https://download.dataspace.copernicus.eu/odata/v1/Products(694b2022-14ae-5a42-a97f-9d5f02bbf1f9)/$value",
+      "method": "HEAD",
+      "product_id": "694b2022-14ae-5a42-a97f-9d5f02bbf1f9",
+      "product_role": "IW",
+      "status": 405,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(694b2022-14ae-5a42-a97f-9d5f02bbf1f9)/$value",
+      "www_authenticate": null
+    }
+  ],
+  "purpose": "Anonymous HEAD-only access check for one OData-selected IW/SM pair within the 15 GiB download cap. No body or raster bytes requested.",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

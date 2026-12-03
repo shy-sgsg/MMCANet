@@ -1,0 +1,48 @@
+{
+  "amp": true,
+  "amp_growth_interval": 7000,
+  "amp_initial_scale": 32768,
+  "batch_size": 8,
+  "blocks": 8,
+  "channels": 33,
+  "conditioned": false,
+  "data_files": {
+    "selection_fixed_noise": "selection_v2_fixed_speckle.npy",
+    "selection_scenes": "selection_v2_scenes.npy",
+    "train_fixed_noise": "train_v2_fixed_speckle.npy",
+    "train_scenes": "train_v2_scenes.npy"
+  },
+  "data_root": "experiments/phase_i_structure_speckle_20261202_run02/data",
+  "dual_branch": true,
+  "embed_dim": 32,
+  "gradient_diagnostic_steps": [
+    3500,
+    7000
+  ],
+  "learning_rate": 0.0003,
+  "look_levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "loss_name": "pixel",
+  "loss_weights": {},
+  "model_name": "ssdc",
+  "multiscale": false,
+  "name": "i4_c2_dual_branch_7k_s20261206",
+  "online_noise": true,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i4_structure_design_v1.json",
+  "protocol_sha256": "650781f385b6a7b84180ea86aefe3f172caabcc8f3dfedc000ecc8bc4b15f545",
+  "purpose": "i4_capacity_matched_structure_screen",
+  "run_root": "experiments/phase_i_structure_speckle_20261202_run02",
+  "schedule_horizon_updates": 7000,
+  "seed": 20261206,
+  "selection_every": 500,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_count": 8192,
+  "train_role": "i1_train_v2",
+  "updates": 7000,
+  "warmup_updates": 500
+}

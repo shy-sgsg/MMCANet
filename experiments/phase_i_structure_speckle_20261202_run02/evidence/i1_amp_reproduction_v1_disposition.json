@@ -1,0 +1,30 @@
+{
+  "artifact": "i1_d0_amp_failure_repro_seed20261203_4200",
+  "final_accessed": false,
+  "manifest_sha256": "9d9db8416be30ca2ab4e90c45865418a0e75f8e2f35400fe44585ebd8fe7ebd5",
+  "original_schedule_horizon_updates": 20000,
+  "original_warmup_updates": 500,
+  "probe_schedule_horizon_updates": 4200,
+  "probe_warmup_updates": 420,
+  "protocol_sha256": "7817205c14e127359038fcbcc2cab54ee001414aa834bc4d2c5599042d630f33",
+  "reason": "train_model derived warmup and cosine horizon from the truncated 4,200 update run length. This probe used warmup=420 and horizon=4,200, while the original 20k D0 run used warmup=500 and horizon=20,000. It completed 4,200 updates and did not reproduce the failure, but that outcome is not diagnostic because the LR trajectory differed.",
+  "runtime": {
+    "best_selection_psnr_db": 28.133809102248605,
+    "best_step": 4000,
+    "checkpoint_sha256": "7b5d08f944fdd8786749a12c39c70e637762196465ae1412e5dcb4b205aacf56",
+    "elapsed_s": 237.37635258399678,
+    "parameters": {
+      "total": 194817,
+      "trainable": 194817
+    },
+    "peak_cuda_memory_bytes": 68371456,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "updates": 4200,
+    "updates_per_s": 17.6934220880903
+  },
+  "screen_accessed": false,
+  "status": "NOT_A_FAITHFUL_REPRODUCTION_DO_NOT_USE_FOR_AMP_CAUSAL_ATTRIBUTION",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

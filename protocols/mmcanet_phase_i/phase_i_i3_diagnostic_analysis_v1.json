@@ -1,0 +1,159 @@
+{
+  "N4_trigger_rule": "不以单 seed 诊断区间宣称可复现；只有 N3 correct 相对 N2 在 L1 与 L4 的 PSNR 配对组区间均支持改善，且 edge_amplitude_mae、bright_point_pixel_mae、false_bright_structure_rate 三项没有明确恶化，同时 correct 与固定/错误条件可区分，才另行冻结 N4 的盲估计 screen。否则停止当前条件估计路线。",
+  "analysis_source": {
+    "phase_i_i3_analysis.py": "to_be_frozen_before_metric_analysis"
+  },
+  "bootstrap": {
+    "interval": "percentile 95% CI",
+    "method": "paired group bootstrap with replacement",
+    "resamples": 10000,
+    "seed": 20261208
+  },
+  "comparisons": [
+    {
+      "baseline": "N2",
+      "candidate": "N3",
+      "candidate_condition": "correct",
+      "looks": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "purpose": "oracle condition utilization versus parameter-matched static-condition mixed model"
+    },
+    {
+      "baseline": "N3",
+      "baseline_conditions": [
+        "fixed_l4",
+        "wrong"
+      ],
+      "candidate": "N3",
+      "candidate_condition": "correct",
+      "looks": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "purpose": "whether condition alignment changes output quality"
+    },
+    {
+      "baseline": "N0",
+      "candidate": "N2",
+      "candidate_condition": "not_applicable",
+      "looks": [
+        1
+      ],
+      "purpose": "mixed versus L1-specialized"
+    },
+    {
+      "baseline": "N1",
+      "candidate": "N2",
+      "candidate_condition": "not_applicable",
+      "looks": [
+        4
+      ],
+      "purpose": "mixed versus L4-specialized"
+    },
+    {
+      "baseline": "N0",
+      "candidate": "N3",
+      "candidate_condition": "correct",
+      "looks": [
+        1
+      ],
+      "purpose": "oracle shared model versus L1-specialized"
+    },
+    {
+      "baseline": "N1",
+      "candidate": "N3",
+      "candidate_condition": "correct",
+      "looks": [
+        4
+      ],
+      "purpose": "oracle shared model versus L4-specialized"
+    }
+  ],
+  "evaluation_manifest": "experiments/phase_i_structure_speckle_20261202_run02/runs/i3_diagnostic_eval_v1/manifest.json",
+  "evaluation_manifest_sha256": "08df4219341bf3190820b38e98be5c2383cc78b6760d4200ded0436fdf4f8cda",
+  "evaluation_protocol": "protocols/mmcanet_phase_i/phase_i_i3_diagnostic_evaluation_v1.json",
+  "evaluation_protocol_sha256": "1d472214a051c69b8f4b60e7415980aa836b19ba93c094d5ece1615900f83378",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "input_per_group_metrics_sha256": "81162a8f46a9517b81f43f095432ded21ed66e65c023e8dc60e7fc4aa6d26e16",
+  "phase": "I3",
+  "protocol_id": "phase_i_i3_diagnostic_analysis_v1",
+  "protocol_sha256": "ea6fb3cdac38813a9b28de008f2510a7ee80e3b969b0b9c5e158a09d8ed72968",
+  "reporting": {
+    "all_metrics": [
+      "background_mae",
+      "bright_local_integral_signed_relative_error",
+      "bright_peak_abs_error",
+      "bright_peak_location_error_px",
+      "bright_point_absolute_mean_bias",
+      "bright_point_absolute_mean_bias_preclip",
+      "bright_point_mean_absolute_error",
+      "bright_point_mean_bias",
+      "bright_point_pixel_mae",
+      "bright_point_pixel_mae_preclip",
+      "bright_point_signed_mean_bias",
+      "bright_point_signed_mean_bias_preclip",
+      "bright_roi_out_of_range_fraction",
+      "edge_amplitude_mae",
+      "edge_correlation",
+      "edge_direction_alignment",
+      "edge_position_error_px",
+      "edge_strength_ratio",
+      "edge_width_abs_error_px",
+      "false_bright_structure_rate",
+      "flat_region_mae",
+      "flat_residual_noise_energy",
+      "high_frequency_prediction_energy",
+      "high_frequency_reference_energy",
+      "high_frequency_structure_correlation",
+      "mae",
+      "prediction_clipped_fraction",
+      "prediction_out_of_range_fraction",
+      "psnr_db",
+      "residual_high_frequency_energy",
+      "rmse",
+      "ssim"
+    ],
+    "equal_weight_group_average_for_seen_and_unseen_sets": true,
+    "no_formal_promotion_from_this_single_seed_selection_cohort": true,
+    "no_pooled_independent_look_counting": true,
+    "primary_metrics": [
+      "psnr_db",
+      "ssim",
+      "bright_point_pixel_mae",
+      "edge_amplitude_mae",
+      "edge_position_error_px",
+      "bright_peak_abs_error",
+      "false_bright_structure_rate",
+      "flat_residual_noise_energy"
+    ],
+    "seen_looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "separate_by_true_look": true,
+    "unseen_interpolation_looks": [
+      3,
+      6
+    ]
+  },
+  "schema_version": 1,
+  "statistical_unit": "256 independent base scene groups; all observations and looks from a sampled group stay paired.",
+  "status": "FROZEN_BEFORE_NUMERIC_RESULT_READ",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

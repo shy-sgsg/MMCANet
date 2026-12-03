@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "phase_i_data.py": "f1b7e62bda1d7a44df826855f27d32e6f0496f73ee3fe830ba52a5efefc62932",
+    "phase_i_governance.py": "64c3265e3b9cb1f17ad73f16e7b2746a4837845949231b673d25398a294931b5",
+    "phase_i_metrics.py": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991",
+    "phase_i_models.py": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+    "phase_i_runner.py": "2341037a781b65d074183c30412f166797536217793d873a11945e73f5c0087d",
+    "phase_i_training.py": "a5b26ddf46466748d12179c43d87770cd07e419640d45557ebda5bf66708edce"
+  }
+}

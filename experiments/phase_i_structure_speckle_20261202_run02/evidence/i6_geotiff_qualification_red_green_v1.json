@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-02T13:17:30.783197+00:00",
+  "fixture_boundary": "The two GeoTIFF tests use synthetic 16x16 fixtures. They validate GDAL inspection mechanics only; no OPERA raster was downloaded, read, or qualified.",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "py_compile": {
+    "command": "conda run --no-capture-output -n AISAR python -m py_compile experiments/phase_i_structure_speckle_20261202_code/phase_i_real_sar.py tests/test_phase_i_real_sar.py",
+    "exit_code": 0
+  },
+  "scope": "I6 GDAL GeoTIFF header/grid/value inspection and existing credential-safe download regression",
+  "source_sha256": {
+    "implementation": "c6a084c57c47c41eac748176e6c83ad4e7e2e87e730774b4978e5e57b3fd31de",
+    "test": "0d505025d1535c321be63fa5af8b56bad3796c85182035832af201fb3b12775b"
+  },
+  "tdd_green": {
+    "command": "conda run --no-capture-output -n AISAR python -m pytest tests/test_phase_i_real_sar.py -q",
+    "exit_code": 0,
+    "result": "3 passed in 0.80s"
+  },
+  "tdd_red": {
+    "command": "conda run --no-capture-output -n AISAR python -m pytest tests/test_phase_i_real_sar.py -q",
+    "exit_code": 2,
+    "expected_failure": "ImportError: inspect_opera_geotiffs not yet implemented"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

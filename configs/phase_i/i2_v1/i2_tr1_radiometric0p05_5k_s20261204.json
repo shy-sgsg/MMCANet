@@ -1,0 +1,49 @@
+{
+  "amp": true,
+  "amp_growth_interval": 5000,
+  "amp_initial_scale": 32768,
+  "batch_size": 8,
+  "blocks": 8,
+  "channels": 32,
+  "conditioned": false,
+  "data_files": {
+    "selection_fixed_noise": "selection_v2_fixed_speckle.npy",
+    "selection_scenes": "selection_v2_scenes.npy",
+    "train_fixed_noise": "train_v2_fixed_speckle.npy",
+    "train_scenes": "train_v2_scenes.npy"
+  },
+  "data_root": "experiments/phase_i_structure_speckle_20261202_run02/data",
+  "dual_branch": true,
+  "embed_dim": 32,
+  "gradient_diagnostic_steps": [
+    1,
+    2500,
+    5000
+  ],
+  "learning_rate": 0.0003,
+  "look_levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "loss_name": "pixel_radiometric",
+  "loss_weights": {
+    "radiometric": 0.05
+  },
+  "model_name": "edsr",
+  "multiscale": true,
+  "name": "i2_tr1_radiometric0p05_5k_s20261204",
+  "online_noise": true,
+  "protocol_path": "protocols/mmcanet_phase_i/phase_i_i2_structure_radiometric_loss_v1.json",
+  "protocol_sha256": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+  "purpose": "i2_single_factor_loss_screen",
+  "run_root": "experiments/phase_i_structure_speckle_20261202_run02",
+  "schedule_horizon_updates": 5000,
+  "seed": 20261204,
+  "selection_every": 500,
+  "train_count": 8192,
+  "train_role": "i1_train_v2",
+  "updates": 5000,
+  "warmup_updates": 500
+}

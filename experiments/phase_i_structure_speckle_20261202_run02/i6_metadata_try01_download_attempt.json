@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "error": "PermissionError: download blocked for OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_VV.tif: HTTP 401",
+      "final_url_host": "urs.earthdata.nasa.gov",
+      "http_status": 401,
+      "layer": "VV",
+      "path": "experiments/phase_i_structure_speckle_20261202_run02/i6_download_try01/OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_VV.tif",
+      "product": "OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0",
+      "response_text_prefix": "HTTP Basic: Access denied.\n",
+      "status": "AUTH_OR_HTTP_BLOCK",
+      "url": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_VV.tif"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "error": "Object of type PosixPath is not JSON serializable",
+  "error_type": "TypeError",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

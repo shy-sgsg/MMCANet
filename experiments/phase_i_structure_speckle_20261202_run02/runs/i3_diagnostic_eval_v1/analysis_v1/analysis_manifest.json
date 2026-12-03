@@ -1,0 +1,39 @@
+{
+  "analysis": "phase_i_i3_group_paired_analysis_v1",
+  "analysis_code_sha256": "15acd5887e752f5417670075d1151711b9a7b72413958f95d28017e667009895",
+  "analysis_protocol_sha256": "ea6fb3cdac38813a9b28de008f2510a7ee80e3b969b0b9c5e158a09d8ed72968",
+  "evaluation_protocol_sha256": "1d472214a051c69b8f4b60e7415980aa836b19ba93c094d5ece1615900f83378",
+  "evaluation_manifest_sha256": "08df4219341bf3190820b38e98be5c2383cc78b6760d4200ded0436fdf4f8cda",
+  "input_sha256": {
+    "experiments/phase_i_structure_speckle_20261202_run02/runs/i3_diagnostic_eval_v1/per_group_metrics.csv": "81162a8f46a9517b81f43f095432ded21ed66e65c023e8dc60e7fc4aa6d26e16",
+    "experiments/phase_i_structure_speckle_20261202_run02/runs/i3_diagnostic_eval_v1/summary_by_model_look.csv": "bea09dcc3e8f9e1ac3efa7fcd6f2c91c56441f4b1ff83889e57f33a874a21a0b",
+    "experiments/phase_i_structure_speckle_20261202_run02/runs/i3_diagnostic_eval_v1/manifest.json": "08df4219341bf3190820b38e98be5c2383cc78b6760d4200ded0436fdf4f8cda",
+    "protocols/mmcanet_phase_i/phase_i_i3_diagnostic_evaluation_v1.json": "498d80c6b2d79429dc1f908cc03801d0aa1ec0ef70f413605f59b94f1c355b97",
+    "protocols/mmcanet_phase_i/phase_i_i3_diagnostic_analysis_v1.json": "e99b5b6abf575743098489c96fb9085448b43af3186f785c763ba29c03fac978"
+  },
+  "outputs": {
+    "i3_candidate_summary.csv": "d062f6ef6bdb76eeb51d8fe13ce158e6406ceeb639bf642dafb4ab66e46f6abf",
+    "i3_level_set_bootstrap.csv": "465d3c3b362f8ba0ab6f7444329310e2e99d92fd63169d36075cd4d2c1988fa1",
+    "i3_level_set_summary.csv": "0b7b3c474488feaa306496d2d767144306fdf1fa8cdbdd7e9c222e884bd028fb",
+    "i3_n4_route_decision.json": "e850f879f94732c35e57abada104a012460ead71385f917e517b01c9e7308a35",
+    "i3_noise_condition_comparison.png": "b36ad5c1b83ea6523a505ba723b7a084a192a6723e2b20f726e73e7bf8d9e136",
+    "i3_paired_group_bootstrap.csv": "e60a210e2d8465045ec3b6c873d378df164c1ec482fdf8524c0698a827479071",
+    "i3_subgroup_summary.csv": "bf5bced639396544501c51a47e0115991b7acbb7426d409485a6df7e36debe5d"
+  },
+  "groups": 256,
+  "rows": 9216,
+  "looks": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "one_training_seed_per_model": true,
+  "selection_cohort_used_for_model_choice": true,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false
+}

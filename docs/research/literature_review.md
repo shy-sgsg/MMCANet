@@ -1,5 +1,9 @@
 # 初步文献综述
 
+## 2026-12-03 Phase I 文献证据边界
+
+Phase I 的 I0–I5 是项目内受控合成实验，不新增外部算法先例或新颖性主张。I6 将 Amieva 等 IW→SM 工作落实到产品级元数据候选检索，但目前仍无 raster、已处理数据包复现、真实参考或独立 footprint crosswalk；文章中的报告指标仍仅为作者结果。项目级产品/访问状态补记在[相关工作矩阵](related_work_matrix.csv)对应 Amieva 行及[Phase I 获取报告](PHASE_I_REAL_SAR_DATA_ACQUISITION.md)。本地学习级联没有复现 DSRKD，也不构成与作者方法的实测比较。
+
 ## 2026-11-30 Phase F 实验不新增外部文献主张
 
 F1–F8 是本地数值诊断、AllClear 数据资格、确定性基线与 Optical 效用实验，本轮没有新增外部论文检索。F5 的 Optical 效用未达到预冻结门槛；该结果用于限定本地数据/任务适用范围，不改变相关工作新颖性判断。AllClear 的外部论文记录已在[相关工作矩阵](related_work_matrix.csv)保留；本地 screen 证据见[F阶段最终审查](PHASE_F_FINAL_RESEARCH_DECISION_REVIEW.md)。不得把本地负结果外推为对外部生成方法或 SAR–Optical 方法的文献结论。

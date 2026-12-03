@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "sha256": "55c745e48cb8652b577e2147052b23fa66dd0cb353ef25ff60ad59bc7fcbd607",
+      "snapshot": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_data.py",
+      "source": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_data.py"
+    },
+    {
+      "sha256": "64c3265e3b9cb1f17ad73f16e7b2746a4837845949231b673d25398a294931b5",
+      "snapshot": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_governance.py",
+      "source": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_governance.py"
+    },
+    {
+      "sha256": "feaae07dc5dbf0585d042b5732bb9e7613c3e3dfe8ff637ab65d5f3007aac01c",
+      "snapshot": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_i0.py",
+      "source": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_i0.py"
+    },
+    {
+      "sha256": "c8f06573a02eab09f8bd88aee71ab91255977403f68f98b3cfe7175912cb2654",
+      "snapshot": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_metrics.py",
+      "source": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py"
+    },
+    {
+      "sha256": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+      "snapshot": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_models.py",
+      "source": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_models.py"
+    },
+    {
+      "sha256": "38e28972fbabf311fc95a596e7fa56ad682456628dea917a52a2c0a7efaab80d",
+      "snapshot": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_training.py",
+      "source": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_training.py"
+    }
+  ]
+}

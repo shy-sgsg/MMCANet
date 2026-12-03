@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-03",
+  "incident": "recursive_text_search_of_phase_h_swinir_supplementary_evidence",
+  "searched_path": "experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/",
+  "search_terms": ["SwinIR", "checkpoint_sha256", "run_dir", "权重", "更新"],
+  "observed_files": ["run_manifest.json", "training_log.csv"],
+  "possible_additional_text_files": ["per_group_metrics.csv", "summary_by_model_look.csv", "other text artifacts in the searched directory"],
+  "historical_phase_g_or_h_evaluation_text_scanned": true,
+  "historical_test_image_or_tensor_payload_opened_or_decoded": false,
+  "historical_checkpoint_payload_opened_or_loaded": false,
+  "phase_h_values_used_for_phase_i_model_selection_or_analysis": false,
+  "phase_i_train_selection_screen_inputs_derived_from_phase_h": false,
+  "phase_i_final_cohort_accessed": false,
+  "controls": [
+    "停止使用该 Phase H evidence 目录及其评价组进行模型选择、阈值设定或结论推断。",
+    "Phase I 继续只基于 I1 train、Selection、Screen 及其固定输入推进。",
+    "在 Phase I 汇总报告中披露该会话级历史评价文本搜索。"
+  ],
+  "disclosure_document": "docs/research/PHASE_I_ACCESS_DISCLOSURE.md"
+}

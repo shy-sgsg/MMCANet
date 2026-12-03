@@ -1,0 +1,124 @@
+{
+  "amendment": {
+    "date": "2026-12-02",
+    "preserved_failed_run": "experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000",
+    "reason": "The preserved 5,000-update baseline failed with a non-finite gradient at update 18 under the framework default AMP scale. A CUDA regression test reproduces the failure with the original 500-update warmup and passes the first 18 optimizer updates at init_scale=32768.",
+    "scope": "Numerical training stability only; scene cohorts, model, data, loss, noise, update count, selection, and diagnostic rules are unchanged."
+  },
+  "amends_protocol_sha256": "a6e6c2d2a4c36abd20f786d1721b7608400b126a58bc5aac27fc57d7ae736b03",
+  "baseline": {
+    "amp_initial_scale": 32768.0,
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "loss": "L1",
+    "model": "vendored BasicSR EDSR adaptation",
+    "num_blocks": 4,
+    "num_feat": 16,
+    "online_gamma_resampling": true,
+    "optimizer": "Adam",
+    "seed": 20261203,
+    "selection_metric": "fixed L4 selection PSNR; diagnostic groups do not select weights",
+    "selection_role_groups": 256,
+    "training_looks": [
+      4
+    ],
+    "training_role_groups": 512,
+    "updates": 5000,
+    "warmup_updates": 500
+  },
+  "claims": {
+    "clean_real_sar_reference": false,
+    "promotes_candidate": false,
+    "real_sar_physics": false
+  },
+  "degradation_conditions": [
+    "downsample_only_bicubic",
+    "blur_downsample_clean_bicubic",
+    "speckle_only_hr",
+    "combined_bicubic",
+    "combined_baseline",
+    "clean_lr_baseline"
+  ],
+  "domain": {
+    "blur": {
+      "boundary": "reflect",
+      "kernel": "5x5 Gaussian",
+      "sigma": 0.65
+    },
+    "downsample": "2x2 area average",
+    "hr_shape": [
+      128,
+      128
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "lr_shape": [
+      64,
+      64
+    ],
+    "physical_sar_claim_supported": false,
+    "reference": "known synthetic latent intensity field",
+    "scale": 2,
+    "speckle": "independent Gamma(shape=L, scale=1/L) multiplied on LR intensity; diagnostic HR-only speckle condition separately labeled"
+  },
+  "freeze_date": "2026-12-02",
+  "groups": {
+    "count": 384,
+    "group_id_range_half_open": [
+      30000000,
+      30000384
+    ],
+    "groups_per_scene_type": 64,
+    "historical_phase_g_h_evaluation_payload_accessed": false,
+    "noise_replicates_per_group_look": 16,
+    "phase_g_port_and_independent_generators_balanced_by_group_parity": true,
+    "role": "i0_diagnostic",
+    "scene_types": [
+      "uniform_slow",
+      "step_edge",
+      "isolated_bright",
+      "clustered_bright",
+      "oriented_texture",
+      "complex_mixed"
+    ],
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "metrics": [
+    "PSNR",
+    "SSIM",
+    "RMSE",
+    "MAE",
+    "flat-region MAE and residual high-frequency energy",
+    "edge position/amplitude/width/direction",
+    "high-intensity ROI signed/absolute mean bias and pixel MAE",
+    "generator-defined bright peak/position/local integral error",
+    "false bright structure rate",
+    "high-frequency structure correlation and residual energy",
+    "mean output and pixel variance over noise draws"
+  ],
+  "protocol_id": "phase_i_i0_structure_speckle_error_diagnosis_v2",
+  "protocol_sha256": "80fa06f9b6f8f1efb94d4a915a7112d21d0a3c43cfb02c84903b00227b02afe6",
+  "purpose": "在全新合成场景上描述性分解结构退化、Gamma散斑、联合观测及I0轻量基线误差；不用于候选选择或晋级。",
+  "resources": {
+    "amp": true,
+    "amp_initial_scale": 32768.0,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU 4GiB",
+    "initial_budget_minutes": 15
+  },
+  "schema_version": 1,
+  "statistics": {
+    "bootstrap_resamples": 2000,
+    "interval": "descriptive 95% percentile bootstrap over groups within scene type/look",
+    "noise_draws_nested_within_group": true,
+    "unit": "base scene group"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

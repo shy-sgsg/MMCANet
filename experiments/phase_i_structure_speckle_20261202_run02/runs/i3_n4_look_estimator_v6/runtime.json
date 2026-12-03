@@ -1,0 +1,27 @@
+{
+  "seed": 20261209,
+  "train_groups": 6553,
+  "validation_groups": 1639,
+  "training_examples": 26212,
+  "validation_examples": 6556,
+  "best_epoch": 97,
+  "best_validation_logL_rmse": 0.012985524780466186,
+  "elapsed_s": 24.366072814998915,
+  "peak_cuda_memory_bytes": 268093952,
+  "checkpoint_sha256": "f901fedadb4ea21950ff44e32a3d2c2e49fc9425002530f7d56f76f983f88443",
+  "screen_rows": 9216,
+  "screen_groups": 512,
+  "screen_noise_replicates": 3,
+  "screen_looks": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "cublas_workspace_config": ":4096:8",
+  "selection_or_model_choice": true,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

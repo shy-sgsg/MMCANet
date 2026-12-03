@@ -1,0 +1,53 @@
+{
+  "created_utc": "2026-12-02T14:36:13.791855+00:00",
+  "evidence_id": "i2_protocol_evaluator_independent_review_v1",
+  "findings_and_resolution": [
+    {
+      "finding": "协议 look 顺序可能与噪声 bank 轴错位",
+      "resolution": "要求 noise_manifest.looks_levels 与 protocol looks 完全同序，并校验完整有序 group/look 列表"
+    },
+    {
+      "finding": "模型配置未绑定训练 manifest 与 checkpoint",
+      "resolution": "固定 evaluation protocol 记录 training manifest/effective config/runtime/checkpoint SHA；核对 configuration hash、原始 run config、checkpoint 内 config、runtime 最优步数及运行 manifest"
+    },
+    {
+      "finding": "访问标记与 cohort 角色检查不够 fail-closed",
+      "resolution": "要求 test、历史 confirmation、Phase G/H evaluation 标记显式 false；group ID 角色须与协议一致；final cohort 禁止 model choice"
+    },
+    {
+      "finding": "I3 未见 L=3/6 的 Gamma noise 生成入口缺失",
+      "resolution": "已列为 I3 解锁后必要实现；本版本 evaluator 支持 additional_evaluation_looks=[3,6]，I3 前需扩展并测试固定噪声 bank writer"
+    }
+  ],
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "independent_review_status": "复审未发现新的实质阻塞；复审者未运行测试或 GPU",
+  "review_access": [
+    "read-only source inspection"
+  ],
+  "review_exclusions": [
+    "no GPU execution",
+    "no historical test/confirmation payload access"
+  ],
+  "review_scope": [
+    "frozen look-axis ordering",
+    "model/checkpoint/config/runtime/manifest binding",
+    "explicit test/history flags",
+    "group-role alignment",
+    "final cohort selection guard"
+  ],
+  "reviewer": "/root/phase_i_code_audit",
+  "source_sha256": {
+    "phase_i_protocol_evaluator.py": "c8b77a5536093e486aec6bd12e34332d6131c9d8a1cc7c741359836d1ce2d71c",
+    "test_phase_i_protocol_evaluator.py": "5f898d213e4af424e889f47e46823e359fd55d51c27345031b1fb77c0e0288da"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "validation": {
+    "command": "conda run --no-capture-output -n AISAR python -m pytest tests/test_phase_i_protocol_evaluator.py -q",
+    "py_compile": "passed",
+    "result": "8 passed in 2.24s"
+  }
+}

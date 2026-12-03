@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-12-03",
+  "evaluated_source_snapshot": {
+    "matches_frozen_protocol": true,
+    "path": "source_snapshot/phase_i_n4_restoration.py",
+    "sha256": "68d421a91eb195311cd6cf11fa18e6bc5c1010c33ccd10f472f6044959113bff"
+  },
+  "evaluation": {
+    "draw_rows": 36864,
+    "elapsed_s": 520.081997981004,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "groups": 512,
+    "looks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "methods": [
+      "N3_oracle",
+      "N4_estimated",
+      "N3_fixed_l4",
+      "N3_wrong"
+    ],
+    "noise_replicates": 3,
+    "peak_cuda_memory_bytes": 80888320,
+    "selection_or_model_choice": true,
+    "unique_method_group_look_replicate_keys": 36864
+  },
+  "failure_record": {
+    "error": "Object of type PosixPath is not JSON serializable",
+    "error_type": "TypeError",
+    "path": "failure.json",
+    "preserved": true,
+    "sha256": "d945978049e63949e0c3336c9c0992a599c96a21b8a9d4bb8562459040825d04"
+  },
+  "manifest": {
+    "path": "manifest.json",
+    "reason": "最后序列化 n3_restoration_files.run_dir 时遇到 PosixPath；完整推理和分析输出已在其前写入。保留 failure.json，不补写或伪装原始 manifest。",
+    "written": false
+  },
+  "outputs": {
+    "paired_group_bootstrap.csv": {
+      "blank_cells": 0,
+      "non_finite_numeric_cells": 0,
+      "rows": 90,
+      "sha256": "b3fbe732217f95af41e659ead2105960f75281ba7c2529787bd8f243cfdc5fb7",
+      "size_bytes": 28572
+    },
+    "per_group_draw_metrics.csv": {
+      "blank_cells": 55296,
+      "non_finite_numeric_cells": 0,
+      "rows": 36864,
+      "sha256": "789968ed4f8901debde71c5925ff0a811a312492c9b54c6ec28e327e6812a662",
+      "size_bytes": 24902890
+    },
+    "per_group_metrics.csv": {
+      "blank_cells": 6144,
+      "non_finite_numeric_cells": 0,
+      "rows": 12288,
+      "sha256": "bddc0df2050c81b390465c364f8f64dc914241617cd64336efac7d5e842407d9",
+      "size_bytes": 4262372
+    },
+    "runtime.json": {
+      "sha256": "392ef3a9cccc3711fa01a4c0b1da1c03c7ebf77b3a4bf7052e2b4c64798389dc",
+      "size_bytes": 414
+    },
+    "summary_by_method_look.csv": {
+      "blank_cells": 0,
+      "non_finite_numeric_cells": 0,
+      "rows": 24,
+      "sha256": "50943d4087634615db1968c316462be84b3207242ab93fe8e86062c7752a9e2b",
+      "size_bytes": 20127
+    }
+  },
+  "protocol": {
+    "path": "protocol.json",
+    "protocol_sha256": "370ed9ce868c5e287fab4aa63a7c0ad53703e37a3f864ecda84adff29b308fe1",
+    "sha256": "aec4b9c82282ce0c9f7445dd95dc004fdeea9b187fb029e206b05e84c202ea68"
+  },
+  "record_type": "post_evaluation_completion_addendum",
+  "status": "INFERENCE_AND_ANALYSIS_COMPLETE; FINAL_MANIFEST_SERIALIZATION_FAILED",
+  "validation": {
+    "all_numeric_csv_cells_finite_or_blank": true,
+    "blank_cells_are_retained_as_blank_for_inapplicable_metrics": true,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "historical_phase_g_or_h_evaluation_payload_accessed": false,
+    "historical_phase_g_or_h_evaluation_payload_used": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  }
+}

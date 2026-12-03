@@ -1,0 +1,13 @@
+{
+  "expected_group_metric_rows": 9216,
+  "expected_single_draw_rows": 73728,
+  "group_metric_rows": 9216,
+  "nonfinite_group_metric_cells": 0,
+  "single_draw_rows": 73728,
+  "source_snapshot_files": 6,
+  "source_snapshot_hashes_match_run_manifest": true,
+  "summary_rows": 2416,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "warning_observed": "read-only NumPy memmap converted with torch.from_numpy; output evaluation completed without a reported mutation"
+}

@@ -1,0 +1,23 @@
+{
+  "attempt": "python-start_new_session-v1",
+  "command": [
+    "conda",
+    "run",
+    "--no-capture-output",
+    "-n",
+    "AISAR",
+    "python",
+    "-m",
+    "experiments.phase_i_structure_speckle_20261202_code.phase_i_runner",
+    "train",
+    "--config",
+    "configs/phase_i/i1_v4_40k_retry/d0_fixed_retry01.json"
+  ],
+  "console_log": "experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v4_d0_512_fixed_seed20261203_40000_amp32768fixed_retry01_launcher02.log",
+  "created_utc": "2026-12-02T12:17:58.107864+00:00",
+  "new_session": true,
+  "pid": 156189,
+  "status": "RUNNING_AT_STARTUP_CHECK",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

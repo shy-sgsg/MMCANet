@@ -1,0 +1,122 @@
+{
+  "all_queries_succeeded": true,
+  "annual_queries": [
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2014-01-01T00:00:00.000Z and ContentDate/Start lt 2015-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2014-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2015-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2014
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2015-01-01T00:00:00.000Z and ContentDate/Start lt 2016-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2015-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2016-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2015
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2016-01-01T00:00:00.000Z and ContentDate/Start lt 2017-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2016-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2017-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2016
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2017-01-01T00:00:00.000Z and ContentDate/Start lt 2018-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2017-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2018-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2017
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2018-01-01T00:00:00.000Z and ContentDate/Start lt 2019-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2018-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2019-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2018
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2019-01-01T00:00:00.000Z and ContentDate/Start lt 2020-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2019-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2020-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2019
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2020-01-01T00:00:00.000Z and ContentDate/Start lt 2021-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2020-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2021-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2020
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2021-01-01T00:00:00.000Z and ContentDate/Start lt 2022-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2021-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2022-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2021
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2022-01-01T00:00:00.000Z and ContentDate/Start lt 2023-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2022-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2023-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2022
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2023-01-01T00:00:00.000Z and ContentDate/Start lt 2024-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2023-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2024-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2023
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2024-01-01T00:00:00.000Z and ContentDate/Start lt 2025-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2024-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2025-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2024
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2025-01-01T00:00:00.000Z and ContentDate/Start lt 2026-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2025-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2026-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2025
+    },
+    {
+      "count": 0,
+      "error": null,
+      "filter": "Collection/Name eq 'SENTINEL-1' and OData.CSC.Intersects(area=geography'SRID=4326;POINT(-5.129049 43.269661)') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'operationalMode' and att/OData.CSC.StringAttribute/Value eq 'SM') and ContentDate/Start ge 2026-01-01T00:00:00.000Z and ContentDate/Start lt 2027-01-01T00:00:00.000Z",
+      "products": [],
+      "query_url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-1%27+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%28-5.129049+43.269661%29%27%29+and+Attributes%2FOData.CSC.StringAttribute%2Fany%28att%3Aatt%2FName+eq+%27operationalMode%27+and+att%2FOData.CSC.StringAttribute%2FValue+eq+%27SM%27%29+and+ContentDate%2FStart+ge+2026-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2027-01-01T00%3A00%3A00.000Z&%24top=1000&%24select=Id%2CName%2CContentDate%2CContentLength%2CGeoFootprint%2COnline&%24expand=Attributes",
+      "year": 2026
+    }
+  ],
+  "created_utc": "2026-12-02T12:53:49.732467+00:00",
+  "endpoint": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+  "point_lon_lat": [
+    -5.129049,
+    43.269661
+  ],
+  "point_role": "Amieva representative point only; not an AOI polygon",
+  "previous_query_disposition": "The old productType=SM_SLC__1S filter was invalid for SM; a malformed point literal in attempted v2 requery is separately recorded in i6_copernicus_amieva_point_sm_metadata_2014_2026_v2.json.",
+  "product_count": 0,
+  "query_semantics": "operationalMode=SM, spatial intersection and annual ContentDate windows; no erroneous productType=SM_SLC__1S predicate",
+  "schema_version": 3,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

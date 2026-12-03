@@ -1,0 +1,157 @@
+{
+  "code_sha256": {
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_data.py": "f1b7e62bda1d7a44df826855f27d32e6f0496f73ee3fe830ba52a5efefc62932",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_governance.py": "64c3265e3b9cb1f17ad73f16e7b2746a4837845949231b673d25398a294931b5",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_models.py": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_runner.py": "2341037a781b65d074183c30412f166797536217793d873a11945e73f5c0087d",
+    "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_code/phase_i_training.py": "a5b26ddf46466748d12179c43d87770cd07e419640d45557ebda5bf66708edce"
+  },
+  "configuration": {
+    "amp": true,
+    "amp_growth_interval": 20000,
+    "amp_initial_scale": 32768,
+    "batch_size": 8,
+    "blocks": 8,
+    "channels": 32,
+    "command": "conda run --no-capture-output -n AISAR python -m experiments.phase_i_structure_speckle_20261202_code.phase_i_runner train --config configs/phase_i/i1_v3/d3_online.json",
+    "condition_id": "D3",
+    "conditioned": false,
+    "data_files": {
+      "selection_fixed_noise": "selection_v2_fixed_speckle.npy",
+      "selection_scenes": "selection_v2_scenes.npy",
+      "train_fixed_noise": "train_v2_fixed_speckle.npy",
+      "train_scenes": "train_v2_scenes.npy"
+    },
+    "data_root": "experiments/phase_i_structure_speckle_20261202_run02/data",
+    "dual_branch": true,
+    "embed_dim": 32,
+    "learning_rate": 0.0003,
+    "look_levels": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "loss_name": "pixel",
+    "loss_weights": {},
+    "model_name": "edsr",
+    "multiscale": true,
+    "name": "i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed",
+    "online_noise": true,
+    "protocol_path": "protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v3.json",
+    "protocol_sha256": "957a046bf909ca6d941d103319372a9e12ec8557541c7a4525278923ccbdff0e",
+    "purpose": "training_sufficiency_and_data_scale_comparison",
+    "run_root": "experiments/phase_i_structure_speckle_20261202_run02",
+    "schedule_horizon_updates": 20000,
+    "seed": 20261203,
+    "selection_every": 500,
+    "train_count": 8192,
+    "train_role": "i1_train_v2",
+    "updates": 20000,
+    "warmup_updates": 500
+  },
+  "configuration_sha256": "c49c2bc048aecf20948db746962900cde63771f07a85e0fa17c600c744ed435e",
+  "environment": {
+    "cuda_available": true,
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "gpu_memory_total_bytes": 3942383616,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "python_executable": "/home/shy/anaconda3/envs/AISAR/bin/python",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128"
+  },
+  "git": {
+    "branch": "codex/phase-i-structure-speckle-restoration",
+    "head": "d27c7833cfb150d9439bf2d22ab8bfde63b63b95",
+    "status_porcelain": "M docs/research/PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md\n?? configs/phase_i/diagnostics/d0_amp_repro.json\n?? configs/phase_i/diagnostics/d0_amp_repro_v2.json\n?? configs/phase_i/i1_v2/d0_fixed.json\n?? configs/phase_i/i1_v2/d1_online.json\n?? configs/phase_i/i1_v2/d2_fixed.json\n?? configs/phase_i/i1_v2/d3_online.json\n?? configs/phase_i/i1_v3/d0_fixed.json\n?? configs/phase_i/i1_v3/d1_online.json\n?? configs/phase_i/i1_v3/d2_fixed.json\n?? configs/phase_i/i1_v3/d3_online.json\n?? docs/research/PHASE_I_IMPLEMENTATION_PLAN.md\n?? docs/research/PHASE_I_RESTORATION_ERROR_DIAGNOSIS.md\n?? experiments/phase_i_structure_speckle_20261202_code/__init__.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_i0.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_i0_edge_reanalysis.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_real_sar.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_code/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000/failure.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000_amp32768/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000_amp32768/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_baseline_16f4_seed20261203_5000_amp32768/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_edge_position_reanalysis_v1/edge_metrics.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_edge_position_reanalysis_v1/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_edge_position_reanalysis_v1/reanalysis.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_edge_position_reanalysis_v1/summary.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/diagnostics.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/group_metrics.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_edge_noise_tradeoff.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_fixed_examples.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_metrics_qc.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/i0_psnr_degradation_by_looks.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/single_draw_metrics.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_i0.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2/summary_by_scene_type_looks.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix/figure_outputs.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix/i0_edge_noise_tradeoff.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix/i0_fixed_examples.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix/i0_psnr_degradation_by_looks.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix2/figure_outputs.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix2/i0_edge_noise_tradeoff.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix2/i0_fixed_examples.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix2/i0_psnr_degradation_by_looks.png\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/i0_error_diagnosis_v2_figures_cjkfix2/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_edsr_s20261203_100/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_edsr_s20261203_100/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_edsr_s20261203_100/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_ssdc_s20261203_100/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_ssdc_s20261203_100/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_ssdc_s20261203_100/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run01/runs/preflight_summary_100.json\n?? experiments/phase_i_structure_speckle_20261202_run02/evidence/i1_amp_failure_causal_evidence_v1.json\n?? experiments/phase_i_structure_speckle_20261202_run02/evidence/i1_amp_reproduction_v1_disposition.json\n?? experiments/phase_i_structure_speckle_20261202_run02/evidence/i1_protocol_v1_disposition.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/failure.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_512_fixed_seed20261203_20000/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_seed20261203_4200/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/failure.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_d0_amp_failure_repro_v2_seed20261203_4200/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d0_512_fixed_seed20261203_20000_amp32768fixed/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d1_512_online_seed20261203_20000_amp32768fixed/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d2_8192_fixed_seed20261203_20000_amp32768fixed/train_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/command.txt\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/runtime.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/selection_log.csv\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/manifest.json\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_data.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_governance.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_metrics.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_models.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_runner.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_training.py\n?? experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/train_log.csv\n?? protocols/mmcanet_phase_i/phase_i_i0_edge_position_reanalysis_v1.json\n?? protocols/mmcanet_phase_i/phase_i_i0_protocol_v1.json\n?? protocols/mmcanet_phase_i/phase_i_i0_protocol_v2.json\n?? protocols/mmcanet_phase_i/phase_i_i1_amp_failure_reproduction_v1.json\n?? protocols/mmcanet_phase_i/phase_i_i1_amp_failure_reproduction_v2.json\n?? protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v1.json\n?? protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v2.json\n?? protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v3.json\n?? tests/test_phase_i_data_metrics.py\n?? tests/test_phase_i_failure_diagnostics.py\n?? tests/test_phase_i_losses.py\n?? tests/test_phase_i_runner.py\n?? tests/test_phase_i_stratification.py\n?? tests/test_phase_i_training_schedule.py"
+  },
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "input_files": {
+    "best_checkpoint": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/best.pt",
+      "sha256": "e2ae6aff8b3ca7d11be3a751584dfc410620a5a44a3c48e31285e60e5ac37d79"
+    },
+    "command": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/command.txt",
+      "sha256": "6aa59f5541fd822b3d5d025f59bb35f5aff1770f3510703d9239aeb2da55218c"
+    },
+    "run_config": {
+      "path": "configs/phase_i/i1_v3/d3_online.json",
+      "sha256": "3c52d3ce966c71bc7b7c67d3047c81b90f6542becd21ee7fb01622a9fb929a53"
+    },
+    "runtime": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/runtime.json",
+      "sha256": "4047e8d293b4d00903358570e07147a76e8b29d0dd210b7a1d714b545ca3b71c"
+    },
+    "selection_fixed_noise": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy",
+      "sha256": "965fe97e5f6edde2d6af95ef2b37f331f1d2f07cf31cc9a60f47d4be5c1dca74"
+    },
+    "selection_fixed_noise_manifest": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy.manifest.json",
+      "sha256": "bc7efd4455580333c057e5be907473329949b9aa398c97dc32b4a82c597e85be"
+    },
+    "selection_log": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/selection_log.csv",
+      "sha256": "5b88a4f5b113702689550c2a4be293ebdab307bb61e7fca5465e4939fd12a458"
+    },
+    "selection_scene_bank": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy",
+      "sha256": "ea55cfc13ac2fe26aa3d7293321dd7a16f4e72a853c1156ded307ca747149101"
+    },
+    "source_snapshot_manifest": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/manifest.json",
+      "sha256": "47624d733e1bc2a9577f110e37b3f446bb6359dab432e9d8d7b45fd92af66740"
+    },
+    "source_snapshot_phase_i_data": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_data.py",
+      "sha256": "f1b7e62bda1d7a44df826855f27d32e6f0496f73ee3fe830ba52a5efefc62932"
+    },
+    "source_snapshot_phase_i_governance": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_governance.py",
+      "sha256": "64c3265e3b9cb1f17ad73f16e7b2746a4837845949231b673d25398a294931b5"
+    },
+    "source_snapshot_phase_i_metrics": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_metrics.py",
+      "sha256": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991"
+    },
+    "source_snapshot_phase_i_models": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_models.py",
+      "sha256": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175"
+    },
+    "source_snapshot_phase_i_runner": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_runner.py",
+      "sha256": "2341037a781b65d074183c30412f166797536217793d873a11945e73f5c0087d"
+    },
+    "source_snapshot_phase_i_training": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/source_snapshot/phase_i_training.py",
+      "sha256": "a5b26ddf46466748d12179c43d87770cd07e419640d45557ebda5bf66708edce"
+    },
+    "train_log": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/runs/i1_v3_d3_8192_online_seed20261203_20000_amp32768fixed/train_log.csv",
+      "sha256": "7628a5aaefe09ac9119a96b15b1367a3a46a43fdc6957616b67c4d6788754302"
+    },
+    "train_scene_bank": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy",
+      "sha256": "2264825a32b8ebb9f35dc51abf1eacf1d6ac88e006301734e6184a20bba7eff2"
+    },
+    "train_scene_manifest": {
+      "path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy.manifest.json",
+      "sha256": "6c7ee3ca11116d981b5a2f691aeb0bc09940441a8f5af0b667bdaaf4102b3208"
+    }
+  },
+  "phase": "I",
+  "protocol_path": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202/protocols/mmcanet_phase_i/phase_i_i1_data_convergence_v3.json",
+  "protocol_sha256": "957a046bf909ca6d941d103319372a9e12ec8557541c7a4525278923ccbdff0e",
+  "role": "training_sufficiency_and_data_scale_comparison",
+  "schema_version": 1,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

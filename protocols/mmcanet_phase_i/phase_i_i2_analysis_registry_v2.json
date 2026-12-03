@@ -1,0 +1,192 @@
+{
+  "candidates": [
+    {
+      "id": "T0",
+      "loss_name": "pixel",
+      "loss_weights": {},
+      "name": "i2_t0_l1_5k_s20261204"
+    },
+    {
+      "id": "TE1",
+      "loss_name": "pixel_edge",
+      "loss_weights": {
+        "edge": 0.05
+      },
+      "name": "i2_te1_edge0p05_5k_s20261204"
+    },
+    {
+      "id": "TE2",
+      "loss_name": "pixel_edge",
+      "loss_weights": {
+        "edge": 0.1
+      },
+      "name": "i2_te2_edge0p1_5k_s20261204"
+    },
+    {
+      "id": "TE3",
+      "loss_name": "pixel_edge",
+      "loss_weights": {
+        "edge": 0.2
+      },
+      "name": "i2_te3_edge0p2_5k_s20261204"
+    },
+    {
+      "id": "TB1",
+      "loss_name": "pixel_bright",
+      "loss_weights": {
+        "bright": 0.1
+      },
+      "name": "i2_tb1_bright0p1_5k_s20261204"
+    },
+    {
+      "id": "TB2",
+      "loss_name": "pixel_bright",
+      "loss_weights": {
+        "bright": 0.2
+      },
+      "name": "i2_tb2_bright0p2_5k_s20261204"
+    },
+    {
+      "id": "TB3",
+      "loss_name": "pixel_bright",
+      "loss_weights": {
+        "bright": 0.4
+      },
+      "name": "i2_tb3_bright0p4_5k_s20261204"
+    },
+    {
+      "id": "TR1",
+      "loss_name": "pixel_radiometric",
+      "loss_weights": {
+        "radiometric": 0.05
+      },
+      "name": "i2_tr1_radiometric0p05_5k_s20261204"
+    },
+    {
+      "id": "TR2",
+      "loss_name": "pixel_radiometric",
+      "loss_weights": {
+        "radiometric": 0.1
+      },
+      "name": "i2_tr2_radiometric0p1_5k_s20261204"
+    },
+    {
+      "id": "TR3",
+      "loss_name": "pixel_radiometric",
+      "loss_weights": {
+        "radiometric": 0.2
+      },
+      "name": "i2_tr3_radiometric0p2_5k_s20261204"
+    },
+    {
+      "id": "T4",
+      "loss_name": "pixel_edge_bright_radiometric",
+      "loss_weights": {
+        "bright": 0.2,
+        "edge": 0.05,
+        "radiometric": 0.0
+      },
+      "name": "i2_t4_edge0p05_bright0p2_5k_s20261204"
+    }
+  ],
+  "data": {
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "historical_phase_g_or_h_evaluation_payload_accessed": false,
+    "historical_phase_g_or_h_evaluation_payload_used": false,
+    "hr": [
+      128,
+      128
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "lr": [
+      64,
+      64
+    ],
+    "role": "i1_train_v2",
+    "scale": 2,
+    "selection_count": 256,
+    "selection_fixed_noise_bank": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy",
+    "selection_fixed_noise_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy.manifest.json",
+    "selection_noise": "fixed identical realization per selection scene/look for every candidate.",
+    "selection_role": "i1_selection_v2",
+    "selection_scene_bank": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy",
+    "selection_scene_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy.manifest.json",
+    "sha256": {
+      "selection_noise": "965fe97e5f6edde2d6af95ef2b37f331f1d2f07cf31cc9a60f47d4be5c1dca74",
+      "selection_noise_manifest": "bc7efd4455580333c057e5be907473329949b9aa398c97dc32b4a82c597e85be",
+      "selection_scene": "ea55cfc13ac2fe26aa3d7293321dd7a16f4e72a853c1156ded307ca747149101",
+      "selection_scene_manifest": "7e52d6c5227f0030b677255e862f6b94bfa367031b34feb91eed22d8b22f049b",
+      "train_scene": "2264825a32b8ebb9f35dc51abf1eacf1d6ac88e006301734e6184a20bba7eff2",
+      "train_scene_manifest": "6c7ee3ca11116d981b5a2f691aeb0bc09940441a8f5af0b667bdaaf4102b3208"
+    },
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "train_count": 8192,
+    "train_scene_bank": "experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy",
+    "train_scene_manifest": "experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy.manifest.json",
+    "training_noise": "online Gamma(shape=L, scale=1/L), deterministic key binds seed, update, sampled group IDs, and looks."
+  },
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "objective": "合并 T0-T3 v1 与条件触发的 T4 v2 评价记录，保留每个候选的训练协议来源。",
+  "phase": "I2",
+  "protocol_id": "phase_i_i2_analysis_registry_v2",
+  "protocol_sha256": "72aa523ad44ab43eacf353140031a46b81f56ebcd1a307f193532be7af5271f6",
+  "protocols": {
+    "t4": {
+      "path": "protocols/mmcanet_phase_i/phase_i_i2_structure_radiometric_loss_v2_t4.json",
+      "sha256": "24247746893b63b96acf1c0de16dea189bbfe524d17459c5ffec7e327f7403eb"
+    },
+    "v1": {
+      "path": "protocols/mmcanet_phase_i/phase_i_i2_structure_radiometric_loss_v1.json",
+      "sha256": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301"
+    }
+  },
+  "schema_version": 1,
+  "selection_only": true,
+  "status": "FROZEN_BEFORE_T4_EVALUATION",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training": {
+    "all_terms_logged": "未加权损失、加权损失贡献、总损失；所声明 step 的输出空间梯度范数。",
+    "amp": true,
+    "amp_growth_interval": 5000,
+    "amp_initial_scale": 32768,
+    "architecture": "EDSR, 32 features, 8 residual blocks",
+    "batch_size": 8,
+    "diagnostic_definition": "每个损失项对 prediction 张量的 L2 梯度范数及乘以损失权重后的范数；不是参数梯度范数。",
+    "gradient_diagnostic_steps": [
+      1,
+      2500,
+      5000
+    ],
+    "learning_rate": 0.0003,
+    "online_noise": true,
+    "optimizer": "Adam",
+    "same_initialization_and_sample_noise_sequence": true,
+    "schedule": "cosine to 1e-6",
+    "seed": 20261204,
+    "selection_every": 500,
+    "updates_per_candidate": 5000,
+    "warmup_updates": 500
+  },
+  "training_protocol_sha256_by_candidate": {
+    "T0": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "T4": "24247746893b63b96acf1c0de16dea189bbfe524d17459c5ffec7e327f7403eb",
+    "TB1": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TB2": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TB3": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TE1": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TE2": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TE3": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TR1": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TR2": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301",
+    "TR3": "533d3b0867e2273f0a5c27fe1fa7c42cea7a27c97773b847139e4f4a99117301"
+  }
+}

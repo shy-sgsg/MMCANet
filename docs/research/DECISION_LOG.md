@@ -1,5 +1,16 @@
 # 决策记录
 
+## D-2026-12-03-001 — 完成 Phase I 可执行 Screen，不晋级候选；I6 等待外部认证
+
+- **事实：** 在起始提交 `d27c7833cfb150d9439bf2d22ab8bfde63b63b95` 上的隔离 Phase I 分支完成 I0–I5 可执行合成实验与 I7 汇总。I0 修正边缘定位统计后确认亮结构幅值/积分及边缘误差；I1 D0–D3 单 seed/40k 结果表现为数据规模×噪声方案交互；I2 TE1 在 Selection 上取得探索性指标改善而 T4 组合退化；I3 oracle 条件对无条件模型有 Screen 增益，但未接近 L1 专项模型的整体性能；N4 估计器接入恢复器后完成同 Screen 比较；I4 C0–C3 单 seed screen 中 C0 最高；I5 学习级联未超过 D3 40k EDSR。
+- **N4 输出状态：** 冻结 v2 Screen 的 36,864 条逐 draw、12,288 条逐组记录、24 项汇总和90项组 bootstrap 已写完；`failure.json` 记录最终 `manifest.json` 的 `PosixPath` 序列化失败。哈希绑定 `completion_addendum.json` 标记已完成的输出；保留失败证据，不补写伪成功 manifest，不重跑评价。
+- **资源核算：** 46 份 `runtime.json` 总 elapsed 为29,390.103秒，较冻结的28,800秒总 GPU run elapsed 上限超590.103秒；其中5项预检99.538秒、N4推理评价520.082秒，其余40项训练/诊断 elapsed 28,770.483秒且仍包含Selection评价。将此记录为实际预算偏差，不追溯改写冻结计划；核对后未继续 GPU 工作。
+- **I6 事实与阻塞：** 已生成 OPERA 60 景元数据候选（5个候选时序，不是60个独立地理组）及 Copernicus IW/SM 产品级候选；匿名请求没有取回 raster。用户于 2026-12-03 表示暂时无法配置 Earthdata 和 Copernicus Data Space 认证。尚无实际产品、合格来源组、低散斑参考或真实 SAR pilot。
+- **决定：** Phase I 合成筛查/研究决策记录完成，但阶段总体记为 `SCREENING_COMPLETE_WITH_I6_EXTERNAL_BLOCK`，不标记研究目标完成。当前没有候选具备进入独立 A/B Final 的充分证据，因此 Final 未开启，正式 A/B 规则未判定。TE1 和 N4 仅保留为探索信号；不继续当前 SSDC 或级联配置。
+- **后续（最多两项）：** 认证恢复后先下载并核验一组 OPERA VV 时序；只有冻结新独立 cohort、至少三个新 seed 和多终点校正后，才复核 TE1。任何后续阶段继续保持历史测试与受保护 payload 禁止访问。
+- **历史门槛：** M3 H1=`FAIL`、H2/H3=`NOT_ADJUDICATED`、H4=`FAIL`、B1/B1R/B1F=`NOT_PROMOTED`、C2 v2=`UNJUDGED`、C3-B=`CLOSED`；研究总纲 v1.9 不变。
+- **记录：** [Phase I 最终报告](PHASE_I_FINAL_RESEARCH_REPORT.md)、[真实 SAR 获取报告](PHASE_I_REAL_SAR_DATA_ACQUISITION.md)、[机器决策](../../experiments/phase_i_structure_speckle_20261202_run02/phase_i_decision.json)。
+
 ## D-2026-12-01-004 — 完成 Phase G 可执行范围并转入 Phase H 验证
 
 - **依据：** Task A 基线、学习级联、候选 screen 和预登记新组三种子复核均已按冻结方案实际运行；完整摘要见[Phase G 最终研究报告](PHASE_G_FINAL_RESEARCH_REPORT.md)及[实验登记](EXPERIMENT_REGISTRY.md)。

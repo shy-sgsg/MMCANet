@@ -1,0 +1,467 @@
+{
+  "candidate_count_asf": 32,
+  "created_utc": "2026-12-02T11:52:15.094806+00:00",
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "product_semantics": {
+    "native_pixel_spacing_m": 30,
+    "radiometry": "gamma0 power; use linear values only after checking raster metadata",
+    "source": "Sentinel-1 IW SLC-derived OPERA Level-2 RTC-S1",
+    "source_group": "single burst + relative orbit + descending direction + temporal stack; not 12 independent geographic groups",
+    "spatial_resolution_claim": "30 m posting is not a claim of 30 m independent spatial resolution",
+    "speckle_filter_applied": false
+  },
+  "products": [
+    {
+      "absolute_orbit": 46601,
+      "acquisition_start_utc": "2023-01-02T06:26:02Z",
+      "acquisition_stop_utc": "2023-01-02T06:26:05Z",
+      "asf_footprint_wkt": "POLYGON ((-4.04937 43.19989, -5.24609 43.35173, -5.29638 43.18766, -4.10128 43.03571, -4.04937 43.19989))",
+      "asf_group_id": "S1A_IWDV_0448_0455_046601_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19989 -4.04937 43.35173 -5.24609 43.18766 -5.29638 43.03571 -4.10128 43.19989 -4.04937"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.307886123657227",
+      "cmr_id": "G3373879432-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230102T062602Z_20250118T073216Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-01-18T07:46:08Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 47126,
+      "acquisition_start_utc": "2023-02-07T06:26:00Z",
+      "acquisition_stop_utc": "2023-02-07T06:26:03Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05055 43.19915, -5.24718 43.35096, -5.29743 43.187, -4.10243 43.03509, -4.05055 43.19915))",
+      "asf_group_id": "S1A_IWDV_0448_0455_047126_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230207T062600Z_20250122T031318Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19915 -4.05055 43.35096 -5.24718 43.187 -5.29743 43.03509 -4.10243 43.19915 -4.05055"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.402798652648926",
+      "cmr_id": "G3377493225-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230207T062600Z_20250122T031318Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230207T062600Z_20250122T031318Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230207T062600Z_20250122T031318Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-01-22T03:26:22Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 47476,
+      "acquisition_start_utc": "2023-03-03T06:26:00Z",
+      "acquisition_stop_utc": "2023-03-03T06:26:03Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05121 43.19954, -5.2479 43.35138, -5.29816 43.18742, -4.10308 43.03549, -4.05121 43.19954))",
+      "asf_group_id": "S1A_IWDV_0448_0455_047476_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230303T062600Z_20250124T163357Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19954 -4.05121 43.35138 -5.2479 43.18742 -5.29816 43.03549 -4.10308 43.19954 -4.05121"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.380692481994629",
+      "cmr_id": "G3380517001-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230303T062600Z_20250124T163357Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230303T062600Z_20250124T163357Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230303T062600Z_20250124T163357Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-01-24T16:44:23Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 48001,
+      "acquisition_start_utc": "2023-04-08T06:26:01Z",
+      "acquisition_stop_utc": "2023-04-08T06:26:04Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05207 43.20006, -5.24868 43.35186, -5.29892 43.1879, -4.10393 43.036, -4.05207 43.20006))",
+      "asf_group_id": "S1A_IWDV_0448_0455_048001_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230408T062601Z_20250131T103846Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.20006 -4.05207 43.35186 -5.24868 43.1879 -5.29892 43.036 -4.10393 43.20006 -4.05207"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.350750923156738",
+      "cmr_id": "G3387852751-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230408T062601Z_20250131T103846Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230408T062601Z_20250131T103846Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230408T062601Z_20250131T103846Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-01-31T10:52:54Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 48526,
+      "acquisition_start_utc": "2023-05-14T06:26:02Z",
+      "acquisition_stop_utc": "2023-05-14T06:26:05Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05073 43.20053, -5.24741 43.35237, -5.29766 43.18841, -4.1026 43.03648, -4.05073 43.20053))",
+      "asf_group_id": "S1A_IWDV_0448_0455_048526_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230514T062602Z_20250202T212744Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.20053 -4.05073 43.35237 -5.24741 43.18841 -5.29766 43.03648 -4.1026 43.20053 -4.05073"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.306015968322754",
+      "cmr_id": "G3390626444-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230514T062602Z_20250202T212744Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230514T062602Z_20250202T212744Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230514T062602Z_20250202T212744Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-02-02T21:38:51Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 48876,
+      "acquisition_start_utc": "2023-06-07T06:26:03Z",
+      "acquisition_stop_utc": "2023-06-07T06:26:06Z",
+      "asf_footprint_wkt": "POLYGON ((-4.049 43.20031, -5.24563 43.35211, -5.29588 43.18816, -4.10087 43.03625, -4.049 43.20031))",
+      "asf_group_id": "S1A_IWDV_0449_0454_048876_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230607T062603Z_20250204T123139Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.20031 -4.049 43.35211 -5.24563 43.18816 -5.29588 43.03625 -4.10087 43.20031 -4.049"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.321305274963379",
+      "cmr_id": "G3392770165-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230607T062603Z_20250204T123139Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230607T062603Z_20250204T123139Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230607T062603Z_20250204T123139Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-02-04T12:45:35Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 49401,
+      "acquisition_start_utc": "2023-07-13T06:26:05Z",
+      "acquisition_stop_utc": "2023-07-13T06:26:09Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05105 43.19927, -5.2477 43.3511, -5.29795 43.18714, -4.10293 43.03521, -4.05105 43.19927))",
+      "asf_group_id": "S1A_IWDV_0448_0455_049401_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230713T062605Z_20250209T083946Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19927 -4.05105 43.3511 -5.2477 43.18714 -5.29795 43.03521 -4.10293 43.19927 -4.05105"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.270045280456543",
+      "cmr_id": "G3399273959-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230713T062605Z_20250209T083946Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230713T062605Z_20250209T083946Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230713T062605Z_20250209T083946Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-02-09T08:54:51Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 49751,
+      "acquisition_start_utc": "2023-08-06T06:26:07Z",
+      "acquisition_stop_utc": "2023-08-06T06:26:10Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05138 43.19958, -5.24798 43.3514, -5.29824 43.18744, -4.10325 43.03552, -4.05138 43.19958))",
+      "asf_group_id": "S1A_IWDV_0448_0455_049751_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230806T062607Z_20250211T054153Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19958 -4.05138 43.3514 -5.24798 43.18744 -5.29824 43.03552 -4.10325 43.19958 -4.05138"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.32600212097168",
+      "cmr_id": "G3402298304-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230806T062607Z_20250211T054153Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230806T062607Z_20250211T054153Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230806T062607Z_20250211T054153Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-02-11T05:46:48Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 50276,
+      "acquisition_start_utc": "2023-09-11T06:26:09Z",
+      "acquisition_stop_utc": "2023-09-11T06:26:12Z",
+      "asf_footprint_wkt": "POLYGON ((-4.05038 43.20024, -5.24706 43.35208, -5.29731 43.18812, -4.10225 43.03618, -4.05038 43.20024))",
+      "asf_group_id": "S1A_IWDV_0448_0455_050276_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20230911T062609Z_20250213T211725Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.20024 -4.05038 43.35208 -5.24706 43.18812 -5.29731 43.03618 -4.10225 43.20024 -4.05038"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.293978691101074",
+      "cmr_id": "G3406195391-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230911T062609Z_20250213T211725Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230911T062609Z_20250213T211725Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20230911T062609Z_20250213T211725Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2025-02-13T21:29:36Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 50801,
+      "acquisition_start_utc": "2023-10-17T06:26:09Z",
+      "acquisition_stop_utc": "2023-10-17T06:26:12Z",
+      "asf_footprint_wkt": "POLYGON ((-4.050487375892381 43.20030715868279, -4.116492263581613 43.20902462417835, -4.182157731835812 43.21765679813247, -4.244968992500742 43.22587869378013, -4.305370851321852 43.23375275254725, -4.368011554620892 43.2418799285111, -4.432506674744426 43.25020725964365, -4.486963495493405 43.25721843988227, -4.550668204871732 43.26537363900476, -4.610224235740311 43.27296770923088, -4.670212921656105 43.28058278415173, -4.73427734637258 43.28867343640012, -4.790169579135462 43.2957092934721, -4.852670611508541 43.30353441699607, -4.911237852091045 43.31083813526456, -4.969937512452665 43.31812610692054, -5.025885010944783 43.32504567533975, -5.083534768300993 43.33214303370294, -5.134388813358632 43.33838636618975, -5.190971025756434 43.34529663513381, -5.247230102755691 43.3521375658843, -5.297513122583438 43.18805831825949, -5.240271800022322 43.18108374760149, -5.183398452734244 43.17412256915242, -5.132556791484314 43.16786675600822, -5.07282743373608 43.16049873603015, -5.018639826187764 43.15377912363251, -4.960651988922156 43.14656271149009, -4.902948998006706 43.13935022394796, -4.843602268472934 43.13190182976842, -4.784637821950534 43.1244682762204, -4.716563268057942 43.11585632277287, -4.653016073069256 43.107773314905, -4.594742130752993 43.10032216298242, -4.534221096814847 43.09255266011053, -4.480947333724856 43.0856770630086, -4.424423794747518 43.07835710722904, -4.362828399899424 43.07035209821669, -4.297945792788792 43.06188483770043, -4.229961537728893 43.05297352399195, -4.165899420800939 43.04453266316635, -4.10239211444392 43.03612626274498, -4.050487375892381 43.20030715868279))",
+      "asf_group_id": "S1A_IWDV_0448_0455_050801_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20231017T062609Z_20231017T134242Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.2003072 -4.0504874 43.2090246 -4.1164923 43.2176568 -4.1821577 43.2258787 -4.244969 43.2337528 -4.3053709 43.2418799 -4.3680116 43.2502073 -4.4325067 43.2572184 -4.4869635 43.2653736 -4.5506682 43.2729677 -4.6102242 43.2805828 -4.6702129 43.2886734 -4.7342773 43.2957093 -4.7901696 43.3035344 -4.8526706 43.3108381 -4.9112379 43.3181261 -4.9699375 43.3250457 -5.025885 43.332143 -5.0835348 43.3383864 -5.1343888 43.3452966 -5.190971 43.3521376 -5.2472301 43.1880583 -5.2975131 43.1810837 -5.2402718 43.1741226 -5.1833985 43.1678668 -5.1325568 43.1604987 -5.0728274 43.1537791 -5.0186398 43.1465627 -4.960652 43.1393502 -4.902949 43.1319018 -4.8436023 43.1244683 -4.7846378 43.1158563 -4.7165633 43.1077733 -4.6530161 43.1003222 -4.5947421 43.0925527 -4.5342211 43.0856771 -4.4809473 43.0783571 -4.4244238 43.0703521 -4.3628284 43.0618848 -4.2979458 43.0529735 -4.2299615 43.0445327 -4.1658994 43.0361263 -4.1023921 43.2003072 -4.0504874"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.201628684997559",
+      "cmr_id": "G2784755158-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231017T062609Z_20231017T134242Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231017T062609Z_20231017T134242Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231017T062609Z_20231017T134242Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2023-10-17T13:47:54Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 51326,
+      "acquisition_start_utc": "2023-11-22T06:26:08Z",
+      "acquisition_stop_utc": "2023-11-22T06:26:12Z",
+      "asf_footprint_wkt": "POLYGON ((-4.04974 43.19928, -5.2465 43.35113, -5.29676 43.18718, -4.10162 43.03522, -4.04974 43.19928))",
+      "asf_group_id": "S1A_IWDV_0449_0454_051326_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20231122T062608Z_20231209T175535Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19928 -4.04974 43.35113 -5.2465 43.18718 -5.29676 43.03522 -4.10162 43.19928 -4.04974"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.154521942138672",
+      "cmr_id": "G2814649231-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231122T062608Z_20231209T175535Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231122T062608Z_20231209T175535Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231122T062608Z_20231209T175535Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2023-12-09T18:02:24Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    },
+    {
+      "absolute_orbit": 51851,
+      "acquisition_start_utc": "2023-12-28T06:26:06Z",
+      "acquisition_stop_utc": "2023-12-28T06:26:10Z",
+      "asf_footprint_wkt": "POLYGON ((-4.0499 43.19946, -5.24657 43.35128, -5.29683 43.18732, -4.10177 43.03541, -4.0499 43.19946))",
+      "asf_group_id": "S1A_IWDV_0448_0455_051851_154",
+      "asf_product_name": "OPERA_L2_RTC-S1_T154-329451-IW2_20231228T062606Z_20240102T190233Z_S1A_30_v1.0",
+      "burst_id": "T154_329451_IW2",
+      "cmr_footprint": [
+        [
+          "43.19946 -4.0499 43.35128 -5.24657 43.18732 -5.29683 43.03541 -4.10177 43.19946 -4.0499"
+        ]
+      ],
+      "cmr_granule_size_mb": "14.187712669372559",
+      "cmr_id": "G2828890752-ASF",
+      "cmr_online_access_flag": true,
+      "download_urls": {
+        "VH": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231228T062606Z_20240102T190233Z_S1A_30_v1.0_VH.tif",
+        "VV": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231228T062606Z_20240102T190233Z_S1A_30_v1.0_VV.tif",
+        "mask": "https://datapool.asf.alaska.edu/RTC/OPERA-S1/OPERA_L2_RTC-S1_T154-329451-IW2_20231228T062606Z_20240102T190233Z_S1A_30_v1.0_mask.tif"
+      },
+      "flight_direction": "DESCENDING",
+      "metadata_status": "CMR_MATCH",
+      "mode": "IW",
+      "platform": "Sentinel-1A",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "processing_date_utc": "2024-01-02T19:08:10Z",
+      "raster_download_status": "NOT_ATTEMPTED",
+      "raster_grid_verified": false,
+      "relative_orbit": 154,
+      "subswath": "IW2"
+    }
+  ],
+  "qualification": {
+    "blocking_status": "EARTHDATA_AUTH_REQUIRED_FOR_PRODUCT_DOWNLOAD",
+    "metadata_candidates_found": true,
+    "pilot_qualified": false,
+    "raster_downloaded": false,
+    "raster_headers_verified": false,
+    "reference_members_independent_from_input": false,
+    "registration_verified": false,
+    "representative_point_spatial_filter_used": true,
+    "temporal_stability_verified": false
+  },
+  "query": {
+    "asf_endpoint": "https://api.daac.asf.alaska.edu/services/search/param",
+    "burst_id": "T154-329451-IW2",
+    "cmr_endpoint": "https://cmr.earthdata.nasa.gov/search/granules.json",
+    "dataset": "OPERA-S1",
+    "end_utc_exclusive": "2024-01-01T00:00:00Z",
+    "point_lon_lat": [
+      -5.129049,
+      43.269661
+    ],
+    "point_role": "Sames, Amieva representative point; not municipal boundary",
+    "processing_level": "RTC",
+    "selection_rule": "Unique acquisition starts sorted by UTC; select 12 evenly spaced records across the query window before image inspection.",
+    "start_utc": "2023-01-01T00:00:00Z"
+  },
+  "schema_version": 1,
+  "selected_product_count": 12,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "unique_acquisition_count": 30
+}

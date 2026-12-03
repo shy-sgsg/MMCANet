@@ -1,0 +1,47 @@
+{
+  "analysis_code_sha256": "32df6f1b623ee7333b550aa4ab717947b37ff135775866684ea4e7079acfdf52",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261211,
+  "evaluation_runs": [
+    {
+      "manifest_sha256": "1a8546d40d9209ad7fad6acd8c20c86be1c9947053b403379c2cd1b3bb9086ae",
+      "protocol_sha256": "c8019e8e49edd914a7e3034a854ce2f0254a2f3dce2581bbc11f13ccfdaa59ce",
+      "result_sha256": "c60619f1c1abd4de9ef1cba852aa13ae63b561fa376e0b3298eb7105af7d34bb"
+    },
+    {
+      "manifest_sha256": "5a78bc21caedae18bdc0b08e70f160b1a0d25a51f97beebae9c27cd78dc094cc",
+      "protocol_sha256": "590a879b793fcfce014fd5902f89b1fda1f967930317a8d8deeaa5f462eca92c",
+      "result_sha256": "037cf35e2a904537f0d4d8d0a0aa44a34a759dfe0286b52aeb15467f3709b888"
+    },
+    {
+      "manifest_sha256": "ee8f27c07b82402117170e05970cc6d7106199b3c4f0d413914e3e3153532782",
+      "protocol_sha256": "404a8664d8df1fdcb2d01a41f76fa8fcb2feb7421b4da218d4781706cfe8deaf",
+      "result_sha256": "2a66146184ce6d862db92aeff5fdbad67ed1c87d33e521be61f102667e525a9f"
+    }
+  ],
+  "group_metric_rows": 12288,
+  "historical_confirmation_payload_accessed": false,
+  "historical_confirmation_payload_used": false,
+  "historical_phase_g_or_h_evaluation_payload_accessed": false,
+  "historical_phase_g_or_h_evaluation_payload_used": false,
+  "noise_replicates_per_group_look": 3,
+  "one_training_seed_per_candidate": true,
+  "outputs_sha256": {
+    "i4_group_metrics_three_replicates.csv": "f7ac79ae2a184d864b900d277c85e359b174eb9c49046adaa17afa8ebb0817a7",
+    "i4_paired_group_bootstrap.csv": "c20920e8cfa182402c0773cc3bae4f73f89742bcee49bb5adf1381fbb3dd12c2",
+    "i4_psnr_edge_screen.png": "9903bf31c1ca4422d63dbe713313e3d69b285a38ca558f971f1038356589c522",
+    "i4_subgroup_summary.csv": "85d6258d155b589c67490adaa397ae81f0cfdbc796c5ee9064311afed12f1674"
+  },
+  "paired_comparison_rows": 324,
+  "screen_group_count": 512,
+  "selection_or_model_choice": true,
+  "session_access_disclosure": {
+    "historical_phase_g_or_h_evaluation_text_scanned": true,
+    "path": "experiments/phase_i_structure_speckle_20261202_run02/phase_i_session_access_disclosure_20261203.json",
+    "phase_h_values_used_for_phase_i_model_selection": false,
+    "sha256": "90e622a28751b97c6ea764761f361a2b93216954592afeeb4b51ddef4a234c52"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_protocol_sha256": "650781f385b6a7b84180ea86aefe3f172caabcc8f3dfedc000ecc8bc4b15f545"
+}
