@@ -8349,3 +8349,11 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **复核：** v3 独立只读 follow-up 未发现阻断项，确认 common-valid 亮点定义、序列来源绑定、协议/资格/序列/输出哈希及 no-pilot 状态一致。审查者未读栅格、联网或运行测试；其建议增加逆序/重复日期及角色映射反例单测为次要建议，本轮不扩展。
 - **验证与决策：** v3 修正后 21 项 Phase I6-R 定向测试通过，4 项补充测试通过；4 个脚本与 4 个测试文件 py_compile 通过；7 个 JSON 严格解析，v3 输出哈希链检查通过，新增结果链接存在，git diff --check 通过。资格仍为 NOT_QUALIFIED_FOR_CPU_PILOT，CPU/GPU pilot 未运行、GPU=0。
 - **决定：** v3 诊断及研究记录具备提交条件；按新的发布冻结推送隔离分支，不合并主分支。
+
+
+## 2026-12-03 决策 D014：推送 Phase I6-R v3 诊断与记录
+
+- 发布协议提交 3ef53bb660ecd66e00330514925bf7395cf26bc9 与 v3 交付提交 fc59d90efeaad58e1428685d5d4cc9d9a871f90a 已快进推送至 origin/codex/phase-i6r-open-sar-data，未合并主分支、未 force push。
+- 交付推送后运行 git ls-remote 核验远端 SHA 为 fc59d90efeaad58e1428685d5d4cc9d9a871f90a，与当时本地 HEAD 完全一致。
+- 本次新增 35 个 Git 对象，未压缩对象大小上界估计 3,851,161 字节，低于冻结的 64 MiB；Git 未报告线上实际传输字节。原始栅格、损坏的 auxiliary_qualification.json 与 header-only candidate_manifest.csv 均未提交。
+- 本次发布仅同步 v3 诊断及研究记录；资格仍为 NOT_QUALIFIED_FOR_CPU_PILOT，CPU/GPU pilot 未运行，历史门槛不变。

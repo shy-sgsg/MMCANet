@@ -36,8 +36,8 @@
   },
   "usage": {
     "network_received_body_bytes": 157817659,
-    "new_persistent_bytes": 8150687,
-    "peak_new_persistent_bytes": 8150687,
+    "new_persistent_bytes": 8152157,
+    "peak_new_persistent_bytes": 8152157,
     "gpu_seconds": 0,
     "cpu_network_wall_seconds": 4927,
     "network_received_body_bytes_exact_before_failed_scan": 275002,
@@ -52,7 +52,7 @@
     "first_failed_cog_exact_range_bytes": 2998272,
     "first_failed_cog_unranged_200_body_max_bytes": 78994593,
     "first_round_elapsed_wall_seconds": 4927,
-    "new_persistent_bytes_snapshot": 8150687,
+    "new_persistent_bytes_snapshot": 8152157,
     "first_failed_vv_retry_range_bytes_exact": 2998272,
     "auxiliary_range_bytes_exact": 32964608,
     "supplemental_round_wall_time": {
@@ -85,7 +85,7 @@
       }
     },
     "resource_protocol_compliance": "INITIAL_5400_SECOND_ROUND_WITHIN_CAP; SUPPLEMENTAL_ANGLE_AREA_ROUNDS_HAVE_RECORDED_WALL_TIME_DEVIATIONS_OR_UNCERTAINTY; NETWORK_UPPER_BOUND_AND_PERSISTENT_CAP_WITHIN_LIMIT; GPU_ZERO",
-    "persistent_snapshot_scope": "regular-file bytes in data/phase_i6r_deafrica_20261203 plus experiments/phase_i6r_deafrica_20261203, including v3 output, updated decision, and resource ledger"
+    "persistent_snapshot_scope": "regular-file bytes in data/phase_i6r_deafrica_20261203 plus experiments/phase_i6r_deafrica_20261203, including v3 outputs, decision, and resource ledger"
   },
   "events": [
     {
@@ -374,6 +374,26 @@
         "no network",
         "no implementation/test execution by reviewer"
       ]
+    },
+    {
+      "utc": "2026-12-03T07:42:00Z",
+      "event": "phase_i6r_v3_delivery_push_verified",
+      "protocol": "protocols/mmcanet_phase_i6r/publish_phase_i6r_v2_20261203.json",
+      "branch": "codex/phase-i6r-open-sar-data",
+      "remote": "origin",
+      "publish_protocol_commit": "3ef53bb660ecd66e00330514925bf7395cf26bc9",
+      "delivery_commit": "fc59d90efeaad58e1428685d5d4cc9d9a871f90a",
+      "remote_sha": "fc59d90efeaad58e1428685d5d4cc9d9a871f90a",
+      "remote_matches_local": true,
+      "new_git_object_count": 35,
+      "uncompressed_object_bytes_upper_estimate": 3851161,
+      "network_cap_bytes": 67108864,
+      "wire_bytes_reported_by_git": false,
+      "force_push": false,
+      "merge_to_main": false,
+      "raw_rasters_committed": false,
+      "gpu_seconds": 0,
+      "data_and_run_artifacts_bytes": 8152157
     }
   ],
   "protected_access_flags": {

@@ -218,5 +218,20 @@
       "reason": "v2 did not bind or validate the frozen series SHA, dates, and role assignment"
     }
   ],
-  "independent_review_note": "v3 read-only follow-up verified frozen series hash, 12 ascending unique dates, exact 2/5/5 role mapping, result hashes, and unchanged no-pilot status; optional direct negative tests for reversed/duplicate dates and role mismatch were not added."
+  "independent_review_note": "v3 read-only follow-up verified frozen series hash, 12 ascending unique dates, exact 2/5/5 role mapping, result hashes, and unchanged no-pilot status; optional direct negative tests for reversed/duplicate dates and role mismatch were not added.",
+  "git_publish_v3": {
+    "branch": "codex/phase-i6r-open-sar-data",
+    "remote": "origin",
+    "publish_protocol_commit": "3ef53bb660ecd66e00330514925bf7395cf26bc9",
+    "delivery_commit": "fc59d90efeaad58e1428685d5d4cc9d9a871f90a",
+    "remote_sha_after_delivery_push": "fc59d90efeaad58e1428685d5d4cc9d9a871f90a",
+    "remote_matched_local_after_delivery_push": true,
+    "new_git_object_count": 35,
+    "uncompressed_object_bytes_upper_estimate": 3851161,
+    "network_cap_bytes": 67108864,
+    "wire_bytes_reported_by_git": false,
+    "force_push": false,
+    "merged_to_main": false,
+    "raw_rasters_committed": false
+  }
 }
