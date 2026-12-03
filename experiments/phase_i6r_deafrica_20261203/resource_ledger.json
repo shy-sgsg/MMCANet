@@ -36,8 +36,8 @@
   },
   "usage": {
     "network_received_body_bytes": 157817659,
-    "new_persistent_bytes": 8120437,
-    "peak_new_persistent_bytes": 8120437,
+    "new_persistent_bytes": 8150687,
+    "peak_new_persistent_bytes": 8150687,
     "gpu_seconds": 0,
     "cpu_network_wall_seconds": 4927,
     "network_received_body_bytes_exact_before_failed_scan": 275002,
@@ -52,7 +52,7 @@
     "first_failed_cog_exact_range_bytes": 2998272,
     "first_failed_cog_unranged_200_body_max_bytes": 78994593,
     "first_round_elapsed_wall_seconds": 4927,
-    "new_persistent_bytes_snapshot": 8120437,
+    "new_persistent_bytes_snapshot": 8150687,
     "first_failed_vv_retry_range_bytes_exact": 2998272,
     "auxiliary_range_bytes_exact": 32964608,
     "supplemental_round_wall_time": {
@@ -84,7 +84,8 @@
         "status": "WITHIN_DEADLINE"
       }
     },
-    "resource_protocol_compliance": "INITIAL_5400_SECOND_ROUND_WITHIN_CAP; SUPPLEMENTAL_ANGLE_AREA_ROUNDS_HAVE_RECORDED_WALL_TIME_DEVIATIONS_OR_UNCERTAINTY; NETWORK_UPPER_BOUND_AND_PERSISTENT_CAP_WITHIN_LIMIT; GPU_ZERO"
+    "resource_protocol_compliance": "INITIAL_5400_SECOND_ROUND_WITHIN_CAP; SUPPLEMENTAL_ANGLE_AREA_ROUNDS_HAVE_RECORDED_WALL_TIME_DEVIATIONS_OR_UNCERTAINTY; NETWORK_UPPER_BOUND_AND_PERSISTENT_CAP_WITHIN_LIMIT; GPU_ZERO",
+    "persistent_snapshot_scope": "regular-file bytes in data/phase_i6r_deafrica_20261203 plus experiments/phase_i6r_deafrica_20261203, including v3 output, updated decision, and resource ledger"
   },
   "events": [
     {
@@ -316,6 +317,63 @@
       "force_push": false,
       "merge_to_main": false,
       "gpu_seconds": 0
+    },
+    {
+      "utc": "2026-12-03T07:01:14Z",
+      "event": "postqualification_descriptive_diagnostics_completed",
+      "protocol": "protocols/mmcanet_phase_i6r/postqualification_diagnostics_v1_20261203.json",
+      "output": "experiments/phase_i6r_deafrica_20261203/supplemental_diagnostics_v1.json",
+      "output_sha256": "1a5347817248c7857cbeda0dc027091caaf8d3f9ed43549bbf39a27575ad8389",
+      "common_stable_pixels": 64812,
+      "temporal_residual_lag1_correlation": -0.08420495290524295,
+      "spatial_highpass_lag1_median_horizontal": 0.29333975235812915,
+      "spatial_highpass_lag1_median_vertical": 0.13484221721829476,
+      "bright_structure_pixel_count": 91,
+      "edge_gradient_relative_median_difference": 0.015267416292731362,
+      "qualification_status_unchanged": "NOT_QUALIFIED_FOR_CPU_PILOT",
+      "cpu_pilot_run": false,
+      "network_bytes_added": 0,
+      "gpu_seconds": 0,
+      "test_confirmation_accessed": false
+    },
+    {
+      "utc": "2026-12-03T07:24:17Z",
+      "event": "postqualification_descriptive_diagnostics_v3_completed",
+      "protocol": "protocols/mmcanet_phase_i6r/postqualification_diagnostics_v3_20261203.json",
+      "protocol_sha256": "bf8b94f56a2a1f60d3cf69ae18f762fdbdd9b34b212ffb2ee811ea6e17a49fdf",
+      "output": "experiments/phase_i6r_deafrica_20261203/supplemental_diagnostics_v3.json",
+      "output_sha256": "38d24e78cfa32dc7d511a2ba264c15d4be5e601d5946fa62a3d78b61b793c25c",
+      "diagnostics_code_sha256": "82e42338646deaa06554f9257e8453b82e7712f91cfc803fbc1154a7e69bbd36",
+      "series_freeze_sha256": "4b12093463cfdc7a037b8ab3c91018e08e91abecad7103b0efa7d3d012312db5",
+      "series_freeze_hash_matches_qualification": true,
+      "series_date_count": 12,
+      "series_role_counts": {
+        "input": 2,
+        "reference_A": 5,
+        "reference_B": 5
+      },
+      "common_valid_pixels": 65536,
+      "common_stable_pixels": 64812,
+      "bright_structure_pixel_count": 94,
+      "qualification_status_unchanged": "NOT_QUALIFIED_FOR_CPU_PILOT",
+      "cpu_pilot_run": false,
+      "network_bytes_added": 0,
+      "gpu_seconds": 0,
+      "test_confirmation_accessed": false,
+      "targeted_tests": "21 passed",
+      "supplemental_tests": "4 passed",
+      "py_compile": "all 4 scripts and 4 tests passed",
+      "superseded_outputs": [
+        "supplemental_diagnostics_v1.json",
+        "supplemental_diagnostics_v2.json"
+      ],
+      "data_and_run_artifacts_bytes": 8150687,
+      "independent_review_status": "V3_FOLLOWUP_NO_BLOCKING_FINDINGS",
+      "reviewer_limits": [
+        "no raster pixel inspection",
+        "no network",
+        "no implementation/test execution by reviewer"
+      ]
     }
   ],
   "protected_access_flags": {

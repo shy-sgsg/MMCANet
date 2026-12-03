@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_ONLY_NOT_A_QUALIFICATION_GATE",
+  "valid_pixel_count": 64812,
+  "temporal_residual_lag1_correlation": {
+    "method": "pooled Pearson correlation between adjacent-date residuals after per-pixel OLS linear trend removal using UTC day indices",
+    "pooled": -0.08420495290524295
+  },
+  "spatial_highpass_residual_lag1_correlation": {
+    "method": "per-date Pearson lag-1 correlation of log1p(VV) minus 3x3 local uniform mean on common stable pixels",
+    "horizontal_by_date": [
+      0.2528822968273987,
+      0.2935207774646815,
+      0.2704520902613444,
+      0.2931587272515767,
+      0.2755053083388176,
+      0.3033487549511579,
+      0.29967790014147766,
+      0.31936197871718625,
+      0.3060805085007723,
+      0.2968278094945108,
+      0.2913953942832295,
+      0.2743290977396584
+    ],
+    "vertical_by_date": [
+      0.20516586697116293,
+      0.12637711648890232,
+      0.14436134997107702,
+      0.12639221377481397,
+      0.14385473240240762,
+      0.13261040080837844,
+      0.12256940248673645,
+      0.11899433084731614,
+      0.1266492364259182,
+      0.18630585191356208,
+      0.13707403362821105,
+      0.14280195730555423
+    ],
+    "horizontal_median": 0.29333975235812915,
+    "vertical_median": 0.13484221721829476,
+    "limitation": "high-pass residuals mix speckle and real texture; not a pure-speckle estimate"
+  },
+  "local_variance_7x7_linear_VV": {
+    "dates": [
+      {
+        "count": 64812,
+        "median": 0.0005213992054140882,
+        "p95": 0.058381172347969454
+      },
+      {
+        "count": 64812,
+        "median": 0.000640988472498185,
+        "p95": 0.06672822057317124
+      },
+      {
+        "count": 64812,
+        "median": 0.0010091549555112742,
+        "p95": 0.07776513776206867
+      },
+      {
+        "count": 64812,
+        "median": 0.0008389995593828499,
+        "p95": 0.0715057450341037
+      },
+      {
+        "count": 64812,
+        "median": 0.0005503461173228179,
+        "p95": 0.07340607089266009
+      },
+      {
+        "count": 64812,
+        "median": 0.0006516737700943455,
+        "p95": 0.06694315705124518
+      },
+      {
+        "count": 64812,
+        "median": 0.0006004094706728049,
+        "p95": 0.06698490082535107
+      },
+      {
+        "count": 64812,
+        "median": 0.000663397079645819,
+        "p95": 0.0689408936704898
+      },
+      {
+        "count": 64812,
+        "median": 0.0006748930746235094,
+        "p95": 0.07138851496759889
+      },
+      {
+        "count": 64812,
+        "median": 0.0005537583165331752,
+        "p95": 0.07035151810734733
+      },
+      {
+        "count": 64812,
+        "median": 0.0006407101904858023,
+        "p95": 0.07954356658103678
+      },
+      {
+        "count": 64812,
+        "median": 0.0006740010296375823,
+        "p95": 0.08267481196846989
+      }
+    ],
+    "reference_A": {
+      "count": 64812,
+      "median": 0.00034084799236274083,
+      "p95": 0.059188350885288996
+    },
+    "reference_B": {
+      "count": 64812,
+      "median": 0.0003685773082187419,
+      "p95": 0.06810140662756281
+    },
+    "limitation": "local variance includes texture and is not ENL or a homogeneous-ROI estimate"
+  },
+  "bright_structure_summary": {
+    "input_only_threshold_p99_9": 2.2770372405050496,
+    "pixel_count": 91,
+    "input_peaks": [
+      17.358720779418945,
+      20.96816062927246
+    ],
+    "reference_A_peak": 19.10573387145996,
+    "reference_B_peak": 16.315044403076172,
+    "reference_A_sum": 280.4976575821638,
+    "reference_B_sum": 285.57215335965157,
+    "reference_A_mean": 3.0823918415622398,
+    "reference_B_mean": 3.1381555314247427
+  },
+  "edge_gradient_summary": {
+    "edge_union_pixel_count": 3543,
+    "reference_A_gradient": {
+      "count": 3543,
+      "median": 0.15726772556657495,
+      "p95": 0.42832353771665255
+    },
+    "reference_B_gradient": {
+      "count": 3543,
+      "median": 0.15968726747901837,
+      "p95": 0.43299304579843295
+    },
+    "edge_width": "UNMEASURED_NO_FROZEN_WIDTH_OPERATOR",
+    "median_gradient_relative_difference": 0.015267416292731362
+  },
+  "unchanged_qualification_status": "NOT_QUALIFIED_FOR_CPU_PILOT",
+  "cpu_pilot_allowed": false,
+  "gpu_seconds": 0,
+  "protocol_path": "protocols/mmcanet_phase_i6r/postqualification_diagnostics_v1_20261203.json",
+  "protocol_sha256": "fca596a63720ce93f1fa019be9d15a50ea3f6bc5c22a9158e8b051ce991cde8d",
+  "qualification_report_sha256": "171afa1c32b112e7c49d28c3a46253a083fd77929dae9a602860e53284a38cf3",
+  "source_asset_sha256": {
+    "S27E024_2023_01_04_0596F8_VV.tif": "aaf309d97dba1c53ac04862b3f7b4541d3998edaa9e59cede7c7e8d26d7493d8",
+    "S27E024_2023_01_04_0596F8_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_02_09_05A895_VV.tif": "c950dfb70b069aad7d59750cdb750569c0b71204ab8ce8cf4a62973501dc339e",
+    "S27E024_2023_02_09_05A895_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_03_05_05B474_VV.tif": "0908f34d09c6498407431e85eab388d7025afa82a3169aeb02ab917852264284",
+    "S27E024_2023_03_05_05B474_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_04_10_05C62E_VV.tif": "1def50249922c4e9b93ce55951bf8a6f9ca99b67e0ff1925c084eef7b676bf2c",
+    "S27E024_2023_04_10_05C62E_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_05_16_05D750_VV.tif": "9efb63294cd67e7c8d2b74cc201b3b25bf6af975ddb306ff7ab434a132bd87d5",
+    "S27E024_2023_05_16_05D750_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_06_21_05E71B_VV.tif": "c93421bc84a83b3f25283d12610fa75b574dd9300af650e8d76b1cbeb7ce292b",
+    "S27E024_2023_06_21_05E71B_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_07_15_05F1DB_VV.tif": "23a2031be5a816363acc45ffeac0865e78b2196a17e3deb0de6368acf389fcce",
+    "S27E024_2023_07_15_05F1DB_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_08_20_0602B1_VV.tif": "d50818e3f5ceae513e4f6104ecb1040d45ea2ca762585ec00520d11f47a366c7",
+    "S27E024_2023_08_20_0602B1_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_09_25_06149D_VV.tif": "5dafa691e5e84e6fdb4caba8cf640a707f6bd67290a65df75cf165ac3f0e2b35",
+    "S27E024_2023_09_25_06149D_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_10_31_062694_VV.tif": "4984fd138d9561328ef8db9db5e57fe907c91aca352bd791794e75bb7d866914",
+    "S27E024_2023_10_31_062694_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_11_24_0632A3_VV.tif": "6dc0ed88d0d0a9096468fe4304090ffd98958b787aafcbe2bdbfc4234c63bebe",
+    "S27E024_2023_11_24_0632A3_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_12_30_0644CD_VV.tif": "cbbc300b689627fbdf9b5c2b04dcfdc2f806cdc3d30f99b36f0cc1d63b3f7143",
+    "S27E024_2023_12_30_0644CD_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945"
+  },
+  "test_or_confirmation_accessed": false,
+  "gate_or_selection_changed": false
+}

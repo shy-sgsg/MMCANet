@@ -116,15 +116,14 @@
     }
   },
   "unmeasured_diagnostics": [
-    "spatial_speckle_residual_correlation",
-    "temporal_residual_correlation",
-    "bright_structure_peak_and_local_integral_error",
-    "edge_width_and_gradient_difference"
+    "pure-speckle spatial correlation: available high-pass residual proxy mixes speckle and real texture",
+    "edge width: no frozen width operator",
+    "homogeneous-region ENL: no independently qualified homogeneous ROI"
   ],
   "verification": {
-    "targeted_tests": "17 passed (includes frozen window offset assertion)",
-    "python_compile": "scripts and tests passed",
-    "strict_json_files": 5,
+    "targeted_tests": "21 passed",
+    "python_compile": "all 4 Phase I6-R scripts and 4 tests passed",
+    "strict_json_files": 7,
     "source_hashes_verified": {
       "VV_MASK": 24,
       "ANGLE_AREA": 24
@@ -132,7 +131,10 @@
     "generated_reference_hashes_verified": 3,
     "git_diff_check": "passed",
     "network_used_during_local_review": false,
-    "phase_i6r_relative_links": "17 passed"
+    "phase_i6r_relative_links": "17 passed",
+    "supplemental_diagnostic_tests": "4 passed",
+    "series_freeze_sha256_verified": true,
+    "diagnostic_output_sha256_verified": true
   },
   "resource_protocol_compliance": "PARTIAL_WITH_SUPPLEMENTAL_WALL_TIME_DEVIATION",
   "resource_protocol_deviations": [
@@ -144,7 +146,7 @@
     "A_B_correlation",
     "reference_ENL: no independently qualified homogeneous ROI"
   ],
-  "independent_review_status": "FOLLOWUP_CONDITIONAL_READY_TO_COMMIT; transfer byte guard remains prerequisite before future generic reuse",
+  "independent_review_status": "V3_FOLLOWUP_NO_BLOCKING_FINDINGS; REVIEWER_DID_NOT_READ_RASTERS_OR_RERUN_TESTS",
   "git_publish": {
     "branch": "codex/phase-i6r-open-sar-data",
     "remote": "origin",
@@ -158,5 +160,63 @@
     "network_cap_bytes": 67108864,
     "force_push": false,
     "merged_to_main": false
-  }
+  },
+  "supplemental_diagnostics": "experiments/phase_i6r_deafrica_20261203/supplemental_diagnostics_v3.json",
+  "supplemental_diagnostics_sha256": "38d24e78cfa32dc7d511a2ba264c15d4be5e601d5946fa62a3d78b61b793c25c",
+  "descriptive_diagnostics": {
+    "common_valid_pixels": 65536,
+    "common_stable_pixels": 64812,
+    "temporal_detrended_lag1_correlation": -0.08420495290524295,
+    "spatial_highpass_lag1_median_horizontal": 0.29333975235812915,
+    "spatial_highpass_lag1_median_vertical": 0.13484221721829476,
+    "local_variance_7x7_reference_A_median": 0.00034084799236274083,
+    "local_variance_7x7_reference_A_p95": 0.059188350885288996,
+    "local_variance_7x7_reference_B_median": 0.0003685773082187419,
+    "local_variance_7x7_reference_B_p95": 0.06810140662756281,
+    "bright_structure_pixel_count": 94,
+    "bright_input_p99_9_threshold": 2.31344176077844,
+    "bright_input_peaks": [
+      17.358720779418945,
+      20.96816062927246
+    ],
+    "bright_input_sums": [
+      287.2852412443608,
+      349.56462513655424
+    ],
+    "bright_input_means": [
+      3.0562259706846895,
+      3.7187726078356835
+    ],
+    "bright_reference_A_peak": 19.10573387145996,
+    "bright_reference_B_peak": 16.315044403076172,
+    "bright_reference_A_sum": 281.3011948168278,
+    "bright_reference_B_sum": 293.64296793937683,
+    "bright_reference_A_mean": 2.9925659023066786,
+    "bright_reference_B_mean": 3.1238613610572004,
+    "edge_gradient_relative_median_difference": 0.015267416292731362,
+    "edge_width": "UNMEASURED_NO_FROZEN_WIDTH_OPERATOR",
+    "pure_speckle_spatial_correlation": "UNMEASURED; reported high-pass proxy mixes speckle and texture",
+    "ENL": "UNMEASURED_NO_INDEPENDENT_HOMOGENEOUS_ROI",
+    "series_freeze_sha256": "4b12093463cfdc7a037b8ab3c91018e08e91abecad7103b0efa7d3d012312db5",
+    "series_role_counts": {
+      "input": 2,
+      "reference_A": 5,
+      "reference_B": 5
+    },
+    "diagnostic_protocol_sha256": "bf8b94f56a2a1f60d3cf69ae18f762fdbdd9b34b212ffb2ee811ea6e17a49fdf"
+  },
+  "supplemental_diagnostics_code_sha256": "82e42338646deaa06554f9257e8453b82e7712f91cfc803fbc1154a7e69bbd36",
+  "supplemental_diagnostics_superseded": [
+    {
+      "path": "experiments/phase_i6r_deafrica_20261203/supplemental_diagnostics_v1.json",
+      "sha256": "1a5347817248c7857cbeda0dc027091caaf8d3f9ed43549bbf39a27575ad8389",
+      "reason": "v1 bright-structure mask was restricted to stable pixels"
+    },
+    {
+      "path": "experiments/phase_i6r_deafrica_20261203/supplemental_diagnostics_v2.json",
+      "sha256": "29b7ab06d46ad20f68ab70d4e9ea3aac5cc771a389da69a3f9776619ca18f071",
+      "reason": "v2 did not bind or validate the frozen series SHA, dates, and role assignment"
+    }
+  ],
+  "independent_review_note": "v3 read-only follow-up verified frozen series hash, 12 ascending unique dates, exact 2/5/5 role mapping, result hashes, and unchanged no-pilot status; optional direct negative tests for reversed/duplicate dates and role mismatch were not added."
 }

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_postqualification_diagnostics_v3_20261203",
+  "status": "FROZEN_BEFORE_V3_IMPLEMENTATION_AND_READ",
+  "frozen_at_utc": "2026-12-03T07:16:40Z",
+  "deadline_utc": "2026-12-03T07:31:40Z",
+  "limits": {
+    "network_transfer_bytes_max": 0,
+    "new_persistent_bytes_max": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "cpu_seconds_max": 600,
+    "gpu_seconds_max": 0
+  },
+  "parent_protocol": "protocols/mmcanet_phase_i6r/postqualification_diagnostics_v2_20261203.json",
+  "reason_for_v3": "Independent read-only review found the diagnostic entry did not bind the selected_series_freeze.json bytes or verify the 12-date and 2/5/5 role mapping before computing chronology-dependent and input-only summaries. v3 adds fail-closed sequence hash/role/date checks and emits a new exclusive output; v1/v2 remain preserved.",
+  "inputs": {
+    "series_freeze": "experiments/phase_i6r_deafrica_20261203/selected_series_freeze.json",
+    "qualification": "experiments/phase_i6r_deafrica_20261203/reference_qualification_v3.json",
+    "data_root": "data/phase_i6r_deafrica_20261203",
+    "reference_A": "data/phase_i6r_deafrica_20261203/qualification_outputs_v3/stat_reference_A_VV_mean.tif",
+    "reference_B": "data/phase_i6r_deafrica_20261203/qualification_outputs_v3/stat_reference_B_VV_mean.tif",
+    "stable_mask": "data/phase_i6r_deafrica_20261203/qualification_outputs_v3/stable_mask_A_B.tif"
+  },
+  "sequence_integrity_checks": {
+    "series_freeze_sha256_must_equal_qualification_series_freeze_sha256": true,
+    "chronological_member_count": 12,
+    "role_counts": {
+      "input": 2,
+      "reference_A": 5,
+      "reference_B": 5
+    },
+    "dates_must_be_ascending": true
+  },
+  "bright_structure_definition": "Pool both frozen input-date values over all common-valid pixels; threshold at p99.9; define the fixed mask as the union of the two input dates greater than or equal to the threshold. Report input and A/B peak, mean, and sum on this mask.",
+  "decision_rule": "Descriptive only. Does not change NOT_QUALIFIED_FOR_CPU_PILOT or unlock any pilot.",
+  "output": "experiments/phase_i6r_deafrica_20261203/supplemental_diagnostics_v3.json",
+  "protected_access": {
+    "test_or_confirmation_payload": false,
+    "training_or_gpu": false,
+    "network_or_credentials": false,
+    "historical_gate_changes": false
+  }
+}

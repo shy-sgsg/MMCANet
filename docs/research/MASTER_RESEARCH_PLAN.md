@@ -1377,4 +1377,4 @@ Phase H H0–H5 的有资格工作已完成。H1 新 seed L4 主 gate `FAIL`，L
 
 ## 2026-12-03 Phase I6-R 数据来源资格
 
-完成 DE Africa Sentinel-1 RTC 公开来源的窗口级实际获取；12 期、2/5/5 角色和 256×256 窗口均由读取像元前协议冻结，VV/MASK/ANGLE/AREA 共 48 个输入窗口。参考候选的时间趋势和 A/B 相关门槛失败，ENL 因没有独立同质 ROI 未判定；多项残差/亮结构/边缘诊断亦未测，不启动 CPU pilot，不改变 C1/C2/C3 或历史 gate。v3 资格报告绑定源与输出 SHA-256。来源和后续条件见[Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)。
+完成 DE Africa Sentinel-1 RTC 公开来源的窗口级实际获取；12 期、2/5/5 角色和 256×256 窗口均由读取像元前协议冻结，VV/MASK/ANGLE/AREA 共 48 个输入窗口。参考候选的时间趋势和 A/B 相关门槛失败，ENL 因没有独立同质 ROI 未判定；v3 补充诊断仅作描述且不改变 gate，绑定并验证冻结序列清单 SHA、日期与 2/5/5 角色；v1/v2 保留为已取代记录。纯 speckle 空间相关、同质 ROI ENL 与 edge width 仍未测，不启动 CPU pilot，不改变 C1/C2/C3 或历史 gate。v3 资格报告绑定源与输出 SHA-256。来源和后续条件见[Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)。
