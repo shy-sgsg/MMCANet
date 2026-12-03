@@ -144,5 +144,19 @@
     "A_B_correlation",
     "reference_ENL: no independently qualified homogeneous ROI"
   ],
-  "independent_review_status": "FOLLOWUP_CONDITIONAL_READY_TO_COMMIT; transfer byte guard remains prerequisite before future generic reuse"
+  "independent_review_status": "FOLLOWUP_CONDITIONAL_READY_TO_COMMIT; transfer byte guard remains prerequisite before future generic reuse",
+  "git_publish": {
+    "branch": "codex/phase-i6r-open-sar-data",
+    "remote": "origin",
+    "pushed_delivery_commit": "c017be8",
+    "pushed_publication_protocol_commit": "c1f8176",
+    "remote_sha_after_first_push": "c1f8176eb256786b397d2e0517eca8b674c72b35",
+    "remote_matched_local_at_verification": true,
+    "new_object_count": 50,
+    "uncompressed_object_bytes_upper_estimate": 3908858,
+    "wire_bytes_reported_by_git": false,
+    "network_cap_bytes": 67108864,
+    "force_push": false,
+    "merged_to_main": false
+  }
 }

@@ -36,8 +36,8 @@
   },
   "usage": {
     "network_received_body_bytes": 157817659,
-    "new_persistent_bytes": 8112461,
-    "peak_new_persistent_bytes": 8112461,
+    "new_persistent_bytes": 8120437,
+    "peak_new_persistent_bytes": 8120437,
     "gpu_seconds": 0,
     "cpu_network_wall_seconds": 4927,
     "network_received_body_bytes_exact_before_failed_scan": 275002,
@@ -52,7 +52,7 @@
     "first_failed_cog_exact_range_bytes": 2998272,
     "first_failed_cog_unranged_200_body_max_bytes": 78994593,
     "first_round_elapsed_wall_seconds": 4927,
-    "new_persistent_bytes_snapshot": 8112461,
+    "new_persistent_bytes_snapshot": 8120437,
     "first_failed_vv_retry_range_bytes_exact": 2998272,
     "auxiliary_range_bytes_exact": 32964608,
     "supplemental_round_wall_time": {
@@ -301,6 +301,21 @@
       "gpu_seconds": 0,
       "test_confirmation_accessed": false,
       "phase_i6r_relative_links": "17 passed"
+    },
+    {
+      "utc": "2026-12-03T06:46:50Z",
+      "event": "phase_i6r_first_remote_push_verified",
+      "branch": "codex/phase-i6r-open-sar-data",
+      "remote": "origin",
+      "remote_sha": "c1f8176eb256786b397d2e0517eca8b674c72b35",
+      "remote_matches_local": true,
+      "git_object_count": 50,
+      "uncompressed_object_bytes_upper_estimate": 3908858,
+      "network_cap_bytes": 67108864,
+      "wire_bytes_reported_by_git": false,
+      "force_push": false,
+      "merge_to_main": false,
+      "gpu_seconds": 0
     }
   ],
   "protected_access_flags": {

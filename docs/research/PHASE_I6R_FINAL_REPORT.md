@@ -18,3 +18,5 @@
 独立审查及跟进见[审查记录](PHASE_I6R_INDEPENDENT_REVIEW.md)。复核认为本次一次性结果可条件提交；获取 helper 传输中硬字节限制仍是未来复用前置条件。本报告披露的补充轮时间偏差保留为本次协议偏离。
 
 机器决定：[`phase_i6r_decision.json`](../../experiments/phase_i6r_deafrica_20261203/phase_i6r_decision.json)。权威数值报告为 [`reference_qualification_v3.json`](../../experiments/phase_i6r_deafrica_20261203/reference_qualification_v3.json)，生成参考 TIFF 哈希列于报告中。旧 v1/v2 记录保留。
+
+审查后的交付已快进推送到隔离分支 codex/phase-i6r-open-sar-data；发布时远端 origin 的 ls-remote SHA 与本地 HEAD 一致。发布过程与时间偏差见 D011 和资源账本。
