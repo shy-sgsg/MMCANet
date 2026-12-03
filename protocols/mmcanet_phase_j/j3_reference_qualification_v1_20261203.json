@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J3-REFERENCE-QUALIFICATION-V1",
+  "frozen_at_utc": "2026-12-03T08:32:28Z",
+  "scope": "新公开 DE Africa 地理组；不应用于重判 Phase I6-R。",
+  "roles": {"Q": "稳定性/ROI/模型权重估计", "A": "独立参考", "B": "独立参考", "I": "独立恢复输入"},
+  "reference_estimators": {
+    "R0": "A/B 各自全部成员的线性强度等权算术均值",
+    "R1": "只在 Q 冻结稳定像元上生成 A/B 等权均值；Q mask 不读取 A/B 残差或恢复输出",
+    "R2": "对每个区域用 Q 残差估计按实际日期间隔的指数时间协方差；用非负约束 GLS 权重 w ∝ Sigma^-1 1，权重归一且仅由 Q 和日期产生；若 Sigma 不可逆/权重退化则不产生 R2"
+  },
+  "member_count_comparison": {"counts": [4, 8, 11], "selection": "在每个固定 A/B role 序列中按日期均匀取整索引；A 与 B 各自计算；不得按图像质量挑日期"},
+  "roi_definition": {
+    "source": "独立 Q 角色及任何栅格读取前登记的非图像地理元数据",
+    "minimum_homogeneous_rois_per_group": 3,
+    "minimum_roi_size_pixels": [32, 32],
+    "cover_intensity": "低/中/高强度区；不得根据 A/B 的 ENL 或恢复结果挑选",
+    "valid_mask": "全部时期 mask==1 的 common-valid 像元；mask==2、NoData、NaN 均排除",
+    "stable_mask_minimum_fraction": 0.70
+  },
+  "qualification_gates": {
+    "same_geometry": "同平台、IW、VV、同相对轨道/方向；所有成员 CRS/transform/resolution/shape 一致",
+    "per_member_valid_roi_fraction_min": 0.95,
+    "common_valid_fraction_min": 0.90,
+    "maximum_estimated_relative_translation_pixels": 0.5,
+    "registration_method": "phase correlation on Hann-windowed gradient magnitude of log1p(linear VV), each member compared to fixed Q reference; reject above 0.5 px; do not warp to rescue a group",
+    "temporal_equivalence": "Q 的稳定区域全跨度相对强度 95% block interval 完全处于 ±10% 等效界；统计不确定则 UNCERTAIN",
+    "minimum_independent_homogeneous_roi_count": 3,
+    "reference_enl_gain_point_estimate_min": 1.5,
+    "reference_enl_gain_interval": "逐 ROI、A/B 分别报告 8x8 geographic-block bootstrap 95% interval；资格需 point estimate>=1.5 且 lower interval>1.0；不用混合全窗 ENL 代替",
+    "ab_radiometric_relative_mean_difference_95_percent_interval": "每个预登记 ROI 完全落在 ±10% 内",
+    "ab_edge_position_p95_pixels_max": 2.0,
+    "ab_edge_width_difference_pixels_max": 2.0,
+    "ab_bright_region_integral_relative_difference_max": 0.20,
+    "stable_coverage_fraction_min": 0.70,
+    "decision": "所有必需门都 PASS 才资格 PASS；FAIL 或 UNCERTAIN 均不运行该组 CPU pilot；所有 5 个评价组共用此规则"
+  },
+  "uncertainty": {
+    "spatial_resampling_unit": "非重叠 8x8 block; bootstrap by geographic block, never by pixel",
+    "double_reference": "R_A/R_B 独立、无偏、同场景且方差近似相等时 Var(R_A-R_B)=Var(R_A)+Var(R_B)；无上述条件时只作描述",
+    "cross_reference_error": "E_cross=mean((prediction-R_A)*(prediction-R_B)); negative estimates remain negative; no conversion to PSNR"
+  }
+}

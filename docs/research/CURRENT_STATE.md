@@ -1,5 +1,14 @@
 # 当前状态——权威快照（2026-12-03）
 
+## 2026-12-03 Phase J 第一轮结论
+
+- **研究观察：** 独立审查判定 J0 V1 的 null holdout 与校准 seed 重叠，且 M3 未按冻结定义 studentize；V1 误拒率/检出率和方法排序全部作废。J0 V2 已冻结但未运行，当前没有有效模拟校准结论。Phase I6-R 旧结论和阈值未改写。
+- **新数据：** 用公开 Digital Earth Africa `s1_rtc` 完成 11 个新候选地理组冻结（3 开发、8 评价）；75 个完整 Q 窗口和 18 个开发 A/B/I 窗口读回，另 3 个 Q 日期超时。只有开发组 S23E015 通过 Q；其 8 期 A/B 参考 ENL 点估计未达 1.5，完整参考资格失败。没有独立评价组通过完整资格。
+- **pilot 与决策：** J4 CPU 恢复 pilot 未运行；V2 Q 结果为探索性（Q 规则晚于首轮像素读取冻结），V3 评价组未通过 Q，V4 两个评价组各缺一个 Q 日期且按冻结 `max_retries=0` 未重试。J3 新覆盖门重算不改变 S23E015 的 ENL 失败。Phase J 决策 `REFINE`；V2 模拟重跑、完整性改进和独立评价参考仍待执行。
+- **资源与边界：** CUDA/RTX 3050 Laptop 可见，但本轮 GPU 使用 0 小时；累计 Range 响应体 541,308,382 字节，磁盘余量约 30.2 GB。评价组 A/B/I 像素、历史受保护载荷和 test 均未访问。阶段 worktree 已放在 JDSR 根目录下；安全清理审计记录删除约 2.368 GB 可重建/已归档数组，保留原始数据、checkpoint、指标和失败证据。
+- **入口：** [Phase J 最终报告](PHASE_J_FINAL_REPORT.md)、[J0 V1 有效性补充](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v1_validity_addendum.json)、[J3 覆盖门重算](../../experiments/phase_j_real_sar_reference_pilot_20261203/reference_qualification_v4.json)、[真实数据报告](PHASE_J_REAL_SAR_DATASET_REPORT.md)、[恢复 pilot 决策](PHASE_J_RESTORATION_PILOT_REPORT.md)、[机器决策](../../experiments/phase_j_real_sar_reference_pilot_20261203/phase_j_decision.json)、[存储清理审计](../../experiments/phase_j_real_sar_reference_pilot_20261203/workspace_storage_cleanup_20261203.json)。
+- **后续：** 先冻结 M2 场景级误拒率校准/更稳健候选方案和有重试预算的获取协议；在至少一个独立评价组完整通过 Q 与 A/B 资格门前不启动 J4。Phase I、C2、C3-B 等历史状态不变。
+
 ## 2026-12-03 Phase I 实际筛查状态
 
 - **阶段范围：** 以 `d27c7833cfb150d9439bf2d22ab8bfde63b63b95` 为基线，在隔离分支 `codex/phase-i-structure-speckle-restoration` 执行 Phase I。I0–I5 的可执行合成研究已完成；I7 已形成结论。研究目标整体尚未完成，因为 I6 实际产品获取、参考构建和 pilot 受外部认证阻塞。

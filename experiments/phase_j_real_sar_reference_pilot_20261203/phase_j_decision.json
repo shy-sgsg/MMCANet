@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "run_id": "phase_j_real_sar_reference_pilot_20261203",
+  "decision": "REFINE",
+  "decided_at_utc": "2026-12-03T13:21:11.218295Z",
+  "basis": {
+    "j0_legacy_trend_gate": "NOT_RELIABLE_V1_INDEPENDENT_HOLDOUT_INVALID; V2_NOT_RUN",
+    "j0_best_candidate": "NO_VALID_CANDIDATE_ESTABLISHED",
+    "j0_calibration_status": "V1_INVALID; V2_FROZEN_NOT_RUN",
+    "new_candidate_groups": 11,
+    "development_groups": 3,
+    "evaluation_groups": 8,
+    "complete_q_windows": 75,
+    "failed_q_windows": 3,
+    "complete_ab_i_windows": 18,
+    "development_groups_passing_q": 1,
+    "development_groups_passing_full_reference": 0,
+    "evaluation_groups_passing_q": 0,
+    "evaluation_groups_passing_full_reference": 0,
+    "j4_cpu_pilot_started": false,
+    "recovery_baseline_ranking_available": false,
+    "j0_m3_v1_status": "INVALID_PROTOCOL_IMPLEMENTATION_MISMATCH",
+    "j0_v2_protocol_sha256": "4f84f65f98e41bdfe362a91021fcc3ee0ebd06956b2e6fd5a90cbf5cbc431394",
+    "j3_coverage_reanalysis": "S23E015 coverage passes; overall reference qualification remains FAIL due to ENL threshold",
+    "v2_q_evidence_scope": "EXPLORATORY_ONLY_RULES_FROZEN_AFTER_FIRST_PIXEL_READ"
+  },
+  "resources": {
+    "gpu_hours_used": 0,
+    "network_response_body_bytes": 541308382,
+    "network_limit_bytes": 3221225472,
+    "workspace_free_bytes_at_decision": 30158983168,
+    "minimum_free_bytes": 5368709120
+  },
+  "data_boundary": {
+    "phase_i6r_status_changed": false,
+    "protected_payloads_accessed": false,
+    "v2_evaluation_ab_i_pixels_read": false,
+    "v3_evaluation_ab_i_pixels_read": false,
+    "v4_evaluation_ab_i_pixels_read": false,
+    "earthdata_or_cdse_credentials_used": false
+  },
+  "next_action": "重新校准场景级误拒绝控制并取得至少一个完整合格的独立评价参考；此前不启动 J4，也不改变历史 gate。",
+  "audit_addenda": [
+    "j0_v1_validity_addendum.json",
+    "j0_v2_freeze_manifest.json",
+    "reference_qualification_v4.json"
+  ]
+}

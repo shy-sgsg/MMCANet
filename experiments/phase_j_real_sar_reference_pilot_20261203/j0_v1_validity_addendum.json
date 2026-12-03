@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J0-METRIC-VALIDATION-V1",
+  "recorded_at_utc": "2026-12-03T13:14:06.118532Z",
+  "execution_complete": true,
+  "validity_status": "INVALID_FOR_INDEPENDENT_HOLDOUT_OR_M3_QUALIFICATION",
+  "findings": [
+    {
+      "issue": "calibration_null_holdout_seed_overlap",
+      "evidence": "每个 looks 的校准 base=2026120301、索引 0..499；null holdout base=2026120391、索引 0..199；holdout 全部落在校准索引 90..289。",
+      "consequence": "null 误拒率及其置信界不是独立留出证据。"
+    },
+    {
+      "issue": "m3_protocol_implementation_mismatch",
+      "evidence": "V1 冻结统计量要求跨 ROI/尺度的最大绝对 studentized robust effect；实际 scene_statistics 汇总原始最大绝对效应，并以 bootstrap_replicates=0 调用 M3。",
+      "consequence": "V1 M3 校准、误拒率和检出率不可用于方法资格判断。"
+    }
+  ],
+  "historical_outputs_preserved": [
+    "simulation_metrics.csv",
+    "metric_validation_summary.json",
+    "metric_validation_curves.png",
+    "cross_reference_simulation.csv"
+  ],
+  "replacement_protocol": "protocols/mmcanet_phase_j/j0_metric_validation_v2_20261203.json",
+  "replacement_protocol_sha256": "4f84f65f98e41bdfe362a91021fcc3ee0ebd06956b2e6fd5a90cbf5cbc431394",
+  "replacement_execution_status": "NOT_RUN",
+  "decision_boundary": "不得据 V1 的 J0 统计晋级指标；Phase J 总体仍为 REFINE，J4 未启动。"
+}

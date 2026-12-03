@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J3-Q-STABILITY-ANALYSIS-V1",
+  "frozen_at_utc": "2026-12-03T11:13:52Z",
+  "parent_protocol": "protocols/mmcanet_phase_j/j3_reference_qualification_v1_20261203.json",
+  "scope": "仅定义新 Phase J 各冻结地理组的 Q 角色稳定性、配准和同质 ROI 操作化；不改变 Phase I6-R 或 J0/J3 门槛。",
+  "input_boundary": "只读取 Q 角色 256x256 VV/MASK；A/B/I 栅格不可读，直至每组 Q 判定和 ROI 清单写入机器决策文件。",
+  "registration": {
+    "reference": "逐像元 Q 有效 VV 中位数组成固定参考图",
+    "representation": "gradient magnitude of log1p(max(linear_VV,0))",
+    "window": "separable Hann window",
+    "estimator": "normalized FFT phase correlation with 1D parabolic peak interpolation",
+    "acceptance_pixels": 0.5,
+    "resampling_to_rescue": false
+  },
+  "homogeneous_roi_selection": {
+    "candidate_grid_pixels": 32,
+    "minimum_roi_size_pixels": [32, 32],
+    "common_valid_fraction_min": 0.95,
+    "texture_statistic": "1.4826 * median(abs(x - median(x))) / median(x) on the Q temporal mean image",
+    "texture_max": 0.30,
+    "intensity_strata": "terciles of candidate tile median intensity within group",
+    "selection": "within each low/mid/high tercile, select the tile with minimum texture statistic; deterministic row/column tie break; candidates are non-overlapping grid tiles"
+  },
+  "temporal_equivalence": {
+    "stable_coverage_tile_pixels": 64,
+    "independent_spatial_block_pixels": 8,
+    "resampling_unit": "non-overlapping spatial block; use the same sampled block indices for all Q dates",
+    "replicates": 2000,
+    "seed": "first 64 bits of SHA-256(freeze SHA | group label | tile row | tile col | tile size)",
+    "quantity": "for every Q date, block-bootstrap relative difference between tile mean and the Q-date mean averaged across the same bootstrap draw",
+    "equivalence_margin_relative_full_span": [-0.1, 0.1],
+    "pass": "every Q-date 95% percentile interval lies wholly inside the equivalence margin"
+  },
+  "q_stage_gates": {
+    "all_frozen_q_members_present": true,
+    "per_member_valid_fraction_min": 0.95,
+    "common_valid_fraction_min": 0.90,
+    "maximum_q_registration_translation_pixels": 0.5,
+    "minimum_homogeneous_roi_count": 3,
+    "required_roi_intensity_levels": ["low", "mid", "high"],
+    "stable_mask_coverage_min": 0.70,
+    "decision": "all gates PASS => Q_STAGE_PASS; any definitive gate violation => Q_STAGE_FAIL; missing/underpowered estimate => Q_STAGE_UNCERTAIN"
+  },
+  "interpretation": "Q_STAGE_PASS is permission to evaluate independent A/B references under the frozen J3 protocol, not full reference qualification or CPU-pilot authorization."
+}

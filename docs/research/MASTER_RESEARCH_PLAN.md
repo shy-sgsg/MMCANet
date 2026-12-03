@@ -1,5 +1,11 @@
 # 总研究计划
 
+## 2026-12-03 Phase J 第一轮执行结论
+
+Phase J 完成了 J1/J2 数据获取与 J3 开发组参考分析，但独立审查判定 J0 V1 的 calibration/null holdout seeds 重叠且 M3 未执行冻结的 studentization，故 V1 指标结论不再有效。J0 V2 已冻结、尚未运行。11 个候选组中只有一个开发组通过 Q，该组 A/B 参考 ENL 增益点估计均低于 1.5；独立评价组没有通过完整资格门。J3 覆盖门重算确认 S23E015 仍因 ENL 门失败。J4 CPU pilot 未启动，阶段决策 `REFINE`。详见 [Phase J 最终报告](PHASE_J_FINAL_REPORT.md)。
+
+后续优先改进资格检验的场景级误拒率控制与获取完整性，并取得至少一个全新的独立评价组完整参考。不得将 RTC 产品级 ×2 描述成原生传感器分辨率提升，不得将 noisy 多时相参考称为 clean ground truth。Phase I6-R 仍保持 `NOT_QUALIFIED_FOR_CPU_PILOT`；研究总纲 v1.9、C2/C3-B 与其他历史 gate 不变。
+
 ## 2026-12-03 Phase I 实际执行结论
 
 Phase I 在独立工作树完成 I0–I5 可执行的合成诊断、训练/噪声对照、损失及条件筛查、SSDC-Net 消融和强基线/级联 Screen；I7 已记录 13 项问题的回答。结果、实验边界与证据入口见[Phase I 最终报告](PHASE_I_FINAL_RESEARCH_REPORT.md)。当前没有候选具备进入独立 A/B Final 的充分证据，因此 Final 保持封存、正式 A/B 规则未判定。TE1 单因素边缘损失与观测驱动 N4 条件是待独立复核的筛查信号；当前不扩展 SSDC 双分支或学习级联。

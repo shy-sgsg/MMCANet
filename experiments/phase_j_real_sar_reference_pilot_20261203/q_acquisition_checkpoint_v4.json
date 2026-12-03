@@ -1,0 +1,285 @@
+{
+  "freeze_sha256": "0c2828d08af6fa9403c9f6ffba7af00b8782e18a35f07292f88f40b3184458eb",
+  "groups": {
+    "S22E016": {
+      "complete": false,
+      "expected_member_ids": [
+        "242af38b-c5db-5676-91ef-5ec8bfcf3b5c",
+        "1483fefe-a60a-5e07-a49f-dedb766aba94",
+        "7e9e8c03-256f-54db-9a84-01c19cde1b24",
+        "ac11a644-91e6-522b-83cb-2ce47783712d",
+        "c4bd6e25-eb46-5c7f-9eb3-10f051858ec1",
+        "aae2e315-a9ea-55a2-9f2e-9555485d8b87"
+      ],
+      "freeze_sha256": "0c2828d08af6fa9403c9f6ffba7af00b8782e18a35f07292f88f40b3184458eb",
+      "group_label": "S22E016",
+      "member_ids": [
+        "242af38b-c5db-5676-91ef-5ec8bfcf3b5c",
+        "1483fefe-a60a-5e07-a49f-dedb766aba94",
+        "7e9e8c03-256f-54db-9a84-01c19cde1b24",
+        "ac11a644-91e6-522b-83cb-2ce47783712d",
+        "c4bd6e25-eb46-5c7f-9eb3-10f051858ec1",
+        "aae2e315-a9ea-55a2-9f2e-9555485d8b87"
+      ],
+      "member_records": [
+        {
+          "date": "2024-01-19T17:29:21.372226Z",
+          "item_id": "242af38b-c5db-5676-91ef-5ec8bfcf3b5c",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323906,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "115fdebcca943c45f18c82dddd1c299daeabac053b2912b5cffd377656d7c026"
+        },
+        {
+          "date": "2024-03-07T17:29:20.527955Z",
+          "item_id": "1483fefe-a60a-5e07-a49f-dedb766aba94",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323757,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "dcf24b87b755632d4698b31289b82fb0b866ca93accb4850c2a0d1f32cfcbea1"
+        },
+        {
+          "date": "2024-03-19T17:29:21.033042Z",
+          "item_id": "7e9e8c03-256f-54db-9a84-01c19cde1b24",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323871,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "b5e800621f38949e174b57323867450dd032196751cd004b1e02b91169de6c67"
+        },
+        {
+          "date": "2024-09-15T17:29:20.698521Z",
+          "error": "TimeoutError: The read operation timed out",
+          "item_id": "ac11a644-91e6-522b-83cb-2ce47783712d",
+          "response_body_bytes": 5848176,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "status": "READ_FAILED"
+        },
+        {
+          "date": "2024-10-09T17:29:21.504462Z",
+          "item_id": "c4bd6e25-eb46-5c7f-9eb3-10f051858ec1",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 6372451,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "f2fd7875ab954407337024fbe7fc2e2c6a0bac54a55a87db386079bccfb0d993"
+        },
+        {
+          "date": "2024-11-02T17:29:21.142247Z",
+          "item_id": "aae2e315-a9ea-55a2-9f2e-9555485d8b87",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 6372463,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "a7d73615c9c9aad58d8a71e7186a97b395c291fc8e3399d1d749fbba9671efca"
+        }
+      ],
+      "path": "q_cache_v4_S22E016.npz",
+      "sha256": "e4bb0dd41257d5a4137e35b4ce8b5f213f84ad77b25f55cc59b4dac716fc1c0e"
+    },
+    "S30E016": {
+      "complete": false,
+      "expected_member_ids": [
+        "82d5ff20-32cf-54a8-9f5d-95c8d72a6aff",
+        "c87e3ef7-675e-5420-a398-62c45081e0e9",
+        "9ee4aca5-e1cd-5029-8dfe-2b8158cb8fd1",
+        "14898465-b3ab-5bb9-9118-fe52b7ee6f84",
+        "689d9dcb-a2d1-5e03-a7b6-8809e2d189b1",
+        "1d5c468c-8b8b-5d96-8184-682b7e970da9"
+      ],
+      "freeze_sha256": "0c2828d08af6fa9403c9f6ffba7af00b8782e18a35f07292f88f40b3184458eb",
+      "group_label": "S30E016",
+      "member_ids": [
+        "82d5ff20-32cf-54a8-9f5d-95c8d72a6aff",
+        "c87e3ef7-675e-5420-a398-62c45081e0e9",
+        "9ee4aca5-e1cd-5029-8dfe-2b8158cb8fd1",
+        "14898465-b3ab-5bb9-9118-fe52b7ee6f84",
+        "689d9dcb-a2d1-5e03-a7b6-8809e2d189b1",
+        "1d5c468c-8b8b-5d96-8184-682b7e970da9"
+      ],
+      "member_records": [
+        {
+          "date": "2024-03-24T17:35:42.751505Z",
+          "item_id": "82d5ff20-32cf-54a8-9f5d-95c8d72a6aff",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5358827,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "75901279d65465cd50aa2e47cd3bd419023f88a94c16d4bb7961655932138d03"
+        },
+        {
+          "date": "2024-04-17T17:35:43.642766Z",
+          "item_id": "c87e3ef7-675e-5420-a398-62c45081e0e9",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 6407403,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "f37ecc5869477e87b809e132057598bc0030ba4b5f495625fe351887f6d2eb8d"
+        },
+        {
+          "date": "2024-06-04T17:35:43.327402Z",
+          "error": "TimeoutError: The read operation timed out",
+          "item_id": "9ee4aca5-e1cd-5029-8dfe-2b8158cb8fd1",
+          "response_body_bytes": 115947,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "status": "READ_FAILED"
+        },
+        {
+          "date": "2024-09-20T17:35:42.286249Z",
+          "item_id": "14898465-b3ab-5bb9-9118-fe52b7ee6f84",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5358827,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "fdeb5747e9af7a0c86dac2f4567f409cdb6df3cf6cd837993263b6e14e5fe3c8"
+        },
+        {
+          "date": "2024-10-26T17:35:42.722090Z",
+          "item_id": "689d9dcb-a2d1-5e03-a7b6-8809e2d189b1",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 6407403,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "1661f0ec4866749e78fa88d024bf3379640b0f689c5a29d11edbba603a942e69"
+        },
+        {
+          "date": "2024-12-13T17:35:40.469355Z",
+          "item_id": "1d5c468c-8b8b-5d96-8184-682b7e970da9",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5358827,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "8102662d077a9c80e8b4734e319e0e965274659c8364900f23072d9ec714dc98"
+        }
+      ],
+      "path": "q_cache_v4_S30E016.npz",
+      "sha256": "d527baacf1192722f6f5eef14f16c8ca6b5fdd74ba5ba52677c0387924a72238"
+    }
+  },
+  "last_error": {
+    "date": "2024-06-04T17:35:43.327402Z",
+    "error": "TimeoutError: The read operation timed out",
+    "group": "S30E016",
+    "item_id": "9ee4aca5-e1cd-5029-8dfe-2b8158cb8fd1",
+    "response_body_bytes": 115947,
+    "role": "Q",
+    "source": "public_deafrica_rtc_cog_window",
+    "status": "READ_FAILED"
+  },
+  "schema_version": "1.0",
+  "updated_at_utc": "2026-12-03T12:23:34.945838Z"
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J0-METRIC-VALIDATION-V1",
+  "frozen_at_utc": "2026-12-03T08:32:28Z",
+  "purpose": "以已知真值模拟评估 I6-R 原最大趋势量与 M1-M3 的场景级误拒绝、检测、稳定覆盖和条件敏感性。",
+  "historical_boundary": {
+    "phase_i6r_status": "NOT_QUALIFIED_FOR_CPU_PILOT",
+    "read_only_metadata": "experiments/phase_i6r_deafrica_20261203/selected_series_freeze.json: chronological_members[].date",
+    "dates_utc": [
+      "2023-01-04T16:55:14.268743Z", "2023-02-09T16:55:12.661742Z", "2023-03-05T16:55:12.897113Z",
+      "2023-04-10T16:55:13.619185Z", "2023-05-16T16:55:15.213304Z", "2023-06-21T16:55:16.595865Z",
+      "2023-07-15T16:55:18.600304Z", "2023-08-20T16:55:20.616768Z", "2023-09-25T16:55:22.129084Z",
+      "2023-10-31T16:55:21.695036Z", "2023-11-24T16:55:20.791319Z", "2023-12-30T16:55:19.447601Z"
+    ],
+    "raster_or_metric_payload_read": false,
+    "use_for_threshold_tuning": false
+  },
+  "data_contract": {
+    "shape": [12, 256, 256],
+    "domain": "positive linear intensity representation",
+    "speckle": "N_t = (1/L) * sum_l |Z_(l,t)|^2; independent circular complex Gaussian looks give Gamma(shape=L, rate=L), E[N]=1, Var[N]=1/L",
+    "correlation": "optional Gaussian filtering of each complex look in Fourier space with sigma in {0,0.5,1,2} pixels, normalized to unit complex variance; optional complex AR(1) with phi=sqrt(rho_power), rho_power in {0.3,0.6}, exponentiated by actual date gap/median date gap; report measured power-field correlations; not a RTC product model",
+    "looks": [1, 2, 4, 8, 16, 32, 64],
+    "latent_scenes": ["constant uniform", "four-level piecewise intensity", "low-intensity region", "bright point/edge structures"],
+    "alternatives": {
+      "cumulative_change_percent": [0, 10, 20, 50],
+      "change_forms": ["linear ramp", "persistent step from observation index 6"],
+      "affected_area_fraction": 0.25,
+      "periodic_variation_percent_peak_to_peak": 20,
+      "relative_registration_drift_pixels": [0, 0.25, 0.5, 1.0],
+      "registration_interpolation": "bilinear drift from zero at first date to signed maximum at last date; use common valid interior mask"
+    }
+  },
+  "sampling": {
+    "independent_unit": "one independently seeded latent map plus one full 12-date noise realization",
+    "primary_null_n_calibration": 500,
+    "primary_null_n_holdout_per_look": 200,
+    "primary_20_percent_step_n_calibration": 500,
+    "primary_20_percent_step_n_holdout_per_look": 200,
+    "stress_n_holdout_per_stratum_per_look": 30,
+    "calibration_seed_base": 2026120301,
+    "holdout_seed_base": 2026120391,
+    "seed_streams_disjoint": true,
+    "stress_strata": ["10/50% change", "linear change", "periodic variation", "spatial correlation", "temporal correlation", "heterogeneous/low intensity", "0.25/0.5/1 pixel registration drift"]
+  },
+  "statistics": {
+    "m0": {
+      "formula": "per common-valid pixel: abs(OLS_slope_over_actual_day_number * date_span) / max(abs(12-date_mean), 1e-12)",
+      "reported": ["median", "p95", "maximum", "fraction maximum<=0.1", "scene-level maximum null distribution"],
+      "legacy_threshold": 0.1,
+      "role": "historical comparator only"
+    },
+    "roi_sizes_pixels": [8, 16, 32],
+    "m1": {
+      "definition": "non-overlapping ROI arithmetic linear-intensity mean by actual date; OLS full-span relative slope; Newey-West HAC lag=2 with Bartlett weights and finite-sample n/(n-p) correction; 95% normal interval",
+      "scene_statistic": "maximum absolute studentized effect over all predeclared ROIs and sizes"
+    },
+    "m2": {
+      "definition": "Gamma(shape=L, scale=mu/L) intensity log likelihood; null has one mean across dates; alternative has one mean change point with at least 3 dates on either side",
+      "scene_statistic": "maximum log-likelihood-ratio over all predeclared ROIs, sizes, and allowed change points",
+      "p_value": "empirical scene-level null; no asymptotic chi-square approximation"
+    },
+    "m3": {
+      "definition": "2x2 pixel cell means; median cell series; Theil-Sen full-span relative slope",
+      "uncertainty": "1000 seeded replicates of 2x2 neighboring-cell spatial block bootstrap plus circular length-3 residual time block bootstrap; resample full 12-date cell vectors; percentile 95% interval",
+      "scene_statistic": "maximum absolute studentized robust effect over all predeclared ROIs and sizes"
+    },
+    "multiple_testing": "within each method use the scene maximum across all ROIs/sizes/change points; allocate family alpha 0.05/3 to M1/M2/M3 by Bonferroni; report method and family decisions",
+    "unit_of_inference": "scene; pixels, dates, and overlapping ROIs are not independent replicates"
+  },
+  "decision_targets": {
+    "familywise_false_rejection_point_estimate_max": 0.05,
+    "report_one_sided_95_percent_exact_binomial_intervals": true,
+    "primary_acceptance": "familywise false rejection point estimate<=0.05 and exact one-sided 95% upper bound<=0.05; otherwise UNCERTAIN",
+    "primary_power": {"cumulative_change_percent": 20, "affected_area_fraction": 0.25, "persistent_from_observation_index": 6, "target_point_estimate_min": 0.8, "report_one_sided_95_percent_lower_bound": true},
+    "stable_equivalence_margin_relative_full_span": [-0.1, 0.1],
+    "stable_decision": "95% interval must lie entirely inside the equivalence margin; otherwise UNCERTAIN",
+    "underpowered_condition": "UNCERTAIN, never relabel as stable",
+    "qualification_language": "No simulated pass changes any historical gate or qualifies the old Phase I6-R scene."
+  },
+  "resources": {"gpu_hours": 0, "cpu_network_deadline_seconds": 18000, "network_response_body_limit_bytes": 3221225472, "persistent_added_bytes_limit": 4294967296, "minimum_free_disk_bytes": 5368709120},
+  "cross_reference_trial": {"known_truth_predictors": ["truth", "truth plus fixed additive bias", "truth plus independent Gaussian residual"], "reference_errors": ["independent zero-mean", "shared correlated component", "nonzero mean bias"], "report": ["bias", "variance", "coverage", "correlation condition"]},
+  "outputs": ["simulation_metrics.csv", "metric_validation_summary.json", "metric_validation_curves.png", "cross_reference_simulation.csv", "known_truth_test_results.txt"]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PHASE-J-CANDIDATE-QUERY-PLAN-V4",
+  "freeze_id": "PHASE-J-GROUPS-AND-DATES-V4",
+  "protocol_id": "PHASE-J-J1-PUBLIC-ACQUISITION-V1",
+  "frozen_at_utc": "2026-12-03T12:13:56.794839Z",
+  "amends_search_only": true,
+  "selection_basis": "V3 的两个新独立评价组均未通过 Q 稳定覆盖门槛；本计划只扩展新评价地理位置，继续使用已冻结的 2024 年 24 期最低设计，不改变 Q/J3 阈值、V2/V3 日期角色或历史结论。候选仅来自区域代码与公开 STAC 元数据，不预先声称地类或稳定性。",
+  "endpoint": "https://explorer.digitalearth.africa/stac",
+  "collection": "s1_rtc",
+  "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z",
+  "query_limit": 100,
+  "maximum_pages_per_region": 8,
+  "minimum_center_separation_km": 50.0,
+  "excluded_group_centers": [
+    {
+      "label": "Tanzania_natural",
+      "center_lon": 31.196577131903375,
+      "center_lat": -3.5,
+      "source_freeze": "group_date_freeze_v2.json"
+    },
+    {
+      "label": "Namibia_arid",
+      "center_lon": 17.5,
+      "center_lat": -20.301972186994725,
+      "source_freeze": "group_date_freeze_v2.json"
+    },
+    {
+      "label": "Kenya_inland",
+      "center_lon": 36.84713729752787,
+      "center_lat": -1.5,
+      "source_freeze": "group_date_freeze_v2.json"
+    },
+    {
+      "label": "Mozambique_inland",
+      "center_lon": 35.5,
+      "center_lat": -17.5,
+      "source_freeze": "group_date_freeze_v2.json"
+    },
+    {
+      "label": "Ethiopia_inland",
+      "center_lon": 36.33959788323166,
+      "center_lat": 8.71094850619642,
+      "source_freeze": "group_date_freeze_v2.json"
+    },
+    {
+      "label": "Senegal_inland",
+      "center_lon": 15.270851442399794,
+      "center_lat": 13.5,
+      "source_freeze": "group_date_freeze_v2.json"
+    },
+    {
+      "label": "S23E015",
+      "center_lon": 15.5,
+      "center_lat": -22.5,
+      "source_freeze": "group_date_freeze_v3.json"
+    },
+    {
+      "label": "S31E020",
+      "center_lon": 20.5,
+      "center_lat": -30.5,
+      "source_freeze": "group_date_freeze_v3.json"
+    },
+    {
+      "label": "S32E024",
+      "center_lon": 24.5,
+      "center_lat": -31.5,
+      "source_freeze": "group_date_freeze_v3.json"
+    }
+  ],
+  "selection": {
+    "preferred_count": 24,
+    "minimum_count": 24,
+    "group_by": [
+      "platform",
+      "sat:orbit_state",
+      "sat:relative_orbit"
+    ],
+    "candidate_window": "Within each eligible geometry/acquisition group, select the 24-date contiguous window with minimum first-to-last elapsed days; tie-break toward the later window.",
+    "role_counts": {
+      "Q": 6,
+      "A": 8,
+      "B": 8,
+      "I": 2
+    },
+    "role_assignment": "Use deterministic early/late-half stratified permutation from existing assign_temporal_roles implementation; seed derived from plan SHA and region label."
+  },
+  "required_metadata_filters": {
+    "region_code": "bbox-derived DE Africa 1-degree tile code",
+    "instrument_mode": "IW",
+    "polarization": "VV",
+    "assets": [
+      "vv",
+      "mask"
+    ],
+    "same_platform_orbit_direction_relative_orbit_within_group": true,
+    "no_raster_read_during_catalog_search": true
+  },
+  "candidate_group_key": "platform+orbit_state+relative_orbit",
+  "candidate_regions": [
+    {
+      "label": "S23E014",
+      "bbox": [
+        14.2,
+        -22.8,
+        14.8,
+        -22.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S25E014",
+      "bbox": [
+        14.2,
+        -24.8,
+        14.8,
+        -24.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S26E015",
+      "bbox": [
+        15.2,
+        -25.8,
+        15.8,
+        -25.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S27E014",
+      "bbox": [
+        14.2,
+        -26.8,
+        14.8,
+        -26.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S28E015",
+      "bbox": [
+        15.2,
+        -27.8,
+        15.8,
+        -27.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S22E016",
+      "bbox": [
+        16.2,
+        -21.8,
+        16.8,
+        -21.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S30E016",
+      "bbox": [
+        16.2,
+        -29.8,
+        16.8,
+        -29.2
+      ],
+      "proposed_role": "evaluation"
+    },
+    {
+      "label": "S29E013",
+      "bbox": [
+        13.2,
+        -28.8,
+        13.8,
+        -28.2
+      ],
+      "proposed_role": "evaluation"
+    }
+  ],
+  "notes": [
+    "V4 候选组中心与全部 V2/V3 冻结组中心的近似地理距离均须超过 50 km；冻结脚本执行交叉阶段中心排除。",
+    "所有候选角色为 independent evaluation；Q 通过后才允许读取该组 A/B/I。",
+    "只查公开 STAC 元数据，不读取像素。",
+    "若没有候选达到 24 期或 Q 资格未通过，则保留失败结果并停止，不调门槛。"
+  ]
+}

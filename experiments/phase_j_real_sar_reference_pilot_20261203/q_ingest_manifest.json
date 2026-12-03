@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "asset": "vv",
+      "date": "2025-01-16T16:20:28.327145Z",
+      "dtype": "float32",
+      "group": "Tanzania_natural",
+      "item_id": "2b69ddd1-ca51-577f-b191-02b2fb232740",
+      "mask_codes": {
+        "0": 65536
+      },
+      "role": "Q",
+      "sha256": "bf4043f30c7e178be8c26f82b6e38ab62f9348fbc8f9a1e122f2cee345fb2745",
+      "shape": [
+        256,
+        256
+      ],
+      "valid_fraction_mask_eq_1": 0.0
+    },
+    {
+      "asset": "mask",
+      "date": "2025-01-16T16:20:28.327145Z",
+      "dtype": "uint8",
+      "group": "Tanzania_natural",
+      "item_id": "2b69ddd1-ca51-577f-b191-02b2fb232740",
+      "role": "Q",
+      "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "shape": [
+        256,
+        256
+      ]
+    }
+  ],
+  "decoder": "TIFF predictor-3 tiles decoded by Rasterio/GDAL via in-memory single-tile TIFF wrapper",
+  "freeze_sha256": "06803f5ea4254b3504b93d42ed0c709af687d3c0ff6cf6b78b8fb4861968f196",
+  "network_response_body_bytes": 13028538,
+  "pixels_read": true,
+  "schema_version": "1.0",
+  "scope": "one Q-date VV/MASK center window only"
+}

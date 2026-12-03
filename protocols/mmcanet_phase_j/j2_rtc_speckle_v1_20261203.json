@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J2-RTC-SPECKLE-V1",
+  "frozen_at_utc": "2026-12-03T08:32:28Z",
+  "population": "新 DE Africa Sentinel-1 RTC 地理组；Q 角色与冻结的同质 ROI；不访问历史 I6-R 栅格。",
+  "domain_boundary": "RTC gamma-0 linear backscatter derived from GRD; product resampling/corrections may alter speckle; no original single-look or radiometric calibration claim.",
+  "measurements": {
+    "enl": "mean(linear_intensity)^2 / sample_variance(linear_intensity), per date and homogeneous ROI",
+    "spatial_correlation": "Pearson lag correlation of mean-centered residuals at lags 1-5 pixels by horizontal/vertical directions",
+    "temporal_residual_correlation": "correlation by date lag after subtracting Q-derived ROI mean/trend; report actual day gaps",
+    "gamma_fit": "fit shape/scale by maximum likelihood; compare empirical quantiles and bootstrap goodness-of-fit under spatial blocks",
+    "variance_intensity_relationship": "report mean/variance by predeclared ROI intensity strata in linear and log domain",
+    "downsampled_case": "same RTC window after fixed 2x2 area averaging; compute residual/noise changes without re-normalization"
+  },
+  "comparators": ["iid Gamma(shape=L,rate=L) simulation from J0, with no Phase I payload reads", "J0 complex-Gaussian-generated spatially correlated Gamma simulation", "new RTC Q-role observations", "new RTC after fixed 2x2 area-average downsampling"],
+  "aggregation": "summarize at ROI then geographic-group level; confidence intervals/bootstrap resample spatial blocks nested in geographic groups; never count pixels as independent groups",
+  "exclusions": "mask!=1, nodata, nonfinite, shadow/near-shadow, ROI boundary or invalid registration pixels",
+  "interpretation": "Differences characterize this RTC product representation and sampled groups only; no inference to raw SLC or universal SAR speckle."
+}

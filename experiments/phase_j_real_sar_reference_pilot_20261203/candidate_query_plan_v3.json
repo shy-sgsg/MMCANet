@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PHASE-J-CANDIDATE-QUERY-PLAN-V3",
+  "protocol_id": "PHASE-J-J1-PUBLIC-ACQUISITION-V1",
+  "frozen_at_utc": "2026-12-03T11:23:06Z",
+  "amends_search_only": true,
+  "selection_basis": "五个完整 V2 组均因 Q 时序等效/稳定覆盖门槛未通过；为减少观测期间的真实变化风险，优先检索 2024 单年序列并采用冻结的最低设计 24 期。不得修改 V2 日期、角色、资格阈值或结论。",
+  "endpoint": "https://explorer.digitalearth.africa/stac",
+  "collection": "s1_rtc",
+  "datetime": "2024-01-01T00:00:00Z/2024-12-31T23:59:59Z",
+  "query_limit": 100,
+  "maximum_pages_per_region": 8,
+  "selection": {
+    "preferred_count": 24,
+    "minimum_count": 24,
+    "group_by": ["platform", "sat:orbit_state", "sat:relative_orbit"],
+    "candidate_window": "Within each eligible geometry/acquisition group, select the 24-date contiguous window with minimum first-to-last elapsed days; tie-break toward the later window.",
+    "role_counts": {"Q": 6, "A": 8, "B": 8, "I": 2},
+    "role_assignment": "Use deterministic early/late-half stratified permutation from the existing assign_temporal_roles implementation; seed derived from region code and role-independent stratum id."
+  },
+  "required_metadata_filters": {
+    "region_code": "bbox-derived DE Africa 1-degree tile code",
+    "instrument_mode": "IW",
+    "polarization": "VV",
+    "assets": ["vv", "mask"],
+    "same_platform_orbit_direction_relative_orbit_within_group": true,
+    "no_raster_read_during_catalog_search": true
+  },
+  "candidate_group_key": "platform+orbit_state+relative_orbit",
+  "candidate_regions": [
+    {"label": "S23E015", "bbox": [15.2, -22.8, 15.8, -22.2], "proposed_role": "development"},
+    {"label": "S27E016", "bbox": [16.2, -26.8, 16.8, -26.2], "proposed_role": "development"},
+    {"label": "S24E021", "bbox": [21.2, -23.8, 21.8, -23.2], "proposed_role": "development"},
+    {"label": "S31E020", "bbox": [20.2, -30.8, 20.8, -30.2], "proposed_role": "evaluation"},
+    {"label": "S32E024", "bbox": [24.2, -31.8, 24.8, -31.2], "proposed_role": "evaluation"},
+    {"label": "S18E017", "bbox": [17.2, -17.8, 17.8, -17.2], "proposed_role": "evaluation"},
+    {"label": "S15E023", "bbox": [23.2, -14.8, 23.8, -14.2], "proposed_role": "evaluation"},
+    {"label": "S20E029", "bbox": [29.2, -19.8, 29.8, -19.2], "proposed_role": "evaluation"}
+  ],
+  "notes": [
+    "候选标签和区域码仅代表 STAC 空间查询位置，不是经验证的地表覆盖或稳定性事实。",
+    "所有候选中心与 V2 冻结候选地理中心相距超过 50 km；源 tile 与任一其他候选不得跨角色。",
+    "只有 metadata catalog 搜索完整且序列满足 24 日期设计的组才能参与新的 V3 日期/角色冻结。",
+    "Q_STAGE 门槛和 J3 ±10% 等效界、70% 稳定覆盖、0.5 像元注册界均保持不变。"
+  ]
+}

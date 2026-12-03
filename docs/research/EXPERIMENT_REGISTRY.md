@@ -1,5 +1,17 @@
 # 实验登记
 
+## 2026-12-03 Phase J 第一轮真实 RTC 参考试验
+
+| Run/阶段 | 协议/状态 | 结果与范围 | 记录 |
+|---|---|---|---|
+| J0 指标模拟 | V1 执行完成但有效性作废；V2 已冻结未运行 | V1 9,450 行原始场景输出保留，但校准/null seeds 重叠且 M3 未按协议 studentize；不得引用其误拒率、检出率或方法排序。V2 使用不重叠 seed 和 1000 次 bootstrap studentization，待完整运行。 | [指标验证更正](PHASE_J_REFERENCE_METRIC_VALIDATION.md)、[V1 有效性补充](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v1_validity_addendum.json)、[V2 协议冻结](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v2_freeze_manifest.json) |
+| J1/J2 新组读取 | DE Africa `s1_rtc`；V2/V3/V4 均冻结；匿名 Range | 共 11 个新候选地理组（3 开发、8 评价）；75 个完整 Q VV/MASK 窗口、3 个 Q 失败；另 V3 开发组 A8/B8/I2 共 18 个完整窗口。没有完整 COG 下载。 | [数据报告](PHASE_J_REAL_SAR_DATASET_REPORT.md)、[source manifest](../../experiments/phase_j_real_sar_reference_pilot_20261203/source_manifest.json)、[V2 Q manifest](../../experiments/phase_j_real_sar_reference_pilot_20261203/q_ingest_manifest_v2.json)、[V4 部分失败记录](../../experiments/phase_j_real_sar_reference_pilot_20261203/q_acquisition_checkpoint_v4.json) |
+| J3 双参考资格 | 覆盖门 V2 实现；仅重算已读取的开发组归档 | S23E015 的成员 ROI 覆盖与共同有效比例均为 1.0；其余门结果不变，仍因 8 期 ENL 增益未达 1.5 而 `FAIL`。评价组完整资格通过数仍为 0；V2 Q 输出降为探索性，不纳入资格证据。 | [资格 JSON V4](../../experiments/phase_j_real_sar_reference_pilot_20261203/reference_qualification_v4.json)、[指标协议 V2](../../protocols/mmcanet_phase_j/j3_reference_metrics_v2_20261203.json)、[报告](PHASE_J_REFERENCE_CONSTRUCTION_REPORT.md) |
+| J4 CPU pilot | 冻结条件未满足；未运行 | 无预测、恢复指标、时延/RSS或方法排名；B0–B4 不评价。 | [Pilot 决策](PHASE_J_RESTORATION_PILOT_REPORT.md)、[机器决策](../../experiments/phase_j_real_sar_reference_pilot_20261203/phase_j_decision.json) |
+| 存储治理 | 清理审计；完成 | 阶段 worktree 放入 JDSR 根目录，保留 Git 分支；已删除 2,368,306,229 字节合成数组/归档重复缓存，保留源数据、checkpoint、结果与失败记录。 | [清理清单](../../experiments/phase_j_real_sar_reference_pilot_20261203/workspace_storage_cleanup_20261203.json) |
+
+阶段决策为 `REFINE`；Phase I6-R 历史资格、总纲 v1.9、C2/C3-B 与其他既有 gate 不变。完整问答和限制见[Phase J 最终报告](PHASE_J_FINAL_REPORT.md)。
+
 ## 2026-12-03 Phase I I0–I7 实际执行
 
 | Run/阶段 | 协议/状态 | 结果与范围 | 记录 |

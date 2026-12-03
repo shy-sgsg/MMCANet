@@ -1,0 +1,828 @@
+{
+  "ab_archive_sha256": "ea4b1cb7990e9380a680d8a958a31a0b2e0c496c45d2da219ee4f3136432771c",
+  "ab_manifest_sha256": "e9180011baa5326f9fd3cc3f57f0cefc0a8d3f1cd7f17f0baabb542aa57ba5c8",
+  "cpu_pilot_reason": "J4 冻结激活条件要求至少一个独立评价组完成 Q 阶段并通过完整 A/B 参考资格；当前没有评价组通过 Q 阶段。开发组结果仅用于方法开发。",
+  "cpu_pilot_run": false,
+  "created_at_utc": "2026-12-03T13:17:22.647597Z",
+  "evaluation_groups": [
+    {
+      "ab_pixels_read": false,
+      "label": "S31E020",
+      "q_stage_status": "Q_STAGE_FAIL"
+    },
+    {
+      "ab_pixels_read": false,
+      "label": "S32E024",
+      "q_stage_status": "Q_STAGE_FAIL"
+    }
+  ],
+  "freeze_sha256": "1e968e51935e7ecbace38fe05af2017b9ac7a0a59ec2cb61d8d57cb04b531df9",
+  "groups": [
+    {
+      "ab_radiometry": [
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.01091708604184245,
+            0.02638513336490275
+          ],
+          "col_off": 160,
+          "intensity_level": "low",
+          "pass": true,
+          "relative_difference": 0.01912433667617452,
+          "row_off": 0,
+          "size": 32,
+          "spatial_blocks": 16
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.0001911706057914331,
+            0.025530212776928757
+          ],
+          "col_off": 192,
+          "intensity_level": "mid",
+          "pass": true,
+          "relative_difference": 0.013207936238469331,
+          "row_off": 64,
+          "size": 32,
+          "spatial_blocks": 16
+        },
+        {
+          "bootstrap_replicates": 2000,
+          "ci95": [
+            0.03978674876784239,
+            0.05724425889500934
+          ],
+          "col_off": 128,
+          "intensity_level": "high",
+          "pass": true,
+          "relative_difference": 0.04886054235653222,
+          "row_off": 160,
+          "size": 32,
+          "spatial_blocks": 16
+        }
+      ],
+      "bright_structure": {
+        "bootstrap_replicates": 2000,
+        "ci95": [
+          0.041054308985041685,
+          0.0520268969417377
+        ],
+        "pass": true,
+        "q_mask_pixels": 3277,
+        "relative_difference": 0.046435033652911135,
+        "spatial_blocks": 1024
+      },
+      "common_ab_valid_fraction": 1.0,
+      "edge_structure": {
+        "edge_count": 51,
+        "position_difference_p95_pixels": 0.5,
+        "q_edge_count": 51,
+        "status": "MEASURED",
+        "width_difference_p95_pixels": 0.75
+      },
+      "label": "S23E015",
+      "limitations": [
+        "当前只获得开发组 S23E015 的 A/B/I；该组不能代替独立评价组。",
+        "24 期冻结设计每个 A/B 角色只有 8 期，11 期比较按协议标记不可用。",
+        "参考影像是 RTC 时序统计估计，不是 clean SAR ground truth。",
+        "R2 时间协方差仅由 6 期 Q 估计，属于探索性诊断。"
+      ],
+      "pilot_eligible": false,
+      "q_stage_status": "Q_STAGE_PASS",
+      "qualification_gates": {
+        "a_registration": {
+          "maximum_translation_pixels": 0.01728805402614968,
+          "pass": true,
+          "per_member_translation_pixels": [
+            0.01728805402614968,
+            0.008266969242686356,
+            0.01465873623513107,
+            0.010557450153381928,
+            0.008933245258248144,
+            0.006650709619255345,
+            0.014931099545111582,
+            0.00914273480232721
+          ]
+        },
+        "ab_radiometry_all_roi_ci_within_10_percent": true,
+        "b_registration": {
+          "maximum_translation_pixels": 0.02956716981066238,
+          "pass": true,
+          "per_member_translation_pixels": [
+            0.011504511048007156,
+            0.019646780346447203,
+            0.021919696179452303,
+            0.015629574155196488,
+            0.01593276646904504,
+            0.018128257579905594,
+            0.02956716981066238,
+            0.01591537806503324
+          ]
+        },
+        "bright_integral_relative_difference_le_20_percent": true,
+        "common_valid_fraction": {
+          "denominator": "Q frozen stable and common-valid support",
+          "observed": 1.0,
+          "pass": true,
+          "required_min": 0.9,
+          "support_pixels": 65536
+        },
+        "edge_position_p95_le_2px": {
+          "observed": 0.5,
+          "pass": true,
+          "status": "PASS"
+        },
+        "edge_width_p95_le_2px": {
+          "observed": 0.75,
+          "pass": true,
+          "status": "PASS"
+        },
+        "enl_gain_8_members_all_roi_role_pairs_pass": false,
+        "per_member_valid_roi_fraction": {
+          "minimum_observed": 1.0,
+          "pass": true,
+          "per_member_roi_fractions": [
+            {
+              "intensity_level": "low",
+              "member_index": 0,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 0,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 0,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 1,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 1,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 1,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 2,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 2,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 2,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 3,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 3,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 3,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 4,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 4,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 4,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 5,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 5,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 5,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 6,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 6,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 6,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 7,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 7,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 7,
+              "role": "A",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 0,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 0,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 0,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 1,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 1,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 1,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 2,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 2,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 2,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 3,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 3,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 3,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 4,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 4,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 4,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 5,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 5,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 5,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 6,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 6,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 6,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "low",
+              "member_index": 7,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "mid",
+              "member_index": 7,
+              "role": "B",
+              "valid_fraction": 1.0
+            },
+            {
+              "intensity_level": "high",
+              "member_index": 7,
+              "role": "B",
+              "valid_fraction": 1.0
+            }
+          ],
+          "required_min": 0.95
+        },
+        "q_stage": true,
+        "stable_coverage": {
+          "observed": 1.0,
+          "pass": true,
+          "required_min": 0.7
+        }
+      },
+      "r0_r1_pixel_identical_on_stable_mask": true,
+      "r2_exponential_gls": {
+        "A": {
+          "empirical_pair_correlation_mean": -0.19647658074734406,
+          "reason": "Q 残差没有正的平均时序相关，指数相关权重不适用",
+          "status": "UNAVAILABLE"
+        },
+        "B": {
+          "empirical_pair_correlation_mean": -0.19647658074734406,
+          "reason": "Q 残差没有正的平均时序相关，指数相关权重不适用",
+          "status": "UNAVAILABLE"
+        },
+        "status": "UNAVAILABLE"
+      },
+      "reference_status": "FAIL",
+      "registration": {
+        "A": {
+          "maximum_translation_pixels": 0.01728805402614968,
+          "pass": true,
+          "per_member_translation_pixels": [
+            0.01728805402614968,
+            0.008266969242686356,
+            0.01465873623513107,
+            0.010557450153381928,
+            0.008933245258248144,
+            0.006650709619255345,
+            0.014931099545111582,
+            0.00914273480232721
+          ]
+        },
+        "B": {
+          "maximum_translation_pixels": 0.02956716981066238,
+          "pass": true,
+          "per_member_translation_pixels": [
+            0.011504511048007156,
+            0.019646780346447203,
+            0.021919696179452303,
+            0.015629574155196488,
+            0.01593276646904504,
+            0.018128257579905594,
+            0.02956716981066238,
+            0.01591537806503324
+          ]
+        }
+      },
+      "rois": [
+        {
+          "col_off": 160,
+          "intensity_level": "low",
+          "method_counts": {
+            "A": {
+              "11": {
+                "available_members": 8,
+                "status": "UNAVAILABLE"
+              },
+              "4": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.3228270414912704,
+                "enl_gain_ci95": [
+                  1.2312458593179383,
+                  1.4883436197007691
+                ],
+                "mean_single_member_enl": 6.079000676077078,
+                "member_count": 4,
+                "qualification_pass": false,
+                "reference_enl": 8.041466479558473,
+                "selected_member_dates": [
+                  "2024-01-07T17:29:19.303277Z",
+                  "2024-03-07T17:29:20.527955Z",
+                  "2024-10-21T17:29:21.180964Z",
+                  "2024-12-08T17:29:18.894280Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              },
+              "8": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.366778068042374,
+                "enl_gain_ci95": [
+                  1.250715738888034,
+                  1.5541580734498126
+                ],
+                "mean_single_member_enl": 5.850439730609864,
+                "member_count": 8,
+                "qualification_pass": false,
+                "reference_enl": 7.996252712201297,
+                "selected_member_dates": [
+                  "2024-01-07T17:29:19.303277Z",
+                  "2024-01-31T17:29:21.064941Z",
+                  "2024-03-07T17:29:20.527955Z",
+                  "2024-03-19T17:29:21.033042Z",
+                  "2024-10-09T17:29:21.504462Z",
+                  "2024-10-21T17:29:21.180964Z",
+                  "2024-11-02T17:29:21.142247Z",
+                  "2024-12-08T17:29:18.894280Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              }
+            },
+            "B": {
+              "11": {
+                "available_members": 8,
+                "status": "UNAVAILABLE"
+              },
+              "4": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.3810081164618764,
+                "enl_gain_ci95": [
+                  1.259672250260139,
+                  1.5870057463710698
+                ],
+                "mean_single_member_enl": 6.293143348788618,
+                "member_count": 4,
+                "qualification_pass": false,
+                "reference_enl": 8.690882042735154,
+                "selected_member_dates": [
+                  "2024-01-19T17:29:21.372226Z",
+                  "2024-04-12T17:29:20.261031Z",
+                  "2024-11-14T17:29:20.644840Z",
+                  "2024-12-20T17:29:17.559528Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              },
+              "8": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.4048865266307344,
+                "enl_gain_ci95": [
+                  1.2824899649983565,
+                  1.639054068345987
+                ],
+                "mean_single_member_enl": 5.945795760323417,
+                "member_count": 8,
+                "qualification_pass": false,
+                "reference_enl": 8.353168353776512,
+                "selected_member_dates": [
+                  "2024-01-19T17:29:21.372226Z",
+                  "2024-03-31T17:29:21.590198Z",
+                  "2024-04-12T17:29:20.261031Z",
+                  "2024-04-24T17:29:21.732486Z",
+                  "2024-09-03T17:29:19.848751Z",
+                  "2024-11-14T17:29:20.644840Z",
+                  "2024-11-26T17:29:19.659872Z",
+                  "2024-12-20T17:29:17.559528Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              }
+            }
+          },
+          "row_off": 0,
+          "size": 32
+        },
+        {
+          "col_off": 192,
+          "intensity_level": "mid",
+          "method_counts": {
+            "A": {
+              "11": {
+                "available_members": 8,
+                "status": "UNAVAILABLE"
+              },
+              "4": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.285262455915097,
+                "enl_gain_ci95": [
+                  1.2041487173677203,
+                  1.3917334661630778
+                ],
+                "mean_single_member_enl": 7.445621236167493,
+                "member_count": 4,
+                "qualification_pass": false,
+                "reference_enl": 9.569577435810231,
+                "selected_member_dates": [
+                  "2024-01-07T17:29:19.303277Z",
+                  "2024-03-07T17:29:20.527955Z",
+                  "2024-10-21T17:29:21.180964Z",
+                  "2024-12-08T17:29:18.894280Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              },
+              "8": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.3805806959976543,
+                "enl_gain_ci95": [
+                  1.274332975427214,
+                  1.5122555609223303
+                ],
+                "mean_single_member_enl": 7.142872476882995,
+                "member_count": 8,
+                "qualification_pass": false,
+                "reference_enl": 9.861311855557615,
+                "selected_member_dates": [
+                  "2024-01-07T17:29:19.303277Z",
+                  "2024-01-31T17:29:21.064941Z",
+                  "2024-03-07T17:29:20.527955Z",
+                  "2024-03-19T17:29:21.033042Z",
+                  "2024-10-09T17:29:21.504462Z",
+                  "2024-10-21T17:29:21.180964Z",
+                  "2024-11-02T17:29:21.142247Z",
+                  "2024-12-08T17:29:18.894280Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              }
+            },
+            "B": {
+              "11": {
+                "available_members": 8,
+                "status": "UNAVAILABLE"
+              },
+              "4": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.4872196332694734,
+                "enl_gain_ci95": [
+                  1.3635038027342858,
+                  1.6336696256020589
+                ],
+                "mean_single_member_enl": 7.116362793477034,
+                "member_count": 4,
+                "qualification_pass": false,
+                "reference_enl": 10.58359446392744,
+                "selected_member_dates": [
+                  "2024-01-19T17:29:21.372226Z",
+                  "2024-04-12T17:29:20.261031Z",
+                  "2024-11-14T17:29:20.644840Z",
+                  "2024-12-20T17:29:17.559528Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              },
+              "8": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.498067765119844,
+                "enl_gain_ci95": [
+                  1.393709157208756,
+                  1.6273096830757687
+                ],
+                "mean_single_member_enl": 7.009689155725579,
+                "member_count": 8,
+                "qualification_pass": false,
+                "reference_enl": 10.500989367702624,
+                "selected_member_dates": [
+                  "2024-01-19T17:29:21.372226Z",
+                  "2024-03-31T17:29:21.590198Z",
+                  "2024-04-12T17:29:20.261031Z",
+                  "2024-04-24T17:29:21.732486Z",
+                  "2024-09-03T17:29:19.848751Z",
+                  "2024-11-14T17:29:20.644840Z",
+                  "2024-11-26T17:29:19.659872Z",
+                  "2024-12-20T17:29:17.559528Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              }
+            }
+          },
+          "row_off": 64,
+          "size": 32
+        },
+        {
+          "col_off": 128,
+          "intensity_level": "high",
+          "method_counts": {
+            "A": {
+              "11": {
+                "available_members": 8,
+                "status": "UNAVAILABLE"
+              },
+              "4": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.2303171610627974,
+                "enl_gain_ci95": [
+                  1.1707339036174487,
+                  1.300721579964196
+                ],
+                "mean_single_member_enl": 7.858774958167247,
+                "member_count": 4,
+                "qualification_pass": false,
+                "reference_enl": 9.668785695963733,
+                "selected_member_dates": [
+                  "2024-01-07T17:29:19.303277Z",
+                  "2024-03-07T17:29:20.527955Z",
+                  "2024-10-21T17:29:21.180964Z",
+                  "2024-12-08T17:29:18.894280Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              },
+              "8": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.2986822841539396,
+                "enl_gain_ci95": [
+                  1.231014896712364,
+                  1.386096750914361
+                ],
+                "mean_single_member_enl": 7.705189528563256,
+                "member_count": 8,
+                "qualification_pass": false,
+                "reference_enl": 10.006593136793546,
+                "selected_member_dates": [
+                  "2024-01-07T17:29:19.303277Z",
+                  "2024-01-31T17:29:21.064941Z",
+                  "2024-03-07T17:29:20.527955Z",
+                  "2024-03-19T17:29:21.033042Z",
+                  "2024-10-09T17:29:21.504462Z",
+                  "2024-10-21T17:29:21.180964Z",
+                  "2024-11-02T17:29:21.142247Z",
+                  "2024-12-08T17:29:18.894280Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              }
+            },
+            "B": {
+              "11": {
+                "available_members": 8,
+                "status": "UNAVAILABLE"
+              },
+              "4": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.3585234196913734,
+                "enl_gain_ci95": [
+                  1.2782376373286017,
+                  1.462640679866301
+                ],
+                "mean_single_member_enl": 7.637324846318117,
+                "member_count": 4,
+                "qualification_pass": false,
+                "reference_enl": 10.375484667513982,
+                "selected_member_dates": [
+                  "2024-01-19T17:29:21.372226Z",
+                  "2024-04-12T17:29:20.261031Z",
+                  "2024-11-14T17:29:20.644840Z",
+                  "2024-12-20T17:29:17.559528Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              },
+              "8": {
+                "bootstrap_replicates": 2000,
+                "enl_gain": 1.4117008948475824,
+                "enl_gain_ci95": [
+                  1.3081940018820655,
+                  1.549347672149551
+                ],
+                "mean_single_member_enl": 7.601269094122765,
+                "member_count": 8,
+                "qualification_pass": false,
+                "reference_enl": 10.73071838215038,
+                "selected_member_dates": [
+                  "2024-01-19T17:29:21.372226Z",
+                  "2024-03-31T17:29:21.590198Z",
+                  "2024-04-12T17:29:20.261031Z",
+                  "2024-04-24T17:29:21.732486Z",
+                  "2024-09-03T17:29:19.848751Z",
+                  "2024-11-14T17:29:20.644840Z",
+                  "2024-11-26T17:29:19.659872Z",
+                  "2024-12-20T17:29:17.559528Z"
+                ],
+                "spatial_blocks": 16,
+                "valid_pixel_fraction": 1.0
+              }
+            }
+          },
+          "row_off": 160,
+          "size": 32
+        }
+      ],
+      "role": "development",
+      "stable_coverage_fraction": 1.0
+    }
+  ],
+  "overall_pilot_decision": "NOT_ELIGIBLE_NO_EVALUATION_GROUP_PASSED_Q_STAGE",
+  "protocol_id": "PHASE-J-J3-REFERENCE-METRICS-V2-COVERAGE-GATE",
+  "protocol_sha256": "8913c860ced7b2ccf5efbfeb51ae90017569a4a2953d36e4ec2b19900fd0a137",
+  "q_analysis_sha256": "7c07e3899f4d51e0f325c472ede4ac0114f3b70613fa63da1e4b92b033a78629",
+  "q_archive_sha256": "fbc535bd713ed93152007c3084cb1de425c2ae9d7b813f60cc5abfd458c32b6a",
+  "reference_products_sha256": "7e50d67e7e6b7d924ea93eda22d13c3357e12e134b68b6ff275f14068e77dde7",
+  "schema_version": "1.0",
+  "scope": "仅重算已读取的开发组 V3 A/B/I 归档以落实原冻结覆盖门；不读取新栅格，不读取评价组 A/B/I 像素，不改数值阈值或历史 gate。"
+}

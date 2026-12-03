@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J0-METRIC-VALIDATION-V2",
+  "protocol_path": "protocols/mmcanet_phase_j/j0_metric_validation_v2_20261203.json",
+  "protocol_sha256": "4f84f65f98e41bdfe362a91021fcc3ee0ebd06956b2e6fd5a90cbf5cbc431394",
+  "frozen_at_utc": "2026-12-03T13:08:00Z",
+  "seed_stream_validation": "validate_metric_seed_streams 在运行入口逐场景集合校验；协议 seed base 及所有范围两两不重叠。",
+  "source_scope": "只修复 J0 模拟协议，不读取真实栅格/受保护数据，不改变 Phase I6-R、C2、C3-B 或任何历史 gate。",
+  "execution_status": "NOT_RUN"
+}

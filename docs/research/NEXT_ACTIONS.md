@@ -1,5 +1,14 @@
 # 下一步行动
 
+## 2026-12-03 Phase J 未结事项（按依赖排序）
+
+1. **运行更正后的 J0 V2：** 使用已冻结的不重叠 seed 流和逐 ROI M3 studentization 协议完成全部模拟；当前 V1 数值全部作废。按冻结门槛判断误拒率与家族错误率，不回调 Phase I6-R 或现有失败组门槛。
+2. **修复后续读取控制：** 新数据轮次前验证 cancel 在阻塞读取期间的中断语义，并在冻结协议中验证区域排除检查；再设计有限重试与断点记录。V4 两个超时组仍按原协议标记不完整，不重试或重新解释。
+3. **取得新独立组并满足 pilot 前置条件：** 先取得完整 Q 序列，再读取通过 Q 的评价组 A/B/I；只有完整 A/B 参考通过 ENL、辐射、边缘、亮结构和覆盖门后才运行 J4 CPU pilot。V3 开发组参考失败，不作为评价样本。
+4. **保持路线边界：** 先用普通 SAR-only 残差基线研究 RTC 产品域；Optical 条件化须满足研究总纲 C3-B 前置门，不启动 GPU 训练，直到来源、参考、协议和资源条件重新冻结并获得授权。
+
+详细证据见[Phase J 最终报告](PHASE_J_FINAL_REPORT.md)、[参考指标验证](PHASE_J_REFERENCE_METRIC_VALIDATION.md)和[机器决策](../../experiments/phase_j_real_sar_reference_pilot_20261203/phase_j_decision.json)。
+
 ## 2026-12-03 Phase I 未结事项（按依赖排序）
 
 1. **解除 I6 认证阻塞并完成一个 OPERA VV 小栈资格审查：** 用户目前暂不能配置 Earthdata/Copernicus 凭证。认证可用后按冻结候选取回一组产品，验证 raster/掩膜网格、单位、时间稳定性、配准与独立输入/参考成员，再决定是否扩到 36/12/12 来源组。当前没有 raster 或真实 pilot；不得将 I6 标为已完成。

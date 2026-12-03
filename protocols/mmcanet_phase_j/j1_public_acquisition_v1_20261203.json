@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J1-PUBLIC-ACQUISITION-V1",
+  "frozen_at_utc": "2026-12-03T08:32:28Z",
+  "source": {
+    "provider": "Digital Earth Africa",
+    "collection": "s1_rtc",
+    "stac_endpoint": "https://explorer.digitalearth.africa/stac",
+    "public_bucket": "deafrica-sentinel-1",
+    "region": "af-south-1",
+    "anonymous_access_only": true,
+    "asset_bands": ["vv", "mask"],
+    "measured_domain": "RTC gamma-0 linear backscatter derived from Sentinel-1 GRD; not SLC or clean truth",
+    "mask_rule": "mask==1 is valid; mask==2 (radar shadow/near-shadow) is excluded; nodata and all other codes are invalid"
+  },
+  "candidate_groups": {
+    "target_count": 8,
+    "development_count": 3,
+    "independent_evaluation_count": 5,
+    "geographic_group_unit": "DE Africa source region/tile plus non-overlapping 256x256 geographic footprint",
+    "minimum_center_separation_km": 50,
+    "exclude_prior_phase_i6r_region_code": "S27E024",
+    "same_group_or_overlapping_footprints_may_not_cross_roles": true,
+    "prefer": ["single platform", "same relative orbit and direction within group", "IW", "VV", "low-relief stable natural surfaces", "shorter date span when member count is equal"],
+    "selection_uses_only": "STAC metadata until roles, dates, ROIs and thresholds are frozen"
+  },
+  "members": {
+    "preferred_count": 32,
+    "minimum_count": 24,
+    "32_date_roles": {"Q": 8, "A": 11, "B": 11, "I": 2},
+    "24_date_roles": {"Q": 6, "A": 8, "B": 8, "I": 2},
+    "role_overlap": false,
+    "role_use": {"Q": "development stability/ROI estimation only", "A": "independent reference A", "B": "independent reference B", "I": "independent restoration inputs"},
+    "evaluation_freeze_before_raster_read": true
+  },
+  "transfer": {
+    "allowed_hosts": ["explorer.digitalearth.africa", "deafrica-sentinel-1.s3.af-south-1.amazonaws.com"],
+    "https_only": true,
+    "redirects": "reject unless explicitly revalidated against host allowlist",
+    "metadata_response_body_limit_bytes": 2097152,
+    "range_chunk_bytes": 1048576,
+    "range_required": true,
+    "connect_timeout_seconds": 15,
+    "read_timeout_seconds": 20,
+    "overall_deadline_seconds": 18000,
+    "max_retries": 0,
+    "per_request_body_limit_bytes": 1048577,
+    "cumulative_response_body_limit_bytes": 3221225472,
+    "per_object_size_limit_bytes": 3221225472,
+    "resume": "append only complete verified ranges; require object key, exact ETag, content length, next offset and SHA-256 record; issue If-Match; verify exact Content-Range",
+    "commit": "write .part and resume JSON; hash complete object; atomically rename only after exact-length and SHA verification",
+    "reuse": "reuse only if source object key, ETag, total length, completed length and SHA-256 all match the frozen record",
+    "failure": "retain incomplete .part plus last verified offset and error record; never expose as an input"
+  },
+  "budget": {"cpu_network_wall_seconds": 18000, "response_body_bytes": 3221225472, "persistent_added_bytes": 4294967296, "minimum_free_disk_bytes": 5368709120, "gpu_hours": 0}
+}

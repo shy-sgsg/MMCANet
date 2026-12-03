@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "hashed_at_utc": "2026-12-03T12:27:00Z",
+  "protocols": {
+    "j0_metric_validation_v1_20261203.json": "fdccb1b03639a537057a8e1be07d0793f05209c76b408c94742c3a60c129105f",
+    "j1_public_acquisition_v1_20261203.json": "01a1c965881eeca0eb41518db648a2f9faacaeebe0258a11be1118495db2276d",
+    "j2_rtc_speckle_v1_20261203.json": "2b8c9d807efa6cc3abd0e17ebedc189bca947bbc1ec61a5671c6d080cd8d82d9",
+    "j3_reference_qualification_v1_20261203.json": "6734c66c801dfa80f566ddec35abf08f79ef8139d424b8575cba800336aff0d9",
+    "j3_reference_metrics_v1_20261203.json": "62a5bd2961a7c5b112f65364dc453c32eafdb3e0eb38ae2ccb9db222a72464b2",
+    "j3_reference_metrics_evaluation_v1_20261203.json": "48ab582f3fb89078b78f52c94d873929958b14dcdf371559e81dcd24ca3d881e",
+    "j4_cpu_pilot_v1_20261203.json": "4f540c14e9b6fc4509eb1bbbeeb87452cd8e65cc73ae35b5ae2f597cd7c87bf3"
+  },
+  "frozen_artifact_hashes": {
+    "candidate_query_plan_v4.json": "bcc664b8b1d8df5ea3316075a7fecd1de07c6327148e4bf025aa1f8f8bab5b79",
+    "candidate_catalog_v4.json": "22b3830a7e732f7861fd9400c168388e685a0315362de575662a683ee9c135ea",
+    "group_date_freeze_v4.json": "0c2828d08af6fa9403c9f6ffba7af00b8782e18a35f07292f88f40b3184458eb"
+  },
+  "scope": "J0 simulation and J1/J2/J3/J4 eligibility are frozen before any full simulation or new-group raster pixel read. Changes require a documented new protocol version.",
+  "phase_i6r_boundary": "Only chronological_members[].date from the selected sequence manifest was used to set simulation dates; no I6-R raster or metric payload was used."
+}

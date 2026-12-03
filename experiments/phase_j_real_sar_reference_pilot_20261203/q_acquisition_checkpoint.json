@@ -1,0 +1,1139 @@
+{
+  "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+  "groups": {
+    "Ethiopia_inland": {
+      "complete": true,
+      "expected_member_ids": [
+        "a60bac96-fe3e-5b6e-9647-333f53e51837",
+        "812b9c7b-abae-5f87-a1f8-3088b682d2b1",
+        "2325fd05-0caa-5895-baef-7675b3545ee8",
+        "471e0384-ed7a-5f36-8267-89c512c6c018",
+        "27152f85-4154-505a-b91f-146eef1d0009",
+        "503ecfc2-f59d-55ba-b343-849115a4bd6a",
+        "27a1e5e7-23a2-553c-89bb-32b12db63f12",
+        "868e27a2-710a-5a6f-89c9-34bffd7e316a"
+      ],
+      "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+      "group_label": "Ethiopia_inland",
+      "member_ids": [
+        "a60bac96-fe3e-5b6e-9647-333f53e51837",
+        "812b9c7b-abae-5f87-a1f8-3088b682d2b1",
+        "2325fd05-0caa-5895-baef-7675b3545ee8",
+        "471e0384-ed7a-5f36-8267-89c512c6c018",
+        "27152f85-4154-505a-b91f-146eef1d0009",
+        "503ecfc2-f59d-55ba-b343-849115a4bd6a",
+        "27a1e5e7-23a2-553c-89bb-32b12db63f12",
+        "868e27a2-710a-5a6f-89c9-34bffd7e316a"
+      ],
+      "member_records": [
+        {
+          "date": "2025-02-25T03:25:52.104479Z",
+          "item_id": "a60bac96-fe3e-5b6e-9647-333f53e51837",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346901,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "12128c3393a9d2478c4ed2eb01407659416247d00d2eaae1067896a2a712fb33"
+        },
+        {
+          "date": "2025-03-09T03:25:52.414780Z",
+          "item_id": "812b9c7b-abae-5f87-a1f8-3088b682d2b1",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346838,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "337076ba2dd102e58c087345441314818594c28978b94f397adbf00b0d32a4c3"
+        },
+        {
+          "date": "2025-04-02T03:25:53.028117Z",
+          "item_id": "2325fd05-0caa-5895-baef-7675b3545ee8",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346786,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "6def4e3a3acf449efb4418c3f3481cc282e270ec5e64055f95d140cfe1ce3e8f"
+        },
+        {
+          "date": "2025-05-08T03:25:52.848240Z",
+          "item_id": "471e0384-ed7a-5f36-8267-89c512c6c018",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346769,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "3933d96402d48ca6aee624fd4be7ac517c87a01abed9d10397a39cea62cf262d"
+        },
+        {
+          "date": "2025-06-25T03:25:50.793185Z",
+          "item_id": "27152f85-4154-505a-b91f-146eef1d0009",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346738,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "6009e658ce7de7f95346f5e8b55105d47b3343c91db2812836963faf8f57d237"
+        },
+        {
+          "date": "2025-07-19T03:25:49.464066Z",
+          "item_id": "503ecfc2-f59d-55ba-b343-849115a4bd6a",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5319633,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "38fe169219c6f79e5c97b73c63f1d8b034052eff043f2ce2f575ca42a216cc1b"
+        },
+        {
+          "date": "2025-11-04T03:25:49.800281Z",
+          "item_id": "27a1e5e7-23a2-553c-89bb-32b12db63f12",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346862,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "1cce045d6cb796f3769b119cd7f27dd32558763487b9e8ee1bd733c23ff21d13"
+        },
+        {
+          "date": "2025-12-22T03:25:45.687366Z",
+          "item_id": "868e27a2-710a-5a6f-89c9-34bffd7e316a",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5346800,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "e29904257b1e20b1cba06867d29a4f2ec2b8c9f3908772561b0f765021a98036"
+        }
+      ],
+      "path": "q_cache_Ethiopia_inland.npz",
+      "sha256": "6e36012dab84655050d7bb5ef427886253d0a595efcb5b67ad45afa806fec39b"
+    },
+    "Kenya_inland": {
+      "complete": true,
+      "expected_member_ids": [
+        "6abe80d0-88d2-5b1f-b33d-8321e58dade5",
+        "388f02ec-d95d-57fb-87e7-b26075c1b3db",
+        "b4e40e49-dda5-551a-a05d-af2b30f493ea",
+        "aa50a62e-f3b0-5839-9743-3cb5b41e9150",
+        "6d1ae5d1-20c2-5a05-a81a-c001febfdcc3",
+        "14110c94-d3ef-524d-ad73-2768e62e15ae",
+        "f6b80468-6b0b-58ea-8b4a-d714094e6b3f",
+        "1e9773da-66fb-5588-a3cc-ffefe051eed4"
+      ],
+      "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+      "group_label": "Kenya_inland",
+      "member_ids": [
+        "6abe80d0-88d2-5b1f-b33d-8321e58dade5",
+        "388f02ec-d95d-57fb-87e7-b26075c1b3db",
+        "b4e40e49-dda5-551a-a05d-af2b30f493ea",
+        "aa50a62e-f3b0-5839-9743-3cb5b41e9150",
+        "6d1ae5d1-20c2-5a05-a81a-c001febfdcc3",
+        "14110c94-d3ef-524d-ad73-2768e62e15ae",
+        "f6b80468-6b0b-58ea-8b4a-d714094e6b3f",
+        "1e9773da-66fb-5588-a3cc-ffefe051eed4"
+      ],
+      "member_records": [
+        {
+          "date": "2024-06-06T15:48:17.674707Z",
+          "item_id": "6abe80d0-88d2-5b1f-b33d-8321e58dade5",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323465,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "e96e6d07b853bb82dd402fa64471a2beda8e25f724d44448e18318850eb8fe9f"
+        },
+        {
+          "date": "2024-08-05T15:48:15.905254Z",
+          "item_id": "388f02ec-d95d-57fb-87e7-b26075c1b3db",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323512,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "696d69f952c1657b46d3b389d14abdd40ebe0f409f7eeb0db191a0c8a187871d"
+        },
+        {
+          "date": "2024-09-10T15:48:16.213459Z",
+          "item_id": "b4e40e49-dda5-551a-a05d-af2b30f493ea",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323456,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "db6a15bd615f08740df3362f4ca11ed2cb104f3e098986dbdcda6700a43f47f8"
+        },
+        {
+          "date": "2024-11-21T15:48:05.203768Z",
+          "item_id": "aa50a62e-f3b0-5839-9743-3cb5b41e9150",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323683,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "38df926a732678639e12641d43d191090102a33674b0cb50239681f1f95013a5"
+        },
+        {
+          "date": "2024-12-03T15:48:04.394278Z",
+          "item_id": "6d1ae5d1-20c2-5a05-a81a-c001febfdcc3",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323681,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "6c80d40681f9cc9280de251dc7b2d5f8f7a3e75da3994da63c0ad433eb2dc80f"
+        },
+        {
+          "date": "2025-01-20T15:48:00.181800Z",
+          "item_id": "14110c94-d3ef-524d-ad73-2768e62e15ae",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323681,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "468303f031e765e1ffddb1d12dbf99cbcdc428743cf49464c0d29487f6a9c1cb"
+        },
+        {
+          "date": "2025-05-20T15:47:59.120965Z",
+          "item_id": "f6b80468-6b0b-58ea-8b4a-d714094e6b3f",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323676,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "07ef4e51539c13311d935a25b485723bff61067cad406ca81c711f08bc1e3991"
+        },
+        {
+          "date": "2025-06-01T15:47:58.809995Z",
+          "item_id": "1e9773da-66fb-5588-a3cc-ffefe051eed4",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5323687,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "659e649fcde503e9a558f01b92623e56bb0d8a2afc6d1d3579f6050a407b2eb0"
+        }
+      ],
+      "path": "q_cache_Kenya_inland.npz",
+      "sha256": "6630b78399e3cc0189958a1fcc3e5d17c7de28433b133b30344cbce93c0ab380"
+    },
+    "Mozambique_inland": {
+      "complete": false,
+      "expected_member_ids": [
+        "67fa2fff-82a4-50ff-bcfd-ab7ff156fb96",
+        "2bf6fe5e-46d1-5c4e-8ee7-c8374df19739",
+        "53713f29-c05d-5e55-a755-6057ee3e4d56",
+        "7a05c687-ffd3-5250-afd1-7d8c748bdb54",
+        "032f09fd-a89c-5891-8f15-005279d1653a",
+        "09d39c32-24a0-5bb8-80f4-6df7769ef01b",
+        "cd4485f2-8284-513e-b78c-45fcf4b954ab",
+        "52ff1759-1189-5279-b5e7-1739c5d1c9ec"
+      ],
+      "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+      "group_label": "Mozambique_inland",
+      "member_ids": [
+        "67fa2fff-82a4-50ff-bcfd-ab7ff156fb96",
+        "2bf6fe5e-46d1-5c4e-8ee7-c8374df19739",
+        "53713f29-c05d-5e55-a755-6057ee3e4d56",
+        "7a05c687-ffd3-5250-afd1-7d8c748bdb54",
+        "032f09fd-a89c-5891-8f15-005279d1653a",
+        "09d39c32-24a0-5bb8-80f4-6df7769ef01b",
+        "cd4485f2-8284-513e-b78c-45fcf4b954ab",
+        "52ff1759-1189-5279-b5e7-1739c5d1c9ec"
+      ],
+      "member_records": [
+        {
+          "date": "2025-02-22T03:08:36.894511Z",
+          "item_id": "67fa2fff-82a4-50ff-bcfd-ab7ff156fb96",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361963,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "41f1301f17585574dfd2e789baceaaab3f622cda908ed99efd042c0543fd76b3"
+        },
+        {
+          "date": "2025-03-06T03:08:36.994165Z",
+          "item_id": "2bf6fe5e-46d1-5c4e-8ee7-c8374df19739",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361989,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "bfe1fe95356f279855fb8a74c44cf68d970452f4d6256c5c92b5b280704eb47f"
+        },
+        {
+          "date": "2025-05-29T03:08:36.933370Z",
+          "item_id": "53713f29-c05d-5e55-a755-6057ee3e4d56",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361970,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "d92134cbeb0a20bd8e7cc3b1ababf68e503cc458db38eb10d1425f0cc0d2cb4c"
+        },
+        {
+          "date": "2025-06-10T03:08:36.266310Z",
+          "item_id": "7a05c687-ffd3-5250-afd1-7d8c748bdb54",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361963,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "e6304c544d33f25587f0ca8988e4f3c279025a1f6ec2557c042d01c75da01ed7"
+        },
+        {
+          "date": "2025-07-04T03:08:34.930489Z",
+          "error": "TimeoutError: The read operation timed out",
+          "group": "Mozambique_inland",
+          "item_id": "032f09fd-a89c-5891-8f15-005279d1653a",
+          "response_body_bytes": 0,
+          "resume_action": "not retried; frozen max_retries is zero",
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "status": "READ_FAILED"
+        },
+        {
+          "date": "2025-07-16T03:08:34.320128Z",
+          "item_id": "09d39c32-24a0-5bb8-80f4-6df7769ef01b",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361954,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "172ffa1eec7216cb2649730b23c56dea740f3a9ebdc6f3ce0416835dd3942277"
+        },
+        {
+          "date": "2025-11-13T03:08:33.865633Z",
+          "item_id": "cd4485f2-8284-513e-b78c-45fcf4b954ab",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361904,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "87f14974817c7dd88a33f39451db91677b726bd22ea411c8fed40745e0b9876c"
+        },
+        {
+          "date": "2025-12-07T03:08:31.957102Z",
+          "item_id": "52ff1759-1189-5279-b5e7-1739c5d1c9ec",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5361889,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "02e8a9cfb0f9392cec7ee47640359e445e3c9c50e5a99c452f0d9cde6cb85dec"
+        }
+      ],
+      "path": "q_cache_Mozambique_inland.npz",
+      "sha256": "760ce894155779eb31e19f20585473555f03c818761f961520baaa9199a5f49e"
+    },
+    "Namibia_arid": {
+      "complete": true,
+      "expected_member_ids": [
+        "69df1c43-6474-57a4-a11f-d50667d0caf7",
+        "e7f571b9-561d-5fb7-a127-e425a3c11f08",
+        "60addd7d-5705-5796-8dcb-007b6e0e4ddc",
+        "e4b9ffde-bd9a-5e20-a767-9c07e0e1c23f",
+        "339379a6-5e2e-5828-9f51-3a8bb42b1c71",
+        "b90a4e0a-a300-5866-b0d8-584b35984370",
+        "29c68df4-23d9-5cda-b48b-6a9452d7ccb4",
+        "7fe809ca-28f9-5e7d-b02d-18a2c818afea"
+      ],
+      "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+      "group_label": "Namibia_arid",
+      "member_ids": [
+        "69df1c43-6474-57a4-a11f-d50667d0caf7",
+        "e7f571b9-561d-5fb7-a127-e425a3c11f08",
+        "60addd7d-5705-5796-8dcb-007b6e0e4ddc",
+        "e4b9ffde-bd9a-5e20-a767-9c07e0e1c23f",
+        "339379a6-5e2e-5828-9f51-3a8bb42b1c71",
+        "b90a4e0a-a300-5866-b0d8-584b35984370",
+        "29c68df4-23d9-5cda-b48b-6a9452d7ccb4",
+        "7fe809ca-28f9-5e7d-b02d-18a2c818afea"
+      ],
+      "member_records": [
+        {
+          "date": "2024-01-26T17:21:59.157451Z",
+          "item_id": "69df1c43-6474-57a4-a11f-d50667d0caf7",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5328425,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "40e16e706611012429c6eac752765614eb721985f3bfe031634760e33da40ab5"
+        },
+        {
+          "date": "2024-03-02T17:21:58.771426Z",
+          "item_id": "e7f571b9-561d-5fb7-a127-e425a3c11f08",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 6377158,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "92a6a67840e7e10d55b06201b41b466430b6039a97bdd539f7a0578493e6c381"
+        },
+        {
+          "date": "2024-03-14T17:21:58.783338Z",
+          "item_id": "60addd7d-5705-5796-8dcb-007b6e0e4ddc",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5328581,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "265f40ab41f0bba9cd1badc46703398a3b798fbbc1ced79d5e0b7644cf4a91df"
+        },
+        {
+          "date": "2024-09-10T17:21:57.974211Z",
+          "item_id": "e4b9ffde-bd9a-5e20-a767-9c07e0e1c23f",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5328443,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "6e0ede2c7691d4d81b05786432941bd9816d7ab44ead4f524fa74336c646e96a"
+        },
+        {
+          "date": "2024-10-16T17:21:59.219916Z",
+          "item_id": "339379a6-5e2e-5828-9f51-3a8bb42b1c71",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5328484,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "dea50a254747e9773b2e9172ecab6a99763bc875b3f0b458b94026e4f64a512f"
+        },
+        {
+          "date": "2024-12-03T17:21:57.183129Z",
+          "item_id": "b90a4e0a-a300-5866-b0d8-584b35984370",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 6377048,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "66db2623b0aba040c7f49a6a49bd5429968c39535ac56ddcd30c4c0abd9d0684"
+        },
+        {
+          "date": "2024-12-27T17:21:55.120351Z",
+          "item_id": "29c68df4-23d9-5cda-b48b-6a9452d7ccb4",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5328434,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "5781bed35f38a6bdb178bebf713aa0483494fe11782c7d2d827af289b39fbe93"
+        },
+        {
+          "date": "2025-01-20T17:21:52.983409Z",
+          "item_id": "7fe809ca-28f9-5e7d-b02d-18a2c818afea",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5328467,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "c394a7d1e3922864853887e1e661e4cdbe8ed098f3c34f2239255252908e5029"
+        }
+      ],
+      "path": "q_cache_Namibia_arid.npz",
+      "sha256": "019820b44f0d05d45a2d35786715b671ed36299d47071cb6e95f7f6489d75a79"
+    },
+    "Senegal_inland": {
+      "complete": true,
+      "expected_member_ids": [
+        "d32ddd43-3588-5525-8303-0697e5b8d57e",
+        "a932f3a6-2a4e-5dac-bc82-4d8793d73f22",
+        "b878cb25-40c5-57a8-a3c5-1734abdf3a86",
+        "7587fc5d-bba8-58bf-b036-85a574d4c514",
+        "d5839114-3565-5569-83b6-25aa808d05b1",
+        "33b413f4-24da-553c-9098-e166f7d532bf",
+        "7a641517-652d-580e-9552-12118af497f2",
+        "3fc48981-cecb-5100-81bd-178071a43da7"
+      ],
+      "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+      "group_label": "Senegal_inland",
+      "member_ids": [
+        "d32ddd43-3588-5525-8303-0697e5b8d57e",
+        "a932f3a6-2a4e-5dac-bc82-4d8793d73f22",
+        "b878cb25-40c5-57a8-a3c5-1734abdf3a86",
+        "7587fc5d-bba8-58bf-b036-85a574d4c514",
+        "d5839114-3565-5569-83b6-25aa808d05b1",
+        "33b413f4-24da-553c-9098-e166f7d532bf",
+        "7a641517-652d-580e-9552-12118af497f2",
+        "3fc48981-cecb-5100-81bd-178071a43da7"
+      ],
+      "member_records": [
+        {
+          "date": "2024-12-29T17:14:22.583432Z",
+          "item_id": "d32ddd43-3588-5525-8303-0697e5b8d57e",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336394,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "13d7fecd4a1ed7b8548ce4f8ac2c0c6038a0de507e458f8d0186f12ac1cf79a7"
+        },
+        {
+          "date": "2025-01-22T17:14:14.864896Z",
+          "item_id": "a932f3a6-2a4e-5dac-bc82-4d8793d73f22",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336618,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "459fd5d3bead3a0c8d68e453352f502671b711a8eb75f8e12576307a5b70c30d"
+        },
+        {
+          "date": "2025-02-15T17:14:13.740150Z",
+          "item_id": "b878cb25-40c5-57a8-a3c5-1734abdf3a86",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336549,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "c01bbb4c69e877452a652f036d0d3007c4b202d96f49e04df39bdb2af8aaadd8"
+        },
+        {
+          "date": "2025-04-04T17:14:14.467353Z",
+          "item_id": "7587fc5d-bba8-58bf-b036-85a574d4c514",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336298,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "f6becaef181462713a7bd5d442cd7eb46a93b27c26116285e6d4ce7b3a931b8b"
+        },
+        {
+          "date": "2025-08-26T17:14:16.374831Z",
+          "item_id": "d5839114-3565-5569-83b6-25aa808d05b1",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336580,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "3846d3997ff50addb7c4f9e5085bb4d3b1ca7c3e5cd2697e156152dff5008fa3"
+        },
+        {
+          "date": "2025-10-13T17:14:17.372419Z",
+          "item_id": "33b413f4-24da-553c-9098-e166f7d532bf",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336223,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "e8b2463584dd2374f948c510c0ff6989e8b8527865a316cac52c5f66653d8c4c"
+        },
+        {
+          "date": "2025-11-30T17:14:14.949348Z",
+          "item_id": "7a641517-652d-580e-9552-12118af497f2",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336452,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "78940eced2fa36ff5ec694bce949fc7085a2ba43dc6bfe330a02c3f3ef3a7a3d"
+        },
+        {
+          "date": "2025-12-12T17:14:13.835259Z",
+          "item_id": "3fc48981-cecb-5100-81bd-178071a43da7",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5336507,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "9923195c4ef82272108aa4462f8e82934bf764a5a68754b5b93c76ca96cfe5e7"
+        }
+      ],
+      "path": "q_cache_Senegal_inland.npz",
+      "sha256": "47625ecb75d37de1b8c404c1aef021644dc1187906b2b6d4a5b073929486a517"
+    },
+    "Tanzania_natural": {
+      "complete": true,
+      "expected_member_ids": [
+        "2b69ddd1-ca51-577f-b191-02b2fb232740",
+        "d62ba28c-0cdb-583f-978b-c5a741e885a5",
+        "567e467b-33b7-5b6b-bf11-b55fb2a89274",
+        "de053a6b-08b6-54e2-abe7-4f77f3bf1cc3",
+        "45c1396d-a52c-598f-b3ff-ba18a2d98afa",
+        "9f0a3084-96c5-536a-a94a-cffb4464aeca",
+        "f35d4502-17e2-523c-936b-d449858b3352",
+        "d5a0845d-7591-5b97-918b-bec0b2d3075d"
+      ],
+      "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+      "group_label": "Tanzania_natural",
+      "member_ids": [
+        "2b69ddd1-ca51-577f-b191-02b2fb232740",
+        "d62ba28c-0cdb-583f-978b-c5a741e885a5",
+        "567e467b-33b7-5b6b-bf11-b55fb2a89274",
+        "de053a6b-08b6-54e2-abe7-4f77f3bf1cc3",
+        "45c1396d-a52c-598f-b3ff-ba18a2d98afa",
+        "9f0a3084-96c5-536a-a94a-cffb4464aeca",
+        "f35d4502-17e2-523c-936b-d449858b3352",
+        "d5a0845d-7591-5b97-918b-bec0b2d3075d"
+      ],
+      "member_records": [
+        {
+          "date": "2025-01-16T16:20:28.327145Z",
+          "item_id": "2b69ddd1-ca51-577f-b191-02b2fb232740",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 0,
+          "role": "Q",
+          "source": "verified_prior_q_window_probe",
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "54acd9e84af75ec5a40da909f3f6c8708e1c5e5d56fd81f0bfd1a72aac31e625"
+        },
+        {
+          "date": "2025-03-17T16:20:27.142031Z",
+          "item_id": "d62ba28c-0cdb-583f-978b-c5a741e885a5",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424587,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "8198613abe85434f3abc2e2b9f01dd56963f358f769493819a84e3064db65531"
+        },
+        {
+          "date": "2025-05-28T16:20:26.914530Z",
+          "item_id": "567e467b-33b7-5b6b-bf11-b55fb2a89274",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424609,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "be9be50f59529403e28d3592d1b9ab387cb854a4709cf2c429f8c5008c0aaff1"
+        },
+        {
+          "date": "2025-06-09T16:20:26.272053Z",
+          "item_id": "de053a6b-08b6-54e2-abe7-4f77f3bf1cc3",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424604,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "485324dad243754a37a1f902d1e86cdd5b72552a6af356d1e156ddc7be427525"
+        },
+        {
+          "date": "2025-07-27T16:20:24.029929Z",
+          "item_id": "45c1396d-a52c-598f-b3ff-ba18a2d98afa",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424656,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "b5d7d3721beaead2664dcaed37bb47063693b3d4973cddd0c52211ecaf1d928f"
+        },
+        {
+          "date": "2025-08-08T16:20:23.893997Z",
+          "item_id": "9f0a3084-96c5-536a-a94a-cffb4464aeca",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424624,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "8fdd6f50a27185ca6501cd8dd75e095a22b1604bdc0eab5d2acccaec00972e33"
+        },
+        {
+          "date": "2025-10-31T16:20:24.567710Z",
+          "item_id": "f35d4502-17e2-523c-936b-d449858b3352",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424638,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "95eb71b7e088c508466866a51b3bf89157998b34ef7ea2fa36194e7703df6524"
+        },
+        {
+          "date": "2025-12-30T16:20:19.444484Z",
+          "item_id": "d5a0845d-7591-5b97-918b-bec0b2d3075d",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 7424698,
+          "role": "Q",
+          "source": "public_deafrica_rtc_cog_window",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "530964a627c53c8365f3775370590b52c6ea90624e51feadce526a2135de4a6b"
+        }
+      ],
+      "path": "q_cache_Tanzania_natural.npz",
+      "sha256": "bff96df15a01a3d9c60d6eebaa39913ad6dd24e37d0334a56a0725d4519a5f20"
+    }
+  },
+  "last_error": {
+    "date": "2025-07-04T03:08:34.930489Z",
+    "error": "TimeoutError: The read operation timed out",
+    "group": "Mozambique_inland",
+    "item_id": "032f09fd-a89c-5891-8f15-005279d1653a",
+    "response_body_bytes": 0,
+    "role": "Q",
+    "source": "public_deafrica_rtc_cog_window",
+    "status": "READ_FAILED"
+  },
+  "schema_version": "1.0",
+  "updated_at_utc": "2026-12-03T11:20:15.362995Z"
+}

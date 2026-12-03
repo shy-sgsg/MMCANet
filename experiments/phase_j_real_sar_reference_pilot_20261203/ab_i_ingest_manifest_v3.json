@@ -1,0 +1,414 @@
+{
+  "archive_keys": [
+    "S23E015_mask",
+    "S23E015_member_ids",
+    "S23E015_roles",
+    "S23E015_vv"
+  ],
+  "archive_path": "ab_i_windows_v3.npz",
+  "archive_sha256": "ea4b1cb7990e9380a680d8a958a31a0b2e0c496c45d2da219ee4f3136432771c",
+  "created_at_utc": "2026-12-03T11:50:36.369164Z",
+  "freeze_sha256": "1e968e51935e7ecbace38fe05af2017b9ac7a0a59ec2cb61d8d57cb04b531df9",
+  "groups": [
+    {
+      "label": "S23E015",
+      "mask_sha256": "28eedbe6021f861bdbec3aeb67b3ee916680a9526fc40114323e379b03428b5a",
+      "member_ids": [
+        "37d060d2-dc99-5eba-ba0b-97ca7db30581",
+        "b7def1c4-9c52-572a-8569-c01e5bbc3ff4",
+        "81d0d8f1-6f38-5e07-b23f-f7f94bc24ed6",
+        "95a12162-2aae-50e4-aa66-783310aa9d1b",
+        "929be1c8-a66c-50ad-9860-db1c6ac4207e",
+        "fb30af66-2e5d-58bb-831c-b1f96eafd950",
+        "077549a4-c215-5293-ab84-ebbd0f89e5ea",
+        "3fc4b2af-8152-5980-88bc-187531cec4a2",
+        "2b08076e-cdb8-5edb-9c87-e51246c0a5c3",
+        "6a036b31-f349-5124-b2ed-268b3f871873",
+        "966541a6-7e05-5d37-a55e-6d5c35b359c6",
+        "9a0afb61-1695-5b72-9d74-01a9e6a7eb8c",
+        "1f05834c-6f6a-5f64-bbe9-77d47148d881",
+        "dcb88fa2-6cce-5b1f-9033-a48c630f2e91",
+        "f15651e0-3f73-5242-b965-53b335476c5f",
+        "e49de546-4db4-54a4-95cb-af8721c31038",
+        "ecf9df1f-f078-5b92-917c-1715d8c183dd",
+        "5a78d76f-b5a0-550b-9a66-c8135847e930"
+      ],
+      "member_records": [
+        {
+          "date": "2024-01-07T17:29:19.303277Z",
+          "item_id": "37d060d2-dc99-5eba-ba0b-97ca7db30581",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360020,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "ad3ec089ae038101422ad9871cc2f05a381ec350aadaceb526498216c724f480"
+        },
+        {
+          "date": "2024-01-31T17:29:21.064941Z",
+          "item_id": "b7def1c4-9c52-572a-8569-c01e5bbc3ff4",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360046,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "beb804b8bd4d3dd0cd20f2117bda4d2563f2bb4f1ca64ce8f26a38848ec99a65"
+        },
+        {
+          "date": "2024-03-07T17:29:20.527955Z",
+          "item_id": "81d0d8f1-6f38-5e07-b23f-f7f94bc24ed6",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360072,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "aa33487d403c9d23dd51eba33a3a8b2f5dc177ed5ff89f12cd1eb22e3aa78438"
+        },
+        {
+          "date": "2024-03-19T17:29:21.033042Z",
+          "item_id": "95a12162-2aae-50e4-aa66-783310aa9d1b",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360072,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "4a0d23212aec7501cd80f2ee114168a8955509b497dbbe4bb1eef432585b40bc"
+        },
+        {
+          "date": "2024-10-09T17:29:21.504462Z",
+          "item_id": "929be1c8-a66c-50ad-9860-db1c6ac4207e",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360076,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "e8e62acaa7bb1d401c2b8634c39d8db14604ffdab7972d9ebf0ab29da81dcef3"
+        },
+        {
+          "date": "2024-10-21T17:29:21.180964Z",
+          "item_id": "fb30af66-2e5d-58bb-831c-b1f96eafd950",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360064,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "dd6b9b7e05b044a98b1fcc18709f1f20e3063802e91303844696dcb0bceafbbc"
+        },
+        {
+          "date": "2024-11-02T17:29:21.142247Z",
+          "item_id": "077549a4-c215-5293-ab84-ebbd0f89e5ea",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5359996,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "2230cf9a46836319fb8cbf0c0ffa4fde0d02792398a7a545ca99475228a5c6b3"
+        },
+        {
+          "date": "2024-12-08T17:29:18.894280Z",
+          "item_id": "3fc4b2af-8152-5980-88bc-187531cec4a2",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5359962,
+          "role": "A",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "00dbbff2a0d03d2f48afe62b3196254567d9ac57365c93d1ce37a456d9ff7d59"
+        },
+        {
+          "date": "2024-01-19T17:29:21.372226Z",
+          "item_id": "2b08076e-cdb8-5edb-9c87-e51246c0a5c3",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360050,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "41d597d8c7dcdfe2c5cd3bea646f6ef27283b4d275632bb106e4e77bad2567d5"
+        },
+        {
+          "date": "2024-03-31T17:29:21.590198Z",
+          "item_id": "6a036b31-f349-5124-b2ed-268b3f871873",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360009,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "eee654ddc323009320655325555a88e8c768058651b091a109dc4123c562870c"
+        },
+        {
+          "date": "2024-04-12T17:29:20.261031Z",
+          "item_id": "966541a6-7e05-5d37-a55e-6d5c35b359c6",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360037,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "aaea1a45b85dec1c50689037aaffd08801294cb910fa03d4ec18ec43ac337644"
+        },
+        {
+          "date": "2024-04-24T17:29:21.732486Z",
+          "item_id": "9a0afb61-1695-5b72-9d74-01a9e6a7eb8c",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360016,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "357ef8e5df22525c5d0b44519d8ec8b45de88abf23ec1e758c8e8821ebc7b868"
+        },
+        {
+          "date": "2024-09-03T17:29:19.848751Z",
+          "item_id": "1f05834c-6f6a-5f64-bbe9-77d47148d881",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360075,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "b2d320f70f6a0b031b2ef20292bde7481d0d7431281397707f4aee005c3e7932"
+        },
+        {
+          "date": "2024-11-14T17:29:20.644840Z",
+          "item_id": "dcb88fa2-6cce-5b1f-9033-a48c630f2e91",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360058,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "56c83ceab594b9a571b9e88cfb89754d152950e421f36a969434b4d9e5a1d8c6"
+        },
+        {
+          "date": "2024-11-26T17:29:19.659872Z",
+          "item_id": "f15651e0-3f73-5242-b965-53b335476c5f",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360040,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "ec608f6f0123cc39e94c33d83936decea32a3484a5901a8f75d7cd81b7d61855"
+        },
+        {
+          "date": "2024-12-20T17:29:17.559528Z",
+          "item_id": "e49de546-4db4-54a4-95cb-af8721c31038",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360038,
+          "role": "B",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "550a0220b4709fa0de83711afcda3931426e225526cf13f83e8c9cc690737362"
+        },
+        {
+          "date": "2024-02-24T17:29:20.573004Z",
+          "item_id": "ecf9df1f-f078-5b92-917c-1715d8c183dd",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5360053,
+          "role": "I",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "0ba424b5c9e0d1f15278decbda3b03069c2522499f48ab02c2626638bd5ad94d"
+        },
+        {
+          "date": "2024-09-27T17:29:20.540917Z",
+          "item_id": "5a78d76f-b5a0-550b-9a66-c8135847e930",
+          "mask": {
+            "codes": {
+              "1": 65536
+            },
+            "valid_count": 65536,
+            "valid_fraction": 1.0
+          },
+          "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+          "response_body_bytes": 5359914,
+          "role": "I",
+          "status": "ACQUIRED",
+          "vv": {
+            "read": true
+          },
+          "vv_finite_fraction": 1.0,
+          "vv_sha256": "53630ef489a20f1ff4a8e1e78ff5cdd4aa1f20fcc6d835f4edaa4b2791ee9916"
+        }
+      ],
+      "shape": [
+        18,
+        256,
+        256
+      ],
+      "status": "AB_I_WINDOWS_COMPLETE",
+      "vv_sha256": "c37e15a8abec71b691604cbda280ccd6babe0ea1a93477815b180816ce2f2ab3"
+    }
+  ],
+  "groups_complete": 1,
+  "groups_incomplete": 0,
+  "q_analysis_sha256": "7c07e3899f4d51e0f325c472ede4ac0114f3b70613fa63da1e4b92b033a78629",
+  "schema_version": "1.0",
+  "scope": "only Q_STAGE_PASS groups; A/B references and independent I inputs",
+  "status": "AB_I_ACQUIRED",
+  "transfer_response_body_bytes": 477341928
+}

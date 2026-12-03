@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J4-CPU-PILOT-V1",
+  "frozen_at_utc": "2026-12-03T08:32:28Z",
+  "activation": "仅当至少 1 个新独立评价地理组通过 J3 全部冻结门时运行；不要求 5 组全完成。",
+  "task": {
+    "input": "新 RTC 单时相 I 的 VV gamma-0 线性强度",
+    "downsampler": "固定 2x2 面积平均；不叠加人工 Gamma",
+    "sizes": {"HR": [256, 256], "LR": [128, 128]},
+    "scale": 2,
+    "output_domain": "原产品像素采样网格，不构成原生传感器分辨率提升主张"
+  },
+  "methods": {
+    "B0": "LR 的 bicubic 上采样到 HR",
+    "B1": "LR 域固定 7x7 Lee filter，再 bicubic 上采样；噪声方差按独立 Q 同质 ROI 估计",
+    "B2": "已有 refined Lee 实现且数值/边界契约核验通过时运行，否则排除",
+    "B3": "SAR2SAR 官方代码/权重可核验且输入域、I/O 尺寸兼容时仅 CPU 推理，否则排除",
+    "B4": "冻结 Phase I EDSR checkpoint 结构、normalization、upscale 与表示契约兼容时仅 CPU 推理，否则排除"
+  },
+  "metrics": ["PSNR(A)", "SSIM(A)", "PSNR(B)", "SSIM(B)", "合并参考 PSNR/SSIM", "线性强度 bias", "ROI ENL", "边缘位置/宽度/梯度误差", "亮结构 MAE/局部积分误差", "虚假结构/高通残差", "E_cross 原值", "CPU seconds", "peak RSS bytes"],
+  "evaluation": {
+    "same_prediction_set_and_order": true,
+    "no_resize_prediction_or_per_method_clamp": true,
+    "fixed_data_range": "pooled p0.1/p99.9 from I and A/B common-valid evaluation pixels, computed once per group",
+    "display_range": "one shared input/reference range per group; display operations do not affect metrics",
+    "reference_use": "A and B scored separately; merged result reported as supplementary; references are noisy statistical estimates, not clean ground truth",
+    "cross_reference": "validate bias/variance/coverage on known-truth simulations first; preserve negative estimates and do not convert to PSNR"
+  },
+  "required_figures": ["raw SAR", "LR input", "reference A", "reference B", "A-B difference", "stable mask", "all restoration outputs", "error maps", "typical structural local zoom", "edge transects", "bright-structure local intensity distributions"],
+  "resources": {"gpu_hours": 0, "cpu_wall_clock_inherited_from_j1_seconds": 18000, "network_bytes_inherited_from_j1": 3221225472}
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "recorded_at_utc": "2026-12-03T08:32:28Z",
+  "official_sources": [
+    {
+      "url": "https://registry.opendata.aws/deafrica-sentinel-1/",
+      "title": "Digital Earth Africa Sentinel-1 Radiometrically Terrain Corrected",
+      "accessed_date_utc": "2026-12-03",
+      "facts_used": ["public S3 bucket deafrica-sentinel-1 in af-south-1", "anonymous access example requires no AWS account", "STAC endpoint", "official citation text"]
+    },
+    {
+      "url": "https://docs.digitalearthafrica.org/en/latest/platform_tools/direct_access.html",
+      "title": "Direct access — Digital Earth Africa",
+      "accessed_date_utc": "2026-12-03",
+      "facts_used": ["public S3 buckets", "COG availability", "direct HTTPS URL convention", "STAC endpoint https://explorer.digitalearth.africa/stac/"]
+    },
+    {
+      "url": "https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html",
+      "title": "Sentinel-1 Normalised Radar Backscatter — Digital Earth Africa",
+      "accessed_date_utc": "2026-12-03",
+      "facts_used": ["s1_rtc is RTC gamma-0 backscatter derived from GRD", "VV is linear backscatter intensity float32 with NaN nodata", "mask 0 nodata, 1 valid, 2 invalid in/near radar shadow", "EPSG:4326 0.0002-degree grid", "relative temporal cadence and bucket path convention"]
+    },
+    {
+      "url": "https://docs.digitalearthafrica.org/en/latest/platform_tools/odc_stac.html",
+      "title": "odc-stac example — Digital Earth Africa",
+      "accessed_date_utc": "2026-12-03",
+      "facts_used": ["official STAC endpoint example", "anonymous AWS configuration example"]
+    }
+  ],
+  "official_dataset_citation": "Digital Earth Africa Sentinel-1 Radiometrically Terrain Corrected was accessed on 2026-12-03 from https://registry.opendata.aws/deafrica-sentinel-1.",
+  "credential_policy": "No Earthdata, ASF, Copernicus Data Space, or AWS credentials are used; public STAC/S3/HTTPS only.",
+  "external_data_acquired": true,
+  "acquisition_addendum": {
+    "recorded_at_utc": "2026-12-03T12:24:00Z",
+    "source": "Digital Earth Africa Sentinel-1 s1_rtc",
+    "access_method": "anonymous HTTP Range reads of frozen VV/MASK COG windows; no complete COG objects downloaded",
+    "candidate_groups_frozen": 11,
+    "complete_q_windows": 75,
+    "q_read_failures": 3,
+    "complete_ab_i_windows": 18,
+    "evaluation_ab_i_pixels_read": false,
+    "group_and_window_records": [
+      "group_date_freeze_v2.json",
+      "group_date_freeze_v3.json",
+      "group_date_freeze_v4.json",
+      "q_ingest_manifest_v2.json",
+      "q_ingest_manifest_v3.json",
+      "q_acquisition_checkpoint_v4.json",
+      "ab_i_ingest_manifest_v3.json"
+    ]
+  }
+}

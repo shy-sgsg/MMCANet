@@ -1,0 +1,30 @@
+{
+  "date": "2025-01-16T16:20:28.327145Z",
+  "freeze_sha256": "6ff917ca24d65c43e31c7e3d28f483a8f5db117fe654a8c47ea6e202aa0aa101",
+  "group": "Tanzania_natural",
+  "item_id": "2b69ddd1-ca51-577f-b191-02b2fb232740",
+  "mask_codes": {
+    "1": 65536
+  },
+  "mask_sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+  "response_body_bytes": 20537834,
+  "role": "Q",
+  "schema_version": "1.0",
+  "status": "Q_WINDOW_VALID",
+  "valid_fraction": 1.0,
+  "vv_finite_fraction": 1.0,
+  "vv_min_median_max": [
+    0.00445915712043643,
+    0.13454295694828033,
+    0.7498482465744019
+  ],
+  "vv_read": true,
+  "vv_sha256": "54acd9e84af75ec5a40da909f3f6c8708e1c5e5d56fd81f0bfd1a72aac31e625",
+  "window": {
+    "col_off": 855,
+    "height": 256,
+    "row_off": 2372,
+    "selection_rule": "center of the intersection of all eight frozen Q item STAC bboxes; mapped to the frozen common grid",
+    "width": 256
+  }
+}

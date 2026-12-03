@@ -8357,3 +8357,20 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - 交付推送后运行 git ls-remote 核验远端 SHA 为 fc59d90efeaad58e1428685d5d4cc9d9a871f90a，与当时本地 HEAD 完全一致。
 - 本次新增 35 个 Git 对象，未压缩对象大小上界估计 3,851,161 字节，低于冻结的 64 MiB；Git 未报告线上实际传输字节。原始栅格、损坏的 auxiliary_qualification.json 与 header-only candidate_manifest.csv 均未提交。
 - 本次发布仅同步 v3 诊断及研究记录；资格仍为 NOT_QUALIFIED_FOR_CPU_PILOT，CPU/GPU pilot 未运行，历史门槛不变。
+
+
+## 2026-12-03 决策 D015：Phase J 第一轮判定 REFINE
+
+- **证据：** J0 模拟中 M0 稳定场景通过率为 0%；M2 对指定持续 20% 变化检出率最高，但单方法误拒率上界 6.47%、家族误拒率上界最高 10.14%，未达到预登记 5% 校准目标。未将 M2 晋升为正式资格规则。
+- **真实数据：** 使用公开 DE Africa `s1_rtc`，三轮冻结 11 个新候选组，取得 75 个完整 Q 窗口与 V3 开发组 18 个 A/B/I 窗口。只有 S23E015 开发组通过 Q；其 8 期 A/B ENL 点估计均小于 1.5。V2/V3/V4 没有独立评价组通过完整参考资格；V4 两个组各有一个 Q 日期超时，按冻结 `max_retries=0` 作为不完整保留。
+- **动作：** 不执行 J4 CPU pilot；没有恢复基线排名。先校准变化检验的场景级误拒率、改进下轮有限重试获取协议，并获取新的合格独立评价参考。
+- **边界：** GPU 可见但本轮冻结预算和实际使用均为 0；没有读取任何 Phase J 评价组 A/B/I 像素、历史受保护载荷或 test。Phase I6-R 仍 `NOT_QUALIFIED_FOR_CPU_PILOT`，不改研究总纲及历史 gate。
+- **交付：** [Phase J 最终报告](PHASE_J_FINAL_REPORT.md)、[机器决策](../../experiments/phase_j_real_sar_reference_pilot_20261203/phase_j_decision.json)、[数据报告](PHASE_J_REAL_SAR_DATASET_REPORT.md)、[存储清理审计](../../experiments/phase_j_real_sar_reference_pilot_20261203/workspace_storage_cleanup_20261203.json)。
+
+
+## 2026-12-03 决策 D016：复核修正 J0 与 J3 证据状态
+
+- **触发：** Phase J 独立代码审查发现 J0 V1 校准/null holdout 随机种子重叠、M3 统计量实现偏离冻结定义，以及 J3 有效率门缺少 fail-closed 检查；另发现 V2 Q 分析规则晚于该轮首次像素读取冻结。
+- **修正：** V1 的独立留出误拒率、检出率、M3 排序和 M0 留出通过率均撤回作资格证据，原始输出保留。冻结 J0 V2：采用不重叠 seed 并检查集合，M3 逐 ROI 使用 1000 次空间/时间块 bootstrap 标准误 studentize；V2 尚未运行。J3 覆盖门补齐后用已归档开发组数据重算为 V4；成员 ROI 覆盖与共同有效比例均通过，S23E015 仍因 ENL 增益不足而失败。
+- **证据边界：** V2 Q 结果标记为探索性，不用于资格判断；V3/V4 的评价组 A/B/I 像素未读取。没有重试超时组、没有运行 J4，也没有改变 Phase I6-R、C2、C3-B 或历史 gate。总体决策仍为 `REFINE`。
+- **记录：** [V1 有效性补充](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v1_validity_addendum.json)、[V2 冻结](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v2_freeze_manifest.json)、[J3 重算](../../experiments/phase_j_real_sar_reference_pilot_20261203/reference_qualification_v4.json)。

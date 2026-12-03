@@ -1,0 +1,216 @@
+{
+  "title": "JDSR 阶段工作区整理与存储清理记录",
+  "recorded_at_utc": "2026-12-03T11:54:24.230250+00:00",
+  "worktree_moves": [
+    {
+      "from": "/home/shy/AIR/SAR+AI/project/JDSR-phaseD-20261124",
+      "to": "phase_d",
+      "branch": "codex/phase-d-research-20261124",
+      "commit": "af852296ea637e17e1cecb7ece3ede8b530e5f63"
+    },
+    {
+      "from": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i-20261202",
+      "to": "phase_i",
+      "branch": "codex/phase-i-structure-speckle-restoration",
+      "commit": "1c8fb34113a88c7a10f0fd81d8b51919dfc0e8ab"
+    },
+    {
+      "from": "/home/shy/AIR/SAR+AI/project/JDSR-phase-i6r-20261203",
+      "to": "phase_i6r",
+      "branch": "codex/phase-i6r-open-sar-data",
+      "commit": "e623978c93414f6022e31a5dcbb91df91e1760a3"
+    },
+    {
+      "path": "phase_j",
+      "branch": "codex/phase-j-real-sar-reference-pilot",
+      "base_commit": "e623978c93414f6022e31a5dcbb91df91e1760a3"
+    }
+  ],
+  "cleanup_policy": "保留历史报告、指标、图表、配置、协议、逐次运行日志、数据清单和权重。只删除可由仓库中保留的确定性生成器和对应 JSON manifest 重建的 Phase I 合成数组；不删除原始 SAR 数据、SARptical 源压缩包或 checkpoint。",
+  "deleted_files": [
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/diagnostic_fixed_speckle.npy",
+      "bytes": 16777344,
+      "sha256": "0a901f8fd36a44bb7fd7e8871f2625585729f9abc808ab10f8d42e11451f2ec9",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/diagnostic_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/diagnostic_scenes.npy",
+      "bytes": 16777344,
+      "sha256": "356b660e82b39045c9ff22ecfc9863cddc9737fe43a394ea52fe686b6444e955",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/diagnostic_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/i0_diagnostic_fixed_speckle.npy",
+      "bytes": 25165952,
+      "sha256": "dfc04ce01411980c6b02b19b639d10f9e35b8706e988975dc2f8bce78fbd9362",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/i0_diagnostic_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/i0_diagnostic_scenes.npy",
+      "bytes": 25165952,
+      "sha256": "eb981c116e166b41a9352a177795f15f9e2d6719aba97a1cb0e47ca78a979cd0",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/i0_diagnostic_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/selection_fixed_speckle.npy",
+      "bytes": 16777344,
+      "sha256": "9320f925d8b2b841e7c9eb6bd4051f2739597c1e33aa3002b0daee634f0ae30f",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/selection_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/selection_scenes.npy",
+      "bytes": 16777344,
+      "sha256": "46d09a084f37eb94af6d18b6438248b2bb17105aef86f00c2a46ea2841195c74",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/selection_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/train_fixed_speckle.npy",
+      "bytes": 536871040,
+      "sha256": "3b24c871de5686edb417292de5d2c866197cea54ba1b60ff90c529220a4a3ac7",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/train_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/train_scenes.npy",
+      "bytes": 536871040,
+      "sha256": "f67f039b28493b72702fc3a746a87a4626b23406fcd0451e6823b701489fc7ea",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run01/data/train_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/diagnostic_v2_fixed_speckle.npy",
+      "bytes": 16777344,
+      "sha256": "4e6650fdd501cded627a4effc804078c446a5926d3c9613deeb4f3cd08c58413",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/diagnostic_v2_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/diagnostic_v2_fixed_speckle_linterp.npy",
+      "bytes": 25165952,
+      "sha256": "3fd59cf109c00fde2074297219af88b0f04e52e4802b1499a2f0aad51bf012be",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/diagnostic_v2_fixed_speckle_linterp.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/diagnostic_v2_scenes.npy",
+      "bytes": 16777344,
+      "sha256": "59088cdea647148a4ad9410de9b120a151974453e91119d4677523fea4213f11",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/diagnostic_v2_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy",
+      "bytes": 16777344,
+      "sha256": "965fe97e5f6edde2d6af95ef2b37f331f1d2f07cf31cc9a60f47d4be5c1dca74",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy",
+      "bytes": 16777344,
+      "sha256": "ea55cfc13ac2fe26aa3d7293321dd7a16f4e72a853c1156ded307ca747149101",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/selection_v2_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_fixed_speckle.npy",
+      "bytes": 536871040,
+      "sha256": "c260b995a966658f7f9be861357028f464fe9ab53d7dc0615bc96d35119763e1",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_fixed_speckle.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy",
+      "bytes": 536871040,
+      "sha256": "2264825a32b8ebb9f35dc51abf1eacf1d6ac88e006301734e6184a20bba7eff2",
+      "manifest_preserved": "phase_i/experiments/phase_i_structure_speckle_20261202_run02/data/train_v2_scenes.npy.manifest.json",
+      "action": "deleted_regenerable_synthetic_array",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_cache_Tanzania_natural.npz",
+      "bytes": 1859369,
+      "sha256": "bff96df15a01a3d9c60d6eebaa39913ad6dd24e37d0334a56a0725d4519a5f20",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_windows.npz and q_ingest_manifest_v2.json; arrays and member records verified equal",
+      "action": "deleted_archived_duplicate_cache",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_cache_Namibia_arid.npz",
+      "bytes": 1834544,
+      "sha256": "019820b44f0d05d45a2d35786715b671ed36299d47071cb6e95f7f6489d75a79",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_windows.npz and q_ingest_manifest_v2.json; arrays and member records verified equal",
+      "action": "deleted_archived_duplicate_cache",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_cache_Kenya_inland.npz",
+      "bytes": 1852866,
+      "sha256": "6630b78399e3cc0189958a1fcc3e5d17c7de28433b133b30344cbce93c0ab380",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_windows.npz and q_ingest_manifest_v2.json; arrays and member records verified equal",
+      "action": "deleted_archived_duplicate_cache",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_cache_Mozambique_inland.npz",
+      "bytes": 1614521,
+      "sha256": "760ce894155779eb31e19f20585473555f03c818761f961520baaa9199a5f49e",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_windows.npz and q_ingest_manifest_v2.json; partial arrays and missing-date record verified equal",
+      "action": "deleted_archived_duplicate_cache",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_cache_Ethiopia_inland.npz",
+      "bytes": 1848021,
+      "sha256": "6e36012dab84655050d7bb5ef427886253d0a595efcb5b67ad45afa806fec39b",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_windows.npz and q_ingest_manifest_v2.json; arrays and member records verified equal",
+      "action": "deleted_archived_duplicate_cache",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_cache_Senegal_inland.npz",
+      "bytes": 1863662,
+      "sha256": "47625ecb75d37de1b8c404c1aef021644dc1187906b2b6d4a5b073929486a517",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_windows.npz and q_ingest_manifest_v2.json; arrays and member records verified equal",
+      "action": "deleted_archived_duplicate_cache",
+      "hardlink_count_before_delete": 1
+    },
+    {
+      "path": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_window_v2_probe.npz",
+      "bytes": 232478,
+      "sha256": "4a839bb9d59b1c479a7f22991043590fe152cc124fd34e8f0b2a426c1a32f783",
+      "manifest_preserved": "phase_j/experiments/phase_j_real_sar_reference_pilot_20261203/q_window_v2_probe.json and q_windows.npz; VV/MASK are exactly the first Tanzania Q member",
+      "action": "deleted_archived_duplicate_probe_array",
+      "hardlink_count_before_delete": 1
+    }
+  ],
+  "deleted_bytes": 2368306229,
+  "excluded_from_delete": [
+    "Phase D SARptical 原始压缩包",
+    "所有阶段 checkpoint",
+    "实验日志/指标/报告/图表/协议/manifest",
+    "真实 SAR 数据"
+  ],
+  "git_management": "每个阶段保持独立 Git worktree 和原分支；JDSR 主工作区的本机 .git/info/exclude 已排除这些 worktree 路径，避免误提交。"
+}

@@ -1,0 +1,3056 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "2c0ca201-2546-5b95-a0f2-3466cb42c75c",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+31.149918355432668,
+-4.0
+],
+[
+32.0,
+-4.0
+],
+[
+32.0,
+-3.0
+],
+[
+31.0,
+-3.0
+],
+[
+31.0,
+-3.279664226082108
+],
+[
+31.00496720456658,
+-3.297411173820793
+],
+[
+31.042993200044357,
+-3.478939539945147
+],
+[
+31.149918355432668,
+-4.0
+]
+]
+]
+},
+"bbox": [
+31.0,
+-4.0,
+32.0,
+-3.0
+],
+"properties": {
+"datetime": "2024-01-05T16:12:23.506693Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S04E031",
+"sat:orbit_state": "ascending",
+"end_datetime": "2024-01-05T16:13:13.505706Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-05T16:12:23.506693Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51973,
+"sat:relative_orbit": 101,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-05T20:37:45.260980Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"cubedash:region_code": "S04E031"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/2c0ca201-2546-5b95-a0f2-3466cb42c75c",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/2c0ca201-2546-5b95-a0f2-3466cb42c75c.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/2c0ca201-2546-5b95-a0f2-3466cb42c75c",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/05/0647C5/s1_rtc_0647C5_S04E031_2024_01_05_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "3ce7a5a6-3469-50c6-9dc7-1e6ecde96b8b",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+29.383439031631983,
+-5.0
+],
+[
+30.0,
+-5.0
+],
+[
+30.0,
+-4.0
+],
+[
+29.59347753629548,
+-4.0
+],
+[
+29.562505176667106,
+-4.178096619850959
+],
+[
+29.442800626345083,
+-4.7202613800917455
+],
+[
+29.405417206422488,
+-4.901565862763306
+],
+[
+29.383439031631983,
+-5.0
+]
+]
+]
+},
+"bbox": [
+29.383439031631983,
+-5.0,
+30.0,
+-4.0
+],
+"properties": {
+"datetime": "2024-01-07T03:37:47.847796Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S05E029",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:38:37.845382Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:37:47.847796Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:09:01.632103Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-4.0
+],
+"cubedash:region_code": "S05E029"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/3ce7a5a6-3469-50c6-9dc7-1e6ecde96b8b",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/3ce7a5a6-3469-50c6-9dc7-1e6ecde96b8b.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/3ce7a5a6-3469-50c6-9dc7-1e6ecde96b8b",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E029/2024/01/07/06487B/s1_rtc_06487B_S05E029_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "8b4968ee-62ef-5c83-94f1-3915189ef588",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+31.905393430612577,
+-4.0
+],
+[
+31.0,
+-4.0
+],
+[
+31.0,
+-5.0
+],
+[
+31.690020752391835,
+-5.0
+],
+[
+31.905393430612577,
+-4.0
+]
+]
+]
+},
+"bbox": [
+31.0,
+-5.0,
+31.905393430612577,
+-4.0
+],
+"properties": {
+"datetime": "2024-01-07T03:37:47.847796Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S05E031",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:38:37.845382Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:37:47.847796Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:42.411119Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-4.0
+],
+"cubedash:region_code": "S05E031"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/8b4968ee-62ef-5c83-94f1-3915189ef588",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/8b4968ee-62ef-5c83-94f1-3915189ef588.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/8b4968ee-62ef-5c83-94f1-3915189ef588",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E031/2024/01/07/06487B/s1_rtc_06487B_S05E031_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "8d8718f6-f762-525a-aca3-9bfc5ccea71d",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+29.594233656998767,
+-3.9956521704080057
+],
+[
+29.59347753629548,
+-4.0
+],
+[
+30.0,
+-4.0
+],
+[
+30.0,
+-3.0
+],
+[
+29.816709730972622,
+-3.0
+],
+[
+29.80996450501817,
+-3.033217210122435
+],
+[
+29.767168031781107,
+-3.2132414676137375
+],
+[
+29.72866893275243,
+-3.394229351126281
+],
+[
+29.687852019335455,
+-3.574706999892054
+],
+[
+29.649633898415367,
+-3.7557721874044874
+],
+[
+29.594233656998767,
+-3.9956521704080057
+]
+]
+]
+},
+"bbox": [
+29.59347753629548,
+-4.0,
+30.0,
+-3.0
+],
+"properties": {
+"datetime": "2024-01-07T03:37:47.847796Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S04E029",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:38:37.845382Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:37:47.847796Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:36.769011Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-3.0
+],
+"cubedash:region_code": "S04E029"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/8d8718f6-f762-525a-aca3-9bfc5ccea71d",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/8d8718f6-f762-525a-aca3-9bfc5ccea71d.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/8d8718f6-f762-525a-aca3-9bfc5ccea71d",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E029/2024/01/07/06487B/s1_rtc_06487B_S04E029_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "ea787295-2c6d-5325-b0bf-be5d6cb43887",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+30.0,
+-5.0
+],
+[
+31.0,
+-5.0
+],
+[
+31.0,
+-4.0
+],
+[
+30.0,
+-4.0
+],
+[
+30.0,
+-5.0
+]
+]
+]
+},
+"bbox": [
+30.0,
+-5.0,
+31.0,
+-4.0
+],
+"properties": {
+"datetime": "2024-01-07T03:37:47.847796Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S05E030",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:38:37.845382Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:37:47.847796Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:55.369753Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-4.0
+],
+"cubedash:region_code": "S05E030"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/ea787295-2c6d-5325-b0bf-be5d6cb43887",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/ea787295-2c6d-5325-b0bf-be5d6cb43887.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/ea787295-2c6d-5325-b0bf-be5d6cb43887",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-4.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S05E030/2024/01/07/06487B/s1_rtc_06487B_S05E030_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "f90dc633-e37f-5e63-b8ca-4347fc9266cd",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+30.0,
+-4.0
+],
+[
+31.0,
+-4.0
+],
+[
+31.0,
+-3.0
+],
+[
+30.0,
+-3.0
+],
+[
+30.0,
+-4.0
+]
+]
+]
+},
+"bbox": [
+30.0,
+-4.0,
+31.0,
+-3.0
+],
+"properties": {
+"datetime": "2024-01-07T03:37:47.847796Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S04E030",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:38:12.845846Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:37:47.847796Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:27.441592Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-3.0
+],
+"cubedash:region_code": "S04E030"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/f90dc633-e37f-5e63-b8ca-4347fc9266cd",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/f90dc633-e37f-5e63-b8ca-4347fc9266cd.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/f90dc633-e37f-5e63-b8ca-4347fc9266cd",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E030/2024/01/07/06487B/s1_rtc_06487B_S04E030_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "fabf6637-e67a-576a-9f5c-a1b2ef200ecb",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+32.0,
+-3.5612025298192673
+],
+[
+32.0,
+-3.0
+],
+[
+31.0,
+-3.0
+],
+[
+31.0,
+-4.0
+],
+[
+31.90670545114455,
+-4.0
+],
+[
+32.0,
+-3.5612025298192673
+]
+]
+]
+},
+"bbox": [
+31.0,
+-4.0,
+32.0,
+-3.0
+],
+"properties": {
+"datetime": "2024-01-07T03:37:47.847796Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S04E031",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:38:12.845846Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:37:47.847796Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:36.123949Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"cubedash:region_code": "S04E031"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/fabf6637-e67a-576a-9f5c-a1b2ef200ecb",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/fabf6637-e67a-576a-9f5c-a1b2ef200ecb.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/fabf6637-e67a-576a-9f5c-a1b2ef200ecb",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-3.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S04E031/2024/01/07/06487B/s1_rtc_06487B_S04E031_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "16bceb57-2de3-5b3c-8712-614b4275f366",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+29.26747582088454,
+-5.502399742287825
+],
+[
+29.22965162237718,
+-5.6835448850120205
+],
+[
+29.159457541071568,
+-6.0
+],
+[
+30.0,
+-6.0
+],
+[
+30.0,
+-5.0
+],
+[
+29.383439031632,
+-5.0
+],
+[
+29.32474693821406,
+-5.26286557611348
+],
+[
+29.26747582088454,
+-5.502399742287825
+]
+]
+]
+},
+"bbox": [
+29.159457541071568,
+-6.0,
+30.0,
+-5.0
+],
+"properties": {
+"datetime": "2024-01-07T03:38:12.847332Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S06E029",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:39:02.846398Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:38:12.847332Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:33.381499Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-5.0
+],
+"cubedash:region_code": "S06E029"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/16bceb57-2de3-5b3c-8712-614b4275f366",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/16bceb57-2de3-5b3c-8712-614b4275f366.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/16bceb57-2de3-5b3c-8712-614b4275f366",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+29.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E029/2024/01/07/06487B/s1_rtc_06487B_S06E029_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "71b4ee38-d1ee-5684-9a62-37e7c4045a57",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+30.0,
+-6.0
+],
+[
+31.0,
+-6.0
+],
+[
+31.0,
+-5.0
+],
+[
+30.0,
+-5.0
+],
+[
+30.0,
+-6.0
+]
+]
+]
+},
+"bbox": [
+30.0,
+-6.0,
+31.0,
+-5.0
+],
+"properties": {
+"datetime": "2024-01-07T03:38:12.847332Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S06E030",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:39:02.846398Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:38:12.847332Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:08:56.147467Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-5.0
+],
+"cubedash:region_code": "S06E030"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/71b4ee38-d1ee-5684-9a62-37e7c4045a57",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/71b4ee38-d1ee-5684-9a62-37e7c4045a57.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/71b4ee38-d1ee-5684-9a62-37e7c4045a57",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+30.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E030/2024/01/07/06487B/s1_rtc_06487B_S06E030_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+},
+{
+"type": "Feature",
+"stac_version": "1.1.0",
+"stac_extensions": [
+"https://stac-extensions.github.io/eo/v1.1.0/schema.json",
+"https://stac-extensions.github.io/raster/v1.1.0/schema.json",
+"https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+"https://stac-extensions.github.io/sat/v1.0.0/schema.json",
+"https://stac-extensions.github.io/sar/v1.0.0/schema.json"
+],
+"id": "aaed59d0-82e5-5e3e-8697-c15890491d08",
+"geometry": {
+"type": "Polygon",
+"coordinates": [
+[
+[
+31.690020752375506,
+-5.0
+],
+[
+31.0,
+-5.0
+],
+[
+31.0,
+-6.0
+],
+[
+31.469760055656252,
+-6.0
+],
+[
+31.488653862089173,
+-5.9339297563025575
+],
+[
+31.528197873118664,
+-5.752622745048391
+],
+[
+31.564315180810343,
+-5.570561844492509
+],
+[
+31.690020752375506,
+-5.0
+]
+]
+]
+},
+"bbox": [
+31.0,
+-6.0,
+31.690020752375506,
+-5.0
+],
+"properties": {
+"datetime": "2024-01-07T03:38:12.847332Z",
+"proj:epsg": 4326,
+"platform": "sentinel-1a",
+"odc:product": "s1_rtc",
+"instruments": [
+"c-sar"
+],
+"odc:file_format": "GeoTIFF",
+"odc:region_code": "S06E031",
+"sat:orbit_state": "descending",
+"end_datetime": "2024-01-07T03:39:02.846398Z",
+"constellation": "sentinel-1",
+"sar:product_type": "RTC",
+"sar:polarizations": [
+"VV",
+"VH"
+],
+"start_datetime": "2024-01-07T03:38:12.847332Z",
+"sar:frequency_band": "C",
+"sat:absolute_orbit": 51995,
+"sat:relative_orbit": 123,
+"sar:instrument_mode": "IW",
+"sar:center_frequency": 5.405,
+"created": "2024-01-07T10:09:20.503658Z",
+"sar:observation_direction": "right",
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-5.0
+],
+"cubedash:region_code": "S06E031"
+},
+"links": [
+{
+"rel": "self",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc/items/aaed59d0-82e5-5e3e-8697-c15890491d08",
+"type": "application/json"
+},
+{
+"rel": "odc_yaml",
+"href": "https://explorer.digitalearth.africa/dataset/aaed59d0-82e5-5e3e-8697-c15890491d08.odc-metadata.yaml",
+"type": "text/yaml",
+"title": "ODC Dataset YAML"
+},
+{
+"rel": "collection",
+"href": "https://explorer.digitalearth.africa/stac/collections/s1_rtc"
+},
+{
+"rel": "product_overview",
+"href": "https://explorer.digitalearth.africa/product/s1_rtc",
+"type": "text/html",
+"title": "ODC Product Overview"
+},
+{
+"rel": "alternative",
+"href": "https://explorer.digitalearth.africa/dataset/aaed59d0-82e5-5e3e-8697-c15890491d08",
+"type": "text/html",
+"title": "ODC Dataset Overview"
+},
+{
+"rel": "canonical",
+"href": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_metadata.json",
+"type": "application/json"
+}
+],
+"assets": {
+"vh": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_VH.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vh",
+"eo:bands": [
+{
+"name": "vh"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"vv": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_VV.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "vv",
+"eo:bands": [
+{
+"name": "vv"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"area": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_AREA.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "area",
+"eo:bands": [
+{
+"name": "area"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": "nan",
+"data_type": "float32",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"mask": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_MASK.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "mask",
+"eo:bands": [
+{
+"name": "mask"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": 0,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"angle": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_ANGLE.tif",
+"type": "image/tiff; application=geotiff; profile=cloud-optimized",
+"title": "angle",
+"eo:bands": [
+{
+"name": "angle"
+}
+],
+"proj:code": "EPSG:4326",
+"proj:shape": [
+5000,
+5000
+],
+"proj:transform": [
+0.0002,
+0.0,
+31.0,
+0.0,
+-0.0002,
+-5.0
+],
+"raster:bands": [
+{
+"nodata": 255,
+"data_type": "uint8",
+"unit": "1"
+}
+],
+"roles": [
+"data"
+]
+},
+"metadata": {
+"href": "s3://deafrica-sentinel-1/s1_rtc/S06E031/2024/01/07/06487B/s1_rtc_06487B_S06E031_2024_01_07_metadata.xml",
+"type": "application/xml",
+"roles": [
+"metadata"
+]
+}
+},
+"collection": "s1_rtc"
+}
+],
+"links": [
+{
+"rel": "next",
+"title": "Next page of Items",
+"type": "application/geo+json",
+"method": "GET",
+"href": "https://explorer.digitalearth.africa/stac/search?collections=s1_rtc&bbox=30.0,-5.0,31.0,-4.0&datetime=2024-01-01T00:00:00%2B00:00/2024-04-30T23:59:59%2B00:00&limit=10&_o=10&_full=True"
+},
+{
+"href": "https://explorer.digitalearth.africa/stac/search",
+"rel": "search",
+"title": "Search",
+"type": "application/geo+json",
+"method": "GET"
+},
+{
+"href": "https://explorer.digitalearth.africa/stac/search",
+"rel": "search",
+"title": "Search",
+"type": "application/geo+json",
+"method": "POST"
+}
+],
+"numberReturned": 10,
+"numberMatched": 190
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-J-J3-REFERENCE-METRICS-V1",
+  "frozen_at_utc": "2026-12-03T11:56:00Z",
+  "parent_protocol": "protocols/mmcanet_phase_j/j3_reference_qualification_v1_20261203.json",
+  "scope": "仅操作化冻结 J3 中的参考统计；不改变任何资格门槛。仅对 Q_STAGE_PASS 且已有 A/B 归档的开发组计算描述结果。评价组 A/B/I 像素未读取。",
+  "inputs": {
+    "roles": "Q 仅用于稳定掩膜、ROI、时间协方差和边缘/亮结构位置；A/B 用于独立参考；I 不参与参考分析。",
+    "valid_pixels": "Q 稳定掩膜与全部使用期 MASK==1、finite VV 的交集。",
+    "member_order": "严格使用 group_date_freeze_v3.json 中按日期升序冻结的角色成员顺序。"
+  },
+  "estimators": {
+    "R0": "A/B 各自按全部有效成员计算线性强度算术均值。",
+    "R1": "仅在 Q 判定为 PASS 的 64x64 稳定块及共同有效像元上计算 A/B 线性强度算术均值。",
+    "R2": "以 Q 稳定区逐像元去时间均值后的相对强度残差估计日期相关矩阵；在 1 至 10000 天对数网格上最小化经验相关与 exp(-|dt|/tau) 的平方误差；以拟合的指数协方差和冻结成员日期求非负、和为 1 的 GLS 权重。拟合非正相关、协方差病态或约束优化失败时不生成 R2。"
+  },
+  "member_counts": {
+    "counts": [4, 8, 11],
+    "selection": "在每个冻结 A/B 日期序列中用 round(linspace(0,N-1,n)) 确定索引；不按像素或质量选期；不可用的 11 期记为 unavailable。"
+  },
+  "statistics": {
+    "enl": "mean^2 / sample_variance，在 Q 冻结的三个 32x32 ROI 分别计算。ENL 增益 = ENL(n 期算术均值) / n 个单期 ENL 的算术均值。",
+    "enl_bootstrap": "在每个 32x32 ROI 内以非重叠 8x8 空间块为单位重采样，2000 次；同一次抽样索引用于所有成员和参考。报告百分位 95% 区间。",
+    "ab_radiometry": "相对差 = (mean(A)-mean(B))/((mean(A)+mean(B))/2)，按 8x8 空间块共同重采样 2000 次；每个 ROI 的 95% 区间须完整落入冻结的 ±10%。",
+    "edge_definition": "只用 Q 时间中位图：对 log1p 强度 Gaussian sigma=1 后取 Sobel 梯度，阈值为稳定有效像元梯度第 99 百分位；按梯度从大到小做 8 像元非极大抑制，最多取 128 个边缘中心。沿 Q 梯度法线在 ±5 像元内以 0.25 像元采样，取 A/B 最大方向梯度的位置及半高全宽；报告 A/B 位置差 P95 和宽度差 P95。未获得有效边缘时为 UNCERTAIN。",
+    "bright_structure": "只用 Q 时间中位图，在稳定有效像元内按强度排序并用稳定 row-major tie-break 固定最高 5% 掩膜；计算 A/B 掩膜积分相对差及以 8x8 块为单位的 2000 次 bootstrap 95% 区间。"
+  },
+  "qualification_thresholds_inherited_without_change": {
+    "per_member_valid_roi_fraction_min": 0.95,
+    "common_valid_fraction_min": 0.9,
+    "maximum_translation_pixels": 0.5,
+    "minimum_enl_gain_point": 1.5,
+    "minimum_enl_gain_ci_lower": 1.0,
+    "ab_radiometry_ci": [-0.1, 0.1],
+    "edge_position_difference_p95_pixels_max": 2.0,
+    "edge_width_difference_p95_pixels_max": 2.0,
+    "bright_integral_relative_difference_abs_max": 0.2,
+    "stable_coverage_fraction_min": 0.7
+  },
+  "pilot_activation": "仅评价角色组可解锁 J4；开发组参考统计只用于方法开发。即使开发组满足局部统计门槛，也不以其替代独立评价组。"
+}
