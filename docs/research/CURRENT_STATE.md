@@ -9,6 +9,7 @@
 - **资源偏差：** 46 份 `runtime.json` run elapsed 合计29,390.103秒，超过冻结的28,800秒 GPU run 总量上限590.103秒；训练/诊断项扣除预检与N4推理评价后为28,770.483秒，但包含Selection评价，不能拆成纯optimizer时间。按原冻结口径保留超限记录；未再运行GPU工作。
 - **历史状态：** H1 M3=`FAIL`，H2/H3=`NOT_ADJUDICATED`，H4=`FAIL`，B1/B1R/B1F=`NOT_PROMOTED`，C2 v2=`UNJUDGED`，C3-B=`CLOSED`；研究总纲 v1.9 未修改。
 - **权威入口：** [Phase I 最终研究报告](PHASE_I_FINAL_RESEARCH_REPORT.md)、[实施计划](PHASE_I_IMPLEMENTATION_PLAN.md)、[实验登记](EXPERIMENT_REGISTRY.md)、[决策日志](DECISION_LOG.md)、[真实 SAR 获取记录](PHASE_I_REAL_SAR_DATA_ACQUISITION.md)、[机器决策](../../experiments/phase_i_structure_speckle_20261202_run02/phase_i_decision.json)。
+- **代码交付：** Phase I 报告、代码、测试、协议与紧凑审计记录已提交为 `dad087314a1faa8fbdc83a17aceb3ad7b1435c3b` 并推送至 `origin/codex/phase-i-structure-speckle-restoration`；推送后只读远端 ref 返回相同 SHA。完整训练输出、逐 draw/逐组 CSV、checkpoint 与生成数组保留在隔离 worktree，没有纳入 Git。
 - **下一步（最多两项）：** (1) 认证可用后下载并资格审查一个 OPERA VV 栈；(2) 只有在新 cohort、至少三个新 seed 和多重比较规则冻结后，独立复核 TE1。
 
 ## 2026-12-02 Phase H 阶段收尾
