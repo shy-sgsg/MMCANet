@@ -6,7 +6,7 @@
 
 **技术栈：** Python、现有 `requests`、`rasterio`/GDAL、NumPy、pytest；STAC REST API 与匿名 HTTPS Range 请求；GPU 使用量为 0。
 
-**规格：** `/home/shy/.codex/attachments/2aa68cdf-ec87-4be8-8fad-cd1e72d90db2/goal-objective.md`；研究边界以 `docs/research/RESEARCH_CHARTER.md` v1.9 与本分支 `CURRENT_STATE.md` 为准。
+**规格：** `/home/shy/.codex/attachments/2aa68cdf-ec87-4be8-8fad-cd1e72d90db2/goal-objective.md`；研究边界以项目当前生效的 `docs/research/RESEARCH_CHARTER.md` 与本分支 `CURRENT_STATE.md` 为准。
 
 ## 全局约束
 
@@ -47,7 +47,7 @@
 
 ### 任务 3：产品、配准与参考资格
 
-**文件：** `scripts/phase_i6r_reference.py`、`tests/test_phase_i6r_reference.py`、`docs/research/PHASE_I6R_REFERENCE_QUALIFICATION.md`、参考 manifest。
+**文件：** `scripts/phase_i6r_reference_qualification.py`、`tests/test_phase_i6r_reference_qualification.py`、`docs/research/PHASE_I6R_REFERENCE_QUALIFICATION.md`、参考 manifest。
 
 **验收：** 复用现有 GeoTIFF 检查逻辑；基于冻结 2 个输入、5 个参考 A、5 个参考 B 成员，以线性强度构建均值；报告共同有效比例、单时相/参考 ENL、分半差异、时序稳定性、边缘与亮结构偏差及残差相关。任何基础或参考门失败都不得进入 pilot。
 
@@ -59,6 +59,6 @@
 
 ### 任务 5：结论、同步、审查与交付
 
-**文件：** `docs/research/PHASE_I6R_FINAL_REPORT.md`、`docs/research/CHATGPT_REVIEW_REQUEST_PHASE_I6R.md`、`experiments/phase_i6r_deafrica_20261203/phase_i6r_decision.json`，以及 `CURRENT_STATE.md`、`DECISION_LOG.md`、`EXPERIMENT_REGISTRY.md`、`RESEARCH_RISKS.md`。
+**文件：** `docs/research/PHASE_I6R_FINAL_REPORT.md`、`docs/research/PHASE_I6R_REVIEW_REQUEST.md`、`experiments/phase_i6r_deafrica_20261203/phase_i6r_decision.json`，以及 `CURRENT_STATE.md`、`DECISION_LOG.md`、`EXPERIMENT_REGISTRY.md`、`RESEARCH_RISKS.md`。
 
 **验收：** 按阻塞/失败/单时序合格/pilot 完成分别作出机器判定；通过目标测试、编译、JSON、链接、协议哈希及 `git diff --check`；独立审查后仅提交本计划 allowlist，推送隔离分支并核验远端 SHA；不合并主分支。

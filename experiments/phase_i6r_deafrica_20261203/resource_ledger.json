@@ -35,25 +35,56 @@
     "current_resource_check_utc": "2026-12-03T04:44:20.874807+00:00"
   },
   "usage": {
-    "network_received_body_bytes": 124853051,
-    "new_persistent_bytes": 1076748,
-    "peak_new_persistent_bytes": 1076748,
+    "network_received_body_bytes": 157817659,
+    "new_persistent_bytes": 8112461,
+    "peak_new_persistent_bytes": 8112461,
     "gpu_seconds": 0,
     "cpu_network_wall_seconds": 4927,
     "network_received_body_bytes_exact_before_failed_scan": 275002,
     "failed_scan_body_bytes_min": 1,
     "failed_scan_body_bytes_max": 2097152,
     "network_received_body_bytes_estimate_from_identical_prefix_query": 484727,
-    "network_accounting_status": "CONSERVATIVE_UPPER_BOUND; earlier metadata scan response bytes and first COG no-Range 200 body have uncertain actual size; all logged 206 response bodies counted exactly",
-    "network_received_body_bytes_exact_components": 43695770,
-    "network_received_body_bytes_lower_bound": 43695772,
-    "network_received_body_bytes_upper_bound": 124853051,
+    "network_accounting_status": "CONSERVATIVE_UPPER_BOUND; first-round metadata/unranged COG response sizes uncertain; all successful raster Range lengths counted exactly, including supplemental ANGLE/AREA rounds",
+    "network_received_body_bytes_exact_components": 76660378,
+    "network_received_body_bytes_lower_bound": 76660380,
+    "network_received_body_bytes_upper_bound": 157817659,
     "exact_successful_raster_range_bytes": 36555112,
     "first_failed_cog_exact_range_bytes": 2998272,
     "first_failed_cog_unranged_200_body_max_bytes": 78994593,
     "first_round_elapsed_wall_seconds": 4927,
-    "new_persistent_bytes_snapshot": 4731968,
-    "first_failed_vv_retry_range_bytes_exact": 2998272
+    "new_persistent_bytes_snapshot": 8112461,
+    "first_failed_vv_retry_range_bytes_exact": 2998272,
+    "auxiliary_range_bytes_exact": 32964608,
+    "supplemental_round_wall_time": {
+      "auxiliary_round_v1": {
+        "frozen_at_utc": "2026-12-03T05:30:24Z",
+        "deadline_utc": "2026-12-03T05:40:24Z",
+        "wall_cap_seconds": 600,
+        "last_acquisition_manifest_mtime_utc": "2026-12-03T05:40:22.894616Z",
+        "last_curl_log_mtime_utc": "2026-12-03T05:40:51.177344Z",
+        "wall_seconds_to_last_log_mtime": 627.177344,
+        "over_cap_seconds_to_last_log_mtime": 27.177344,
+        "status": "POSSIBLE_WALL_OVERRUN_FINAL_LOG_PERSISTED_AFTER_DEADLINE"
+      },
+      "auxiliary_round_v2": {
+        "frozen_at_utc": "2026-12-03T05:47:58.615369Z",
+        "deadline_utc": "2026-12-03T05:55:58.615369Z",
+        "wall_cap_seconds": 480,
+        "last_raster_write_utc": "2026-12-03T05:51:06.840091Z",
+        "local_qualification_summary_written_utc": "2026-12-03T05:57:46.572139Z",
+        "wall_seconds_to_local_summary": 587.95677,
+        "over_cap_seconds": 107.95677,
+        "status": "LOCAL_PIXEL_SUMMARY_WRITTEN_AFTER_DEADLINE"
+      },
+      "angle_retry_v1": {
+        "frozen_at_utc": "2026-12-03T05:53:30.762951Z",
+        "deadline_utc": "2026-12-03T05:54:30.762951Z",
+        "wall_cap_seconds": 60,
+        "acquisition_log_written_utc": "2026-12-03T05:53:59.148666Z",
+        "status": "WITHIN_DEADLINE"
+      }
+    },
+    "resource_protocol_compliance": "INITIAL_5400_SECOND_ROUND_WITHIN_CAP; SUPPLEMENTAL_ANGLE_AREA_ROUNDS_HAVE_RECORDED_WALL_TIME_DEVIATIONS_OR_UNCERTAINTY; NETWORK_UPPER_BOUND_AND_PERSISTENT_CAP_WITHIN_LIMIT; GPU_ZERO"
   },
   "events": [
     {
@@ -196,6 +227,80 @@
       "range_body_bytes_exact": 2998272,
       "local_raster_written": false,
       "cause": "Rasterio 1.5.0 DatasetReader.filesize AttributeError after pixel read; Range response body counted from first_vv_gdal_curl.log"
+    },
+    {
+      "utc": "2026-12-03T05:57:46.572139+00:00",
+      "event": "all_angle_area_windows_acquired_except_original_failure_retried_successfully",
+      "asset_count": 24,
+      "auxiliary_range_bytes_exact": 32964608,
+      "auxiliary_rounds": {
+        "auxiliary_round2": {
+          "range_bytes_exact": 21987328,
+          "range_responses": 33
+        },
+        "auxiliary_round3": {
+          "range_bytes_exact": 10780672,
+          "range_responses": 14
+        },
+        "auxiliary_round4": {
+          "range_bytes_exact": 196608,
+          "range_responses": 2
+        }
+      },
+      "gpu_seconds": 0
+    },
+    {
+      "utc": "2026-12-03T06:15:30Z",
+      "event": "local_review_v2_snapshot_and_qualification_v3_written",
+      "protocol": "protocols/mmcanet_phase_i6r/local_review_fixes_v2_20261203.json",
+      "reference_qualification": "experiments/phase_i6r_deafrica_20261203/reference_qualification_v3.json",
+      "reference_qualification_sha256": "171afa1c32b112e7c49d28c3a46253a083fd77929dae9a602860e53284a38cf3",
+      "data_and_run_artifacts_bytes": 8112461,
+      "network_bytes_upper_bound": 157817659,
+      "gpu_seconds": 0,
+      "cpu_pilot_run": false,
+      "test_confirmation_accessed": false
+    },
+    {
+      "utc": "2026-12-03T06:26:19Z",
+      "event": "local_review_v2_verification",
+      "protocol": "protocols/mmcanet_phase_i6r/local_review_fixes_v2_20261203.json",
+      "targeted_tests": "17 passed",
+      "python_compile": "scripts and tests passed",
+      "strict_json_files": 5,
+      "source_tiff_hashes_verified": 48,
+      "generated_tiff_hashes_verified": 3,
+      "git_diff_check": "passed",
+      "network_bytes_added": 0,
+      "gpu_seconds": 0,
+      "test_confirmation_accessed": false
+    },
+    {
+      "utc": "2026-12-03T06:33:00Z",
+      "event": "supplemental_round_wall_time_audit_correction",
+      "note": "05:57:46.572139Z records local auxiliary qualification summary creation, not raster acquisition completion; raster writes and last retry log were earlier. Auxiliary v2 summary was written 107.957 seconds beyond its 480-second cap. Auxiliary v1 last GDAL log mtime was 27.177 seconds after its 600-second deadline although final acquired-window manifest mtime was 1.105 seconds before it; exact request-process end cannot be confirmed. No deadlines are redefined.",
+      "network_bytes_added": 0,
+      "gpu_seconds": 0,
+      "test_confirmation_accessed": false
+    },
+    {
+      "utc": "2026-12-03T06:41:34Z",
+      "event": "independent_followup_and_final_local_verification",
+      "independent_review": "CONDITIONAL_READY_TO_COMMIT",
+      "review_limits": [
+        "no raster pixel inspection",
+        "no tests rerun by reviewer"
+      ],
+      "targeted_tests": "17 passed",
+      "python_compile": "scripts and tests passed",
+      "strict_json_files": 5,
+      "source_tiff_hashes_verified": 48,
+      "generated_tiff_hashes_verified": 3,
+      "git_diff_check": "passed",
+      "network_bytes_added": 0,
+      "gpu_seconds": 0,
+      "test_confirmation_accessed": false,
+      "phase_i6r_relative_links": "17 passed"
     }
   ],
   "protected_access_flags": {

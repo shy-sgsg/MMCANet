@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_deafrica_auxiliary_assets_v2_20261203",
+  "status": "FROZEN_BEFORE_REMAINING_AUXILIARY_PIXEL_READS",
+  "frozen_at_utc": "2026-12-03T05:47:58.615369Z",
+  "deadline_utc": "2026-12-03T05:55:58.615369Z",
+  "purpose": "Finish only the parent protocol fixed ANGLE/AREA local windows not successfully written in the prior supplement; no candidate/date/role/window changes.",
+  "parent_protocol_sha256": "d3ceeac579349ac56aa8a80409fb175edda9758d708a83e940464c84077160d9",
+  "parent_series_sha256": "4b12093463cfdc7a037b8ab3c91018e08e91abecad7103b0efa7d3d012312db5",
+  "parent_window_sha256": "5bc9586f3290770eb5bac3104a55e64985aedebcf4dbe7a6ec891ea1ca5898b7",
+  "previous_supplement_protocol_sha256": "60c67922b162017ac52e538e034dba5d20eea149b8f44181269c381f4ec0a297",
+  "source_group": "Inherited unchanged from frozen S27E024 Sentinel-1A IW ascending relative orbit 14 series.",
+  "fixed_window": "Inherited unchanged from pixel_window_freeze.json; 256x256; no warp/resize.",
+  "remaining_assets": [
+    {
+      "item_id": "S27E024_2023_09_25_06149D",
+      "role": "reference_B",
+      "asset": "ANGLE",
+      "local_filename": "S27E024_2023_09_25_06149D_ANGLE.tif"
+    },
+    {
+      "item_id": "S27E024_2023_09_25_06149D",
+      "role": "reference_B",
+      "asset": "AREA",
+      "local_filename": "S27E024_2023_09_25_06149D_AREA.tif"
+    },
+    {
+      "item_id": "S27E024_2023_10_31_062694",
+      "role": "reference_A",
+      "asset": "ANGLE",
+      "local_filename": "S27E024_2023_10_31_062694_ANGLE.tif"
+    },
+    {
+      "item_id": "S27E024_2023_10_31_062694",
+      "role": "reference_A",
+      "asset": "AREA",
+      "local_filename": "S27E024_2023_10_31_062694_AREA.tif"
+    },
+    {
+      "item_id": "S27E024_2023_11_24_0632A3",
+      "role": "reference_B",
+      "asset": "ANGLE",
+      "local_filename": "S27E024_2023_11_24_0632A3_ANGLE.tif"
+    },
+    {
+      "item_id": "S27E024_2023_11_24_0632A3",
+      "role": "reference_B",
+      "asset": "AREA",
+      "local_filename": "S27E024_2023_11_24_0632A3_AREA.tif"
+    },
+    {
+      "item_id": "S27E024_2023_12_30_0644CD",
+      "role": "input",
+      "asset": "ANGLE",
+      "local_filename": "S27E024_2023_12_30_0644CD_ANGLE.tif"
+    },
+    {
+      "item_id": "S27E024_2023_12_30_0644CD",
+      "role": "input",
+      "asset": "AREA",
+      "local_filename": "S27E024_2023_12_30_0644CD_AREA.tif"
+    }
+  ],
+  "failure_policy": "One attempt per remaining asset. Preserve errors; do not substitute items, dates, or regions.",
+  "resource_caps": {
+    "round_network_bytes_max": 16777216,
+    "cumulative_network_bytes_max": 1073741824,
+    "cumulative_network_upper_bound_at_freeze": 146840379,
+    "round_persistent_bytes_max": 33554432,
+    "cumulative_persistent_bytes_max": 2147483648,
+    "existing_task_artifact_snapshot_bytes": 6646291,
+    "minimum_free_disk_bytes": 5368709120,
+    "round_wall_seconds_max": 480,
+    "gpu_seconds_max": 0
+  },
+  "first_round_deadline_unchanged": "2026-12-03T05:18:29Z",
+  "previous_supplement_deadline_unchanged": "2026-12-03T05:40:24Z",
+  "test_confirmation_access": false,
+  "thresholds_or_roles_changed": false
+}

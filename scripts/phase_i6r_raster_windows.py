@@ -20,6 +20,7 @@ from scripts.phase_i6r_public_data import append_access_record, sanitize_url_for
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_HOST = "deafrica-sentinel-1.s3.af-south-1.amazonaws.com"
+ALLOWED_ASSETS = {"vv", "mask", "angle", "area"}
 
 
 def validate_public_source_url(url: str) -> str:
@@ -31,6 +32,13 @@ def validate_public_source_url(url: str) -> str:
     if not parts.path.endswith(".tif"):
         raise ValueError("only frozen GeoTIFF assets may be read")
     return url
+
+
+def validate_asset_name(asset: str) -> str:
+    normalized = asset.lower()
+    if normalized not in ALLOWED_ASSETS:
+        raise ValueError("asset is outside the frozen asset allowlist")
+    return normalized
 
 
 def write_window_exclusive(path: str | Path, values: np.ndarray, profile: Mapping[str, Any]) -> None:
@@ -73,8 +81,9 @@ def acquire_windows(
     candidate_by_id = {item["item_id"]: item for item in candidates["items"]}
     if len(set(item_ids)) != len(item_ids) or any(item_id not in member_by_id for item_id in item_ids):
         raise ValueError("requested item IDs must be unique members of the frozen series")
-    if not assets or any(asset not in {"vv", "mask"} for asset in assets):
-        raise ValueError("only frozen VV and MASK assets are allowed")
+    if not assets:
+        raise ValueError("at least one frozen asset is required")
+    assets = [validate_asset_name(asset) for asset in assets]
 
     expected_grid = frozen_window["grid"]
     win = frozen_window["window"]
@@ -151,14 +160,15 @@ def acquire_windows(
                 "finite_pixel_count": int(finite.sum()),
                 "finite_fraction": float(finite.mean()),
             }
-            if asset == "vv":
+            if asset == "mask":
+                unique, counts = np.unique(values, return_counts=True)
+                record["value_counts"] = {str(int(value)): int(count) for value, count in zip(unique, counts)}
+            else:
                 selected = values[finite]
                 record["finite_min"] = float(selected.min()) if selected.size else None
                 record["finite_max"] = float(selected.max()) if selected.size else None
                 record["finite_mean"] = float(selected.mean()) if selected.size else None
-            else:
-                unique, counts = np.unique(values, return_counts=True)
-                record["value_counts"] = {str(int(value)): int(count) for value, count in zip(unique, counts)}
+                record["finite_percentiles_1_50_99"] = [float(x) for x in np.percentile(selected, [1, 50, 99])] if selected.size else None
             append_access_record(access_log, record)
             records.append(record)
     return records
@@ -173,7 +183,7 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/phase_i6r_deafrica_20261203")
     parser.add_argument("--access-log", type=Path, default=run_dir / "acquired_windows.jsonl")
     parser.add_argument("--item-id", action="append", dest="item_ids")
-    parser.add_argument("--asset", action="append", choices=["vv", "mask"], dest="assets")
+    parser.add_argument("--asset", action="append", choices=sorted(ALLOWED_ASSETS), dest="assets")
     args = parser.parse_args()
     series = _strict_json(args.series)
     item_ids = args.item_ids or [member["item_id"] for member in series["chronological_members"]]

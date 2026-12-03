@@ -1,0 +1,21 @@
+{
+  "rounds": {
+    "auxiliary_round2": {
+      "range_bytes_exact": 21987328,
+      "range_responses": 33
+    },
+    "auxiliary_round3": {
+      "range_bytes_exact": 10780672,
+      "range_responses": 14
+    },
+    "auxiliary_round4": {
+      "range_bytes_exact": 196608,
+      "range_responses": 2
+    }
+  },
+  "auxiliary_range_bytes_exact": 32964608,
+  "cumulative_exact_components": 76660378,
+  "cumulative_lower_bound": 76660380,
+  "cumulative_conservative_upper_bound": 157817659,
+  "network_cap_bytes": 1073741824
+}

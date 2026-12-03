@@ -1,6 +1,7 @@
 """Build independent temporal SAR references and evaluate frozen qualification gates."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -9,6 +10,7 @@ from typing import Any, Sequence
 
 import numpy as np
 import rasterio
+from affine import Affine
 from scipy import ndimage
 
 from scripts.phase_i6r_public_data import append_access_record
@@ -107,6 +109,63 @@ def _enl(values: np.ndarray) -> float | None:
     return float(np.mean(flat) ** 2 / variance) if variance > 0 else None
 
 
+def write_reference_artifacts(
+    output_dir: str | Path,
+    result: dict[str, Any],
+    ref_a: np.ndarray,
+    ref_b: np.ndarray,
+    common: np.ndarray,
+    stable: np.ndarray,
+    profile: dict[str, Any],
+    *,
+    report_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Write A/B and stable-mask GeoTIFFs exclusively, then bind their hashes in JSON."""
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report_path = Path(report_path) if report_path is not None else output_dir / "reference_qualification.json"
+    paths = {
+        "reference_A": output_dir / "stat_reference_A_VV_mean.tif",
+        "reference_B": output_dir / "stat_reference_B_VV_mean.tif",
+        "stable_mask": output_dir / "stable_mask_A_B.tif",
+        "report": report_path,
+    }
+    existing = [path for path in paths.values() if path.exists()]
+    if existing:
+        raise FileExistsError(existing[0])
+
+    float_profile = dict(profile)
+    float_profile.update(driver="GTiff", width=ref_a.shape[1], height=ref_a.shape[0], count=1, dtype="float32", nodata=float("nan"), compress="deflate", tiled=True, blockxsize=256, blockysize=256)
+    out_a, out_b = ref_a.astype(np.float32, copy=True), ref_b.astype(np.float32, copy=True)
+    out_a[~common], out_b[~common] = np.nan, np.nan
+    write_window_exclusive(paths["reference_A"], out_a, float_profile)
+    write_window_exclusive(paths["reference_B"], out_b, float_profile)
+    mask_profile = dict(float_profile, dtype="uint8", nodata=255)
+    stable_output = stable.astype(np.uint8)
+    stable_output[~common] = 255
+    write_window_exclusive(paths["stable_mask"], stable_output, mask_profile)
+
+    report = dict(result)
+    report["generated_outputs"] = {}
+    for name in ("reference_A", "reference_B", "stable_mask"):
+        path = paths[name]
+        with rasterio.open(path) as dataset:
+            nodata = dataset.nodata
+        report["generated_outputs"][name] = {
+            "path": str(path),
+            "size_bytes": path.stat().st_size,
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "shape": list(stable.shape),
+            "dtype": "uint8" if name == "stable_mask" else "float32",
+            "nodata": 255 if name == "stable_mask" else ("NaN" if nodata is not None and math.isnan(nodata) else nodata),
+        }
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    with report_path.open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, ensure_ascii=False, indent=2, allow_nan=False)
+        stream.write("\n")
+    return report
+
+
 def qualify(values: np.ndarray, valid: np.ndarray, dates: Sequence[str], roles: Sequence[str]) -> dict[str, Any]:
     if values.shape[0] != 12 or valid.shape != values.shape or len(dates) != 12 or len(roles) != 12:
         raise ValueError("qualification requires the exact frozen 12-date series")
@@ -188,6 +247,12 @@ def qualify(values: np.ndarray, valid: np.ndarray, dates: Sequence[str], roles: 
         "registration": {"method": "phase correlation on Hann-tapered gradient magnitude of log1p(linear VV); compared each date to input index 0", "translation_to_input_0": shifts, "maximum_translation_pixels": max_shift, "uncertainty_method": "inverse peak-to-sidelobe ratio, heuristic; not a calibrated confidence interval"},
         "edge_position": {"method": "Sobel gradient of log1p(linear VV), threshold each reference at its valid-pixel 95th percentile, symmetric Euclidean distance", "A_B_p95_pixels": edge_p95},
         "spatial_ENL_diagnostic_not_gate": {"ROI": "entire common stable window, land-cover homogeneity not established", "input_values": input_enl, "reference_values": reference_enl, "minimum_reference_gain_over_median_input": enl_gain, "gate_status": "UNMEASURED_NO_INDEPENDENT_HOMOGENEOUS_ROI"},
+        "unmeasured_diagnostics": [
+            "spatial_speckle_residual_correlation",
+            "temporal_residual_correlation",
+            "bright_structure_peak_and_local_integral_error",
+            "edge_width_and_gradient_difference",
+        ],
         "thresholds": thresholds,
         "gates": gates,
         "cpu_pilot_allowed": bool(eligible),
@@ -197,17 +262,31 @@ def qualify(values: np.ndarray, valid: np.ndarray, dates: Sequence[str], roles: 
 def main() -> int:
     run = ROOT / "experiments/phase_i6r_deafrica_20261203"
     data_dir = ROOT / "data/phase_i6r_deafrica_20261203"
+    parser = argparse.ArgumentParser(description="基于冻结的 VV/MASK 时序资格审查并写出带哈希的参考产物")
+    parser.add_argument("--data-dir", type=Path, default=data_dir)
+    parser.add_argument("--output-dir", type=Path, default=data_dir / "qualification_outputs_v3")
+    parser.add_argument("--report-path", type=Path, default=run / "reference_qualification_v3.json")
+    args = parser.parse_args()
+    output_paths = [args.output_dir / name for name in ("stat_reference_A_VV_mean.tif", "stat_reference_B_VV_mean.tif", "stable_mask_A_B.tif")]
+    output_paths.append(args.report_path)
+    existing = [path for path in output_paths if path.exists()]
+    if existing:
+        raise FileExistsError(existing[0])
     series = json.loads((run / "selected_series_freeze.json").read_text())
     window_freeze = json.loads((run / "pixel_window_freeze.json").read_text())
     members = series["chronological_members"]
     values, masks, dates, roles = [], [], [], []
+    input_hashes = {}
     for member in members:
         item_id = member["item_id"]
-        with rasterio.open(data_dir / f"{item_id}_VV.tif") as ds:
+        vv_path, mask_path = args.data_dir / f"{item_id}_VV.tif", args.data_dir / f"{item_id}_MASK.tif"
+        with rasterio.open(vv_path) as ds:
             values.append(ds.read(1))
             profile = ds.profile.copy()
-        with rasterio.open(data_dir / f"{item_id}_MASK.tif") as ds:
+        with rasterio.open(mask_path) as ds:
             masks.append(ds.read(1))
+        input_hashes[vv_path.name] = hashlib.sha256(vv_path.read_bytes()).hexdigest()
+        input_hashes[mask_path.name] = hashlib.sha256(mask_path.read_bytes()).hexdigest()
         dates.append(member["date"])
         roles.append(member["role"])
     values_np = np.stack(values)
@@ -220,23 +299,14 @@ def main() -> int:
         "series_freeze_sha256": hashlib.sha256((run / "selected_series_freeze.json").read_bytes()).hexdigest(),
         "pixel_window_freeze_sha256": hashlib.sha256((run / "pixel_window_freeze.json").read_bytes()).hexdigest(),
         "metric_definition_freeze_sha256": hashlib.sha256((run / "reference_metric_definition_freeze.json").read_bytes()).hexdigest(),
-        "source_asset_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(data_dir.glob("*.tif"))},
+        "source_asset_sha256": input_hashes,
         "mask_valid_rule": "MASK==1 and finite VV; official DE Africa class definitions recorded in source review",
         "window": window_freeze["window"],
         "test_or_confirmation_accessed": False,
     })
-    output_json = run / "reference_qualification.json"
-    output_json.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    profile.update(driver="GTiff", width=ref_a.shape[1], height=ref_a.shape[0], count=1, dtype="float32", nodata=float("nan"), compress="deflate", tiled=True, blockxsize=256, blockysize=256)
-    profile["transform"] = rasterio.Affine(*window_freeze["window"]["affine_transform"][:6])
-    out_a, out_b = ref_a.copy(), ref_b.copy()
-    out_a[~common], out_b[~common] = np.nan, np.nan
-    write_window_exclusive(data_dir / "stat_reference_A_VV_mean.tif", out_a, profile)
-    write_window_exclusive(data_dir / "stat_reference_B_VV_mean.tif", out_b, profile)
-    mask_profile = dict(profile, dtype="uint8", nodata=0)
-    mask_profile["nodata"] = 255
-    write_window_exclusive(data_dir / "stable_mask_A_B_v2.tif", stable.astype(np.uint8), mask_profile)
-    append_access_record(run / "reference_qualification_access.jsonl", {"status": result["status"], "decision": result["decision"], "cpu_pilot_allowed": result["cpu_pilot_allowed"], "reference_qualification_path": str(output_json)})
+    profile["transform"] = Affine(*window_freeze["window"]["affine_transform"][:6])
+    result = write_reference_artifacts(args.output_dir, result, ref_a, ref_b, common, stable, profile, report_path=args.report_path)
+    append_access_record(run / "reference_qualification_access.jsonl", {"status": result["status"], "decision": result["decision"], "cpu_pilot_allowed": result["cpu_pilot_allowed"], "reference_qualification_path": str(args.report_path)})
     print(json.dumps({"资格结论": result["status"], "通过门槛": result["gates"], "common_valid_fraction": result["common_valid_fraction"], "stable_pixel_fraction": result["stable_pixel_fraction"], "CPU_pilot": result["cpu_pilot_allowed"]}, ensure_ascii=False))
     return 0
 

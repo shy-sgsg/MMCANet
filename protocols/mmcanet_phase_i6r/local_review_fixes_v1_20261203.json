@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_local_review_fixes_v1_20261203",
+  "status": "FROZEN_BEFORE_REVIEW_FIXES",
+  "frozen_at_utc": "2026-12-03T06:01:29.783600Z",
+  "deadline_utc": "2026-12-03T06:16:29.783600Z",
+  "purpose": "Address independent review findings and complete local evidence/report synchronization without additional remote raster requests or reading protected data.",
+  "reviewed_commit": "cf98d9fa966b578d7e7f0fc719c8600a6f26952c",
+  "network_bytes_max": 0,
+  "gpu_seconds_max": 0,
+  "cpu_wall_seconds_max": 900,
+  "new_persistent_bytes_max": 67108864,
+  "cumulative_task_persistent_bytes_max": 2147483648,
+  "current_persistent_bytes_snapshot": 7635127,
+  "minimum_free_disk_bytes": 5368709120,
+  "free_disk_at_freeze_bytes": 36881805312,
+  "allowed_inputs": [
+    "existing committed code/docs/manifests",
+    "already acquired local VV/MASK/ANGLE/AREA windows for the fixed series",
+    "synthetic unit-test arrays"
+  ],
+  "forbidden": [
+    "any network access",
+    "GPU",
+    "test/confirmation/consumed payloads",
+    "new date/region/window selection",
+    "changing gates or prior numeric results"
+  ],
+  "review_findings_sha256": "181e1a94e88c99d4ee4605bb6e504286c77121b730720cbc442c192bcc90b063"
+}

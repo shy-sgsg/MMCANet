@@ -55,7 +55,7 @@
     "row_off": 4621,
     "width": 256
   },
-  "reference_qualification": "experiments/phase_i6r_deafrica_20261203/reference_qualification_v2.json",
+  "reference_qualification": "experiments/phase_i6r_deafrica_20261203/reference_qualification_v3.json",
   "failed_gates": [
     "temporal_trend",
     "A_B_correlation"
@@ -66,9 +66,83 @@
   "cpu_pilot_run": false,
   "gpu_seconds": 0,
   "test_confirmation_payload_accessed": false,
-  "network_bytes_exact_components": 43695770,
-  "network_bytes_lower_bound": 43695772,
-  "network_bytes_conservative_upper_bound": 124853051,
+  "network_bytes_exact_components": 76660378,
+  "network_bytes_lower_bound": 76660380,
+  "network_bytes_conservative_upper_bound": 157817659,
   "resource_ledger": "experiments/phase_i6r_deafrica_20261203/resource_ledger.json",
-  "historical_gates_modified": false
+  "historical_gates_modified": false,
+  "input_assets_acquired": [
+    "VV",
+    "MASK",
+    "ANGLE",
+    "AREA"
+  ],
+  "input_asset_window_count": 48,
+  "auxiliary_qualification": "experiments/phase_i6r_deafrica_20261203/auxiliary_qualification_v2.json",
+  "reference_qualification_sha256": "171afa1c32b112e7c49d28c3a46253a083fd77929dae9a602860e53284a38cf3",
+  "generated_reference_outputs": {
+    "reference_A": {
+      "path": "data/phase_i6r_deafrica_20261203/qualification_outputs_v3/stat_reference_A_VV_mean.tif",
+      "size_bytes": 231569,
+      "sha256": "e46cb93877e53e6deffccc8a3687650cbfd3bc4b0bd1ff6eba176691fdfde8a4",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "float32",
+      "nodata": "NaN"
+    },
+    "reference_B": {
+      "path": "data/phase_i6r_deafrica_20261203/qualification_outputs_v3/stat_reference_B_VV_mean.tif",
+      "size_bytes": 231940,
+      "sha256": "aab988b902bedfbb23cab24ca568f43929a5c0f9efcc1c2af44de888439e4afe",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "float32",
+      "nodata": "NaN"
+    },
+    "stable_mask": {
+      "path": "data/phase_i6r_deafrica_20261203/qualification_outputs_v3/stable_mask_A_B.tif",
+      "size_bytes": 1626,
+      "sha256": "a46290154a9e25c36d06a73caf2dd49b5e78406289fa1d238bdd5b4f0fbcedd1",
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "uint8",
+      "nodata": 255
+    }
+  },
+  "unmeasured_diagnostics": [
+    "spatial_speckle_residual_correlation",
+    "temporal_residual_correlation",
+    "bright_structure_peak_and_local_integral_error",
+    "edge_width_and_gradient_difference"
+  ],
+  "verification": {
+    "targeted_tests": "17 passed (includes frozen window offset assertion)",
+    "python_compile": "scripts and tests passed",
+    "strict_json_files": 5,
+    "source_hashes_verified": {
+      "VV_MASK": 24,
+      "ANGLE_AREA": 24
+    },
+    "generated_reference_hashes_verified": 3,
+    "git_diff_check": "passed",
+    "network_used_during_local_review": false,
+    "phase_i6r_relative_links": "17 passed"
+  },
+  "resource_protocol_compliance": "PARTIAL_WITH_SUPPLEMENTAL_WALL_TIME_DEVIATION",
+  "resource_protocol_deviations": [
+    "auxiliary_round_v2 local pixel summary was written at 2026-12-03T05:57:46.572139Z, 107.957 seconds after the frozen 480-second deadline; no additional network transfer occurred in that summary step.",
+    "auxiliary_round_v1 final GDAL log mtime was 27.177 seconds after its 600-second deadline, while the final acquired-window manifest was written before the deadline; exact process end is uncertain."
+  ],
+  "failed_or_unmeasured_gates": [
+    "temporal_trend",
+    "A_B_correlation",
+    "reference_ENL: no independently qualified homogeneous ROI"
+  ],
+  "independent_review_status": "FOLLOWUP_CONDITIONAL_READY_TO_COMMIT; transfer byte guard remains prerequisite before future generic reuse"
 }

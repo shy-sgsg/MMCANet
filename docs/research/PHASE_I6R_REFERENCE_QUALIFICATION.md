@@ -13,9 +13,10 @@
 - 相对 input index 0 的最大相位相关平移 0.0346 px，通过 0.5 px 门槛。报告的逆 peak-to-sidelobe ratio 是启发式不确定度，不是校准置信区间。
 - 线性域全时段趋势比例中位数 0.3598、p95 1.0836、最大 3.6062；最大值超过 0.1 门槛，失败。
 - 全窗口空间 ENL 诊断的参考/输入比为 1.1208，但该窗口没有独立确认的同质 ROI；因此该值不能验证 ENL 门槛，也不能证明低斑。
+- 未计算空间/时间残差相关、亮结构 peak 与 local-integral 误差、edge width 与 gradient 差异；这些 R3/R4 项仍为未测，不能按未失败解读。
 
 ## 决定
 
 状态 `NOT_QUALIFIED_FOR_CPU_PILOT`。失败项为时间趋势和 A/B 相关；ENL 门槛因缺少独立同质 ROI 而未测定。CPU pilot 未运行，GPU 为 0 秒。不得依该时序构造任何 clean target 或算法晋级结论。
 
-完整数值、所有 11 个平移估计、阈值和输入/输出哈希见 [`reference_qualification_v2.json`](../../experiments/phase_i6r_deafrica_20261203/reference_qualification_v2.json)。首版 `stable_mask_A_B.tif` 将类别 0 与 nodata tag 混用，文件保留作审计记录；权威稳定掩膜为 [`stable_mask_A_B_v2.tif`](../../data/phase_i6r_deafrica_20261203/stable_mask_A_B_v2.tif)，nodata=255。
+资格脚本的可复现入口已改为 `scripts/phase_i6r_reference_qualification.py`，并拒绝覆盖既有报告/TIFF。由同一固定 VV/MASK 输入重新运行的规范数值报告为 [`reference_qualification_v3.json`](../../experiments/phase_i6r_deafrica_20261203/reference_qualification_v3.json)，其中包含 24 个输入 TIFF 哈希、A/B 与 stable-mask 三个生成 TIFF 的 SHA-256、大小、shape、dtype 与 NoData 元数据。生成的 v3 文件在独立 `qualification_outputs_v3/` 目录，不覆盖历史 v1/v2。首版 `stable_mask_A_B.tif` 将类别 0 与 nodata tag 混用，文件保留作审计记录；v2 也保留，v3 为新的带哈希产物。

@@ -8316,4 +8316,13 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - 解释：这是一组单 tile 的探索性参考候选，不能称为 clean ground truth、跨场景验证或已证明低斑；不得由此晋级 C1/C2/C3 或算法主张。
 - 执行：未运行 CPU pilot、训练、推理或 GPU；未读取 test/confirmation 载荷。原协议阈值、数据角色、窗口及历史 gate 未修改。
 - 后续条件：若要继续，先建立可核验的同质 ROI/参考资格方案并新建协议与输出目录；不得在当前窗口上调参或重新选区。
-- 详见[最终报告](PHASE_I6R_FINAL_REPORT.md)、[资格结果](../../experiments/phase_i6r_deafrica_20261203/reference_qualification.json)。
+- 详见[最终报告](PHASE_I6R_FINAL_REPORT.md)、[首轮资格结果](../../experiments/phase_i6r_deafrica_20261203/reference_qualification_v2.json)与后续审查补记 D010。
+
+## 2026-12-03 决策 D010：审查修订不改变 Phase I6-R 资格结论
+
+- **独立初审发现：** 审查指出冻结清单中的 ANGLE/AREA 窗口缺失、资格脚本报告路径与权威结果不一致且缺少输出哈希、资格门测试不足、若干 R3/R4 诊断未报告，并指出 raster helper 没有传输过程内硬字节中止。
+- **修订证据：** 后续独立补充轮次取得同一冻结 12 期的全部 ANGLE/AREA 共 24 个窗口，无场景/日期/窗口替换；总窗口资产 48 个。资格脚本现对 v3 输入/输出绑定 SHA-256，使用新目录并在写入前拒绝覆盖；定向测试扩展为 17 项，新增 mocked-COG acquisition 覆盖，并补充时序趋势阻断与输出掩膜 nodata 断言。未计算的残差相关、亮结构 peak/local-integral、edge width/gradient 已明确写入报告。
+- **资格决定：** 从既有 VV/MASK 冻结窗口按当前脚本重算的 v3 报告仍为 `NOT_QUALIFIED_FOR_CPU_PILOT`，时序趋势和 A/B 相关失败，ENL 与未测诊断保持未测。没有运行 CPU pilot、训练、推理或 GPU；不改变 C1/C2/C3 和任何历史 gate。
+- **资源：** 首轮 4,927/5,400 秒且原截止时间不变。累计网络精确组件 76,660,378 字节、下界 76,660,380 字节、保守上界 157,817,659 字节；任务数据/运行持久化快照 8,112,461 字节；GPU=0。未访问 test/confirmation 载荷。
+- **剩余审查限制：** raster helper 本身仍不能在单个 HTTP 响应流中硬截断累计字节。此次所有 Range 响应按日志核算且不确定响应按保守上界计费，未见预算超额；报告和风险记录已将传输过程内中止缺口列为未来复用的前置安全条件，等待独立跟进审查评估是否仍阻断提交。
+- **证据：** [Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)、[v3 资格结果](../../experiments/phase_i6r_deafrica_20261203/reference_qualification_v3.json)、[首轮独立审查请求](PHASE_I6R_REVIEW_REQUEST.md)。

@@ -43,6 +43,12 @@
 
 栅格读取验证了 EPSG:4326、5000×5000、0.0002° 网格、VV float32 与掩膜类别；窗口内 12 期均有 100% 有效像素，VV 零值比例为 0。0.0002° 是产品网格间距，不是物理传感器分辨率。时序组与地理场景仍只有一个，不能替代跨场景验证。
 
-首个读取尝试暴露了本地写入模式错误；第二次读取在成功取回 Range 后遇到 Rasterio `filesize` 属性错误。两次失败证据均保留并计入账本。后续读取使用 HEAD 与 HTTP 206 Range，成功窗口读取精确传输 36,555,112 字节。包括失败请求在内，累计网络字节保守上界为 124,853,051/1,073,741,824；首个无 Range 的 HTTP 200 响应实际响应体大小无法从日志确认，因此按其 Content-Length 78,994,593 字节上界计费。详见 [获取报告](PHASE_I6R_ACQUISITION_REPORT.md)、[HTTP 账本](../../experiments/phase_i6r_deafrica_20261203/cog_http_accounting.json)。
+首个读取尝试暴露了本地写入模式错误；第二次读取在成功取回 Range 后遇到 Rasterio `filesize` 属性错误。两次失败证据均保留并计入账本。后续首轮 VV/MASK 读取使用 HEAD 与 HTTP 206 Range，成功窗口读取精确传输 36,555,112 字节。以下为首轮快照：累计网络保守上界 124,853,051/1,073,741,824；首个无 Range 的 HTTP 200 响应实际响应体大小无法从日志确认，因此按其 Content-Length 78,994,593 字节上界计费。后续 ANGLE/AREA 补充轮次后的累计值见下方补记。详见 [获取报告](PHASE_I6R_ACQUISITION_REPORT.md)、[HTTP 账本](../../experiments/phase_i6r_deafrica_20261203/cog_http_accounting.json)。
 
 参考资格未通过 CPU pilot 前置门槛：最大线性时序趋势为 3.606（阈值 0.1），A/B 空间相关系数为 0.895（阈值 0.9）；无独立同质 ROI，ENL 门槛未判定。不能据此称数据已证明低散斑或 clean reference。
+
+### ANGLE/AREA 辅助资产补记
+
+后续分开的辅助预算轮次对同一冻结 12 个 item 取得了全部 12 期 ANGLE 与 AREA 窗口，没有改选 tile、时相或窗口。24 个窗口都与冻结网格一致，有限值比例为 1.0。ANGLE 为 uint8，AREA 为 float32。ANGLE 的像元时间范围均值为 0.01849、p95 为 0、最大为 1；AREA 对应为 0.02885、0.04771、0.27108。它们是辅助资产描述，不改变 VV/MASK 资格算法或 `NOT_QUALIFIED_FOR_CPU_PILOT` 结论。
+
+累计网络统计更新为精确已计量组件 76,660,378 字节、下界 76,660,380 字节、保守上界 157,817,659 字节；上界低于首轮冻结的 1 GiB 资源限额。原首轮截止时间与预算未重定义，辅助轮次各自有补充协议。详见[获取报告](PHASE_I6R_ACQUISITION_REPORT.md)和资源账本。

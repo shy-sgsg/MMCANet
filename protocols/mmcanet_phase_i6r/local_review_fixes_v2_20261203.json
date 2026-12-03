@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_local_review_fixes_v2_20261203",
+  "status": "FROZEN",
+  "frozen_at_utc": "2026-12-03T06:15:15Z",
+  "deadline_utc": "2026-12-03T06:30:15Z",
+  "limits": {
+    "network_transfer_bytes_max": 0,
+    "new_persistent_bytes_max": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "cpu_seconds_max": 600,
+    "gpu_seconds_max": 0
+  },
+  "scope": [
+    "finish local Phase I6-R review fixes, documentation sync, and evidence checks",
+    "read only existing task artifacts and already acquired local rasters; do not acquire or select new data",
+    "run targeted offline tests and Python compilation",
+    "request independent read-only follow-up review"
+  ],
+  "protected_access": {
+    "network_or_credentials": false,
+    "test_or_confirmation_payload": false,
+    "training_or_gpu": false,
+    "historical_gate_changes": false,
+    "raw_raster_git_add": false
+  }
+}

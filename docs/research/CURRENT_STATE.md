@@ -3235,4 +3235,4 @@ C1 v2 是冻结的 1,600/200/200 来源场景划分，但其官方路径与仓�
 
 ## 2026-12-03 Phase I6-R 公开 SAR 窗口获取与资格结果
 
-在隔离分支完成 DE Africa `s1_rtc` 匿名公开源审查，按预注册规则固定 `S27E024`、Sentinel-1A、IW、升轨、relative orbit 14 的 12 期序列及 256×256 窗口；读取 24 个 VV/MASK 窗口并保存独立 5/5 线性均值参考候选。每期有效覆盖和共同覆盖均为 100%，最大估计平移 0.035 px；但线性时序趋势最大值 3.606 超过 0.1，A/B 相关 0.895 低于 0.9，且缺独立同质 ROI，ENL 未判定。结论为 `NOT_QUALIFIED_FOR_CPU_PILOT`，CPU pilot 未运行，GPU=0。未访问 test/confirmation 载荷或指标。定向测试 13 项通过；当前正式研究阶段晋级状态不变。详见[Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)。
+在隔离分支完成 DE Africa `s1_rtc` 匿名公开源审查，按预注册规则固定 `S27E024`、Sentinel-1A、IW、升轨、relative orbit 14 的 12 期序列及 256×256 窗口；取得 48 个 VV/MASK/ANGLE/AREA 窗口，保存独立 5/5 线性均值参考候选。每期有效覆盖和共同覆盖均为 100%，最大估计平移 0.035 px；线性时序趋势最大值 3.606 超过 0.1，A/B 相关 0.895 低于 0.9，ENL 因缺独立同质 ROI 未判定；空间/时间残差相关、亮结构 peak/local-integral 与 edge width/gradient 未测。结论为 `NOT_QUALIFIED_FOR_CPU_PILOT`，CPU pilot 未运行，GPU=0。未访问 test/confirmation 载荷或指标。17 项定向测试和 Python 编译通过；网络保守上界 157,817,659 字节。首轮 4,927/5,400 秒合规，但辅助 v1 最终日志时间超限情况不明、v2 本地摘要超出其 480 秒 deadline 约 108 秒；不修改这些历史时间证据。当前正式研究阶段晋级状态不变。详见[Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)与[独立审查记录](PHASE_I6R_INDEPENDENT_REVIEW.md)。

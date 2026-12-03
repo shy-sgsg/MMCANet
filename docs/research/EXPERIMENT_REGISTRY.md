@@ -2991,4 +2991,4 @@ OpenAlex reports the IOP PDF as the only location and no repository full text, t
 
 | Run | 状态 | 输入/结果 | 决定 |
 |---|---|---|---|
-| `phase_i6r_deafrica_reference_v1_20261203` | 数据窗口获取完成；参考资格未通过 | DE Africa `s1_rtc` 单 tile、12 日期；2 input + 5 A + 5 B；24 个 256×256 VV/MASK 窗口 | `NOT_QUALIFIED_FOR_CPU_PILOT`；CPU/GPU pilot 未运行。资源见 `experiments/phase_i6r_deafrica_20261203/resource_ledger.json`。 |
+| `phase_i6r_deafrica_reference_v1_20261203` | 数据窗口获取完成；参考资格未通过；补充轮存在墙钟偏差 | DE Africa `s1_rtc` 单 tile、12 日期；2 input + 5 A + 5 B；48 个 256×256 VV/MASK/ANGLE/AREA 窗口；累计网络上界 157,817,659 字节 | `NOT_QUALIFIED_FOR_CPU_PILOT`；CPU/GPU pilot 未运行。17 项定向测试通过；规范资格报告 v3 绑定源/输出哈希。辅助 v2 摘要晚于 480 秒 deadline 约 108 秒；资源见 `experiments/phase_i6r_deafrica_20261203/resource_ledger.json`。 |
