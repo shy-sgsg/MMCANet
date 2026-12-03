@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Product type="Normalized Radar Backscatter" version="5.5">
+    <DocumentIdentifier type="URL">https://ceos.org/ard/files/PFS/NRB/v5.5/CARD4L-PFS_NRB_v5.5.pdf</DocumentIdentifier>
+    <DataCollectionTime>
+        <NumberOfAcquisitions>2</NumberOfAcquisitions>
+        <FirstAcquisitionDate>2023-10-31T16:55:21.695036Z</FirstAcquisitionDate>
+        <LastAcquisitionDate>2023-10-31T16:56:22.436494Z</LastAcquisitionDate>
+    </DataCollectionTime>
+    <SourceAttributes acqID="1">
+        <SourceDataRepository type="URL">s3://sentinel-s1-l1c/GRD/2023/10/31/IW/DV/S1A_IW_GRDH_1SDV_20231031T165546_20231031T165622_051011_062694_9354</SourceDataRepository>
+        <Satellite>Sentinel-1A</Satellite>
+        <SatelliteReference type="URL">http://database.eohandbook.com/database/missionsummary.aspx?missionID=575</SatelliteReference>
+        <ProductDefinitionReference type="URL">https://sentinel.esa.int/documents/247904/1877131/Sentinel-1-Product-Definition</ProductDefinitionReference>
+        <Instrument>Synthetic Aperture Radar</Instrument>
+        <SensorCalibration type="URL">https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-1-sar/sar-instrument/calibration</SensorCalibration>
+        <SourceDataAcquisitionTime>
+            <StartTime>2023-10-31T16:55:46.694112Z</StartTime>
+            <EndTime>2023-10-31T16:56:22.436494Z</EndTime>
+        </SourceDataAcquisitionTime>
+        <SourceDataAcquisitionParameters>
+            <RadarBand>C</RadarBand>
+            <RadarCenterFrequency units="Hz">5.40500045433435E9</RadarCenterFrequency>
+            <ObservationMode>IW</ObservationMode>
+            <Polarizations>VV VH</Polarizations>
+            <AntennaPointing>Right</AntennaPointing>
+            <BeamID>TOPS</BeamID>
+        </SourceDataAcquisitionParameters>
+        <OrbitInformation>
+            <PassDirection>ASCENDING</PassDirection>
+            <OrbitDataSource>RESORB</OrbitDataSource>
+            <OrbitDataFileName>S1A_OPER_AUX_RESORB_OPOD_20231031T173304_V20231031T134544_20231031T170314.EOF</OrbitDataFileName>
+            <PlatformHeading units="deg">347.4807207465517</PlatformHeading>
+            <OrbitMeanAltitude units="m">693000</OrbitMeanAltitude>
+        </OrbitInformation>
+        <SourceProcParam>
+            <ProcessingFacility>Copernicus Ground Segment</ProcessingFacility>
+            <ProcessingDate>2023-10-31T18:30:05.521368Z</ProcessingDate>
+            <SoftwareVersion>Sentinel-1 IPF, 003.71</SoftwareVersion>
+            <ProductID>S1A_IW_GRDH_1SDV_20231031T165546_20231031T165622_051011_062694_9354</ProductID>
+            <ProductLevel>GRD</ProductLevel>
+            <AzimuthNumberOfLooks>1</AzimuthNumberOfLooks>
+            <RangeNumberOfLooks>5</RangeNumberOfLooks>
+            <AzimuthLookBandwidth units="Hz">
+                <Beam ID="IW1">327.0</Beam>
+                <Beam ID="IW2">313.0</Beam>
+                <Beam ID="IW3">314.0</Beam>
+            </AzimuthLookBandwidth>
+            <RangeLookBandwidth units="Hz">
+                <Beam ID="IW1">1.41E7</Beam>
+                <Beam ID="IW2">1.21E7</Beam>
+                <Beam ID="IW3">1.07E7</Beam>
+            </RangeLookBandwidth>
+        </SourceProcParam>
+        <SourceDataImageAttributes>
+            <SourceGeographicalExtent order="longitude latitude" type="WKT">
+                POLYGON((24.25279688332542 -26.517274961260057,24.26017294181198 -26.515870504478368,24.622088681514192 -26.432404496991865,24.87238484809487 -26.374269490533557,25.247560649730186 -26.286204442666154,25.498649078971486 -26.226643423728003,25.74807471698082 -26.1669880869119,26.123188540382415 -26.076343720934812,26.67153983391194 -25.941826579578002,26.61627077523635 -25.763515858789006,26.507791589337938 -25.406244159334733,26.454142885254747 -25.227488725249913,26.401342659995642 -25.04853969880537,26.349275239166325 -24.869426363001338,26.298634912525152 -24.68997560228724,26.245907909804863 -24.511063306404537,26.194173592083846 -24.33192192749673,26.14297024764184 -24.15266503560979,26.08132806675444 -23.932722262860864,25.542854223602397 -24.06409343199546,25.17464209731086 -24.152683562149022,24.92934821273927 -24.211142098090804,24.560288366733168 -24.298259325937586,24.313593591106684 -24.355930613182128,24.06690522720536 -24.413149288706585,23.70347323213639 -24.496622600301883,23.858012261410373 -25.07786110906889,24.004152670812008 -25.618016776314338,24.152478764670487 -26.157786228257095,24.203728381090777 -26.337319951610272,24.25279688332542 -26.517274961260057))
+            </SourceGeographicalExtent>
+            <SourceDataGeometry>Ground range</SourceDataGeometry>
+            <AzimuthPixelSpacing units="m">10.0</AzimuthPixelSpacing>
+            <RangePixelSpacing units="m">10.0</RangePixelSpacing>
+            <AzimuthResolution units="m">
+                <Beam ID="IW1">22.5</Beam>
+                <Beam ID="IW2">22.6</Beam>
+                <Beam ID="IW3">22.6</Beam>
+            </AzimuthResolution>
+            <RangeResolution units="m">
+                <Beam ID="IW1">20.4</Beam>
+                <Beam ID="IW2">20.3</Beam>
+                <Beam ID="IW3">20.5</Beam>
+            </RangeResolution>
+            <IncAngleNearRange units="deg">30.37839</IncAngleNearRange>
+            <IncAngleFarRange units="deg">45.99593511365018</IncAngleFarRange>
+        </SourceDataImageAttributes>
+        <PerformanceIndicators pol="VV">
+            <NoiseReference type="URL">https://sentinel.esa.int/documents/247904/2142675/Thermal-Denoising-of-Products-Generated-by-Sentinel-1-IPF</NoiseReference>
+            <NoiseEquivalentIntensity type="Sigma0" units="dB">
+                <Estimates type="min">-30</Estimates>
+                <Estimates type="max">-22</Estimates>
+            </NoiseEquivalentIntensity>
+            <EquivalentNumberOfLooks>4.4</EquivalentNumberOfLooks>
+            <PeakSideLobeRatio direction="range" units="dB">-21.2</PeakSideLobeRatio>
+            <PeakSideLobeRatio direction="azimuth" units="dB">-21.2</PeakSideLobeRatio>
+            <IntegratedSideLobeRatio direction="range" units="dB">-16.1</IntegratedSideLobeRatio>
+            <IntegratedSideLobeRatio direction="azimuth" units="dB">-16.1</IntegratedSideLobeRatio>
+        </PerformanceIndicators>
+        <PerformanceIndicators pol="VH">
+            <NoiseReference type="URL">https://sentinel.esa.int/documents/247904/2142675/Thermal-Denoising-of-Products-Generated-by-Sentinel-1-IPF</NoiseReference>
+            <NoiseEquivalentIntensity type="Sigma0" units="dB">
+                <Estimates type="min">-30</Estimates>
+                <Estimates type="max">-22</Estimates>
+            </NoiseEquivalentIntensity>
+            <EquivalentNumberOfLooks>4.4</EquivalentNumberOfLooks>
+            <PeakSideLobeRatio direction="range" units="dB">-21.2</PeakSideLobeRatio>
+            <PeakSideLobeRatio direction="azimuth" units="dB">-21.2</PeakSideLobeRatio>
+            <IntegratedSideLobeRatio direction="range" units="dB">-16.1</IntegratedSideLobeRatio>
+            <IntegratedSideLobeRatio direction="azimuth" units="dB">-16.1</IntegratedSideLobeRatio>
+        </PerformanceIndicators>
+    </SourceAttributes>
+    <SourceAttributes acqID="2">
+        <SourceDataRepository type="URL">s3://sentinel-s1-l1c/GRD/2023/10/31/IW/DV/S1A_IW_GRDH_1SDV_20231031T165521_20231031T165546_051011_062694_9A3F</SourceDataRepository>
+        <Satellite>Sentinel-1A</Satellite>
+        <SatelliteReference type="URL">http://database.eohandbook.com/database/missionsummary.aspx?missionID=575</SatelliteReference>
+        <ProductDefinitionReference type="URL">https://sentinel.esa.int/documents/247904/1877131/Sentinel-1-Product-Definition</ProductDefinitionReference>
+        <Instrument>Synthetic Aperture Radar</Instrument>
+        <SensorCalibration type="URL">https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-1-sar/sar-instrument/calibration</SensorCalibration>
+        <SourceDataAcquisitionTime>
+            <StartTime>2023-10-31T16:55:21.695036Z</StartTime>
+            <EndTime>2023-10-31T16:55:46.692629Z</EndTime>
+        </SourceDataAcquisitionTime>
+        <SourceDataAcquisitionParameters>
+            <RadarBand>C</RadarBand>
+            <RadarCenterFrequency units="Hz">5.40500045433435E9</RadarCenterFrequency>
+            <ObservationMode>IW</ObservationMode>
+            <Polarizations>VV VH</Polarizations>
+            <AntennaPointing>Right</AntennaPointing>
+            <BeamID>TOPS</BeamID>
+        </SourceDataAcquisitionParameters>
+        <OrbitInformation>
+            <PassDirection>ASCENDING</PassDirection>
+            <OrbitDataSource>RESORB</OrbitDataSource>
+            <OrbitDataFileName>S1A_OPER_AUX_RESORB_OPOD_20231031T173304_V20231031T134544_20231031T170314.EOF</OrbitDataFileName>
+            <PlatformHeading units="deg">347.3895795094246</PlatformHeading>
+            <OrbitMeanAltitude units="m">693000</OrbitMeanAltitude>
+        </OrbitInformation>
+        <SourceProcParam>
+            <ProcessingFacility>Copernicus Ground Segment</ProcessingFacility>
+            <ProcessingDate>2023-10-31T18:29:59.006189Z</ProcessingDate>
+            <SoftwareVersion>Sentinel-1 IPF, 003.71</SoftwareVersion>
+            <ProductID>S1A_IW_GRDH_1SDV_20231031T165521_20231031T165546_051011_062694_9A3F</ProductID>
+            <ProductLevel>GRD</ProductLevel>
+            <AzimuthNumberOfLooks>1</AzimuthNumberOfLooks>
+            <RangeNumberOfLooks>5</RangeNumberOfLooks>
+            <AzimuthLookBandwidth units="Hz">
+                <Beam ID="IW1">327.0</Beam>
+                <Beam ID="IW2">313.0</Beam>
+                <Beam ID="IW3">314.0</Beam>
+            </AzimuthLookBandwidth>
+            <RangeLookBandwidth units="Hz">
+                <Beam ID="IW1">1.41E7</Beam>
+                <Beam ID="IW2">1.21E7</Beam>
+                <Beam ID="IW3">1.07E7</Beam>
+            </RangeLookBandwidth>
+        </SourceProcParam>
+        <SourceDataImageAttributes>
+            <SourceGeographicalExtent order="longitude latitude" type="WKT">
+                POLYGON((24.675645245593543 -28.014250420400586,25.0445285135185 -27.92946590972421,25.29779675298137 -27.870607682059312,25.55177148344436 -27.811054268499298,25.931375547155213 -27.72105649636012,26.31050876644511 -27.629987384300026,26.56335943130335 -27.56859289095836,26.815357114772542 -27.50688342858039,27.124271887074606 -27.430504104056688,27.06953748487935 -27.251893324634118,26.85433288348349 -26.536339033900106,26.801331911517586 -26.35730090891735,26.679654771494313 -25.940102316647923,26.67153983391194 -25.941826579578002,26.123188540382415 -26.076343720934812,25.74807471698082 -26.1669880869119,25.498649078971486 -26.226643423728003,25.247560649730186 -26.286204442666154,24.87238484809487 -26.374269490533557,24.622088681514192 -26.432404496991865,24.26017294181198 -26.515870504478368,24.27649584403587 -26.57492166489113,24.32847335678789 -26.754319660542844,24.37748882798697 -26.934413664779697,24.42779775647308 -27.114224346363432,24.477481769617576 -27.29419278212587,24.52839879343564 -27.473892085679577,24.5757193299538 -27.654433830429976,24.624830600510695 -27.834578005725998,24.675645245593543 -28.014250420400586))
+            </SourceGeographicalExtent>
+            <SourceDataGeometry>Ground range</SourceDataGeometry>
+            <AzimuthPixelSpacing units="m">10.0</AzimuthPixelSpacing>
+            <RangePixelSpacing units="m">10.0</RangePixelSpacing>
+            <AzimuthResolution units="m">
+                <Beam ID="IW1">22.5</Beam>
+                <Beam ID="IW2">22.6</Beam>
+                <Beam ID="IW3">22.6</Beam>
+            </AzimuthResolution>
+            <RangeResolution units="m">
+                <Beam ID="IW1">20.4</Beam>
+                <Beam ID="IW2">20.3</Beam>
+                <Beam ID="IW3">20.5</Beam>
+            </RangeResolution>
+            <IncAngleNearRange units="deg">30.28305</IncAngleNearRange>
+            <IncAngleFarRange units="deg">45.96649489142838</IncAngleFarRange>
+        </SourceDataImageAttributes>
+        <PerformanceIndicators pol="VV">
+            <NoiseReference type="URL">https://sentinel.esa.int/documents/247904/2142675/Thermal-Denoising-of-Products-Generated-by-Sentinel-1-IPF</NoiseReference>
+            <NoiseEquivalentIntensity type="Sigma0" units="dB">
+                <Estimates type="min">-30</Estimates>
+                <Estimates type="max">-22</Estimates>
+            </NoiseEquivalentIntensity>
+            <EquivalentNumberOfLooks>4.4</EquivalentNumberOfLooks>
+            <PeakSideLobeRatio direction="range" units="dB">-21.2</PeakSideLobeRatio>
+            <PeakSideLobeRatio direction="azimuth" units="dB">-21.2</PeakSideLobeRatio>
+            <IntegratedSideLobeRatio direction="range" units="dB">-16.1</IntegratedSideLobeRatio>
+            <IntegratedSideLobeRatio direction="azimuth" units="dB">-16.1</IntegratedSideLobeRatio>
+        </PerformanceIndicators>
+        <PerformanceIndicators pol="VH">
+            <NoiseReference type="URL">https://sentinel.esa.int/documents/247904/2142675/Thermal-Denoising-of-Products-Generated-by-Sentinel-1-IPF</NoiseReference>
+            <NoiseEquivalentIntensity type="Sigma0" units="dB">
+                <Estimates type="min">-30</Estimates>
+                <Estimates type="max">-22</Estimates>
+            </NoiseEquivalentIntensity>
+            <EquivalentNumberOfLooks>4.4</EquivalentNumberOfLooks>
+            <PeakSideLobeRatio direction="range" units="dB">-21.2</PeakSideLobeRatio>
+            <PeakSideLobeRatio direction="azimuth" units="dB">-21.2</PeakSideLobeRatio>
+            <IntegratedSideLobeRatio direction="range" units="dB">-16.1</IntegratedSideLobeRatio>
+            <IntegratedSideLobeRatio direction="azimuth" units="dB">-16.1</IntegratedSideLobeRatio>
+        </PerformanceIndicators>
+    </SourceAttributes>
+    <CARD4LProductAttributes>
+        <DataAccess>
+            <ProcessingFacility>Sentinel Hub, Sinergise</ProcessingFacility>
+            <ProcessingTime>2023-11-01T08:37:31.452823Z</ProcessingTime>
+            <SoftwareVersion>Batch API, v4.270.0</SoftwareVersion>
+            <Repository type="URL">s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/10/31/062694</Repository>
+        </DataAccess>
+        <AncillaryData DEM="Copernicus DEM, GLO-30, release 2021" EGM="EGM2008, 1x1 minute grid in WGS84"/>
+        <ProductSampleSpacing>
+            <ProductColumnSpacing units="deg">2.0E-4</ProductColumnSpacing>
+            <ProductRowSpacing units="deg">2.0E-4</ProductRowSpacing>
+        </ProductSampleSpacing>
+        <Filtering>
+            <FilterApplied>true</FilterApplied>
+            <FilterType>block average</FilterType>
+            <WindowSizeCol>2</WindowSizeCol>
+            <WindowSizeLine>2</WindowSizeLine>
+        </Filtering>
+        <ProductBoundingBox corner="UL">
+            <Latitude units="deg">-26.0</Latitude>
+            <Longitude units="deg">24.0</Longitude>
+        </ProductBoundingBox>
+        <ProductBoundingBox corner="LR">
+            <Latitude units="deg">-27.0</Latitude>
+            <Longitude units="deg">25.0</Longitude>
+        </ProductBoundingBox>
+        <ProductGeographicalExtent order="longitude latitude" type="WKT">
+            POLYGON((24.39583911852134 -27.0,24.328473356774506 -26.754319660494662,24.260172941813824 -26.515870504486063,24.252796883328333 -26.51727496127068,24.109119855014082 -26.0,25.0 -26.0,25.0 -27.0,24.39583911852134 -27.0))
+        </ProductGeographicalExtent>
+        <ProductImageSize>
+            <NumberLines>5000</NumberLines>
+            <NumPixelsPerLine>5000</NumPixelsPerLine>
+        </ProductImageSize>
+        <PixelCoordinateConvention>pixel centre</PixelCoordinateConvention>
+        <CoordinateReferenceSystem type="EPSG">4326</CoordinateReferenceSystem>
+        <CoordinateReferenceSystem type="WKT">
+GEOGCRS["WGS 84",
+    DATUM["World Geodetic System 1984",
+        ELLIPSOID["WGS 84",6378137,298.257223563,
+            LENGTHUNIT["metre",1]]],
+    PRIMEM["Greenwich",0,
+        ANGLEUNIT["degree",0.0174532925199433]],
+    CS[ellipsoidal,2],
+        AXIS["geodetic latitude (Lat)",north,
+            ORDER[1],
+            ANGLEUNIT["degree",0.0174532925199433]],
+        AXIS["geodetic longitude (Lon)",east,
+            ORDER[2],
+            ANGLEUNIT["degree",0.0174532925199433]],
+    ID["EPSG",4326]]
+        </CoordinateReferenceSystem>
+        <PerPixelMetadata>
+            <DataMask>
+                <FileName>s1_rtc_062694_S27E024_2023_10_31_MASK.tif</FileName>
+                <SampleType>Mask</SampleType>
+                <DataFormat>geotiff</DataFormat>
+                <NoDataValue>0</NoDataValue>
+                <DataType>UINT</DataType>
+                <BitsPerSample>8</BitsPerSample>
+                <ByteOrder>Little Endian</ByteOrder>
+                <BitValues>
+                    <NoData>0</NoData>
+                    <ValidData>1</ValidData>
+                    <InvalidData>2</InvalidData>
+                </BitValues>
+            </DataMask>
+            <LocalContributingArea>
+                <FileName>s1_rtc_062694_S27E024_2023_10_31_AREA.tif</FileName>
+                <SampleType units="square_meters/square_meters">Normalized Scattering Area</SampleType>
+                <DataFormat>geotiff</DataFormat>
+                <NoDataValue>nan</NoDataValue>
+                <DataType>FLOAT</DataType>
+                <BitsPerSample>32</BitsPerSample>
+                <ByteOrder>Little Endian</ByteOrder>
+            </LocalContributingArea>
+            <LocalIncAngle>
+                <FileName>s1_rtc_062694_S27E024_2023_10_31_ANGLE.tif</FileName>
+                <SampleType units="deg">Angle</SampleType>
+                <DataFormat>geotiff</DataFormat>
+                <NoDataValue>255</NoDataValue>
+                <DataType>UINT</DataType>
+                <BitsPerSample>8</BitsPerSample>
+                <ByteOrder>Little Endian</ByteOrder>
+            </LocalIncAngle>
+        </PerPixelMetadata>
+        <BackscatterMeasurementData>
+            <BackscatterMeasurement>Gamma-0</BackscatterMeasurement>
+            <BackscatterConvention>linear power</BackscatterConvention>
+            <BackscatterConversionEq units="dB">10*log10(DN)</BackscatterConversionEq>
+            <Polarization>VV</Polarization>
+            <FileName>s1_rtc_062694_S27E024_2023_10_31_VV.tif</FileName>
+            <DataFormat>geotiff</DataFormat>
+            <DataType>FLOAT</DataType>
+            <BitsPerSample>32</BitsPerSample>
+            <ByteOrder>Little Endian</ByteOrder>
+        </BackscatterMeasurementData>
+        <BackscatterMeasurementData>
+            <BackscatterMeasurement>Gamma-0</BackscatterMeasurement>
+            <BackscatterConvention>linear power</BackscatterConvention>
+            <BackscatterConversionEq units="dB">10*log10(DN)</BackscatterConversionEq>
+            <Polarization>VH</Polarization>
+            <FileName>s1_rtc_062694_S27E024_2023_10_31_VH.tif</FileName>
+            <DataFormat>geotiff</DataFormat>
+            <DataType>FLOAT</DataType>
+            <BitsPerSample>32</BitsPerSample>
+            <ByteOrder>Little Endian</ByteOrder>
+        </BackscatterMeasurementData>
+        <NoiseRemoval>
+            <NoiseRemovalApplied>true</NoiseRemovalApplied>
+            <NRAlgorithm type="URL">https://sentinel.esa.int/web/sentinel/radiometric-calibration-of-level-1-products</NRAlgorithm>
+        </NoiseRemoval>
+        <RadiometricTerrainCorrections>
+            <RTCAlgorithm type="URL">https://www.geo.uzh.ch/microsite/rsl-documents/research/publications/peer-reviewed-articles/201108-TGRS-Small-tcGamma-3809999360/201108-TGRS-Small-tcGamma.pdf</RTCAlgorithm>
+            <DEMOversamplingFactor>2.0</DEMOversamplingFactor>
+        </RadiometricTerrainCorrections>
+        <RadiometricAccuracy>
+            <RadAccuracyReference type="URL">https://sentinel.esa.int/documents/247904/1877131/Sentinel-1-Product-Definition</RadAccuracyReference>
+            <Absolute units="dB" confidence="3σ">1</Absolute>
+            <Relative units="dB" confidence="3σ">0.1</Relative>
+        </RadiometricAccuracy>
+        <GeometricCorrection>
+            <DigitalElevationModel dem="Surface">
+                <DEMReference type="URL">https://spacedata.copernicus.eu/web/cscda/dataset-details?articleId=394198</DEMReference>
+                <DEMType>GLO-30, release 2021</DEMType>
+                <DEMResamplingMethod>BILINEAR</DEMResamplingMethod>
+                <EGMReference type="URL">https://earth-info.nga.mil/index.php?dir=wgs84&amp;action=wgs84#egm2008</EGMReference>
+                <EGMType>EGM2008, 1x1 minute grid in WGS84</EGMType>
+                <EGMResamplingMethod>BILINEAR</EGMResamplingMethod>
+            </DigitalElevationModel>
+            <GeoCorrMethod>Range Doppler Terrain Correction</GeoCorrMethod>
+            <GeoCorrAlgorithm type="URL">https://sentinel.esa.int/documents/247904/1653442/Guide-to-Sentinel-1-Geocoding.pdf</GeoCorrAlgorithm>
+            <GeoCorrAccuracy type="GTC">
+                <rRMSE units="m">4.4</rRMSE>
+                <rRMSE units="samples">0.2</rRMSE>
+                <NorthernBias units="m">-0.2</NorthernBias>
+                <NorthernSTDev units="m">0.5</NorthernSTDev>
+                <EasternBias units="m">-4.4</EasternBias>
+                <EasternSTDev units="m">0.5</EasternSTDev>
+                <GeoAccuracyReference type="URL">https://ieeexplore.ieee.org/document/9554039</GeoAccuracyReference>
+            </GeoCorrAccuracy>
+            <ResamplingMethod>BILINEAR</ResamplingMethod>
+        </GeometricCorrection>
+        <GriddingConvention type="URL">https://docs.sentinel-hub.com/api/latest/api/batch/#tiling-grids</GriddingConvention>
+        <GridName>WGS84 1 degree grid</GridName>
+    </CARD4LProductAttributes>
+</Product>

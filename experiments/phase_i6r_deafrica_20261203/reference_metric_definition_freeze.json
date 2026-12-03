@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_REFERENCE_A_B_METRIC_COMPUTATION",
+  "frozen_at_utc": "2026-12-03T05:06:44Z",
+  "purpose": "Operationalize measurement details omitted from the frozen qualification protocol without changing its thresholds, selected series, roles, or window.",
+  "protocol_path": "protocols/mmcanet_phase_i6r/deafrica_reference_v1_20261203.json",
+  "protocol_sha256": "d3ceeac579349ac56aa8a80409fb175edda9758d708a83e940464c84077160d9",
+  "definitions": {
+    "valid_pixel": "MASK == 1 and VV finite; preserve observed zero VV values.",
+    "reference_mean": "float64 arithmetic mean of the five frozen dates in linear VV, cast to float32 for storage; only pixels valid on all 12 dates are included.",
+    "change_mask": "unstable iff abs(A-B)/max((A+B)/2, float32 epsilon) > 0.5; apply once.",
+    "temporal_trend": "ordinary least-squares linear slope against UTC acquisition day per common-valid pixel; report median, p95, and maximum abs(slope * full date span)/abs(12-date mean); the frozen maximum threshold is applied to the maximum.",
+    "registration": "phase correlation of Hann-tapered gradient magnitude of log1p(max(linear VV,0)); compare each selected date against input index 0; report dx/dy, magnitude, peak-to-sidelobe ratio, and heuristic inverse-PSR uncertainty.",
+    "edge_position": "Sobel gradient magnitude on log1p(max(linear VV,0)); each reference edge set is pixels at or above its own common-valid 95th percentile; report the p95 of the concatenated A-to-B and B-to-A Euclidean nearest-edge distances.",
+    "ENL": "Report full common-stable-window spatial ENL only as a diagnostic. No independently established homogeneous ROI exists in the frozen inputs, so this value cannot satisfy the ENL qualification gate or support a low-speckle claim by itself."
+  },
+  "no_changes": ["selected source", "candidate item IDs", "2/5/5 roles", "pixel window", "numeric gates", "change threshold", "resource caps"],
+  "note": "The first-date single-window values had been inspected only for acquisition validation. No A/B reference or qualification metrics had been computed when this definition was frozen."
+}

@@ -8308,3 +8308,12 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **事实：** 最终文档核对时，一条递归 `rg` 命令的搜索根包括整个 `experiments/phase_h_sar_jdsr_20261202`。命令未限定为源码/文档；由于无法从持久化日志恢复所有 ignore 命中，不能排除旧 H1 manifest/逐组指标文本被搜索。访问范围不精确，已由 `postrun_access_amendment_v2.json` 追加记录。
 - **操作边界：** 这条命令只执行文本模式搜索；未生成旧样本、重跑模型推理、复算旧 gate、选模或改动科学判定。正式 SwinIR 比较仍只用 200768–200895 新组，父 H1 `FAIL`、H2/H3 `NOT_ADJUDICATED` 不变。
 - **决定：** 将该可能访问作为研究记录边界偏离披露；不再递归搜索实验目录，后续审计限定到明确的新组证据文件。SwinIR 补充 audit v3 仅核验新补充组与其 checkpoint/统计，结果为 `PASS_WITH_ACCESS_DISCLOSURE`。
+
+## 2026-12-03 决策 D009：Phase I6-R 不放行 CPU pilot
+
+- 决定：停止在公开数据窗口与参考资格审查；状态 `NOT_QUALIFIED_FOR_CPU_PILOT`。
+- 证据：最大线性时序趋势 3.606（门槛 0.1）；A/B 空间相关 0.8947（门槛 0.9）；ENL 因无独立同质 ROI 未判定。覆盖、注册、均值差、稳定像素和边位置门槛通过。
+- 解释：这是一组单 tile 的探索性参考候选，不能称为 clean ground truth、跨场景验证或已证明低斑；不得由此晋级 C1/C2/C3 或算法主张。
+- 执行：未运行 CPU pilot、训练、推理或 GPU；未读取 test/confirmation 载荷。原协议阈值、数据角色、窗口及历史 gate 未修改。
+- 后续条件：若要继续，先建立可核验的同质 ROI/参考资格方案并新建协议与输出目录；不得在当前窗口上调参或重新选区。
+- 详见[最终报告](PHASE_I6R_FINAL_REPORT.md)、[资格结果](../../experiments/phase_i6r_deafrica_20261203/reference_qualification.json)。

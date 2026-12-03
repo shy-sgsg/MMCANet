@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "status": "NOT_QUALIFIED_FOR_CPU_PILOT",
+  "decision": "FAIL_OR_UNMEASURED_GATE",
+  "measurement_domain": "linear VV backscatter; arithmetic temporal means; no dB averaging",
+  "reference_interpretation": "A/B are independent 5-date statistical low-speckle candidates, not clean ground truth",
+  "role_indices_zero_based": {
+    "input": [
+      0,
+      11
+    ],
+    "reference_A": [
+      1,
+      3,
+      5,
+      7,
+      9
+    ],
+    "reference_B": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ]
+  },
+  "date_valid_fraction": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "common_valid_fraction": 1.0,
+  "common_valid_pixel_count": 65536,
+  "zero_value_fraction_by_date_on_valid": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reference_summary_common_valid": {
+    "A_mean": 0.10380918118296734,
+    "B_mean": 0.10529340768269435,
+    "A_median": 0.06136472709476948,
+    "B_median": 0.061242878437042236,
+    "mean_relative_difference": 0.014196156133490616,
+    "median_relative_difference": 0.001987619890278776,
+    "spatial_correlation": 0.8947063106178379
+  },
+  "stable_pixel_fraction": 0.98895263671875,
+  "unstable_pixel_fraction": 0.01104736328125,
+  "linear_temporal_trend_span_fraction": {
+    "median": 0.35979980885732554,
+    "p95": 1.08362615158169,
+    "maximum": 3.6061508580362975
+  },
+  "registration": {
+    "method": "phase correlation on Hann-tapered gradient magnitude of log1p(linear VV); compared each date to input index 0",
+    "translation_to_input_0": [
+      {
+        "dy": -0.009258246818880957,
+        "dx": -0.010531342303057925,
+        "magnitude_pixels": 0.014022278875542905,
+        "peak_to_sidelobe": 217.4794157568128,
+        "uncertainty_pixels": 0.004598136317959433
+      },
+      {
+        "dy": -0.011048230686455659,
+        "dx": 0.0047903949733558845,
+        "magnitude_pixels": 0.012042063166330502,
+        "peak_to_sidelobe": 175.76507925730556,
+        "uncertainty_pixels": 0.005689412278169787
+      },
+      {
+        "dy": 0.0125424935176619,
+        "dx": -0.005452998856927785,
+        "magnitude_pixels": 0.013676598267633896,
+        "peak_to_sidelobe": 192.81692031236037,
+        "uncertainty_pixels": 0.005186266839964126
+      },
+      {
+        "dy": -0.014015258956919453,
+        "dx": 0.03162123500366554,
+        "magnitude_pixels": 0.034588003509693266,
+        "peak_to_sidelobe": 179.70300879267742,
+        "uncertainty_pixels": 0.005564737099943027
+      },
+      {
+        "dy": -0.01997657366455773,
+        "dx": 0.02147553647259269,
+        "magnitude_pixels": 0.029330226084385378,
+        "peak_to_sidelobe": 173.9426281846816,
+        "uncertainty_pixels": 0.005749022022009817
+      },
+      {
+        "dy": -0.003343011564047338,
+        "dx": 0.010151234074317367,
+        "magnitude_pixels": 0.01068752916014437,
+        "peak_to_sidelobe": 167.6304559623551,
+        "uncertainty_pixels": 0.0059655030719750046
+      },
+      {
+        "dy": -0.00206470198957801,
+        "dx": 0.011176915437766088,
+        "magnitude_pixels": 0.011366020984000571,
+        "peak_to_sidelobe": 201.48470585862074,
+        "uncertainty_pixels": 0.004963155867034827
+      },
+      {
+        "dy": -0.01313793678318151,
+        "dx": 0.009815473223306658,
+        "magnitude_pixels": 0.01639966150615078,
+        "peak_to_sidelobe": 191.577148061918,
+        "uncertainty_pixels": 0.005219829244335544
+      },
+      {
+        "dy": 0.010617142003453315,
+        "dx": -0.0108385503531648,
+        "magnitude_pixels": 0.01517227333261504,
+        "peak_to_sidelobe": 185.990254276902,
+        "uncertainty_pixels": 0.005376625801646583
+      },
+      {
+        "dy": -0.002707485763622899,
+        "dx": -0.01608142721214452,
+        "magnitude_pixels": 0.01630775215471841,
+        "peak_to_sidelobe": 189.81547458029527,
+        "uncertainty_pixels": 0.0052682743712604025
+      },
+      {
+        "dy": -0.01833681811732547,
+        "dx": -0.02263876491797276,
+        "magnitude_pixels": 0.029133358468928873,
+        "peak_to_sidelobe": 171.09481026607065,
+        "uncertainty_pixels": 0.005844712638828106
+      }
+    ],
+    "maximum_translation_pixels": 0.034588003509693266,
+    "uncertainty_method": "inverse peak-to-sidelobe ratio, heuristic; not a calibrated confidence interval"
+  },
+  "edge_position": {
+    "method": "Sobel gradient of log1p(linear VV), threshold each reference at its valid-pixel 95th percentile, symmetric Euclidean distance",
+    "A_B_p95_pixels": 1.0
+  },
+  "spatial_ENL_diagnostic_not_gate": {
+    "ROI": "entire common stable window, land-cover homogeneity not established",
+    "input_values": [
+      0.2832539253551532,
+      0.2191199227644634
+    ],
+    "reference_values": [
+      0.2840223756272578,
+      0.2815260578069401
+    ],
+    "minimum_reference_gain_over_median_input": 1.1207830935495193,
+    "gate_status": "UNMEASURED_NO_INDEPENDENT_HOMOGENEOUS_ROI"
+  },
+  "thresholds": {
+    "valid_fraction_each_date_min": 0.8,
+    "common_valid_fraction_all_12_min": 0.7,
+    "maximum_estimated_translation_pixels": 0.5,
+    "maximum_abs_linear_trend_over_span_fraction_of_temporal_mean": 0.1,
+    "maximum_A_B_mean_relative_difference": 0.1,
+    "maximum_A_B_median_relative_difference": 0.2,
+    "minimum_A_B_spatial_correlation": 0.9,
+    "maximum_A_B_edge_position_p95_pixels": 2.0,
+    "minimum_reference_ENL_gain_over_median_input_ENL": 1.5,
+    "minimum_stable_pixel_fraction": 0.7
+  },
+  "gates": {
+    "per_date_coverage": true,
+    "common_coverage": true,
+    "registration": true,
+    "temporal_trend": false,
+    "A_B_mean": true,
+    "A_B_median": true,
+    "A_B_correlation": false,
+    "A_B_edge_position": true,
+    "stable_pixel_fraction": true,
+    "reference_ENL": "UNMEASURED_NO_INDEPENDENT_HOMOGENEOUS_ROI"
+  },
+  "cpu_pilot_allowed": false,
+  "protocol_path": "protocols/mmcanet_phase_i6r/deafrica_reference_v1_20261203.json",
+  "protocol_sha256": "d3ceeac579349ac56aa8a80409fb175edda9758d708a83e940464c84077160d9",
+  "series_freeze_sha256": "4b12093463cfdc7a037b8ab3c91018e08e91abecad7103b0efa7d3d012312db5",
+  "pixel_window_freeze_sha256": "5bc9586f3290770eb5bac3104a55e64985aedebcf4dbe7a6ec891ea1ca5898b7",
+  "source_asset_sha256": {
+    "S27E024_2023_01_04_0596F8_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_01_04_0596F8_VV.tif": "aaf309d97dba1c53ac04862b3f7b4541d3998edaa9e59cede7c7e8d26d7493d8",
+    "S27E024_2023_02_09_05A895_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_02_09_05A895_VV.tif": "c950dfb70b069aad7d59750cdb750569c0b71204ab8ce8cf4a62973501dc339e",
+    "S27E024_2023_03_05_05B474_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_03_05_05B474_VV.tif": "0908f34d09c6498407431e85eab388d7025afa82a3169aeb02ab917852264284",
+    "S27E024_2023_04_10_05C62E_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_04_10_05C62E_VV.tif": "1def50249922c4e9b93ce55951bf8a6f9ca99b67e0ff1925c084eef7b676bf2c",
+    "S27E024_2023_05_16_05D750_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_05_16_05D750_VV.tif": "9efb63294cd67e7c8d2b74cc201b3b25bf6af975ddb306ff7ab434a132bd87d5",
+    "S27E024_2023_06_21_05E71B_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_06_21_05E71B_VV.tif": "c93421bc84a83b3f25283d12610fa75b574dd9300af650e8d76b1cbeb7ce292b",
+    "S27E024_2023_07_15_05F1DB_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_07_15_05F1DB_VV.tif": "23a2031be5a816363acc45ffeac0865e78b2196a17e3deb0de6368acf389fcce",
+    "S27E024_2023_08_20_0602B1_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_08_20_0602B1_VV.tif": "d50818e3f5ceae513e4f6104ecb1040d45ea2ca762585ec00520d11f47a366c7",
+    "S27E024_2023_09_25_06149D_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_09_25_06149D_VV.tif": "5dafa691e5e84e6fdb4caba8cf640a707f6bd67290a65df75cf165ac3f0e2b35",
+    "S27E024_2023_10_31_062694_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_10_31_062694_VV.tif": "4984fd138d9561328ef8db9db5e57fe907c91aca352bd791794e75bb7d866914",
+    "S27E024_2023_11_24_0632A3_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_11_24_0632A3_VV.tif": "6dc0ed88d0d0a9096468fe4304090ffd98958b787aafcbe2bdbfc4234c63bebe",
+    "S27E024_2023_12_30_0644CD_MASK.tif": "0ecbcbea4621f6464e96d3a2d54c0a653e87f63832d2669b579bd8f7ddcc5945",
+    "S27E024_2023_12_30_0644CD_VV.tif": "cbbc300b689627fbdf9b5c2b04dcfdc2f806cdc3d30f99b36f0cc1d63b3f7143"
+  },
+  "mask_valid_rule": "MASK==1 and finite VV; official DE Africa class definitions recorded in source review",
+  "window": {
+    "affine_transform": [
+      0.0002,
+      0.0,
+      24.7044,
+      0.0,
+      -0.0002,
+      -26.9242,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "col_off": 3522,
+    "geographic_bounds": [
+      24.7044,
+      -26.9754,
+      24.7556,
+      -26.9242
+    ],
+    "height": 256,
+    "row_off": 4621,
+    "width": 256
+  },
+  "test_or_confirmation_accessed": false,
+  "metric_definition_freeze_sha256": "7df7837fb38de6fc948ea70de354fd5335a354bafaf80225e41dd4159d180e98",
+  "stable_mask_authoritative_path": "data/phase_i6r_deafrica_20261203/stable_mask_A_B_v2.tif",
+  "stable_mask_nodata_value": 255,
+  "supersedes_artifact": "stable_mask_A_B.tif was retained as an initial output; its nodata tag conflated unstable value 0 with nodata. Use the v2 mask."
+}

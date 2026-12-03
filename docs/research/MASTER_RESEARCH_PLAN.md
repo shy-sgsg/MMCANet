@@ -1374,3 +1374,7 @@ Phase H H0–H5 的有资格工作已完成。H1 新 seed L4 主 gate `FAIL`，L
 ## 2026-12-02 Phase H SwinIR 描述性补充
 
 确认 GPU 可用并完成资源校准后，补做 H1 原计划中可选的轻量 SwinIR-Joint：三个全新 seed、每个 5,000 updates，使用 128 个全新 evaluation groups，并对同组上的父 H1 三方法冻结权重做配对描述。L4 SwinIR 的 PSNR/SSIM 低于 EDSR/M2/M3；L1 相对 M2/M3 的 PSNR/SSIM 更高，但 edge-strength 绝对偏差恶化。补充没有 gate，不改 H1 `FAIL`，也不解除 H2/H3 的前置阻塞。独立参考 audit v3 核验 manifest、checkpoint 和配对统计；post-run 测试重建父 H1 200640/L4、父 H1 audit v3 复核旧结果、终稿递归搜索可能触及旧 H1 文本的访问另见[追加披露](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/postrun_access_amendment_v2.json)。详见[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)。
+
+## 2026-12-03 Phase I6-R 数据来源资格
+
+完成 DE Africa Sentinel-1 RTC 公开来源的窗口级实际获取；12 期、2/5/5 角色和 256×256 窗口均由读取像元前协议冻结。参考候选的时间趋势和 A/B 相关门槛失败，ENL 因没有独立同质 ROI 未判定；不启动 CPU pilot，不改变 C1/C2/C3 或历史 gate。来源和后续条件见[Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)。

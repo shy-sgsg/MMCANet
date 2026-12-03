@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "run_id": "phase_i6r_deafrica_20261203",
+  "branch": "codex/phase-i6r-open-sar-data",
+  "base_commit": "1c8fb34113a88c7a10f0fd81d8b51919dfc0e8ab",
+  "protocol": "protocols/mmcanet_phase_i6r/deafrica_reference_v1_20261203.json",
+  "protocol_status": "FROZEN",
+  "freeze_utc": "2026-12-03T03:48:29Z",
+  "deadline_utc": "2026-12-03T05:18:29Z",
+  "limits": {
+    "network_transfer_bytes": 1073741824,
+    "new_persistent_bytes": 2147483648,
+    "minimum_free_bytes": 5368709120,
+    "cpu_and_network_wall_seconds": 5400,
+    "gpu_seconds": 0
+  },
+  "baseline": {
+    "filesystem": "/dev/nvme1n1p4",
+    "filesystem_size_bytes_approx": "464G",
+    "used_bytes_approx": "404G",
+    "available_bytes_approx": "37G",
+    "free_space_reserve_pass": true,
+    "memory_total_kib": 15693324,
+    "memory_available_kib": 7345680,
+    "online_cpu_count": 12,
+    "network_route_status": "DEAFRICA_STAC_ROOT_AND_ANONYMOUS_S3_LIST_AND_METADATA_AVAILABLE;_COLLECTION_ENDPOINT_INTERNAL_ERROR_HTML",
+    "gpu_used": false,
+    "gpu_probed": false,
+    "main_worktree_existing_status_entries": 6075,
+    "phase_i_worktree_preexisting_untracked_entries": 290,
+    "new_worktree_initial_status_entries": 0,
+    "disk_snapshot_before_worktree_available_approx": "37G",
+    "current_disk_available_bytes": 26881228800,
+    "tmp_available_bytes": 1607000064,
+    "current_resource_check_utc": "2026-12-03T04:44:20.874807+00:00"
+  },
+  "usage": {
+    "network_received_body_bytes": 124853051,
+    "new_persistent_bytes": 1076748,
+    "peak_new_persistent_bytes": 1076748,
+    "gpu_seconds": 0,
+    "cpu_network_wall_seconds": 4927,
+    "network_received_body_bytes_exact_before_failed_scan": 275002,
+    "failed_scan_body_bytes_min": 1,
+    "failed_scan_body_bytes_max": 2097152,
+    "network_received_body_bytes_estimate_from_identical_prefix_query": 484727,
+    "network_accounting_status": "CONSERVATIVE_UPPER_BOUND; earlier metadata scan response bytes and first COG no-Range 200 body have uncertain actual size; all logged 206 response bodies counted exactly",
+    "network_received_body_bytes_exact_components": 43695770,
+    "network_received_body_bytes_lower_bound": 43695772,
+    "network_received_body_bytes_upper_bound": 124853051,
+    "exact_successful_raster_range_bytes": 36555112,
+    "first_failed_cog_exact_range_bytes": 2998272,
+    "first_failed_cog_unranged_200_body_max_bytes": 78994593,
+    "first_round_elapsed_wall_seconds": 4927,
+    "new_persistent_bytes_snapshot": 4731968,
+    "first_failed_vv_retry_range_bytes_exact": 2998272
+  },
+  "events": [
+    {
+      "utc": "2026-12-03T03:48:29Z",
+      "event": "resource_and_qualification_protocol_frozen",
+      "note": "No selected raster pixel had been read; no local data-channel transfer had started."
+    },
+    {
+      "utc": "2026-12-03T03:50:00Z",
+      "event": "stac_catalog_anonymous_probe",
+      "status": 200,
+      "received_body_bytes": 19161,
+      "saved": false
+    },
+    {
+      "utc": "2026-12-03T03:50:30Z",
+      "event": "stac_catalog_snapshot",
+      "status": 200,
+      "received_body_bytes": 19161,
+      "saved_path": "deafrica_stac_root.json",
+      "sha256": "bb64b782ff99044d7a3f2f8c3a52fd18da2d8430f7598a8bff56972d29c79890"
+    },
+    {
+      "utc": "2026-12-03T03:52:00Z",
+      "event": "stac_collection_endpoint_internal_error",
+      "url": "https://explorer.digitalearth.africa/stac/collections/s1_rtc",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "received_body_bytes_total": 742,
+      "diagnostic": "Both requests returned the same 371-byte Server error HTML, including with Accept: application/json; STAC root remains reachable."
+    },
+    {
+      "utc": "2026-12-03T04:03:15.448437+00:00",
+      "event": "anonymous_s3_year_listing",
+      "object_prefix": "s1_rtc/S27E024/2023/",
+      "status": 200,
+      "received_body_bytes": 209725,
+      "objects_returned": 736,
+      "is_truncated": false,
+      "sha256": "0d454c378d0cb20251a0cbb29bad50d0cf0e229e38c4351d8d85e8972853f696"
+    },
+    {
+      "utc": "2026-12-03T04:03:15.448442+00:00",
+      "event": "stac_sidecar_schema_sample",
+      "item_id": "S27E024_2023_01_04_0596F8",
+      "status": 200,
+      "received_body_bytes": 4461,
+      "sha256": "a98cb63338a8a0a6b58ad834723878b590f1c476fdf44c9d8e802cacca897ccf"
+    },
+    {
+      "utc": "2026-12-03T04:03:15.448445+00:00",
+      "event": "resource_reserve_recheck",
+      "available_bytes": 24057499648,
+      "tmp_available_bytes": 1607000064,
+      "persistent_artifacts_bytes_snapshot": 251379,
+      "reserve_pass": true,
+      "note": "Current free space has fallen from the pre-worktree snapshot but remains above the frozen 5 GiB reserve; no raster data has been downloaded."
+    },
+    {
+      "utc": "2026-12-03T04:19:55.660681+00:00",
+      "event": "card4l_source_grd_ids_confirmed",
+      "item_id": "S27E024_2023_01_04_0596F8",
+      "received_body_bytes": 21752,
+      "sha256": "0cd541ce245d34f61b857a8a58f7f3397b509b2d74b154b5786c23a9f7d5a85f",
+      "source_grd_product_id_count": 2
+    },
+    {
+      "utc": "2026-12-03T04:19:55.660686+00:00",
+      "event": "resource_recheck_before_candidate_scan",
+      "available_bytes": 43551694848,
+      "task_artifact_bytes": 299575,
+      "network_bytes_used": 275002,
+      "reserve_pass": true,
+      "raster_pixels_read": false
+    },
+    {
+      "utc": "2026-12-03T04:29:20.454573+00:00",
+      "event": "metadata_scan_failed_before_sidecar_fetch",
+      "status": "HTTP_200_LIST_PARSED",
+      "object_prefix": "s1_rtc/S27E024/2023/",
+      "root_cause": "local TypeError: sorted() attempted to compare dict records",
+      "raster_pixels_read": false,
+      "network_bytes_exact": false,
+      "network_bytes_estimate": 209725,
+      "network_bytes_conservative_max": 2097152,
+      "output_dir": "experiments/phase_i6r_deafrica_20261203/metadata_selection_v1",
+      "sidecar_count_saved": 0,
+      "reserve_pass": true
+    },
+    {
+      "utc": "2026-12-03T04:44:20.874807+00:00",
+      "event": "cog_header_probe_metadata_only_write_path_error",
+      "status": "HTTP_RANGE_206_AND_MEMORYFILE_HEADER_OPEN_SUCCEEDED",
+      "received_body_bytes_exact": false,
+      "received_body_bytes_max": 65536,
+      "pixel_values_read": false,
+      "cause": "output path duplicated the run-directory prefix; no probe record was written"
+    },
+    {
+      "utc": "2026-12-03T05:10:36.721529+00:00",
+      "event": "first_raster_cog_attempt_body_accounting",
+      "status": "WINDOW_READ_THEN_LOCAL_WRITE_FAILED",
+      "http_206_body_bytes_exact": 2998272,
+      "unranged_http_200_body_bytes_exact": false,
+      "unranged_http_200_body_bytes_max": 78994593,
+      "local_raster_written": false,
+      "note": "CPL_VSIL_CURL_USE_HEAD=NO emitted a GET without Range. The response advertised a full object Content-Length; actual response body byte count is unknown and conservatively charged at the advertised length."
+    },
+    {
+      "utc": "2026-12-03T05:10:36.721529+00:00",
+      "event": "raster_window_acquisition_complete",
+      "selected_items": 12,
+      "assets_per_item": [
+        "VV",
+        "MASK"
+      ],
+      "successful_window_assets": 24,
+      "successful_range_body_bytes_exact": 36555112,
+      "local_data_file_count": 27,
+      "local_data_bytes": 3285162,
+      "free_disk_bytes": 38403981312,
+      "gpu_seconds": 0,
+      "test_confirmation_accessed": false
+    },
+    {
+      "utc": "2026-12-03T05:10:36.721529+00:00",
+      "event": "reference_qualification_completed",
+      "status": "NOT_QUALIFIED_FOR_CPU_PILOT",
+      "failed_or_unmeasured_gates": [
+        "temporal_trend",
+        "A_B_correlation",
+        "reference_ENL"
+      ],
+      "cpu_pilot_run": false,
+      "gpu_seconds": 0
+    },
+    {
+      "utc": "2026-12-03T05:08:30Z",
+      "event": "second_failed_vv_window_read_accounting_correction",
+      "range_body_bytes_exact": 2998272,
+      "local_raster_written": false,
+      "cause": "Rasterio 1.5.0 DatasetReader.filesize AttributeError after pixel read; Range response body counted from first_vv_gdal_curl.log"
+    }
+  ],
+  "protected_access_flags": {
+    "phase_i_test_accessed": false,
+    "phase_i_confirmation_accessed": false,
+    "historical_phase_g_h_payload_accessed": false,
+    "gpu_used": false
+  }
+}

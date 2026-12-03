@@ -2730,3 +2730,9 @@ M3 当前 promotion、H2/H3 和 H4 自适应追加均停止；H1/H4 结果不回
 - [ ] 后续研究维持两项优先级：取得有许可与 acquisition/footprint 来源组审计的真实 Sentinel-1 数据/参考；在不重开已用评价集的前提下设计亮结构/边缘失败机制诊断。
 
 详见[Phase H SwinIR 描述性补充](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)和[独立审计](../../experiments/phase_h_sar_jdsr_20261202/evidence/h1_swinir_descriptive_addendum_20261202_cuda_v1/h1_swinir_independent_audit_v3.json)。
+
+## 2026-12-03 Phase I6-R 后续
+
+- [x] 获取公开 DE Africa 12 期 VV/MASK 窗口并运行固定 2/5/5 参考资格审查。
+- [x] 因时间趋势、A/B 相关及 ENL ROI 门槛未通过/未判定，停止在 pilot 前；不在同一窗口重选区域、时相或阈值。
+- [ ] 如需恢复真实 SAR pilot，先独立确定同质 ROI 及跨场景来源组方案，再冻结新协议；当前 A/B 均值只保留为未合格统计候选。

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_deafrica_reference_v1_20261203",
+  "status": "FROZEN_BEFORE_SELECTED_RASTER_PIXEL_READ",
+  "frozen_at_utc": "2026-12-03T03:48:29Z",
+  "base_commit": "1c8fb34113a88c7a10f0fd81d8b51919dfc0e8ab",
+  "branch": "codex/phase-i6r-open-sar-data",
+  "source_priority": ["Digital Earth Africa public STAC and anonymous S3", "Microsoft Planetary Computer only after documented DEA failure or insufficiency"],
+  "resource_caps": {
+    "network_transfer_bytes_max": 1073741824,
+    "new_persistent_bytes_max": 2147483648,
+    "minimum_free_disk_bytes": 5368709120,
+    "first_round_cpu_network_seconds_max": 5400,
+    "first_round_deadline_utc": "2026-12-03T05:18:29Z",
+    "gpu_seconds_max": 0,
+    "gpu_training_or_inference_allowed": false,
+    "credentials_or_signed_urls_in_logs_allowed": false
+  },
+  "collection": {
+    "catalog": "https://explorer.digitalearth.africa/stac/",
+    "collection_id": "s1_rtc",
+    "product": "Sentinel-1 Radiometric Terrain Corrected SAR Backscatter",
+    "required_assets": ["VV", "MASK"],
+    "auxiliary_assets": ["ANGLE", "AREA", "metadata", "userdata"],
+    "required_measurement": "VV linear backscatter intensity as documented by Digital Earth Africa",
+    "required_mask_semantics": {"0": "NoData", "1": "Valid", "2": "Invalid (in/near radar shadow)"},
+    "sensor_constraints": {
+      "instrument_mode": "IW",
+      "polarization_includes": "VV",
+      "platform_constant": true,
+      "relative_orbit_constant": true,
+      "orbit_direction_constant": true,
+      "distinct_utc_acquisition_dates_min": 12
+    }
+  },
+  "candidate_region_order": [
+    {"name": "Vryburg inland agricultural landscape, South Africa", "longitude": 24.73, "latitude": -26.95},
+    {"name": "Garissa inland landscape, Kenya", "longitude": 39.64, "latitude": 0.45},
+    {"name": "Kumasi peri-urban agricultural landscape, Ghana", "longitude": -1.62, "latitude": 6.69}
+  ],
+  "candidate_selection": {
+    "rule": "Use the first region in the frozen order with one same-platform, IW, VV, same-relative-orbit, same-orbit-direction group containing at least 12 distinct dates; choose the 12 dates by evenly spaced indices from chronological candidates, breaking ties by item ID. Do not inspect candidate raster pixels while selecting.",
+    "window": "A single 256x256-pixel window centered on the frozen region coordinate, selected from the first candidate item grid and reused by geographic bounds without reprojection. Record its exact bounds, CRS, transform, and pixel indices before the first raster read.",
+    "no_candidate_rule": "If no listed region produces an eligible group, record the actual query evidence and consider the documented fallback; do not invent asset names or silently widen this list."
+  },
+  "acquisition": {
+    "first_read": "Decode one VV COG window and verify non-empty finite values before downloading the remaining series.",
+    "transfer": "Use anonymous HTTPS COG range/window reads only. Count received response-body bytes across metadata and raster requests. Never save an entire source scene when a window suffices.",
+    "minimum_record_fields": ["source_asset_href_redacted", "stac_item_id", "source_grd_id_or_not_exposed", "etag", "acquisition_utc", "platform", "relative_orbit", "orbit_direction", "instrument_mode", "polarization", "received_bytes", "window_bounds", "crs", "affine_transform", "local_sha256", "source_object_size_if_exposed"],
+    "no_overwrite": true
+  },
+  "qualification_gates": {
+    "grid": "All members must match CRS and pixel size; use one common geographic window without resize or warp. Per-pixel affine origins must align within 0.1 source pixel. Otherwise fail the reference gate.",
+    "raster_values": "VV must decode as a numeric GeoTIFF and contain finite non-NoData values. Use MASK==1 as valid only after confirming the official mask definition; retain zero-valued VV as observed values and report its proportion.",
+    "coverage": {"valid_fraction_each_date_min": 0.8, "common_valid_fraction_all_12_min": 0.7},
+    "registration": {"maximum_estimated_translation_pixels": 0.5, "method": "predeclared phase-correlation or normalized-gradient cross-correlation on the fixed window; report method and uncertainty; georeference equality alone does not pass"},
+    "temporal_stability": {"maximum_abs_linear_trend_over_span_fraction_of_temporal_mean": 0.1, "maximum_A_B_mean_relative_difference": 0.1, "maximum_A_B_median_relative_difference": 0.2, "minimum_A_B_spatial_correlation": 0.9, "maximum_A_B_edge_position_p95_pixels": 2.0},
+    "reference_noise": {"reference_A_and_B_must_be_distinct_members": true, "minimum_reference_ENL_gain_over_median_input_ENL": 1.5, "minimum_stable_pixel_fraction_after_predeclared_change_mask": 0.7},
+    "change_mask": "After constructing the frozen split references once, mark a common-valid pixel unstable if abs(A-B)/max((A+B)/2, epsilon)>0.5. Do not iterate or retune the threshold; report excluded fraction and retain the unmasked diagnostics.",
+    "split": {"input_indices_zero_based": [0, 11], "reference_A_indices_zero_based": [1, 3, 5, 7, 9], "reference_B_indices_zero_based": [2, 4, 6, 8, 10], "required_counts": {"input": 2, "reference_A": 5, "reference_B": 5}, "sets_pairwise_disjoint": true},
+    "reference": "Arithmetic mean in documented linear backscatter intensity; no averaging in dB. Common valid pixels only. A/B are statistical low-speckle references, never clean ground truth.",
+    "gate_failure": "Any failed core grid, coverage, registration, temporal-stability, or reference-noise condition blocks CPU pilot. Record failure without selecting a replacement window, threshold, date group, or region based on the pixel results."
+  },
+  "cpu_pilot_if_and_only_if_reference_gate_passes": {
+    "task": "Single-acquisition RTC intensity x2 digital downsampling recovery, not native sensor-resolution super-resolution.",
+    "methods": ["bicubic", "Lee_7x7_then_bicubic"],
+    "downsampling": "2x area averaging of linear VV intensity, fixed before prediction.",
+    "bicubic": "cubic convolution coefficient a=-0.5; no reference-based sharpening or normalization.",
+    "lee": "7x7 Lee filter; noise variance estimated only from the fixed input ROI, never from reference or outputs.",
+    "edsr": "Include only if a Phase I checkpoint exists and an explicit input/output representation compatibility check passes; no training and no reference-based adaptation.",
+    "metrics": ["PSNR", "SSIM", "linear_intensity_bias", "uniform_ROI_ENL_and_residual_noise", "edge_position_and_amplitude_error", "bright_pixel_MAE", "bright_region_mean_bias", "local_integral_error", "false_structure_and_high_frequency_response", "CPU_seconds", "peak_RSS_bytes"],
+    "metric_range": "Use one data_range computed from the two input acquisitions only (pooled p99.9 minus p0.1 on their common valid window); report it. No method-specific clipping, resizing, or normalization.",
+    "interpretation": "Exploratory single-time-series feasibility only; no formal A/B gate, SOTA, or generalization claim."
+  },
+  "protected_data": {
+    "phase_i_test_pixels_or_metrics_accessed": false,
+    "historical_confirmation_pixels_or_metrics_accessed": false,
+    "consumed_evaluation_groups_accessed": false,
+    "phase_g_or_h_evaluation_payload_accessed": false,
+    "phase_g_or_h_gates_modified": false,
+    "research_charter_modified": false
+  }
+}

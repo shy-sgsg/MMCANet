@@ -2986,3 +2986,9 @@ OpenAlex reports the IOP PDF as the only location and no repository full text, t
 |---|---|---|---|
 | H4 A/B/C/D | `FAIL`（三项完整决策均 false） | C−A@L1 +1.541 dB、D−A@L1 +1.546 dB，但亮点与 edge-strength 护栏失败；D−A@L4 −0.428 dB，retention 失败；audit v4 用原始源码快照复核后结论不变 | [H4 报告](PHASE_H_NOISE_ROBUSTNESS_RESEARCH.md)、[独立审计 v4](../../experiments/phase_h_sar_jdsr_20261202/evidence/h4_noise_adaptation_20261202_cuda_v1/h4_independent_audit_v4.json) |
 | Phase H 汇总 | 执行完成；科学晋级未通过 | H1/H4 FAIL；H2/H3 NOT_ADJUDICATED；H5 未获本地 pilot 资格 | [最终报告](PHASE_H_FINAL_RESEARCH_REPORT.md)、[phase_h_decision.json](../../experiments/phase_h_sar_jdsr_20261202/phase_h_decision.json) |
+
+### 2026-12-03 Phase I6-R
+
+| Run | 状态 | 输入/结果 | 决定 |
+|---|---|---|---|
+| `phase_i6r_deafrica_reference_v1_20261203` | 数据窗口获取完成；参考资格未通过 | DE Africa `s1_rtc` 单 tile、12 日期；2 input + 5 A + 5 B；24 个 256×256 VV/MASK 窗口 | `NOT_QUALIFIED_FOR_CPU_PILOT`；CPU/GPU pilot 未运行。资源见 `experiments/phase_i6r_deafrica_20261203/resource_ledger.json`。 |

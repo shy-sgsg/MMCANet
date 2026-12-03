@@ -1,0 +1,98 @@
+{
+  "stac_version" : "1.0.0-beta.2",
+  "stac_extensions" : [ "sat", "sar", "proj" ],
+  "id" : "S27E024_2023_04_10_05C62E",
+  "type" : "Feature",
+  "geometry" : {
+    "type" : "Polygon",
+    "coordinates" : [ [ [ 24.251520755458653, -26.517538383912587 ], [ 24.27405300898957, -26.575544448600166 ], [ 24.32606019396975, -26.754930401482504 ], [ 24.393277344051725, -27.0 ], [ 25.0, -27.0 ], [ 25.0, -26.0 ], [ 24.10764523999516, -26.0 ], [ 24.20251195779311, -26.337574723222932 ], [ 24.251520755458653, -26.517538383912587 ] ] ]
+  },
+  "bbox" : [ 24.10764523999516, -27.0, 25.0, -26.0 ],
+  "properties" : {
+    "datetime" : "2023-04-10T16:55:13.619185Z",
+    "start_datetime" : "2023-04-10T16:55:13.619185Z",
+    "end_datetime" : "2023-04-10T16:56:03.341334Z",
+    "constellation" : "sentinel-1",
+    "instruments" : [ "c-sar" ],
+    "platform" : "sentinel-1a",
+    "proj:epsg" : 4326,
+    "odc:region_code" : "S27E024",
+    "odc:product" : "s1_rtc",
+    "odc:processing_datetime" : "2023-04-10T20:26:44.011975Z",
+    "sar:instrument_mode" : "IW",
+    "sar:frequency_band" : "C",
+    "sar:center_frequency" : 5.405,
+    "sar:polarizations" : [ "VV", "VH" ],
+    "sar:product_type" : "RTC",
+    "sar:observation_direction" : "right",
+    "sat:orbit_state" : "ascending",
+    "sat:relative_orbit" : 14,
+    "sat:absolute_orbit" : 48036
+  },
+  "assets" : {
+    "vv" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_VV.tif",
+      "title" : "s1_rtc_05C62E_S27E024_2023_04_10_VV",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "polarization VV",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 24.0, 0.0, -0.0002, -26.0 ],
+      "sar:polarizations" : [ "VV" ]
+    },
+    "area" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_AREA.tif",
+      "title" : "s1_rtc_05C62E_S27E024_2023_04_10_AREA",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "normalized scattering area",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 24.0, 0.0, -0.0002, -26.0 ]
+    },
+    "vh" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_VH.tif",
+      "title" : "s1_rtc_05C62E_S27E024_2023_04_10_VH",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "polarization VH",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 24.0, 0.0, -0.0002, -26.0 ],
+      "sar:polarizations" : [ "VH" ]
+    },
+    "metadata" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_metadata.xml",
+      "title" : "s1_rtc_05C62E_S27E024_2023_04_10_metadata",
+      "type" : "application/xml",
+      "roles" : [ "metadata", "card4l" ]
+    },
+    "angle" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_ANGLE.tif",
+      "title" : "s1_rtc_05C62E_S27E024_2023_04_10_ANGLE",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "local incidence angle",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 24.0, 0.0, -0.0002, -26.0 ]
+    },
+    "mask" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_MASK.tif",
+      "title" : "s1_rtc_05C62E_S27E024_2023_04_10_MASK",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "data mask",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 24.0, 0.0, -0.0002, -26.0 ]
+    }
+  },
+  "links" : [ {
+    "href" : "s3://deafrica-sentinel-1/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_metadata.json",
+    "rel" : "self",
+    "type" : "application/json"
+  }, {
+    "href" : "s3://sentinel-s1-l1c/GRD/2023/4/10/IW/DV/S1A_IW_GRDH_1SDV_20230410T165538_20230410T165603_048036_05C62E_8C00",
+    "rel" : "derived_from"
+  }, {
+    "href" : "s3://sentinel-s1-l1c/GRD/2023/4/10/IW/DV/S1A_IW_GRDH_1SDV_20230410T165513_20230410T165538_048036_05C62E_D8A1",
+    "rel" : "derived_from"
+  } ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "accounting_status": "exact for recorded 206 bodies; conservative upper bound for older uncounted responses",
+  "successful_read_logs": {
+    "first_vv_retry1_gdal_curl.log": {
+      "range_response_count": 2,
+      "range_body_bytes_exact": 2998272,
+      "unranged_200_gets": []
+    },
+    "first_mask_gdal_curl.log": {
+      "range_response_count": 2,
+      "range_body_bytes_exact": 28816,
+      "unranged_200_gets": []
+    },
+    "vv_series_gdal_curl.log": {
+      "range_response_count": 22,
+      "range_body_bytes_exact": 33210368,
+      "unranged_200_gets": []
+    },
+    "mask_series_gdal_curl.log": {
+      "range_response_count": 22,
+      "range_body_bytes_exact": 317656,
+      "unranged_200_gets": []
+    }
+  },
+  "successful_range_body_bytes_exact": 36555112,
+  "failed_initial_vv_attempt": {
+    "range_body_bytes_exact": 2998272,
+    "unranged_200_body_bytes_exact": false,
+    "unranged_200_advertised_length_upper_bound": 78994593
+  },
+  "all_raster_http_body_bytes_exact_components": 42551656,
+  "previous_metadata_exact_components": 1144114,
+  "cumulative_exact_components": 43695770,
+  "cumulative_lower_bound": 43695772,
+  "cumulative_conservative_upper_bound": 124853051,
+  "network_cap_bytes": 1073741824,
+  "persistent_cap_bytes": 2147483648,
+  "free_disk_bytes_after_acquisition": 38403981312,
+  "gpu_seconds": 0,
+  "by_successful_source_path": {
+    "/s1_rtc/S27E024/2023/01/04/0596F8/s1_rtc_0596F8_S27E024_2023_01_04_MASK.tif": 28816,
+    "/s1_rtc/S27E024/2023/01/04/0596F8/s1_rtc_0596F8_S27E024_2023_01_04_VV.tif": 2998272,
+    "/s1_rtc/S27E024/2023/02/09/05A895/s1_rtc_05A895_S27E024_2023_02_09_MASK.tif": 28829,
+    "/s1_rtc/S27E024/2023/02/09/05A895/s1_rtc_05A895_S27E024_2023_02_09_VV.tif": 2965504,
+    "/s1_rtc/S27E024/2023/03/05/05B474/s1_rtc_05B474_S27E024_2023_03_05_MASK.tif": 28904,
+    "/s1_rtc/S27E024/2023/03/05/05B474/s1_rtc_05B474_S27E024_2023_03_05_VV.tif": 2965504,
+    "/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_MASK.tif": 28918,
+    "/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_VV.tif": 2981888,
+    "/s1_rtc/S27E024/2023/05/16/05D750/s1_rtc_05D750_S27E024_2023_05_16_MASK.tif": 28900,
+    "/s1_rtc/S27E024/2023/05/16/05D750/s1_rtc_05D750_S27E024_2023_05_16_VV.tif": 3031040,
+    "/s1_rtc/S27E024/2023/06/21/05E71B/s1_rtc_05E71B_S27E024_2023_06_21_MASK.tif": 28821,
+    "/s1_rtc/S27E024/2023/06/21/05E71B/s1_rtc_05E71B_S27E024_2023_06_21_VV.tif": 3047424,
+    "/s1_rtc/S27E024/2023/07/15/05F1DB/s1_rtc_05F1DB_S27E024_2023_07_15_MASK.tif": 28908,
+    "/s1_rtc/S27E024/2023/07/15/05F1DB/s1_rtc_05F1DB_S27E024_2023_07_15_VV.tif": 3063808,
+    "/s1_rtc/S27E024/2023/08/20/0602B1/s1_rtc_0602B1_S27E024_2023_08_20_MASK.tif": 28844,
+    "/s1_rtc/S27E024/2023/08/20/0602B1/s1_rtc_0602B1_S27E024_2023_08_20_VV.tif": 3047424,
+    "/s1_rtc/S27E024/2023/09/25/06149D/s1_rtc_06149D_S27E024_2023_09_25_MASK.tif": 28879,
+    "/s1_rtc/S27E024/2023/09/25/06149D/s1_rtc_06149D_S27E024_2023_09_25_VV.tif": 3047424,
+    "/s1_rtc/S27E024/2023/10/31/062694/s1_rtc_062694_S27E024_2023_10_31_MASK.tif": 28892,
+    "/s1_rtc/S27E024/2023/10/31/062694/s1_rtc_062694_S27E024_2023_10_31_VV.tif": 3047424,
+    "/s1_rtc/S27E024/2023/11/24/0632A3/s1_rtc_0632A3_S27E024_2023_11_24_MASK.tif": 28819,
+    "/s1_rtc/S27E024/2023/11/24/0632A3/s1_rtc_0632A3_S27E024_2023_11_24_VV.tif": 3047424,
+    "/s1_rtc/S27E024/2023/12/30/0644CD/s1_rtc_0644CD_S27E024_2023_12_30_MASK.tif": 28942,
+    "/s1_rtc/S27E024/2023/12/30/0644CD/s1_rtc_0644CD_S27E024_2023_12_30_VV.tif": 2965504
+  },
+  "failed_vv_read_attempts": [
+    {
+      "log": "first_cog_pixel_read_gdal_curl.log",
+      "range_body_bytes_exact": 2998272,
+      "unranged_200_body_bytes_exact": false,
+      "unranged_200_content_length_upper_bound": 78994593,
+      "local_raster_written": false,
+      "cause": "write mode x invalid"
+    },
+    {
+      "log": "first_vv_gdal_curl.log",
+      "range_body_bytes_exact": 2998272,
+      "unranged_200_body_bytes_exact": 0,
+      "local_raster_written": false,
+      "cause": "Rasterio DatasetReader.filesize attribute unavailable"
+    }
+  ],
+  "failed_vv_attempt_range_bytes_exact": 5996544
+}

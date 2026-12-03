@@ -1743,3 +1743,10 @@ train/development 的冻结 C1 原始相对路径与派生 x2_light 输入在 gr
 - **成本观察：** 轻量 SwinIR 参数约 80.6k，三 seed 训练合计约 1,583 秒，补充总墙钟 1,605.1 秒；M3 相似参数量的原 H1 训练耗时更长。该比较未统一训练 FLOPs 或 inference latency，不作部署效率排名。
 - **数据域：** 所有结论针对 controlled normalized synthetic intensity 和 noisy pseudo-target，不能解释为真实 SAR 去斑或辐射精度。新评价组不应继续用于模型选择或门槛调整。
 - **历史 H4 源码复核：** 当前 Phase H 数据模块扩展 evaluation ID 范围后，H4 运行源码 hash 曾无法由工作树当前文件复现；已补存与 H4 runtime hash 一致的 H1 原始字节快照，并由 H4 audit v4 通过独立复核。该补档没有重写 H4 输出或决策。
+
+## 2026-12-03 Phase I6-R 公开 SAR 参考风险
+
+- 单一 `S27E024` tile 的 12 日期样本不能代表跨场景独立性；DEA RTC 是 GRD 派生并重采样的线性后向散射，不是未处理 SLC，也不提供 clean SAR ground truth。
+- 参考候选未通过时序稳定门槛：最大趋势比例 3.606；A/B 相关 0.895。全窗口空间 ENL 受土地覆盖混合影响，缺少独立同质 ROI，不能解释为合格的 speckle ENL。
+- 本轮没有运行方法 pilot 或模型；不能从参考均值图的视觉平滑得出去斑有效性结论。
+- 首轮 COG 读取一次产生无 Range HTTP 200，实际响应字节无法由日志确定；资源账本按 78,994,593 字节上界保守计入，累计上界仍低于 1 GiB。

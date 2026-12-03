@@ -3232,3 +3232,7 @@ C1 v2 是冻结的 1,600/200/200 来源场景划分，但其官方路径与仓�
 ## 2026-12-03：Phase I 会话历史资料访问披露
 
 定位旧 SwinIR checkpoint 时，工作会话对 Phase H SwinIR supplementary evidence 目录运行了一次递归文本 `rg`。输出明确包含 run manifest 与训练日志命中；由于搜索覆盖整目录，不能排除逐组评价 CSV 文本也被搜索读取。本轮没有把 Phase H 数值用于 Phase I 训练或模型选择；不再使用该目录及其评价组。没有打开/解码图像、权重或张量载荷。项目累计历史评价资料访问披露标记为 `true`。Phase I I4 使用新生成的 I1 train/Selection/Screen 输入，Final cohort 仍封存。详见[Phase I 会话访问披露](PHASE_I_ACCESS_DISCLOSURE.md)。
+
+## 2026-12-03 Phase I6-R 公开 SAR 窗口获取与资格结果
+
+在隔离分支完成 DE Africa `s1_rtc` 匿名公开源审查，按预注册规则固定 `S27E024`、Sentinel-1A、IW、升轨、relative orbit 14 的 12 期序列及 256×256 窗口；读取 24 个 VV/MASK 窗口并保存独立 5/5 线性均值参考候选。每期有效覆盖和共同覆盖均为 100%，最大估计平移 0.035 px；但线性时序趋势最大值 3.606 超过 0.1，A/B 相关 0.895 低于 0.9，且缺独立同质 ROI，ENL 未判定。结论为 `NOT_QUALIFIED_FOR_CPU_PILOT`，CPU pilot 未运行，GPU=0。未访问 test/confirmation 载荷或指标。定向测试 13 项通过；当前正式研究阶段晋级状态不变。详见[Phase I6-R 最终报告](PHASE_I6R_FINAL_REPORT.md)。

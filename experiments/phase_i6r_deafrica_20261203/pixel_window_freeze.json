@@ -1,0 +1,75 @@
+{
+  "first_asset": "VV",
+  "first_item_id": "S27E024_2023_01_04_0596F8",
+  "frozen_at_utc": "2026-12-03T04:45:08.642140+00:00",
+  "grid": {
+    "band_count": 1,
+    "block_shapes": [
+      [
+        1024,
+        1024
+      ]
+    ],
+    "bounds": [
+      24.0,
+      -27.0,
+      25.0,
+      -26.0
+    ],
+    "crs": "EPSG:4326",
+    "driver": "GTiff",
+    "dtypes": [
+      "float32"
+    ],
+    "height": 5000,
+    "nodata": NaN,
+    "overviews": [
+      2,
+      4,
+      8
+    ],
+    "transform": [
+      0.0002,
+      0.0,
+      24.0,
+      0.0,
+      -0.0002,
+      -26.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "width": 5000
+  },
+  "pixel_values_read": false,
+  "protocol_sha256": "d3ceeac579349ac56aa8a80409fb175edda9758d708a83e940464c84077160d9",
+  "range_header_sha256": "1cf86c049f4ed09997922a5aef63026ebe726f84bed0f8d9e67ad7c1a24028a1",
+  "rule": "256x256 pixels centered at frozen Vryburg coordinate; reuse same geographic bounds for each date, no warp/resize",
+  "schema_version": 1,
+  "series_freeze_sha256": "4b12093463cfdc7a037b8ab3c91018e08e91abecad7103b0efa7d3d012312db5",
+  "source_etag": "\"fcb9fbcd98e2ac6325267fd497210a74\"",
+  "status": "FROZEN_BEFORE_ANY_RASTER_PIXEL_READ",
+  "window": {
+    "affine_transform": [
+      0.0002,
+      0.0,
+      24.7044,
+      0.0,
+      -0.0002,
+      -26.9242,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "col_off": 3522,
+    "geographic_bounds": [
+      24.7044,
+      -26.9754,
+      24.7556,
+      -26.9242
+    ],
+    "height": 256,
+    "row_off": 4621,
+    "width": 256
+  }
+}

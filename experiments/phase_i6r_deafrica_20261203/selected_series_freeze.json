@@ -1,0 +1,218 @@
+{
+  "candidate_count": 92,
+  "candidate_manifest_path": "experiments/phase_i6r_deafrica_20261203/metadata_selection_v2/candidate_manifest.json",
+  "candidate_manifest_sha256": "7535cc3b601941be15e03120c8f2a254a7ca055ed7d04814edd672ad5f8762b4",
+  "chronological_members": [
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/01/04/0596F8/s1_rtc_0596F8_S27E024_2023_01_04_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/01/04/0596F8/s1_rtc_0596F8_S27E024_2023_01_04_AREA.tif",
+      "date": "2023-01-04T16:55:14.268743Z",
+      "item_id": "S27E024_2023_01_04_0596F8",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/01/04/0596F8/s1_rtc_0596F8_S27E024_2023_01_04_MASK.tif",
+      "role": "input",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230104T165539_20230104T165604_046636_0596F8_AE4D",
+        "S1A_IW_GRDH_1SDV_20230104T165514_20230104T165539_046636_0596F8_C197"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/01/04/0596F8/s1_rtc_0596F8_S27E024_2023_01_04_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/02/09/05A895/s1_rtc_05A895_S27E024_2023_02_09_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/02/09/05A895/s1_rtc_05A895_S27E024_2023_02_09_AREA.tif",
+      "date": "2023-02-09T16:55:12.661742Z",
+      "item_id": "S27E024_2023_02_09_05A895",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/02/09/05A895/s1_rtc_05A895_S27E024_2023_02_09_MASK.tif",
+      "role": "reference_A",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230209T165537_20230209T165602_047161_05A895_C21D",
+        "S1A_IW_GRDH_1SDV_20230209T165512_20230209T165537_047161_05A895_AF24"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/02/09/05A895/s1_rtc_05A895_S27E024_2023_02_09_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/03/05/05B474/s1_rtc_05B474_S27E024_2023_03_05_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/03/05/05B474/s1_rtc_05B474_S27E024_2023_03_05_AREA.tif",
+      "date": "2023-03-05T16:55:12.897113Z",
+      "item_id": "S27E024_2023_03_05_05B474",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/03/05/05B474/s1_rtc_05B474_S27E024_2023_03_05_MASK.tif",
+      "role": "reference_B",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230305T165537_20230305T165602_047511_05B474_99F7",
+        "S1A_IW_GRDH_1SDV_20230305T165512_20230305T165537_047511_05B474_AB22"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/03/05/05B474/s1_rtc_05B474_S27E024_2023_03_05_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_AREA.tif",
+      "date": "2023-04-10T16:55:13.619185Z",
+      "item_id": "S27E024_2023_04_10_05C62E",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_MASK.tif",
+      "role": "reference_A",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230410T165538_20230410T165603_048036_05C62E_8C00",
+        "S1A_IW_GRDH_1SDV_20230410T165513_20230410T165538_048036_05C62E_D8A1"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/04/10/05C62E/s1_rtc_05C62E_S27E024_2023_04_10_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/05/16/05D750/s1_rtc_05D750_S27E024_2023_05_16_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/05/16/05D750/s1_rtc_05D750_S27E024_2023_05_16_AREA.tif",
+      "date": "2023-05-16T16:55:15.213304Z",
+      "item_id": "S27E024_2023_05_16_05D750",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/05/16/05D750/s1_rtc_05D750_S27E024_2023_05_16_MASK.tif",
+      "role": "reference_B",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230516T165540_20230516T165604_048561_05D750_C3A7",
+        "S1A_IW_GRDH_1SDV_20230516T165515_20230516T165540_048561_05D750_A945"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/05/16/05D750/s1_rtc_05D750_S27E024_2023_05_16_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/06/21/05E71B/s1_rtc_05E71B_S27E024_2023_06_21_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/06/21/05E71B/s1_rtc_05E71B_S27E024_2023_06_21_AREA.tif",
+      "date": "2023-06-21T16:55:16.595865Z",
+      "item_id": "S27E024_2023_06_21_05E71B",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/06/21/05E71B/s1_rtc_05E71B_S27E024_2023_06_21_MASK.tif",
+      "role": "reference_A",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230621T165541_20230621T165606_049086_05E71B_7992",
+        "S1A_IW_GRDH_1SDV_20230621T165516_20230621T165541_049086_05E71B_1B10"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/06/21/05E71B/s1_rtc_05E71B_S27E024_2023_06_21_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/07/15/05F1DB/s1_rtc_05F1DB_S27E024_2023_07_15_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/07/15/05F1DB/s1_rtc_05F1DB_S27E024_2023_07_15_AREA.tif",
+      "date": "2023-07-15T16:55:18.600304Z",
+      "item_id": "S27E024_2023_07_15_05F1DB",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/07/15/05F1DB/s1_rtc_05F1DB_S27E024_2023_07_15_MASK.tif",
+      "role": "reference_B",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230715T165543_20230715T165608_049436_05F1DB_B657",
+        "S1A_IW_GRDH_1SDV_20230715T165518_20230715T165543_049436_05F1DB_8A00"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/07/15/05F1DB/s1_rtc_05F1DB_S27E024_2023_07_15_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/08/20/0602B1/s1_rtc_0602B1_S27E024_2023_08_20_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/08/20/0602B1/s1_rtc_0602B1_S27E024_2023_08_20_AREA.tif",
+      "date": "2023-08-20T16:55:20.616768Z",
+      "item_id": "S27E024_2023_08_20_0602B1",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/08/20/0602B1/s1_rtc_0602B1_S27E024_2023_08_20_MASK.tif",
+      "role": "reference_A",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230820T165545_20230820T165610_049961_0602B1_C980",
+        "S1A_IW_GRDH_1SDV_20230820T165520_20230820T165545_049961_0602B1_4C22"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/08/20/0602B1/s1_rtc_0602B1_S27E024_2023_08_20_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/09/25/06149D/s1_rtc_06149D_S27E024_2023_09_25_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/09/25/06149D/s1_rtc_06149D_S27E024_2023_09_25_AREA.tif",
+      "date": "2023-09-25T16:55:22.129084Z",
+      "item_id": "S27E024_2023_09_25_06149D",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/09/25/06149D/s1_rtc_06149D_S27E024_2023_09_25_MASK.tif",
+      "role": "reference_B",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20230925T165547_20230925T165611_050486_06149D_C765",
+        "S1A_IW_GRDH_1SDV_20230925T165522_20230925T165547_050486_06149D_0524"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/09/25/06149D/s1_rtc_06149D_S27E024_2023_09_25_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/10/31/062694/s1_rtc_062694_S27E024_2023_10_31_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/10/31/062694/s1_rtc_062694_S27E024_2023_10_31_AREA.tif",
+      "date": "2023-10-31T16:55:21.695036Z",
+      "item_id": "S27E024_2023_10_31_062694",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/10/31/062694/s1_rtc_062694_S27E024_2023_10_31_MASK.tif",
+      "role": "reference_A",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20231031T165546_20231031T165622_051011_062694_9354",
+        "S1A_IW_GRDH_1SDV_20231031T165521_20231031T165546_051011_062694_9A3F"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/10/31/062694/s1_rtc_062694_S27E024_2023_10_31_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/11/24/0632A3/s1_rtc_0632A3_S27E024_2023_11_24_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/11/24/0632A3/s1_rtc_0632A3_S27E024_2023_11_24_AREA.tif",
+      "date": "2023-11-24T16:55:20.791319Z",
+      "item_id": "S27E024_2023_11_24_0632A3",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/11/24/0632A3/s1_rtc_0632A3_S27E024_2023_11_24_MASK.tif",
+      "role": "reference_B",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20231124T165545_20231124T165621_051361_0632A3_B111",
+        "S1A_IW_GRDH_1SDV_20231124T165520_20231124T165545_051361_0632A3_A63D"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/11/24/0632A3/s1_rtc_0632A3_S27E024_2023_11_24_VV.tif"
+    },
+    {
+      "angle_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/12/30/0644CD/s1_rtc_0644CD_S27E024_2023_12_30_ANGLE.tif",
+      "area_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/12/30/0644CD/s1_rtc_0644CD_S27E024_2023_12_30_AREA.tif",
+      "date": "2023-12-30T16:55:19.447601Z",
+      "item_id": "S27E024_2023_12_30_0644CD",
+      "mask_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/12/30/0644CD/s1_rtc_0644CD_S27E024_2023_12_30_MASK.tif",
+      "role": "input",
+      "source_grd_product_ids": [
+        "S1A_IW_GRDH_1SDV_20231230T165544_20231230T165620_051886_0644CD_127A",
+        "S1A_IW_GRDH_1SDV_20231230T165519_20231230T165544_051886_0644CD_5D3E"
+      ],
+      "vv_url": "https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S27E024/2023/12/30/0644CD/s1_rtc_0644CD_S27E024_2023_12_30_VV.tif"
+    }
+  ],
+  "frozen_at_utc": "2026-12-03T04:42:08.945352+00:00",
+  "protocol_path": "protocols/mmcanet_phase_i6r/deafrica_reference_v1_20261203.json",
+  "protocol_sha256": "d3ceeac579349ac56aa8a80409fb175edda9758d708a83e940464c84077160d9",
+  "qualification_protocol": "protocols/mmcanet_phase_i6r/deafrica_reference_v1_20261203.json",
+  "region": {
+    "land_cover_status": "not yet verified from raster",
+    "latitude": -26.95,
+    "longitude": 24.73,
+    "name": "Vryburg inland agricultural landscape, South Africa",
+    "tile": "S27E024"
+  },
+  "schema_version": 1,
+  "selected_count": 12,
+  "series_group": {
+    "odc:region_code": "S27E024",
+    "platform": "sentinel-1a",
+    "sar:instrument_mode": "IW",
+    "sat:orbit_state": "ascending",
+    "sat:relative_orbit": 14
+  },
+  "split_roles": {
+    "input": [
+      "S27E024_2023_01_04_0596F8",
+      "S27E024_2023_12_30_0644CD"
+    ],
+    "reference_A": [
+      "S27E024_2023_02_09_05A895",
+      "S27E024_2023_04_10_05C62E",
+      "S27E024_2023_06_21_05E71B",
+      "S27E024_2023_08_20_0602B1",
+      "S27E024_2023_10_31_062694"
+    ],
+    "reference_B": [
+      "S27E024_2023_03_05_05B474",
+      "S27E024_2023_05_16_05D750",
+      "S27E024_2023_07_15_05F1DB",
+      "S27E024_2023_09_25_06149D",
+      "S27E024_2023_11_24_0632A3"
+    ]
+  },
+  "status": "FROZEN_BEFORE_ANY_RASTER_PIXEL_READ",
+  "test_confirmation_or_consumed_payload_accessed": false,
+  "window_rule": {
+    "center_lon_lat": [
+      24.73,
+      -26.95
+    ],
+    "grid_source": "first chronological member VV GeoTIFF header only",
+    "pixel_read_started": false,
+    "reuse": "same geographic bounds across all members; no warp or resize",
+    "size_pixels": [
+      256,
+      256
+    ]
+  }
+}
