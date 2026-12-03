@@ -4,6 +4,12 @@
 
 **元数据检索已完成；真实栅格获取与资格检查仍受认证/访问链阻塞；I6 pilot 未通过资格门。** 截至 2026-12-03，用户报告当前暂时无法配置 Earthdata 与 Copernicus Data Space 两类认证。本记录不把候选产品、CMR 在线标记或一次 HTTP 状态写成已获取数据。
 
+### 2026-12-03 本机认证状态复核
+
+为排查是否已有可用本机凭证，只检查了相关环境变量名是否设置，以及 `/home/shy/.netrc` 中的服务主机名；没有输出账号、密码或 token 值。检查到的 `.netrc` 只有 `api.wandb.ai`，未发现 Earthdata 或 Copernicus Data Space 主机项，相关已检查环境变量也均未设置。这只说明当前检查的本机位置未发现这两类凭证，不代表用户在其他设备或服务端没有账户。
+
+官方 AWS Registry 将 OPERA RTC-S1 S3 bucket 标为 `Controlled Access`，并指向 ASF S3 凭证说明；ASF `/s3credentials` 需要 Earthdata Bearer/JWT 认证，未认证请求会被重定向至 Earthdata Login。因此，本机不能通过匿名 S3 读取绕过 Earthdata 登录。Copernicus 官方 OData 说明产品下载必须携带授权 token。本次没有再次发起数据下载请求，I6 继续保持 `BLOCKED_EXTERNAL_AUTH`。[OPERA AWS Registry](https://registry.opendata.aws/nasa-operal2rtc-s1v1/)、[ASF S3 凭证与认证要求](https://cumulus.asf.alaska.edu/s3credentialsREADME)、[Copernicus OData 下载认证要求](https://documentation.dataspace.copernicus.eu/APIs/OData.html#product-download)
+
 ## OPERA RTC-S1 检索
 
 使用 ASF Search API 检索 NASA OPERA RTC-S1 V1。查询点为 Amieva（Sames）代表坐标 `(-5.129049, 43.269661)`，它只是一个代表点，不是行政区边界。检索时间窗为 2023-01-01 至 2024-01-01，burst 为 `T154-329451-IW2`，并在检查影像前按采集时间均匀选取 12 个日期。

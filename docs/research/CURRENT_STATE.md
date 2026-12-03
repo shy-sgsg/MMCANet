@@ -4,7 +4,7 @@
 
 - **阶段范围：** 以 `d27c7833cfb150d9439bf2d22ab8bfde63b63b95` 为基线，在隔离分支 `codex/phase-i-structure-speckle-restoration` 执行 Phase I。I0–I5 的可执行合成研究已完成；I7 已形成结论。研究目标整体尚未完成，因为 I6 实际产品获取、参考构建和 pilot 受外部认证阻塞。
 - **研究观察：** I0 显示亮结构峰值/局部积分衰减、边缘幅值与高频结构偏差；I1 的单 seed Selection 观察提示数据规模与在线散斑存在交互；I2 TE1 edge=0.05 是待复核信号；I3 N3 oracle 有 Screen 增益，但 N4 与恢复器接入后仍只有同一 Screen 的单 seed 描述；I4 双分支/多尺度候选未胜过普通 EDSR；I5 学习级联未胜过 D3 40k EDSR。没有候选进入独立 A/B Final 的充分证据，因此 Final 未打开，正式 A/B 规则未判定。
-- **真实 SAR：** 2026-12-03 用户回复暂时无法配置 Earthdata 和 Copernicus Data Space 认证。OPERA 已得到 60 个元数据目录候选（5 个时序，非 60 个独立地理组）；CDSE 已得到 10 个 SM 产品及 IW 候选。匿名请求未取回 raster。当前没有真实 raster、有效 source group、低散斑参考或真实 SAR 恢复指标，状态 `BLOCKED_EXTERNAL_AUTH`。
+- **真实 SAR：** 2026-12-03 用户回复暂时无法配置 Earthdata 和 Copernicus Data Space 认证；本机相关环境变量未设置，`.netrc` 仅含 W&B 主机项。官方 AWS Registry 标示 OPERA bucket 为受控访问、ASF 临时 S3 凭证需要 Earthdata 登录；CDSE 产品下载需要授权 token。OPERA 有 60 个元数据目录候选（5 个时序，非 60 个独立地理组），CDSE 有 10 个 SM 产品及 IW 候选；匿名请求未取回 raster。当前无真实 raster、有效 source group、低散斑参考或真实 SAR 恢复指标，状态 `BLOCKED_EXTERNAL_AUTH`。详情见[本机认证复核](PHASE_I_REAL_SAR_DATA_ACQUISITION.md#2026-12-03-本机认证状态复核)。
 - **研究边界：** 合成结果只适用于全局归一化强度与受控 Gamma 散斑；不作真实 SAR、定标、物理一致或跨域结论。Phase I 的 test/历史 confirmation payload flags 为 false；Phase H 终稿递归搜索披露保留，未作为 Phase I 结果使用。
 - **资源偏差：** 46 份 `runtime.json` run elapsed 合计29,390.103秒，超过冻结的28,800秒 GPU run 总量上限590.103秒；训练/诊断项扣除预检与N4推理评价后为28,770.483秒，但包含Selection评价，不能拆成纯optimizer时间。按原冻结口径保留超限记录；未再运行GPU工作。
 - **历史状态：** H1 M3=`FAIL`，H2/H3=`NOT_ADJUDICATED`，H4=`FAIL`，B1/B1R/B1F=`NOT_PROMOTED`，C2 v2=`UNJUDGED`，C3-B=`CLOSED`；研究总纲 v1.9 未修改。

@@ -33,7 +33,23 @@
     "qualified_source_groups": 0,
     "reference_constructed": false,
     "pilot_run": false,
-    "access_state": "USER_REPORTED_TEMPORARILY_UNABLE_TO_CONFIGURE_CREDENTIALS"
+    "access_state": "USER_REPORTED_TEMPORARILY_UNABLE_TO_CONFIGURE_CREDENTIALS; LOCAL_PROBE_FOUND_NO_EARTHDATA_OR_CDSE_CREDENTIALS",
+    "local_credential_probe": {
+      "checked_environment_variable_names": [
+        "EARTHDATA_USERNAME",
+        "EARTHDATA_PASSWORD",
+        "EARTHDATA_TOKEN",
+        "NASA_EARTHDATA_TOKEN",
+        "CDSE_ACCESS_TOKEN",
+        "COPERNICUS_ACCESS_TOKEN",
+        "CDSE_TOKEN"
+      ],
+      "any_checked_environment_variable_set": false,
+      "earthdata_netrc_machine_present": false,
+      "cdse_netrc_machine_present": false,
+      "credential_values_exposed": false,
+      "official_access_route_requires_authentication": true
+    }
   },
   "access_flags": {
     "phase_i_test_set_accessed": false,

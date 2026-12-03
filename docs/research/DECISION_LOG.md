@@ -6,6 +6,7 @@
 - **N4 输出状态：** 冻结 v2 Screen 的 36,864 条逐 draw、12,288 条逐组记录、24 项汇总和90项组 bootstrap 已写完；`failure.json` 记录最终 `manifest.json` 的 `PosixPath` 序列化失败。哈希绑定 `completion_addendum.json` 标记已完成的输出；保留失败证据，不补写伪成功 manifest，不重跑评价。
 - **资源核算：** 46 份 `runtime.json` 总 elapsed 为29,390.103秒，较冻结的28,800秒总 GPU run elapsed 上限超590.103秒；其中5项预检99.538秒、N4推理评价520.082秒，其余40项训练/诊断 elapsed 28,770.483秒且仍包含Selection评价。将此记录为实际预算偏差，不追溯改写冻结计划；核对后未继续 GPU 工作。
 - **I6 事实与阻塞：** 已生成 OPERA 60 景元数据候选（5个候选时序，不是60个独立地理组）及 Copernicus IW/SM 产品级候选；匿名请求没有取回 raster。用户于 2026-12-03 表示暂时无法配置 Earthdata 和 Copernicus Data Space 认证。尚无实际产品、合格来源组、低散斑参考或真实 SAR pilot。
+- **本机认证复核：** 只检查了认证环境变量名是否设置及 `.netrc` 主机名，没有显示凭证值；检查到的 `.netrc` 仅有 `api.wandb.ai`，没有 Earthdata/CDSE 主机项。官方 AWS Registry 将 OPERA bucket 标为受控访问，ASF S3 临时凭证需要 Earthdata Bearer/JWT；CDSE 产品下载需要授权 token。当前没有免认证替代下载路径，本次没有重试下载。详见[认证与访问要求记录](PHASE_I_REAL_SAR_DATA_ACQUISITION.md#2026-12-03-本机认证状态复核)。
 - **决定：** Phase I 合成筛查/研究决策记录完成，但阶段总体记为 `SCREENING_COMPLETE_WITH_I6_EXTERNAL_BLOCK`，不标记研究目标完成。当前没有候选具备进入独立 A/B Final 的充分证据，因此 Final 未开启，正式 A/B 规则未判定。TE1 和 N4 仅保留为探索信号；不继续当前 SSDC 或级联配置。
 - **后续（最多两项）：** 认证恢复后先下载并核验一组 OPERA VV 时序；只有冻结新独立 cohort、至少三个新 seed 和多终点校正后，才复核 TE1。任何后续阶段继续保持历史测试与受保护 payload 禁止访问。
 - **历史门槛：** M3 H1=`FAIL`、H2/H3=`NOT_ADJUDICATED`、H4=`FAIL`、B1/B1R/B1F=`NOT_PROMOTED`、C2 v2=`UNJUDGED`、C3-B=`CLOSED`；研究总纲 v1.9 不变。

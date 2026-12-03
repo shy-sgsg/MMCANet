@@ -5,7 +5,7 @@
 - **确认与多重比较：** TE1 是单训练 seed、Selection 参与选权重后的探索结果；N4 是同一 Screen 上一个恢复 seed/估计器的描述结果。二者区间只覆盖当前固定模型下场景组变化，不覆盖训练 seed，不做多重比较校正；不得用于算法晋级。
 - **候选与基线预算：** I4 C0–C3 各 7k；D3 EDSR 40k；SwinIR 与学习级联各 5k×3。结果混合训练预算、容量和架构，不能解读为充分调优的通用排名。I5 没有候选通过 A/B screen，Final 未开启。
 - **损失/条件作用：** TE1 均值有利但未独立复核；T4 组合恶化。N4 在 L=1/2 改善固定 L4 的 PSNR但边缘及亮点误差变高，L=6 低于固定 L4，不能称为跨噪声普遍稳健。
-- **真实数据缺口：** OPERA 60 个目录候选只覆盖5个可能时序，source group 独立性未建立；OPERA/CDSE 匿名请求未取回 raster。用户暂不能配置认证；产品单位、参考稳定性、配准和输入/参考独立性均未知。
+- **真实数据缺口：** OPERA 60 个目录候选只覆盖5个可能时序，source group 独立性未建立；OPERA/CDSE 匿名请求未取回 raster。本机复核未发现 Earthdata/CDSE 凭证；OPERA bucket 为受控访问且 ASF 临时 S3 凭证依赖 Earthdata，CDSE 下载依赖授权 token。用户暂不能配置认证；产品单位、参考稳定性、配准和输入/参考独立性均未知。详情见[本机认证复核](PHASE_I_REAL_SAR_DATA_ACQUISITION.md#2026-12-03-本机认证状态复核)。
 - **预算偏差：** 46份 `runtime.json` 的 `elapsed_s` 总和为29,390.103秒（8小时9分50秒），比冻结的28,800秒总 GPU run elapsed 上限多590.103秒。训练/诊断项扣除5次预检和N4推理评价后为28,770.483秒，但仍含Selection评价与局部失败诊断；纯optimizer time未单独记录。按冻结总量口径记录超限；完成核账后没有继续GPU工作。
 - **报告边界：** 合成全局归一化强度不代表定标 SAR。Phase H 文本搜索的既有访问披露继续保留；本阶段没有读取历史图像、checkpoint、confirmation/test payload。
 
