@@ -38,8 +38,8 @@
   "storage_cleanup_manifest": "workspace_storage_cleanup_20261203.json",
   "storage_cleanup_deleted_bytes": 2368306229,
   "final_report": "../../docs/research/PHASE_J_FINAL_REPORT.md",
-  "github_commit": null,
-  "remote_sha_verified": false,
+  "github_commit": "db9c39b791321dc68124a3ae7ee7e2872819efb3",
+  "remote_sha_verified": true,
   "j0_execution_status_v1": "complete",
   "j0_validity_status_v1": "INVALID_FOR_INDEPENDENT_HOLDOUT_OR_M3_QUALIFICATION",
   "j0_v1_validity_addendum": "j0_v1_validity_addendum.json",
@@ -55,5 +55,8 @@
   "j3_coverage_reanalysis_implementation_sha256": "feb779b2d2c83503429538c45122ec475d55517dd8451e975a55b742b0b35c9e",
   "j3_coverage_reanalysis_protocol_sha256": "8913c860ced7b2ccf5efbfeb51ae90017569a4a2953d36e4ec2b19900fd0a137",
   "j3_coverage_reanalysis_output_sha256": "8fcddc5e18509146b04b1a0887dab03a912bdcbc1b079019929f267a8e4f12a3",
-  "persistent_project_bytes_at_last_check": 128899433
+  "persistent_project_bytes_at_last_check": 128899433,
+  "remote_ref": "refs/heads/codex/phase-j-real-sar-reference-pilot",
+  "remote_sha_at_verification": "db9c39b791321dc68124a3ae7ee7e2872819efb3",
+  "published_at_utc": "2026-12-03T13:33:36.217823Z"
 }
