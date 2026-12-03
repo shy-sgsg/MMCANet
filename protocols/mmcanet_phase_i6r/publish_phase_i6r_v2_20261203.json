@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_publish_v2_20261203",
+  "status": "FROZEN",
+  "frozen_at_utc": "2026-12-03T07:31:25Z",
+  "deadline_utc": "2026-12-03T08:00:00Z",
+  "branch": "codex/phase-i6r-open-sar-data",
+  "expected_current_commit": "bc8256c94782352c41fb70ddcdc8eeb6673ecffc",
+  "limits": {
+    "network_transfer_bytes_max": 67108864,
+    "persistent_git_data_bytes_max": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "wall_seconds_max": 1715,
+    "gpu_seconds_max": 0,
+    "git_push_commands_max": 2
+  },
+  "scope": [
+    "publish the independently reviewed v3 diagnostic and synchronized Phase I6-R research records to the existing isolated branch",
+    "verify remote branch head and local/remote equality after the delivery push",
+    "record resulting commit and verification in a documentation-only follow-up commit and push the same branch",
+    "allow only the Phase I6-R docs, decision/resource JSON, supplemental v1-v3 JSON/access log, postqualification v1-v3 protocols, supplemental script/tests, and this publish protocol",
+    "exclude raw raster data, truncated auxiliary_qualification.json, header-only metadata_selection_v2/candidate_manifest.csv, credentials, and unrelated workspace changes",
+    "no merge, force push, new data acquisition, credential use, or GPU work"
+  ],
+  "protected_access": {
+    "test_or_confirmation_payload": false,
+    "training_or_gpu": false,
+    "raw_raster_git_add": false,
+    "main_branch_changes": false
+  }
+}
