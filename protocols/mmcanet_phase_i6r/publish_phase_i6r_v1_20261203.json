@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_i6r_publish_v1_20261203",
+  "status": "FROZEN",
+  "frozen_at_utc": "2026-12-03T06:43:00Z",
+  "deadline_utc": "2026-12-03T07:00:00Z",
+  "branch": "codex/phase-i6r-open-sar-data",
+  "expected_current_commit": "c017be8",
+  "limits": {
+    "network_transfer_bytes_max": 67108864,
+    "persistent_git_data_bytes_max": 67108864,
+    "minimum_free_disk_bytes": 5368709120,
+    "wall_seconds_max": 1020,
+    "gpu_seconds_max": 0,
+    "git_push_commands_max": 2
+  },
+  "scope": [
+    "push the independently reviewed task commit to its existing isolated remote branch",
+    "verify remote branch head and local/remote equality",
+    "record the resulting commit and verification in a documentation-only follow-up commit and push that same branch",
+    "no merge, force push, new data acquisition, credential use, or raw raster transfer"
+  ],
+  "protected_access": {
+    "test_or_confirmation_payload": false,
+    "training_or_gpu": false,
+    "raw_raster_git_add": false,
+    "main_branch_changes": false
+  }
+}
