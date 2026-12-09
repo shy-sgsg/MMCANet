@@ -64,13 +64,15 @@ def test_paired_metric_summary_allows_only_jointly_inapplicable_bright_metrics()
     rows = _paired_rows()
     for row in rows:
         if row["group_id"] == 102:
-            row["bright_peak"] = None
+            row["bright_region_count"] = 0
+            row["bright_peak_abs_error"] = None
         else:
-            row["bright_peak"] = row["value"]
+            row["bright_region_count"] = 1
+            row["bright_peak_abs_error"] = row["value"]
 
     summarize = _screen_module().paired_metric_summary
     summary = summarize(
-        rows, metric_name="bright_peak", lower_is_better=True,
+        rows, metric_name="bright_peak_abs_error", lower_is_better=True,
         bootstrap_replicates=100, bootstrap_seed=23,
     )
     assert summary["n_groups"] == 2
@@ -78,12 +80,48 @@ def test_paired_metric_summary_allows_only_jointly_inapplicable_bright_metrics()
     assert summary["n_inapplicable_groups"] == 1
 
     mismatched = [dict(row) for row in rows]
-    next(row for row in mismatched if row["group_id"] == 102 and row["model_id"] == "M1")["bright_peak"] = 2.0
-    with pytest.raises(ValueError, match="方法间指标适用性不一致"):
+    next(row for row in mismatched if row["group_id"] == 102 and row["model_id"] == "M1")["bright_peak_abs_error"] = 2.0
+    with pytest.raises(ValueError, match="empty bright regions"):
         summarize(
-            mismatched, metric_name="bright_peak", lower_is_better=True,
+            mismatched, metric_name="bright_peak_abs_error", lower_is_better=True,
             bootstrap_replicates=100, bootstrap_seed=23,
         )
+
+
+def test_aggregate_bootstrap_stratifies_by_generator_role():
+    module = _screen_module()
+    rows = []
+    for role, delta in (("screen_same_generator", 1.0), ("screen_second_generator", 9.0)):
+        for group_id in range(8):
+            for model_id, value in (("M0", 100.0), ("M1", 100.0 + delta)):
+                rows.append({"screen_role": role, "noise_condition": "independent", "look": 4,
+                             "group_id": group_id, "seed": 11, "model_id": model_id, "value": value})
+    summary = module.paired_metric_summary(rows, metric_name="value", lower_is_better=False,
+                                           bootstrap_replicates=200, bootstrap_seed=7)
+    assert summary["bootstrap_strata"] == {"screen_same_generator": 8, "screen_second_generator": 8}
+    assert summary["bootstrap_95_ci_delta_m1_minus_m0"] == pytest.approx([5.0, 5.0])
+
+
+def test_primary_metric_cannot_be_missing_but_empty_bright_regions_may_be_inapplicable():
+    module = _screen_module()
+    rows = _paired_rows()
+    for row in rows:
+        row["edge_amplitude_mae"] = None
+    with pytest.raises(ValueError, match="must be finite"):
+        module.paired_metric_summary(rows, metric_name="edge_amplitude_mae", lower_is_better=True,
+                                     bootstrap_replicates=100)
+
+    for row in rows:
+        if row["group_id"] == 101:
+            row["bright_region_count"] = 1
+            row["bright_peak_abs_error"] = row["value"]
+        else:
+            row["bright_region_count"] = 0
+            row["bright_peak_abs_error"] = None
+    summary = module.paired_metric_summary(rows, metric_name="bright_peak_abs_error", lower_is_better=True,
+                                           bootstrap_replicates=100)
+    assert summary["n_applicable_groups"] == 1
+    assert summary["n_inapplicable_groups"] == 1
 
 
 def test_evaluate_screen_resolves_relative_output_root_before_checkpoint_manifest(monkeypatch, tmp_path):

@@ -8,6 +8,13 @@
 - **后续：** 取得多个可审查、来源独立的真实 development 组后，冻结输入/独立 noisy pseudo-target 和分组协议，先以至少三个新 seed 训练 N0；更新数经预算预检后冻结。TE1 不沿用本 Screen 继续训练或调门槛。
 - **记录：** [Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)、[TE1 独立复核](PHASE_JR_TE1_REPLICATION_REPORT.md)、[下一模型设计](PHASE_JR_NEXT_MODEL_DESIGN.md)、[实验登记](EXPERIMENT_REGISTRY.md)。
 
+## D-2026-12-09-002 — 完成独立复核修订，不改变阶段 gate
+
+- **复核事实：** JR1 的原计划 M4 敏感性文件缺失，逐场景 CSV 可恢复 stable/step20/stress 的状态率与精确区间，但不含空间 ROI 真值或覆盖清单；因此补充结果明确标记为空间分析不完整。JR3 的 C0/C1/C2 全时间对相关目标与 lag-1 不同，已从原始 CSV 按 `rho_bar_T` 更正派生统计。JR4 已知真值模拟显示无偏独立参考近似无偏，参考共享偏差/预测误差相关分别产生可见偏差。JR6 聚合区间改为按 generator role 分层重采样，原 Screen 决策仍为 `FAIL`。
+- **实现修订：** 修正 JR2 I-role mask 使用、JR5 network/integrity/local-IO 分类和原子输出中断恢复、JR6 bright metric 适用性验证及训练 manifest 到当前 data manifest 的 SHA 绑定。所有新结果均为补充审计或小型模拟，不读取受保护数据，不重训或重跑 Screen，不改历史输出。
+- **决定：** 保持 D-2026-12-09-001 的不晋级及暂停真实 RTC 训练决定；不改变 Phase J/I 与研究总纲任何 gate。原始 run 文件和机器决策保留，补充重分析采用新唯一目录。
+- **记录：** [JR1 M4 补充结果](PHASE_JR_STATISTICAL_VALIDATION.md)、[JR3 估计量更正](PHASE_JR_TEMPORAL_CORRELATION_STUDY.md)、[JR4 配对参考模拟](PHASE_JR_NOISY_REFERENCE_PILOT.md)、[JR6 分层重分析](PHASE_JR_TE1_REPLICATION_REPORT.md)。
+
 ## D-2026-12-03-001 — 完成 Phase I 可执行 Screen，不晋级候选；I6 等待外部认证
 
 - **事实：** 在起始提交 `d27c7833cfb150d9439bf2d22ab8bfde63b63b95` 上的隔离 Phase I 分支完成 I0–I5 可执行合成实验与 I7 汇总。I0 修正边缘定位统计后确认亮结构幅值/积分及边缘误差；I1 D0–D3 单 seed/40k 结果表现为数据规模×噪声方案交互；I2 TE1 在 Selection 上取得探索性指标改善而 T4 组合退化；I3 oracle 条件对无条件模型有 Screen 增益，但未接近 L1 专项模型的整体性能；N4 估计器接入恢复器后完成同 Screen 比较；I4 C0–C3 单 seed screen 中 C0 最高；I5 学习级联未超过 D3 40k EDSR。

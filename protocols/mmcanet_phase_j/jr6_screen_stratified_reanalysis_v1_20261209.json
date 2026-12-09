@@ -1,0 +1,14 @@
+{
+  "protocol_id": "PHASE-JR6-SCREEN-STRATIFIED-REANALYSIS-V1",
+  "created_at": "2026-12-09",
+  "parent_protocol": "protocols/mmcanet_phase_j/jr6_screen_evaluation_v1_20261204.json",
+  "purpose": "仅从已保存的 jr6_screen_per_group_metrics.csv 重算聚合 Screen bootstrap 区间。",
+  "strata": "screen_role；每个 generator role 内对 scene group 有放回抽样，并固定各 role 的样本数。M0/M1、训练 seed、noise condition 和 look 保持成对。",
+  "decision_rule": "沿用冻结主终点、PSNR 非劣界与六项误差护栏；重分析不重新评价或选择 checkpoint。",
+  "input": "experiments/phase_jr_te1_replication_20261204_v1/screen_evaluation_v1/jr6_screen_per_group_metrics.csv",
+  "screen_payload_read": false,
+  "model_inference_run": false,
+  "test_set_accessed": false,
+  "historical_confirmation_accessed": false,
+  "original_screen_outputs_modified": false
+}

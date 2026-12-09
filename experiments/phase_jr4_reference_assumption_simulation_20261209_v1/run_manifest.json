@@ -1,0 +1,11 @@
+{
+  "historical_confirmation_accessed": false,
+  "known_truth": true,
+  "protocol_id": "PHASE-JR4-REFERENCE-ASSUMPTION-SIMULATION-V1",
+  "protocol_sha256": "5955e102bd450be2eb302d400321edcc3112ca4972eff7c26cedf7260d8ec9c5",
+  "real_data_accessed": false,
+  "result_sha256": "2da542ad71219b27fcd183b6dfdf412210fe42b1b6ada38b2d0e2e592eab1498",
+  "source_sha256": "e0f2d34060280126428fad1d3733e188d98b1361d813af851023c2b07d08d6ca",
+  "status": "COMPLETE",
+  "test_set_accessed": false
+}

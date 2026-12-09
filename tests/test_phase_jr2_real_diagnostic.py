@@ -98,7 +98,7 @@ def test_i_role_masks_do_not_change_common_support_or_reference_metrics():
         ab_dates=[f"d{i}" for i in range(18)],
         roi_specs=rois,
     )
-    ab_masks[16:] = 0
+    ab_masks[16:] = 7
 
     result = module.analyze_group(
         q,

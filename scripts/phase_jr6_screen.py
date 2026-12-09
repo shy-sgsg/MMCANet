@@ -110,19 +110,54 @@ def holm_bonferroni(p_values: Sequence[float]) -> list[float]:
 
 
 def _row_metric_value(row: Mapping[str, Any], metric_name: str) -> float | None:
+    _validate_metric_applicability(row, metric_name)
     if metric_name == "bright_local_integral_absolute_relative_error":
         value = row.get("bright_local_integral_signed_relative_error")
-        if value is None:
+        if value in (None, ""):
             return None
         value = abs(float(value))
     else:
         raw = row.get(metric_name)
-        if raw is None:
+        if raw in (None, ""):
             return None
         value = float(raw)
+    if value is None:
+        raise ValueError(f"指标 {metric_name} must be finite for every applicable group")
     if not math.isfinite(value):
         raise ValueError(f"指标 {metric_name} 出现 NaN/Inf")
     return value
+
+
+BRIGHT_REGION_METRICS = {
+    "bright_peak_abs_error",
+    "bright_local_integral_absolute_relative_error",
+}
+
+
+def _validate_metric_applicability(row: Mapping[str, Any], metric_name: str) -> None:
+    raw = row.get(
+        "bright_local_integral_signed_relative_error"
+        if metric_name == "bright_local_integral_absolute_relative_error"
+        else metric_name
+    )
+    missing = raw in (None, "")
+    if metric_name not in BRIGHT_REGION_METRICS:
+        if missing:
+            raise ValueError(f"指标 {metric_name} must be finite for every group")
+        return
+    try:
+        numeric_count = float(row["bright_region_count"])
+        if not math.isfinite(numeric_count) or numeric_count != math.floor(numeric_count):
+            raise ValueError("bright_region_count must be a finite integer")
+        count = int(numeric_count)
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError("亮点区域指标缺少冻结的 bright_region_count 元数据") from error
+    if count < 0:
+        raise ValueError("bright_region_count 不可为负")
+    if count == 0 and not missing:
+        raise ValueError("empty bright regions require bright metrics to be absent")
+    if count > 0 and missing:
+        raise ValueError("bright metrics must be finite when bright regions are present")
 
 
 def paired_metric_summary(
@@ -195,9 +230,17 @@ def paired_metric_summary(
     mean_delta = float(np.mean(group_delta, dtype=np.float64))
 
     rng = np.random.default_rng(int(bootstrap_seed))
-    indices = rng.integers(0, len(ordered_groups), size=(bootstrap_replicates, len(ordered_groups)), dtype=np.int32)
-    bootstrap_m0 = group_m0[indices].mean(axis=1, dtype=np.float64)
-    bootstrap_m1 = group_m1[indices].mean(axis=1, dtype=np.float64)
+    role_positions: dict[str, list[int]] = defaultdict(list)
+    for index, key in enumerate(ordered_groups):
+        role_positions[key[0]].append(index)
+    bootstrap_m0 = np.zeros(bootstrap_replicates, dtype=np.float64)
+    bootstrap_m1 = np.zeros(bootstrap_replicates, dtype=np.float64)
+    for positions in role_positions.values():
+        sampled = rng.integers(0, len(positions), size=(bootstrap_replicates, len(positions)), dtype=np.int32)
+        role_indices = np.asarray(positions, dtype=np.int32)[sampled]
+        role_weight = len(positions) / len(ordered_groups)
+        bootstrap_m0 += group_m0[role_indices].mean(axis=1, dtype=np.float64) * role_weight
+        bootstrap_m1 += group_m1[role_indices].mean(axis=1, dtype=np.float64) * role_weight
     bootstrap_delta = bootstrap_m1 - bootstrap_m0
     delta_interval = np.quantile(bootstrap_delta, [0.025, 0.975]).astype(float).tolist()
     relative_interval: list[float] | None = None
@@ -231,6 +274,7 @@ def paired_metric_summary(
         "n_applicable_groups": len(applicable_clusters),
         "n_inapplicable_groups": len(clusters) - len(applicable_clusters),
         "n_paired_group_seed_conditions": len(pair_values),
+        "bootstrap_strata": {role: len(positions) for role, positions in sorted(role_positions.items())},
         "mean_m0": mean_m0,
         "mean_m1": mean_m1,
         "mean_delta_m1_minus_m0": mean_delta,
@@ -277,6 +321,50 @@ def _metric_rows(rows: Sequence[Mapping[str, Any]], protocol: Mapping[str, Any])
             metric_rows[index]["holm_adjusted_p_value"] = value
 
     return metric_rows
+
+
+def summarize_screen_decision(records: Sequence[Mapping[str, Any]], protocol: Mapping[str, Any]) -> dict[str, Any]:
+    """按冻结主终点、PSNR 非劣界与误差护栏重算决策摘要。"""
+    standard_rows = [row for row in records if row["noise_condition"] == "independent"]
+    bootstrap = protocol["statistics"]["bootstrap"]
+    aggregate_summaries = {
+        metric: paired_metric_summary(
+            standard_rows,
+            metric_name=metric,
+            lower_is_better=METRIC_DIRECTIONS[metric] == "lower",
+            bootstrap_replicates=int(bootstrap["replicates"]),
+            bootstrap_seed=int(bootstrap["seed"]) + 10_000 + index,
+        )
+        for index, metric in enumerate((PRIMARY_METRIC, PSNR_METRIC, *GUARDRAILS))
+    }
+    primary = aggregate_summaries[PRIMARY_METRIC]
+    psnr = aggregate_summaries[PSNR_METRIC]
+    target_improvement = float(protocol["metrics"]["primary"]["target_relative_improvement_percent"])
+    primary_pass = (
+        primary["relative_improvement_percent"] is not None
+        and primary["relative_improvement_percent"] >= target_improvement
+        and all(value is not None and value > 0.0 for value in primary["seed_relative_improvement_percent"].values())
+    )
+    psnr_min = float(protocol["metrics"]["psnr_noninferiority"]["lower_95_ci_bound_min_db"])
+    psnr_pass = psnr["bootstrap_95_ci_delta_m1_minus_m0"][0] >= psnr_min
+    guardrail_checks = {
+        metric: summary["bootstrap_95_ci_delta_m1_minus_m0"][1] <= 0.0
+        for metric, summary in aggregate_summaries.items()
+        if metric in GUARDRAILS
+    }
+    return {
+        "status": "PASS" if primary_pass and psnr_pass and all(guardrail_checks.values()) else "FAIL",
+        "primary_metric_pass": primary_pass,
+        "psnr_noninferiority_pass": psnr_pass,
+        "guardrails_pass": all(guardrail_checks.values()),
+        "guardrail_checks": guardrail_checks,
+        "aggregate_standard_independent_gamma": aggregate_summaries,
+        "row_count": len(records),
+        "test_set_accessed": False,
+        "test_set_used": False,
+        "historical_confirmation_payload_accessed": False,
+        "historical_confirmation_payload_used": False,
+    }
 
 
 def _write_csv_exclusive(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
@@ -494,52 +582,10 @@ def evaluate_screen(
         if len(row_keys) != len(records):
             raise ValueError("Screen 评价存在重复 group/seed/noise/look/model 记录")
         summary_rows = _metric_rows(records, protocol)
-        standard_rows = [row for row in records if row["noise_condition"] == "independent"]
-        bootstrap = protocol["statistics"]["bootstrap"]
-        aggregate_summaries = {
-            metric: paired_metric_summary(
-                standard_rows,
-                metric_name=metric,
-                lower_is_better=METRIC_DIRECTIONS[metric] == "lower",
-                bootstrap_replicates=int(bootstrap["replicates"]),
-                bootstrap_seed=int(bootstrap["seed"]) + 10_000 + index,
-            )
-            for index, metric in enumerate((PRIMARY_METRIC, PSNR_METRIC, *GUARDRAILS))
-        }
-        primary = aggregate_summaries[PRIMARY_METRIC]
-        psnr = aggregate_summaries[PSNR_METRIC]
-        target_improvement = float(protocol["metrics"]["primary"]["target_relative_improvement_percent"])
-        primary_pass = (
-            primary["relative_improvement_percent"] is not None
-            and primary["relative_improvement_percent"] >= target_improvement
-            and all(value is not None and value > 0.0 for value in primary["seed_relative_improvement_percent"].values())
-        )
-        psnr_min = float(protocol["metrics"]["psnr_noninferiority"]["lower_95_ci_bound_min_db"])
-        psnr_pass = psnr["bootstrap_95_ci_delta_m1_minus_m0"][0] >= psnr_min
-        guardrail_checks = {
-            metric: (
-                summary["bootstrap_95_ci_delta_m1_minus_m0"][1] <= 0.0
-            )
-            for metric, summary in aggregate_summaries.items()
-            if metric in GUARDRAILS
-        }
-        guardrails_pass = all(guardrail_checks.values())
-        decision = {
-            "schema_version": "1.0",
-            "status": "PASS" if primary_pass and psnr_pass and guardrails_pass else "FAIL",
-            "primary_metric_pass": primary_pass,
-            "psnr_noninferiority_pass": psnr_pass,
-            "guardrails_pass": guardrails_pass,
-            "guardrail_checks": guardrail_checks,
-            "aggregate_standard_independent_gamma": aggregate_summaries,
-            "stratified_metrics": summary_rows,
-            "row_count": len(records),
-            "expected_row_count": expected_standard_rows + expected_correlated_rows,
-            "test_set_accessed": False,
-            "test_set_used": False,
-            "historical_confirmation_payload_accessed": False,
-            "historical_confirmation_payload_used": False,
-        }
+        decision = summarize_screen_decision(records, protocol)
+        decision["schema_version"] = "1.0"
+        decision["stratified_metrics"] = summary_rows
+        decision["expected_row_count"] = expected_standard_rows + expected_correlated_rows
 
         per_group_path = screen_dir / "jr6_screen_per_group_metrics.csv"
         paired_path = screen_dir / "jr6_screen_paired_summary.csv"

@@ -1,0 +1,96 @@
+{
+  "all_texture_by_scene_change": {
+    "C0:linear_10": {
+      "mean_bias": -0.3849787539490093,
+      "rmse": 0.49163063779505917,
+      "rows": 4800
+    },
+    "C0:stable": {
+      "mean_bias": -0.3851230297067056,
+      "rmse": 0.4917900337787685,
+      "rows": 4800
+    },
+    "C0:step_10": {
+      "mean_bias": -0.3848336768073483,
+      "rmse": 0.49151167008737773,
+      "rows": 4800
+    },
+    "C1:linear_10": {
+      "mean_bias": 0.22284857841515354,
+      "rmse": 0.2557101522453503,
+      "rows": 14400
+    },
+    "C1:stable": {
+      "mean_bias": 0.22321810760641236,
+      "rmse": 0.2562419579087556,
+      "rows": 14400
+    },
+    "C1:step_10": {
+      "mean_bias": 0.22285255478048202,
+      "rmse": 0.2560208936816511,
+      "rows": 14400
+    },
+    "C2:linear_10": {
+      "mean_bias": -0.36244794372102407,
+      "rmse": 0.4760680552641739,
+      "rows": 4800
+    },
+    "C2:stable": {
+      "mean_bias": -0.3625269589497548,
+      "rmse": 0.47616664955645366,
+      "rows": 4800
+    },
+    "C2:step_10": {
+      "mean_bias": -0.3620851680737583,
+      "rmse": 0.4757628601845669,
+      "rows": 4800
+    },
+    "C3:linear_10": {
+      "mean_bias": -5.4117098994428794e-05,
+      "rmse": 0.012344302941912291,
+      "rows": 4800
+    },
+    "C3:stable": {
+      "mean_bias": -0.0001596641552064165,
+      "rmse": 0.012799100754744611,
+      "rows": 4800
+    },
+    "C3:step_10": {
+      "mean_bias": -0.00023806180843622803,
+      "rmse": 0.012344129485611526,
+      "rows": 4800
+    }
+  },
+  "estimand": "mean_pairwise_correlation averages every temporal pair; for C0/C1/C2 use rho_bar_T=sum((T-k)rho^k)/[T(T-1)/2]. C3 estimates adjacent lag-one correlation and uses rho.",
+  "historical_confirmation_accessed": false,
+  "real_data_accessed": false,
+  "row_count": 86400,
+  "schema_version": "1.0",
+  "screen_payload_accessed": false,
+  "source_csv": "experiments/phase_jr3_temporal_correlation_20261204_v1/jr3_temporal_correlation_metrics.csv",
+  "source_csv_sha256": "a23d02821d6bbdddc07b470ca4c720850440640213bbc2b702a09d84df13ee0b",
+  "stable_texture_cv0_by_method": {
+    "C0": {
+      "mean_bias": -0.38511674886078834,
+      "rmse": 0.49178227259488555,
+      "rows": 1600
+    },
+    "C1": {
+      "mean_bias": 0.22344585133701078,
+      "rmse": 0.2568129647439903,
+      "rows": 4800
+    },
+    "C2": {
+      "mean_bias": -0.36249134074575756,
+      "rmse": 0.476097864436859,
+      "rows": 1600
+    },
+    "C3": {
+      "mean_bias": 0.0002936383271622639,
+      "rmse": 0.012793129286937627,
+      "rows": 1600
+    }
+  },
+  "status": "SUPPLEMENTARY_ESTIMAND_CORRECTION",
+  "test_set_accessed": false
+}

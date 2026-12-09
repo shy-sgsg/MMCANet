@@ -1,0 +1,18 @@
+{
+  "protocol_id": "PHASE-JR1-M4-SENSITIVITY-REANALYSIS-V1",
+  "created_at": "2026-12-09",
+  "purpose": "从 JR1 v2 已保存的场景级 m4_status 重建稳定 null、step20 和 stress 状态率的单侧 95% Clopper-Pearson 区间。",
+  "input_csv": "experiments/phase_jr_core_m0_m1_m2_m4_20261204_v2/jr1_core_metrics.csv",
+  "read_policy": "仅读取场景级 CSV 元数据，不读取或重跑场景数组。",
+  "grouping": {
+    "stable_null": "condition=primary_null_holdout，按 looks 分层；成功定义为 m4_status=PASS。",
+    "step20": "condition=primary_step20_holdout，按 looks 分层；成功定义为 m4_status=FAIL。",
+    "stress": "subset=stress，按 condition 和 looks 分层；分别报告 PASS/FAIL。"
+  },
+  "interval": "单侧 95% 精确 Clopper-Pearson 二项区间，与原 JR1 汇总实现一致。",
+  "limitations": "缺少逐场景 ROI 真值标签和空间覆盖清单；stable ROI accuracy 与 eligible stable ROI coverage 保持 null，M4 不据此判合格。",
+  "historical_outputs_overwritten": false,
+  "screen_payload_accessed": false,
+  "test_set_accessed": false,
+  "historical_confirmation_accessed": false
+}

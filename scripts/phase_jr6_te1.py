@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import numpy as np
 
@@ -37,6 +37,11 @@ def _sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def require_data_manifest_binding(manifest: Mapping[str, Any], expected_sha256: str) -> None:
+    if manifest.get("data_manifest_sha256") != expected_sha256:
+        raise ValueError("training data manifest hash does not match the current frozen input manifest")
 
 
 def _sha256_bytes(payload: bytes) -> str:
@@ -168,6 +173,7 @@ def _validate_completed_run(
     *,
     variant: str,
     seed: int,
+    data_manifest_sha256: str,
 ) -> Path:
     checkpoint_path = run_dir / "best.pt"
     config_path = run_dir / "config.json"
@@ -237,6 +243,7 @@ def _validate_completed_run(
         )
     ):
         raise ValueError(f"训练产物哈希或身份不匹配：{variant} seed {seed}")
+    require_data_manifest_binding(manifest, data_manifest_sha256)
     return checkpoint_path
 
 
@@ -465,6 +472,10 @@ def verify_data_manifest(output_root: Path, *, payload_roles: set[str] | None = 
 
 def require_complete_training_matrix(output_root: Path, protocol: dict[str, Any]) -> dict[tuple[str, int], Path]:
     output_root = Path(output_root)
+    data_manifest_path = output_root / "data_manifest.json"
+    if not data_manifest_path.is_file():
+        raise FileNotFoundError(f"JR6 training data manifest is missing: {data_manifest_path}")
+    data_manifest_sha256 = _sha256_file(data_manifest_path)
     required: dict[tuple[str, int], Path] = {}
     runs_root = output_root / protocol["training"].get("runs_subdirectory", "runs")
     for variant, loss in protocol["training"]["losses"].items():
@@ -474,7 +485,13 @@ def require_complete_training_matrix(output_root: Path, protocol: dict[str, Any]
             if not completed:
                 raise RuntimeError("Screen 开启前必须完成六个训练 seed/loss checkpoint")
             valid = [
-                _validate_completed_run(run_dir, protocol, variant=variant, seed=int(seed))
+                _validate_completed_run(
+                    run_dir,
+                    protocol,
+                    variant=variant,
+                    seed=int(seed),
+                    data_manifest_sha256=data_manifest_sha256,
+                )
                 for run_dir in completed
             ]
             if len(valid) != 1:
@@ -568,7 +585,8 @@ def train_matrix(output_root: Path = DEFAULT_OUTPUT_ROOT, *, device: str = "cuda
                 raise RuntimeError(f"发现多个已封存 run：{variant} seed {seed}")
             if completed:
                 checkpoint_path = _validate_completed_run(
-                    completed[0], protocol, variant=variant, seed=int(seed)
+                    completed[0], protocol, variant=variant, seed=int(seed),
+                    data_manifest_sha256=data_manifest_sha,
                 )
                 runtime = json.loads((completed[0] / "runtime.json").read_text(encoding="utf-8"))
                 row = {

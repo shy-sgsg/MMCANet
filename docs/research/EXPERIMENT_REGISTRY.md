@@ -4,12 +4,12 @@
 
 | 实验 | 状态 | 结果范围 | 权威记录 |
 |---|---|---|---|
-| JR1 J0 V2 核心模拟 | 完成；无资格器通过 | M1 功效不足，M2 `UNCERTAIN`，M4 不授予真实组资格；M3 只做成本预检 | [统计验证](PHASE_JR_STATISTICAL_VALIDATION.md) |
-| JR2 纹理/散斑分解 | 完成 | 受控模拟支持纹理限制 ENL 增益；S23E015 V1R1 为单组描述诊断 | [方差分解](PHASE_JR_TEXTURE_SPECKLE_DECOMPOSITION.md) |
-| JR3 时间相关估计 | 完成 | C0 的负相关符合 `−1/(T−1)`；无可部署无真值估计器，未启 GLS | [时间相关研究](PHASE_JR_TEMPORAL_CORRELATION_STUDY.md) |
-| JR4 含噪参考恢复 | 完成开发 pilot | Bicubic 与 Lee7+Bicubic 在 S23E015 Q 日期对 noisy A/B 参考逐日比较；非 formal J4 | [恢复 pilot](PHASE_JR_NOISY_REFERENCE_PILOT.md) |
+| JR1 J0 V2 核心模拟 | 完成；无资格器通过；M4 空间分析不完整 | M1 功效不足，M2 `UNCERTAIN`；M4 场景状态可重建，但缺 ROI 真值/覆盖 | [统计验证](PHASE_JR_STATISTICAL_VALIDATION.md)、[M4 重分析](../../experiments/phase_jr_core_m4_sensitivity_reanalysis_20261209_v1/jr1_m4_roi_sensitivity_reanalysis.json) |
+| JR2 纹理/散斑分解 | 完成 | 受控模拟支持纹理限制 ENL 增益；S23E015 V1R1 为单组描述诊断，I-role mask 已排除 | [方差分解](PHASE_JR_TEXTURE_SPECKLE_DECOMPOSITION.md) |
+| JR3 时间相关估计 | 完成；补充估计量更正 | C0/C1/C2 对全时间对平均目标重算；无可部署无真值估计器，未启 GLS | [时间相关研究](PHASE_JR_TEMPORAL_CORRELATION_STUDY.md)、[重分析结果](../../experiments/phase_jr3_temporal_correlation_reanalysis_20261209_v1/jr3_temporal_correlation_reanalysis.json) |
+| JR4 含噪参考恢复 | 完成开发 pilot 与已知真值假设模拟 | Bicubic 与 Lee7+Bicubic 在 S23E015 Q 日期对 noisy A/B 参考逐日比较；共享偏差/预测误差相关会使配对 MSE 差有偏；非 formal J4 | [恢复 pilot](PHASE_JR_NOISY_REFERENCE_PILOT.md)、[假设模拟结果](../../experiments/phase_jr4_reference_assumption_simulation_20261209_v1/jr4_reference_assumption_simulation.json) |
 | JR5 公开地理扩展 | 完成 | 2 个候选组均未过完整 Q 筛查；新增合格组 0 | [真实数据扩展](PHASE_JR_REAL_DATA_EXTENSION.md) |
-| JR6 TE1 独立复核 | 完成；预登记 gate `FAIL` | 六条 40,000-update run 完成；一次 Screen 共 30,720 行。边缘幅值 MAE 相对恶化 0.236%，PSNR 非劣通过，4/6 guardrail 未满足非劣要求；test/confirmation 未访问 | [TE1 复核报告](PHASE_JR_TE1_REPLICATION_REPORT.md)、[Screen 汇总](PHASE_JR_TE1_REPLICATION_REPORT.md#screen-结果) |
+| JR6 TE1 独立复核 | 完成；预登记 gate `FAIL` | 六条 40,000-update run 完成；一次 Screen 共 30,720 行。分层 bootstrap 后边缘幅值 MAE 相对恶化 0.236%，PSNR 非劣通过，4/6 guardrail 未满足非劣要求；test/confirmation 未访问 | [TE1 复核报告](PHASE_JR_TE1_REPLICATION_REPORT.md)、[分层重分析](../../experiments/phase_jr6_screen_reanalysis_20261209_v1/jr6_screen_stratified_reanalysis.json) |
 | JR7 下一模型设计 | 已按 Screen 更新 | N1（TE1）及其组合停止；N0 仅作 SAR-only 基线；新合格真实地理组到位前不启动 RTC 训练 | [模型设计](PHASE_JR_NEXT_MODEL_DESIGN.md) |
 
 阶段十项问题与下一步决策见[Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)。全量 Screen 逐组产物和运行 manifest 保存在本地忽略目录 `experiments/phase_jr_te1_replication_20261204_v1/screen_evaluation_v1/`；Git 只提交审查后的阶段报告、代码、测试和协议，不提交运行输出或 checkpoint。运行记录 SHA 与判定数值见 TE1 复核报告。

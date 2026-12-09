@@ -50,6 +50,68 @@ def _is_transient_read_error(error: BaseException) -> bool:
     return False
 
 
+def classify_window_failure(error: BaseException) -> str:
+    """区分网络重试耗尽、源数据完整性问题与本地写入错误。"""
+    if isinstance(error, socket.gaierror) or _is_transient_read_error(error):
+        return "NETWORK_READ_EXHAUSTED"
+    if isinstance(error, OSError):
+        return "LOCAL_IO_FAILURE"
+    if isinstance(error, (ValueError, TypeError)):
+        return "SOURCE_INTEGRITY_FAILURE"
+    return "OTHER_FAILURE"
+
+
+def _record_failure_category(record: Mapping[str, Any]) -> str:
+    category = record.get("failure_category")
+    if category:
+        return str(category)
+    # 旧 manifest 没有 failure_category；仅按明确异常类型兼容重试耗尽的网络记录。
+    error_type = str(record.get("error_type", ""))
+    message = str(record.get("error", ""))
+    if error_type in {"TimeoutError", "ConnectionError", "gaierror", "HTTPException"}:
+        return "NETWORK_READ_EXHAUSTED"
+    if error_type == "RuntimeError" and _is_transient_read_error(RuntimeError(message)):
+        return "NETWORK_READ_EXHAUSTED"
+    if error_type in {"ValueError", "TypeError"}:
+        return "SOURCE_INTEGRITY_FAILURE"
+    if error_type in {"OSError", "FileNotFoundError", "PermissionError"}:
+        return "LOCAL_IO_FAILURE"
+    return "OTHER_FAILURE"
+
+
+def recover_pending_window(
+    output_path: str | Path,
+    record: dict[str, Any],
+    *,
+    expected_shape: tuple[int, int],
+    local_path: str | None = None,
+) -> bool:
+    """核验 os.replace 后尚未记入 COMPLETE 的 PENDING 窗口并安全续接。"""
+    output_path = Path(output_path)
+    if record.get("status") != "PENDING" or not output_path.is_file():
+        return False
+    try:
+        values = np.load(output_path, allow_pickle=False)
+    except Exception as error:
+        raise RuntimeError(f"pending window cannot be decoded after interruption: {output_path}") from error
+    if tuple(values.shape) != tuple(expected_shape) or values.dtype.kind not in "fiu":
+        raise ValueError(f"pending window shape or dtype differs from freeze: {output_path}")
+    values = np.asarray(values)
+    record.update({
+        "status": "RECOVERED_AFTER_INTERRUPTION",
+        "window_sha256": hashlib.sha256(values.tobytes(order="C")).hexdigest(),
+        "dtype": str(values.dtype),
+        "shape": list(values.shape),
+        "local_path": local_path or output_path.name,
+        "local_size_bytes": output_path.stat().st_size,
+        "local_sha256": _sha256_file(output_path),
+        "response_body_bytes": None,
+        "network_response_bytes_unknown": True,
+        "completed_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    })
+    return True
+
+
 def retry_public_read(
     operation: Callable[[], Any],
     *,
@@ -608,6 +670,17 @@ def acquire_frozen_windows(
                         break
                     raise RuntimeError(f"prior final read failure requires a frozen amendment: {key}")
                 output_path = _window_data_path(output_root, group_id, item_id, asset_key)
+                if existing and existing.get("status") == "PENDING" and output_path.exists():
+                    recovered = recover_pending_window(
+                        output_path,
+                        existing,
+                        expected_shape=(int(group_freeze["window"]["height"]), int(group_freeze["window"]["width"])),
+                        local_path=str(output_path.relative_to(output_root)),
+                    )
+                    if recovered:
+                        _write_json_atomic(manifest_path, manifest)
+                        _check_disk_budget(output_root, protocol)
+                        continue
                 if output_path.exists():
                     raise FileExistsError(f"window array exists without a complete manifest row: {output_path}")
                 source = item["assets"][str(asset).lower()]
@@ -671,6 +744,7 @@ def acquire_frozen_windows(
                 except Exception as error:
                     record.update({
                         "status": "FAILED_FINAL",
+                        "failure_category": classify_window_failure(error),
                         "error_type": type(error).__name__,
                         "error": str(error),
                         "response_body_bytes": downloader.budget.received_bytes - before_bytes,
@@ -732,16 +806,20 @@ def screen_q_windows(protocol_path: str | Path, output_root: str | Path) -> dict
                 if (group_id, date_index, asset) not in records:
                     missing_keys.append((group_id, date_index, asset, item_id))
         if missing_keys:
-            has_final_failure = any(
-                all_records.get((group_id, date_index, asset), {}).get("status") == "FAILED_FINAL"
+            categories = {
+                _record_failure_category(row)
                 for group_id, date_index, asset, _item_id in missing_keys
-            )
+                if (row := all_records.get((group_id, date_index, asset), {})).get("status") == "FAILED_FINAL"
+            }
             summaries[group_id] = {
                 "status": (
                     "Q_SCREEN_UNASSESSABLE_NETWORK_READ_FAILURE"
-                    if has_final_failure
+                    if "NETWORK_READ_EXHAUSTED" in categories
+                    else "Q_SCREEN_UNASSESSABLE_INTEGRITY_OR_LOCAL_IO"
+                    if categories
                     else "Q_SCREEN_INCOMPLETE_WINDOW_READS"
                 ),
+                "failure_categories": sorted(categories),
                 "missing_windows": [
                     {"date_index": date_index, "asset": asset, "item_id": item_id}
                     for _group_id, date_index, asset, item_id in missing_keys
@@ -778,10 +856,9 @@ def screen_q_windows(protocol_path: str | Path, output_root: str | Path) -> dict
         summary["region_code"] = group["region_code"]
         summary["window"] = frozen["groups"][group_id]["window"]
         summaries[group_id] = summary
-    incomplete = any(row["status"] in {
-        "Q_SCREEN_UNASSESSABLE_NETWORK_READ_FAILURE",
-        "Q_SCREEN_INCOMPLETE_WINDOW_READS",
-    } for row in summaries.values())
+    incomplete = any(row["status"].startswith(("Q_SCREEN_UNASSESSABLE_", "Q_SCREEN_INCOMPLETE_")) for row in summaries.values())
+    network_failure = any(row["status"] == "Q_SCREEN_UNASSESSABLE_NETWORK_READ_FAILURE" for row in summaries.values())
+    other_read_failure = any(row["status"] == "Q_SCREEN_UNASSESSABLE_INTEGRITY_OR_LOCAL_IO" for row in summaries.values())
     all_pass = all(row["eligible_for_remaining_dates_read"] for row in summaries.values()) and not incomplete
     result = {
         "schema_version": 1,
@@ -789,6 +866,10 @@ def screen_q_windows(protocol_path: str | Path, output_root: str | Path) -> dict
             "Q_SCREEN_PASS_DATA_USABLE_DEVELOPMENT_ONLY"
             if all_pass
             else "Q_SCREEN_INCOMPLETE_NETWORK"
+            if network_failure
+            else "Q_SCREEN_INCOMPLETE_READ_ERROR"
+            if other_read_failure
+            else "Q_SCREEN_INCOMPLETE_WINDOW_READS"
             if incomplete
             else "Q_SCREEN_MIXED_OR_FAIL"
         ),

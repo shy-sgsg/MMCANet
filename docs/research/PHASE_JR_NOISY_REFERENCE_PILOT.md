@@ -17,6 +17,12 @@
 
 固定边缘位置 p95 误差：Bicubic 对 R1_A 为 1.375–2.875 像素、对 R1_B 为 1.25–2.125 像素；Lee7+Bicubic 分别为 1.40–2.75 和 1.25–1.50 像素。边缘宽度差也逐日期保留于逐图结果。Lee 滤波提高平坦 ROI ENL 的同时削弱边缘幅值，并在亮结构局部积分上产生更大负偏差；这一权衡与 PSNR/SSIM 的下降同时出现。
 
+## 已知真值的配对参考假设模拟
+
+按固定 seed、5000 次重复、每次 256 像素运行三种参考噪声情形。偏差定义为“同一预测对的 noisy-reference MSE 差 − clean-truth MSE 差”。独立、无偏参考噪声下的平均偏差为 −0.000028，95% trial percentile 区间 [−0.00706, +0.00712]；共享均值偏差参考下为 −0.03005 [−0.04126, −0.01910]；参考噪声与模型 1 预测误差相关时为 −0.06010 [−0.07268, −0.04846]。这验证了配对抵消依赖参考无偏且与预测误差独立的假设；真实 S23E015 的 A/B 参考尚未证明满足这些条件。
+
+模拟协议与结果：[固定真值协议](../../protocols/mmcanet_phase_j/jr4_reference_assumption_simulation_v1_20261209.json)、[结果及 manifest](../../experiments/phase_jr4_reference_assumption_simulation_20261209_v1/jr4_reference_assumption_simulation.json)。该模拟不读取真实 SAR、test 或 confirmation。
+
 ![第一个 Q 日期的输入、预测及含噪参考对比](../../experiments/phase_jr_noisy_reference_20261204_v3/jr4_first_q_date_comparison.png)
 
 图像使用冻结的共同显示范围，仅用于观察；不参与指标计算。
@@ -35,3 +41,4 @@
 - 逐图指标：[metrics CSV](../../experiments/phase_jr_noisy_reference_20261204_v3/jr4_per_image_metrics.csv)
 - 配对 MSE：[CSV](../../experiments/phase_jr_noisy_reference_20261204_v3/jr4_paired_mse_differences.csv)
 - 运行记录：[manifest](../../experiments/phase_jr_noisy_reference_20261204_v3/jr4_run_manifest.json)
+- 清单字段勘误：[JR4 manifest erratum](../../protocols/mmcanet_phase_j/jr4_run_manifest_erratum_v1_20261209.json)。原 v3 manifest 的 `command` 错写为 v1 硬编码路径，不能据其恢复真实 CLI 命令；原 manifest 保留不改。

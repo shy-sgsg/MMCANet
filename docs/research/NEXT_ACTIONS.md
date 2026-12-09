@@ -2,10 +2,10 @@
 
 ## 2026-12-09 Phase J-R 结项后的行动
 
-1. **不重复 JR6 Screen：** 冻结 Screen 已完成且 gate 为 `FAIL`。保留原逐组 CSV、paired summary、decision 和 manifest；不基于该结果重训、调参、改护栏或重新抽样。
+1. **不重复 JR6 Screen：** 冻结 Screen 已完成且 gate 为 `FAIL`。已对原逐组 CSV 执行 generator-role 分层 bootstrap 重分析；原逐组 CSV、paired summary、decision 和 manifest 均保留。不得基于该结果重训、调参、改护栏或重新抽样。
 2. **停止 TE1 组合：** N1（L1+0.05×TE1）未在独立多 seed Screen 产生边缘增益，且 4/6 误差 guardrail 未满足非劣要求；平坦噪声与高频残差护栏通过。不继续 N1/N3。N0 只作 SAR-only 任务基线。
 3. **真实数据先行：** JR5 新合格地理组为 0。获取新的来源、足迹、日期、配准和许可均可核验的 development 组，并先冻结 Q/参考筛查协议；此前不启动 RTC 训练或作 clean-reference 主张。
-4. **估计器研究边界：** JR2 中独立双参考差在受控模拟下偏差较小，但需验证参考误差独立/无偏条件；当前没有无真值的时间相关或噪声估计器可用于真实权重。N2/N4 暂停。
+4. **估计器研究边界：** JR2 的 S1/S2 模拟结果按潜在真值归一化，不能视为无需真值的部署估计量；JR4 已知真值模拟证明共享参考偏差或预测误差相关会使配对 MSE 差偏移。当前没有已验证的无真值时间相关或噪声估计器，N2/N4 暂停。JR3 更正后的全时间对目标已归档，不据此启动 GLS。
 5. **未来训练准备：** 取得合格数据和冻结问题后，先跑 N0 的 L1 SAR-only EDSR 基线；至少 3 个新 seed、固定训练/selection/screen 组与完整结构/辐射护栏。之后才重新评估是否提出新结构。batch64/128、worker 与 CPU 预处理只在新协议预检，不改写 JR6 batch32 结果。
 
 ## 2026-12-03 Phase J 未结事项（按依赖排序）

@@ -1,0 +1,11 @@
+{
+  "protocol_id": "PHASE-JR3-TEMPORAL-ESTIMAND-REANALYSIS-V1",
+  "created_at": "2026-12-09",
+  "parent_protocol": "protocols/mmcanet_phase_j/jr3_temporal_correlation_v1_20261204.json",
+  "input_csv": "experiments/phase_jr3_temporal_correlation_20261204_v1/jr3_temporal_correlation_metrics.csv",
+  "method": "对 C0/C1/C2 的全时序对平均相关估计使用 AR(1) 目标 rho_bar_T=sum((T-k)rho^k)/[T(T-1)/2]；C3 相邻差分估计使用 lag-1 rho。",
+  "screen_payload_accessed": false,
+  "test_set_accessed": false,
+  "historical_confirmation_accessed": false,
+  "original_csv_or_manifest_modified": false
+}

@@ -2,11 +2,12 @@
 
 ## 2026-12-09 Phase J-R 结论
 
-- **JR1–JR5：** JR1 未取得合格真实组资格器；JR2 受控模拟支持纹理限制空间 ENL 增益，但 S23E015 不能作因果归因；JR3 尚无可靠无真值时间相关估计器；JR4 完成 S23E015 含噪参考开发性基线；JR5 新增合格地理组为 0。历史 J3/J4 与其他 gate 均未改变。
-- **JR6：** 三个 seed × M0/M1 六条 CUDA run 均完成 40,000 updates。唯一冻结 Screen 完成 30,720 行，gate 为 `FAIL`：TE1 的边缘幅值 MAE 相对恶化 0.236%（95% CI 相对改善 [−0.348%, −0.123%]，三个 seed 同向恶化）；PSNR 非劣通过；6 项护栏中 4 项未满足非劣要求，平坦噪声能量与高频残差能量通过。TE1 不晋级。
+- **JR1–JR5：** JR1 未取得合格真实组资格器；M4 场景状态可重建，但缺少空间 ROI 真值/覆盖信息，分析不完整。JR2 受控模拟支持纹理限制空间 ENL 增益，但 S23E015 不能作因果归因；JR3 已按各方法目标修正统计口径，仍无可靠无真值时间相关估计器；JR4 完成 S23E015 含噪参考开发性基线与参考噪声假设模拟；JR5 新增合格地理组为 0。历史 J3/J4 与其他 gate 均未改变。
+- **JR6：** 三个 seed × M0/M1 六条 CUDA run 均完成 40,000 updates。唯一冻结 Screen 完成 30,720 行，按 generator role 分层 bootstrap 只读重分析仍为 `FAIL`：TE1 的边缘幅值 MAE 相对恶化 0.236%（95% CI 相对改善 [−0.345%, −0.125%]，三个 seed 同向恶化）；PSNR 非劣通过；6 项护栏中 4 项未满足非劣要求，平坦噪声能量与高频残差能量通过。TE1 不晋级，原 Screen 输出未改。
 - **资源：** 六条 run 的记录 elapsed 合计 44.91 小时，模型峰值分配 243–250 MiB；Screen 用时 544.6 秒，峰值分配 173,803,008 字节。训练和 Screen 使用 batch32；batch64 预检吞吐增益 7.1%，未达到冻结的 10% 采用条件。
 - **下一步：** JR7 删除 N1（TE1）及其组合候选；N0 只保留为任务基线。JR5 尚无合格新地理组，因此不启动真实 RTC 训练；N2–N4 等待无真值噪声估计及观测模型验证。
 - **数据边界：** Screen manifest 记录 test 与历史 confirmation 均未访问/使用。所有结果限于冻结的合成表示域 Screen，不代表真实 SAR 辐射恢复。旧 Phase J/I 与研究总纲 gate 保持不变。
+- **审查更正：** JR2 不再把纹理说成“ENL 增益下限”；JR3 C0/C1/C2 目标为全时间对平均相关、C3 为 lag-1；JR4 已知真值参考假设模拟表明共同偏差/误差相关会使配对 MSE 差有偏；JR5 增加失败分类和 PENDING 文件安全恢复；JR6 缺失指标与 data manifest 哈希现在 fail-closed。详见[最终报告](PHASE_JR_FINAL_REPORT.md)和各 JR 报告。
 - **入口：** [Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)、[TE1 复核报告](PHASE_JR_TE1_REPLICATION_REPORT.md)、[实施计划](PHASE_JR_IMPLEMENTATION_PLAN.md)、[JR7 模型设计](PHASE_JR_NEXT_MODEL_DESIGN.md)、[实验登记](EXPERIMENT_REGISTRY.md)。
 
 ## 2026-12-03 Phase J 第一轮结论

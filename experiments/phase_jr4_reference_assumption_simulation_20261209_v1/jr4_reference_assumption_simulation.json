@@ -1,0 +1,49 @@
+{
+  "clean_paired_mse_delta": 0.0006195946749557352,
+  "conditions": {
+    "independent_unbiased": {
+      "bias_95_percentile_interval": [
+        -0.0070580473894718415,
+        0.007123765075331163
+      ],
+      "clean_paired_mse_delta": 0.0006195946749557352,
+      "mean_estimation_bias": -2.7583421475425206e-05,
+      "noisy_reference_paired_mse_delta": 0.0005920112534803099,
+      "pixels_per_trial": 256,
+      "trial_count": 5000
+    },
+    "prediction_error_correlated": {
+      "bias_95_percentile_interval": [
+        -0.07268142237340101,
+        -0.048460131987515885
+      ],
+      "clean_paired_mse_delta": 0.017514498806584365,
+      "mean_estimation_bias": -0.060099681266071875,
+      "noisy_reference_paired_mse_delta": -0.04258518245948751,
+      "pixels_per_trial": 256,
+      "trial_count": 5000
+    },
+    "shared_bias": {
+      "bias_95_percentile_interval": [
+        -0.0412646617838288,
+        -0.01910144077490257
+      ],
+      "clean_paired_mse_delta": 0.0006167881302426705,
+      "mean_estimation_bias": -0.030049041189311957,
+      "noisy_reference_paired_mse_delta": -0.029432253059069297,
+      "pixels_per_trial": 256,
+      "trial_count": 5000
+    }
+  },
+  "historical_confirmation_accessed": false,
+  "known_truth": true,
+  "pixels_per_trial": 256,
+  "protocol_id": "PHASE-JR4-REFERENCE-ASSUMPTION-SIMULATION-V1",
+  "protocol_sha256": "5955e102bd450be2eb302d400321edcc3112ca4972eff7c26cedf7260d8ec9c5",
+  "real_data_accessed": false,
+  "schema_version": "1.0",
+  "seed": 202612409,
+  "simulation_source_sha256": "e0f2d34060280126428fad1d3733e188d98b1361d813af851023c2b07d08d6ca",
+  "test_set_accessed": false,
+  "trial_count": 5000
+}

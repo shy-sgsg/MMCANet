@@ -109,3 +109,21 @@ def test_archive_loader_reads_only_explicit_group_members(tmp_path):
 
     assert set(selected) == {"vv", "mask"}
     assert selected["vv"].max() == 1.0
+
+
+def test_known_truth_simulation_reports_bias_under_reference_assumption_violations():
+    module = _module()
+    result = module.simulate_paired_reference_bias(seed=73, trials=2000, pixels=256)
+
+    assert set(result["conditions"]) == {"independent_unbiased", "shared_bias", "prediction_error_correlated"}
+    assert abs(result["conditions"]["independent_unbiased"]["mean_estimation_bias"]) < 0.02
+    assert abs(result["conditions"]["shared_bias"]["mean_estimation_bias"]) > 0.02
+    assert abs(result["conditions"]["prediction_error_correlated"]["mean_estimation_bias"]) > 0.02
+    assert result["clean_paired_mse_delta"] == result["conditions"]["independent_unbiased"]["clean_paired_mse_delta"]
+
+
+def test_run_manifest_command_uses_the_actual_output_root(tmp_path):
+    module = _module()
+    command = module._manifest_command(tmp_path / "jr4_v3")
+    assert "jr4_v3" in command
+    assert "jr4_noisy_reference_20261204_v1" not in command

@@ -98,6 +98,14 @@ def test_training_manifest_hash_verification_defers_screen_payloads():
     assert deferred_paths(manifest, None) == set()
 
 
+def test_training_run_manifest_must_bind_current_data_manifest_hash():
+    module = _jr6_module()
+    valid_sha = "a" * 64
+    module.require_data_manifest_binding({"data_manifest_sha256": valid_sha}, valid_sha)
+    with pytest.raises(ValueError, match="training data manifest hash"):
+        module.require_data_manifest_binding({"data_manifest_sha256": "b" * 64}, valid_sha)
+
+
 def test_data_manifest_accepts_unchanged_v1_protocol_ancestor(tmp_path: Path):
     module = _jr6_module()
     protocol = module.load_jr6_protocol()
@@ -181,6 +189,9 @@ def test_screen_gate_requires_all_six_hash_bound_checkpoints(tmp_path: Path):
 
     protocol = load_jr6_protocol()
     runs_root = tmp_path / protocol["training"].get("runs_subdirectory", "runs")
+    data_manifest_path = tmp_path / "data_manifest.json"
+    data_manifest_path.write_text("{}\n", encoding="utf-8")
+    data_manifest_sha = module._sha256_file(data_manifest_path)
     with pytest.raises(RuntimeError, match="六个"):
         require_complete_training_matrix(tmp_path, protocol)
 
@@ -232,13 +243,22 @@ def test_screen_gate_requires_all_six_hash_bound_checkpoints(tmp_path: Path):
                 "variant": variant,
                 "updates": protocol["training"]["updates"],
                 "loss_name": config["loss_name"],
+                    "data_manifest_sha256": data_manifest_sha,
                 "jr6_training_source_sha256": module._sha256_file(module.ROOT / protocol["training"]["source_code"]),
             }
             (run_dir / "jr6_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
     matrix = require_complete_training_matrix(tmp_path, protocol)
     assert len(matrix) == 6
+    selected_manifest = next(iter(matrix.values())).parent / "jr6_manifest.json"
+    selected_run = json.loads(selected_manifest.read_text(encoding="utf-8"))
+    selected_run["data_manifest_sha256"] = "b" * 64
+    selected_manifest.write_text(json.dumps(selected_run), encoding="utf-8")
+    with pytest.raises(ValueError, match="training data manifest hash"):
+        require_complete_training_matrix(tmp_path, protocol)
     assert {path.name for path in matrix.values()} == {"best.pt"}
+    selected_run["data_manifest_sha256"] = data_manifest_sha
+    selected_manifest.write_text(json.dumps(selected_run), encoding="utf-8")
     matrix[("M1", protocol["training"]["seeds"][0])].write_bytes(b"tampered")
     with pytest.raises(ValueError, match="哈希"):
         require_complete_training_matrix(tmp_path, protocol)

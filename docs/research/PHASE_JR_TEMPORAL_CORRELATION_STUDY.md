@@ -13,9 +13,11 @@
 
 ## 方法表现与限制
 
-稳定、纹理 CV=0 子集的相关系数 RMSE：C0 0.6401、C1 0.2032、C2 0.6257、C3 0.0128。C1 相比 C0 好，但共享参考误差引入正偏；在线性 10% 变化条件的平均估计约 0.448，不能视作无偏恢复。C2 在本配置下未改善 C0。C3 的误差最低，因为它使用已知变化真值归一化；该值是诊断上限，不能迁移成无监督真实数据估计。
+`mean_pairwise_correlation` 对每一期空间相关矩阵的所有无序时间对求平均。因而 C0/C1/C2 的正确 AR(1) 目标是 `rho_bar_T = sum((T-k)*rho**k)/(T*(T-1)/2)`，不是 lag-1 `rho`；C3 的相邻差分才估计 lag-1。原始 run 的 summary 将四种方法都对 `rho` 计算 bias/RMSE，保留作历史记录，不再用于 C0/C1/C2 的方法优劣解释。对原 86,400 行 CSV 的只读补充重分析后，稳定、纹理 CV=0 子集的 RMSE 为：C0 0.4918、C1 0.2568、C2 0.4761、C3 0.0128。C1 相比 C0/C2 仍较好，但对修正目标的平均偏差为 +0.2234；C2 未改善 C0。C3 使用真值归一化，误差最低只作诊断上界，不是无监督真实数据估计。
 
 因此，JR3 没有给出可直接用于真实日期的可靠相关性估计器，GLS 暂停。需要先找到不使用目标真值、又能处理参考误差共享和真实场景变化的估计方法，再考虑 GLS。
+
+估计量勘误仅重算派生 bias/RMSE，没有重新运行模拟、访问真实数据或修改历史 CSV/manifest。结果和父输入 SHA 记录在[估计量重分析 JSON/逐行 CSV](../../experiments/phase_jr3_temporal_correlation_reanalysis_20261209_v1/jr3_temporal_correlation_reanalysis.json)及[重分析 manifest](../../experiments/phase_jr3_temporal_correlation_reanalysis_20261209_v1/reanalysis_manifest.json)；冻结定义见[重分析协议](../../protocols/mmcanet_phase_j/jr3_temporal_estimand_reanalysis_v1_20261209.json)。
 
 ## 可复核产物
 

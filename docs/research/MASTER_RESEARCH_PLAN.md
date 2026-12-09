@@ -2,9 +2,9 @@
 
 ## 2026-12-09 Phase J-R 结论与下一步
 
-JR1–JR5 已按各自协议完成：J0 新统计方法未形成合格资格器；受控 JR2 模拟支持固有纹理限制空间 ENL 增益，但不能将其归因为 S23E015 历史失败；JR3 尚无可用的无真值相关性估计器；JR4 是单组含噪参考开发性比较；JR5 新增合格地理组为 0。历史 J3/J4 与其他 gate 不变。
+JR1–JR5 已按各自协议完成：J0 新统计方法未形成合格资格器；M4 缺少空间 ROI 真值/覆盖信息；受控 JR2 模拟支持固有纹理限制空间 ENL 增益，但不能将其归因为 S23E015 历史失败；JR3 经估计量重分析后仍无可用的无真值相关性估计器；JR4 是单组含噪参考开发性比较，并以已知真值模拟验证配对参考假设；JR5 新增合格地理组为 0。历史 J3/J4 与其他 gate 不变。
 
-JR6 的六条 40,000-update CUDA 训练及一次冻结 Screen 已完成。Screen 共 30,720 行，TE1 主指标边缘幅值 MAE 相对恶化 0.236%，PSNR 非劣通过，但 4/6 guardrail 未满足非劣要求，预登记 gate `FAIL`。N1（TE1）及其组合不晋级；N0 作为 SAR-only 基线保留。由于没有合格新 RTC 地理组，当前不启动真实 SAR 训练；下一阶段先获得可审查的来源组与独立参考，并冻结新任务协议。详见[Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)、[TE1 复核报告](PHASE_JR_TE1_REPLICATION_REPORT.md)和[实施计划](PHASE_JR_IMPLEMENTATION_PLAN.md)。
+JR6 的六条 40,000-update CUDA 训练及一次冻结 Screen 已完成。Screen 共 30,720 行；生成器角色分层 bootstrap 只读重分析后，TE1 主指标边缘幅值 MAE 相对恶化 0.236%（相对改善 95% CI [−0.345%, −0.125%]），PSNR 非劣通过，但 4/6 guardrail 未满足非劣要求，预登记 gate 仍为 `FAIL`。N1（TE1）及其组合不晋级；N0 作为 SAR-only 基线保留。由于没有合格新 RTC 地理组，当前不启动真实 SAR 训练；下一阶段先获得可审查的来源组与独立参考，并冻结新任务协议。详见[Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)、[TE1 复核报告](PHASE_JR_TE1_REPLICATION_REPORT.md)和[实施计划](PHASE_JR_IMPLEMENTATION_PLAN.md)。
 
 ## 2026-12-03 Phase J 第一轮执行结论
 

@@ -58,6 +58,16 @@ def mean_pairwise_correlation(residuals: np.ndarray) -> float:
     return float(np.mean(upper))
 
 
+def all_pair_correlation_target(rho: float, time_count: int) -> float:
+    """AR(1) 下无序全部时间对相关系数的平均目标。"""
+    rho = float(rho)
+    if not np.isfinite(rho) or abs(rho) >= 1.0 or isinstance(time_count, bool) or int(time_count) < 2:
+        raise ValueError("rho 必须有限且绝对值小于 1；time_count 至少为 2")
+    time_count = int(time_count)
+    pair_count = time_count * (time_count - 1) / 2
+    return float(sum((time_count - lag) * rho**lag for lag in range(1, time_count)) / pair_count)
+
+
 def independent_reference_residuals(observations: np.ndarray, reference: np.ndarray) -> np.ndarray:
     series = np.asarray(observations, dtype=np.float64)
     ref = np.asarray(reference, dtype=np.float64)

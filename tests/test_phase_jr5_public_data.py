@@ -238,6 +238,76 @@ def test_frozen_window_rejects_changed_etag_before_any_raster_read(monkeypatch):
     assert raster_reads == 0
 
 
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [
+        (socket.gaierror(socket.EAI_AGAIN, "temporary DNS"), "NETWORK_READ_EXHAUSTED"),
+        (ValueError("source ETag differs from the frozen candidate manifest"), "SOURCE_INTEGRITY_FAILURE"),
+        (OSError("disk full while writing local window"), "LOCAL_IO_FAILURE"),
+        (ValueError("decoded window shape differs from freeze"), "SOURCE_INTEGRITY_FAILURE"),
+    ],
+)
+def test_final_read_failure_category_separates_network_integrity_and_local_io(error, expected):
+    module = _module()
+    assert module.classify_window_failure(error) == expected
+
+
+def test_pending_window_recovers_valid_atomic_npy_without_network(tmp_path):
+    module = _module()
+    output = tmp_path / "already_replaced.npy"
+    values = np.arange(16, dtype=np.float32).reshape(4, 4)
+    np.save(output, values, allow_pickle=False)
+    record = {"status": "PENDING", "attempt_count": 1}
+
+    recovered = module.recover_pending_window(output, record, expected_shape=(4, 4))
+
+    assert recovered is True
+    assert record["status"] == "RECOVERED_AFTER_INTERRUPTION"
+    assert record["local_sha256"] == module._sha256_file(output)
+    assert record["response_body_bytes"] is None
+    assert record["network_response_bytes_unknown"] is True
+
+
+def test_acquisition_resumes_pending_atomic_output_without_raster_read(tmp_path, monkeypatch):
+    module = _module()
+    output_root = tmp_path / "run"
+    output_root.mkdir()
+    (output_root / "window_freeze.json").write_text("{}", encoding="utf-8")
+    (output_root / "metadata_discovery_manifest.json").write_text("{}", encoding="utf-8")
+    protocol_path = tmp_path / "protocol.json"
+    protocol_path.write_text("{}", encoding="utf-8")
+    protocol = {
+        "groups": [{"group_id": "g", "region_code": "tile"}],
+        "q_screen": {"date_indices_zero_based": [0], "assets": ["vv"]},
+    }
+    frozen = {"groups": {"g": {"selected_item_ids_chronological": ["item"], "window": {"height": 3, "width": 3}}}}
+    record = {"group_id": "g", "date_index": 0, "asset": "VV", "status": "PENDING", "attempt_count": 1}
+    manifest = {"records": [record], "stage_calls": []}
+    candidates = {"g": {"items": [{"item_id": "item", "assets": {}}]}}
+    monkeypatch.setattr(module, "_load_run_contract", lambda *_: (protocol, "sha", {}, frozen, candidates, {}))
+    monkeypatch.setattr(module, "_load_window_manifest", lambda *_args, **_kwargs: manifest)
+    monkeypatch.setattr(module, "_check_disk_budget", lambda *_args: None)
+
+    class Budget:
+        received_bytes = 0
+
+    class Downloader:
+        budget = Budget()
+
+    monkeypatch.setattr(module, "_new_downloader", lambda *_: Downloader())
+    raster_reads = []
+    monkeypatch.setattr(module, "read_frozen_cog_window", lambda *_args, **_kwargs: raster_reads.append(True))
+    output = module._window_data_path(output_root, "g", "item", "VV")
+    output.parent.mkdir(parents=True)
+    np.save(output, np.ones((3, 3), dtype=np.float32), allow_pickle=False)
+
+    result = module.acquire_frozen_windows(protocol_path, output_root, indices_by_group={"g": [0]}, stage="q_screen_dates")
+
+    assert raster_reads == []
+    assert result["records"][0]["status"] == "RECOVERED_AFTER_INTERRUPTION"
+    assert result["records"][0]["response_body_bytes"] is None
+
+
 def test_window_freeze_uses_stac_grid_and_writes_before_pixel_access(tmp_path):
     module = _module()
     protocol_path = tmp_path / "protocol.json"
@@ -427,7 +497,7 @@ def test_q_screen_marks_incomplete_group_and_still_screens_complete_group(tmp_pa
         })
     manifest = {
         "records": [
-            {"group_id": "garissa", "date_index": 0, "asset": "VV", "status": "FAILED_FINAL"},
+            {"group_id": "garissa", "date_index": 0, "asset": "VV", "status": "FAILED_FINAL", "error_type": "TimeoutError"},
             *kumasi_rows,
         ]
     }

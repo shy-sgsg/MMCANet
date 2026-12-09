@@ -90,9 +90,9 @@ def analyze_group(
         raise ValueError("frozen date identities must be unique and include six Q dates")
     if set(q_dates) & set(ab_dates):
         raise ValueError("Q and A/B acquisition dates must be disjoint")
-    if not np.isin(q_masks, (0, 1, 2)).all() or not np.isin(ab_masks, (0, 1, 2)).all():
-        raise ValueError("mask contains an unexpected class code")
     ab_reference_indices = a_indices + b_indices
+    if not np.isin(q_masks, (0, 1, 2)).all() or not np.isin(ab_masks[ab_reference_indices], (0, 1, 2)).all():
+        raise ValueError("mask contains an unexpected class code")
     common = stable_mask.copy()
     for stack, masks in (
         (q_vv, q_masks),

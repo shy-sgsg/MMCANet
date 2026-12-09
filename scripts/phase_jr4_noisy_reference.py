@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import os
+import shlex
 import sys
 import time
 from pathlib import Path
@@ -27,6 +28,59 @@ import phase_j_reference_analysis
 PROTOCOL_PATH = ROOT / "protocols/mmcanet_phase_j/jr4_development_noisy_reference_pilot_v1_20261204.json"
 INPUT_ROOT = ROOT / "experiments/phase_j_real_sar_reference_pilot_20261203"
 DEFAULT_OUTPUT_ROOT = ROOT / "experiments/phase_jr_noisy_reference_20261204_v1"
+
+
+def _manifest_command(output_root: str | Path) -> str:
+    output_path = Path(output_root)
+    rendered = os.path.relpath(output_path, ROOT)
+    return "conda run --no-capture-output -n AISAR python -m scripts.phase_jr4_noisy_reference --output-root " + shlex.quote(rendered)
+
+
+def simulate_paired_reference_bias(*, seed: int, trials: int, pixels: int) -> dict[str, Any]:
+    """以固定真值模拟共享含噪参考下配对 MSE 差的偏差。"""
+    if trials < 100 or pixels < 16:
+        raise ValueError("simulation requires at least 100 trials and 16 pixels")
+    rng = np.random.default_rng(int(seed))
+    truth = rng.uniform(0.5, 2.0, size=(trials, pixels))
+    independent_error = rng.normal(0.0, 0.10, size=(trials, pixels))
+    model0_ind = truth + independent_error
+    model1_ind = truth + rng.normal(0.05, 0.09, size=(trials, pixels))
+
+    shared_error0 = rng.normal(0.0, 0.10, size=(trials, pixels))
+    shared_error1 = rng.normal(0.05, 0.09, size=(trials, pixels))
+    shared_noise = rng.normal(0.0, 0.15, size=(trials, pixels))
+
+    correlated_error0 = rng.normal(0.0, 0.10, size=(trials, pixels))
+    correlated_latent = rng.normal(size=(trials, pixels))
+    correlated_error1 = 0.15 * correlated_latent + rng.normal(0.05, 0.05, size=(trials, pixels))
+    correlated_noise = 0.20 * correlated_latent + rng.normal(0.0, 0.06, size=(trials, pixels))
+
+    cases = {
+        "independent_unbiased": (model0_ind, model1_ind, rng.normal(0.0, 0.20, size=(trials, pixels))),
+        "shared_bias": (truth + shared_error0, truth + shared_error1, shared_noise + 0.30),
+        "prediction_error_correlated": (truth + correlated_error0, truth + correlated_error1, correlated_noise),
+    }
+    results: dict[str, Any] = {}
+    for name, (prediction0, prediction1, reference_noise) in cases.items():
+        clean = np.mean((prediction1 - truth) ** 2 - (prediction0 - truth) ** 2, axis=1)
+        noisy_reference = truth + reference_noise
+        observed = np.mean((prediction1 - noisy_reference) ** 2 - (prediction0 - noisy_reference) ** 2, axis=1)
+        bias = observed - clean
+        results[name] = {
+            "clean_paired_mse_delta": float(clean.mean()),
+            "noisy_reference_paired_mse_delta": float(observed.mean()),
+            "mean_estimation_bias": float(bias.mean()),
+            "bias_95_percentile_interval": np.quantile(bias, [0.025, 0.975]).astype(float).tolist(),
+            "trial_count": int(trials),
+            "pixels_per_trial": int(pixels),
+        }
+    return {
+        "seed": int(seed),
+        "trial_count": int(trials),
+        "pixels_per_trial": int(pixels),
+        "clean_paired_mse_delta": results["independent_unbiased"]["clean_paired_mse_delta"],
+        "conditions": results,
+    }
 ALLOWED_GROUP = "S23E015"
 
 
@@ -600,7 +654,7 @@ def run_pilot(output_root: str | Path = DEFAULT_OUTPUT_ROOT) -> dict[str, Any]:
         "run_id": "JR4-DEVELOPMENT-NOISY-REFERENCE-PILOT-V1",
         "status": "COMPLETE",
         "started_and_completed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "command": "conda run --no-capture-output -n AISAR python -m scripts.phase_jr4_noisy_reference --output-root experiments/phase_jr_noisy_reference_20261204_v1",
+        "command": _manifest_command(output_root),
         "protocol_id": protocol["protocol_id"],
         "protocol_sha256": _sha256(PROTOCOL_PATH),
         "source_sha256": {

@@ -1,0 +1,15 @@
+{
+  "protocol_id": "PHASE-JR5-READ-FAILURE-AND-RECOVERY-ADDENDUM-V1",
+  "created_at": "2026-12-09",
+  "parent_protocol": "protocols/mmcanet_phase_j/jr5_public_geographic_extension_v1_20261207.json",
+  "failure_categories": {
+    "NETWORK_READ_EXHAUSTED": "重试后仍未解决的 DNS/连接/超时/429/5xx 暂时读取故障。",
+    "SOURCE_INTEGRITY_FAILURE": "冻结 ETag 不一致、解码尺寸不符或其他源内容校验失败。",
+    "LOCAL_IO_FAILURE": "本地目录、文件或持久化写入错误。",
+    "OTHER_FAILURE": "未归入上述类别的明确错误；不得称为网络失败。"
+  },
+  "interruption_recovery": "若窗口 manifest 状态为 PENDING 且最终 .npy 已原子替换到目标路径，则在不发网络请求的情况下重新加载并核验 shape、dtype 与本地 SHA-256，标记 RECOVERED_AFTER_INTERRUPTION。response_body_bytes 记录为 null 并注明未知。",
+  "retry_policy_changed": false,
+  "pixel_inputs_modified": false,
+  "existing_run_outputs_modified": false
+}
