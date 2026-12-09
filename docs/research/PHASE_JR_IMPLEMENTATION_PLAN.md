@@ -78,7 +78,7 @@
 - [x] 已同步 `CURRENT_STATE.md`、`MASTER_RESEARCH_PLAN.md`、`EXPERIMENT_REGISTRY.md`、`DECISION_LOG.md`、`NEXT_ACTIONS.md`、`RESEARCH_RISKS.md` 与受影响的假设/缺口记录。
 - [x] JR0–JR7 命令、测试、manifest/hash、阶段评审请求和最终 10 项问题答复已归档；独立代码审查的 8 项重要与 3 项次要发现均按证据修正或明确记录限制，原始 gate/outputs 不回写。
 - [x] 审查后定向测试、编译与输入/协议哈希核对已执行；主 worktree 改动及运行数据/checkpoint 排除在提交之外。
-- [ ] 最终检查改动并将授权范围内的代码、协议和结果记录提交推送至当前隔离分支。
+- [x] 最终检查改动并将授权范围内的代码、协议和结果记录提交推送至当前隔离分支。
 
 ## 已执行的空间整理
 
