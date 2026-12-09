@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "protocol_id": "PHASE-JR2.3-S23E015-DESCRIPTIVE-V1",
+  "frozen_at_utc": "2026-12-07T03:27:59Z",
+  "purpose": "在已授权且已访问过的单一 development 组 S23E015 上描述固定 ROI 的跨日期变化、A/B 含噪参考分歧及空间 ENL 随参考期数变化；不把空间离散度分解成已识别的纯纹理或纯散斑，不改变 J3/J4 历史资格。",
+  "role": "development_only",
+  "input_contract": {
+    "root": "experiments/phase_j_real_sar_reference_pilot_20261203",
+    "freeze_manifest": "group_date_freeze_v3.json",
+    "freeze_manifest_sha256": "1e968e51935e7ecbace38fe05af2017b9ac7a0a59ec2cb61d8d57cb04b531df9",
+    "q_archive": {
+      "path": "q_windows_v3.npz",
+      "sha256": "fbc535bd713ed93152007c3084cb1de425c2ae9d7b813f60cc5abfd458c32b6a",
+      "manifest": "q_ingest_manifest_v3.json",
+      "manifest_sha256": "40916e1b7948cdef0686e842103c26e1e02e4b74f8f7a44a898d56193a06cedb",
+      "keys": ["S23E015_vv", "S23E015_mask", "S23E015_member_ids"]
+    },
+    "ab_archive": {
+      "path": "ab_i_windows_v3.npz",
+      "sha256": "ea4b1cb7990e9380a680d8a958a31a0b2e0c496c45d2da219ee4f3136432771c",
+      "manifest": "ab_i_ingest_manifest_v3.json",
+      "manifest_sha256": "e9180011baa5326f9fd3cc3f57f0cefc0a8d3f1cd7f17f0baabb542aa57ba5c8",
+      "keys": ["S23E015_vv", "S23E015_mask", "S23E015_member_ids", "S23E015_roles"]
+    },
+    "reference_products": {
+      "path": "reference_products_v4.npz",
+      "sha256": "7e50d67e7e6b7d924ea93eda22d13c3357e12e134b68b6ff275f14068e77dde7",
+      "manifest": "reference_qualification_v4.json",
+      "manifest_sha256": "8fcddc5e18509146b04b1a0887dab03a912bdcbc1b079019929f267a8e4f12a3",
+      "keys": ["S23E015_stable_mask"]
+    },
+    "selected_group": "S23E015",
+    "selected_roles": {
+      "Q": 6,
+      "A": 8,
+      "B": 8,
+      "I": "excluded"
+    },
+    "member_identity_check": "逐项核对 Q/A/B member_ids 与各 ingest manifest 日期、role 和顺序；Q 与 A/B 日期必须不重叠。"
+  },
+  "analysis": {
+    "domain": "Digital Earth Africa Sentinel-1 RTC VV linear intensity；不作 clean SAR 或物理散斑真值表述。",
+    "common_support": "冻结的 S23E015_stable_mask 与全部 Q/A/B MASK==1 及全部 VV finite 的交集；任何输入 mask 语义、shape 或日期成员不匹配均失败。",
+    "fixed_rois_hr": [
+      {"name": "low", "row_off": 0, "col_off": 160, "size": 32},
+      {"name": "mid", "row_off": 64, "col_off": 192, "size": 32},
+      {"name": "high", "row_off": 160, "col_off": 128, "size": 32}
+    ],
+    "period_counts": [1, 2, 4, 8],
+    "period_selection": "在每个已冻结 8 期 A 或 B 角色内，以 round(linspace(0,7,n)) 选择 n 个等间距日期；选择仅基于时间顺序，不读取像元后调整。",
+    "member_metrics": [
+      "每个 Q 日期及 A/B 成员在固定 ROI common support 上的均值、空间 CV²、空间 ENL、相对 16 期 pooled A/B 均值偏差"
+    ],
+    "reference_period_metrics": [
+      "n 期 A/B 均值各自空间 CV²/ENL 与相对 n=1 ENL 比值",
+      "同 n 的 A−B 空间均值差、RMSE 和归一化 RMS spread；只称 A/B split spread proxy，不解释为纯噪声方差或已校准估计",
+      "每个 Q 日期 ROI 均值相对全 16 期 pooled A/B 均值的偏差"
+    ],
+    "uncertainty": "单一地理组内日期和像素不作独立重复推断；只报告逐 ROI/日期描述量，不计算总体置信区间。",
+    "stop_on": ["archive hash mismatch", "manifest/member/role mismatch", "mask mismatch", "invalid or empty common support", "ROI outside the frozen image"]
+  },
+  "decision_boundary": {
+    "formal_qualification": false,
+    "clean_reference_claim": false,
+    "independent_generalization_claim": false,
+    "phase_j3_status_changed": false,
+    "phase_j4_status_changed": false,
+    "test_set_accessed": false,
+    "historical_confirmation_accessed": false,
+    "purpose_limit": "仅补充 S23E015 的开发性机制观察；不据此判定其 ENL 失败根因，不晋级资格方法，也不拟合或选择新门槛。"
+  },
+  "output_root": "experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1"
+}

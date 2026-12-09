@@ -1,0 +1,50 @@
+{
+  "protocol_id": "PHASE-JR2-TEXTURE-SPECKLE-DECOMPOSITION-V1",
+  "schema_version": "1.0",
+  "frozen_at_utc": "2026-12-04T07:13:42Z",
+  "purpose": "在已知真值的受控模拟中分离固有空间纹理、乘性散斑和时空相关，并比较时序平均降低真实噪声方差与空间 ENL 增益的差异；不改变 S23E015 历史资格结论。",
+  "simulation": {
+    "image_shape": [64, 64],
+    "replicates_per_condition": 12,
+    "seed_base": 2026125000,
+    "texture_cv": [0.0, 0.05, 0.1, 0.2, 0.3, 0.35, 0.5],
+    "texture_model": "单位均值 log-normal 潜在强度；先生成高斯平滑场（sigma=2 像素），标准化，再按目标理论 CV 设定 log-normal 方差；保存每幅图实测 CV。",
+    "looks": [1, 2, 4, 8, 16, 32],
+    "reference_periods": [1, 2, 4, 8, 11, 16, 24],
+    "speckle_conditions": [
+      {"name": "independent", "temporal_power_correlation": 0.0, "spatial_sigma_pixels": 0.0},
+      {"name": "temporal_rho_0_3", "temporal_power_correlation": 0.3, "spatial_sigma_pixels": 0.0},
+      {"name": "temporal_rho_0_6", "temporal_power_correlation": 0.6, "spatial_sigma_pixels": 0.0},
+      {"name": "spatial_sigma_1", "temporal_power_correlation": 0.0, "spatial_sigma_pixels": 1.0},
+      {"name": "joint_temporal_0_3_spatial_1", "temporal_power_correlation": 0.3, "spatial_sigma_pixels": 1.0}
+    ],
+    "gamma_generator": "scripts/phase_j_statistics.py::gamma_speckle；单位均值 Gamma 强度 speckle；temporal_power_correlation 是强度/功率相关系数。",
+    "seed_reuse": "每个 looks/相关条件/replicate 的 speckle 序列在全部纹理 CV 与参考期数间配对复用；真值纹理使用独立确定性 seed。"
+  },
+  "theory": {
+    "mean_reference_noise_variance": "v_n=(L*n^2)^-1 * (n + 2*sum_{k=1}^{n-1}(n-k)*rho^k)，rho 为相邻期强度相关系数；rho=0 时为 1/(L*n)。",
+    "spatial_enl": "ENL_n=1/(c^2+(1+c^2)*v_n)，c 为潜在地物强度 CV；空间 ENL 增益为 ENL_n/ENL_1。",
+    "scope": "空间平稳、单位均值乘性 speckle、无辐射趋势的解析基准；空间相关条件另报告有限影像估计，不把解析式当作独立空间样本方差。"
+  },
+  "estimators": {
+    "S0": "单期空间 CV^2=Var(I)/Mean(I)^2；对应传统空间 ENL 的倒数，含地物纹理。",
+    "S1": "已知 X 的相邻日期差估计 0.5*Mean(((I_t-I_{t+1})/X)^2)；独立、等方差日期下估计单期散斑方差；相关日期和时间变化造成的偏差照实报告。",
+    "S2": "已知 X 的双参考差估计 0.5*Mean(((R_A-R_B)/X)^2)；A/B 为各 n 期均值。分别比较独立时间序列与同一相关序列前后两段，并加入共同同向偏差 +0.02 和 B 参考线性 +10% 时间变化压力。",
+    "S3": "联合方差分解的真值辅助版本：报告已知 X 的空间 CV^2，以及 I_t/X 的时间样本方差（ddof=1）作为时间噪声方差估计；明确该版本使用真值归一化，不可直接等同于真实数据可用估计。"
+  },
+  "diagnostics": {
+    "metrics": ["theoretical_enl_gain", "measured_spatial_enl_gain", "true_reference_speckle_variance", "speckle_variance_reduction", "S0", "S1", "S2", "S3", "edge_width_10_90_pixels", "high_frequency_texture_retention_slope", "radiometric_bias"],
+    "edge_scene": "独立固定阶跃边缘场景，左/右强度 0.2/1.0；同一 looks、相关条件、replicate 噪声用于各参考期数。",
+    "high_frequency_texture_retention": "对潜在纹理与参考均值减去 sigma=2 高斯低通，以高频参考对高频真值的回归斜率度量；同时输出高频误差能量。",
+    "summary_figures": "分别按 looks 输出纹理 CV × 参考期数的理论和实测 ENL 增益热图；额外输出真实噪声方差衰减热图。"
+  },
+  "data_access": {
+    "real_data_accessed": false,
+    "S23E015_payload_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false
+  },
+  "decision_boundary": "模拟结果只支持机制判断和估计器适用边界；不回写 J3/J4 资格，不构成独立地理泛化或已校准真实 SAR speckle 结论。"
+}

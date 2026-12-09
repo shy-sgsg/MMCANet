@@ -376,3 +376,7 @@ ICLR 2026 的统计基准使用可精确采样的离散 Lévy 后验评测 DPS�
 在同一 C1 v2 train/development 身份和 seed `20261124` 下完成 30 轮 Conditional DDPM 与 SwinIR-centered Residual DDPM，并分别对 200 张 development 生成 4 draws。Conditional DDPM 的 pixel-mean PSNR 为 11.7661 dB，亮区均值比约 0.7426、背景均值比约 0.6810，显示当前直接 SAR 条件严重压暗。Residual DDPM 的 pixel-mean PSNR 为 21.0971 dB，但相对 SwinIR 任务适配 ΔPSNR 为 −0.5381 dB（95% CI [−0.6072,−0.4713]），SSIM/EPI 和边缘幅值亦显著较低；当前 quality-first 配置停止。
 
 Residual 采样 2,059.1 秒/200 张四 draw，SwinIR 单次推理 18.58 秒；四 draw 经验分数与样本离散度无真实分布/后验参照，不能称校准。两项 DDPM 结果是单 seed、历史复用 development 的表示域探索；不支持“所有扩散方法无效”、真实 SAR 辐射恢复或 C3-B 解锁。未来若重开生成研究，须先具备合格新 development，并明确生成分布任务价值及其可评价参照。详见[决策复核](SAR-only%20Published%20Baseline%20与%20Diffusion%20决策复核_20261124.md)。
+
+## 2026-12-07 Phase J-R 同步
+
+JR6 的独立复核对象是确定性 EDSR 与 TE1 边缘损失，不是 diffusion/flow；JR7 当前也先提出低参数残差基线及 noisy-reference 监督消融。本阶段没有新增生成模型证据，既有 diffusion 可行性判断不变。

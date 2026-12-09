@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-JR6-SCREEN-EVALUATION-V1R1",
+  "frozen_at_utc": "2026-12-04T08:29:59Z",
+  "parent_protocol": {
+    "protocol_id": "PHASE-JR6-SCREEN-EVALUATION-V1",
+    "path": "protocols/mmcanet_phase_j/jr6_screen_evaluation_v1_20261204.json",
+    "sha256": "5563a46c7d053351d6a83cadcb7308b821b9a5cc743786c46ac0dbcedb306a4f"
+  },
+  "amendment": {
+    "evaluation_batch_size": 32,
+    "bright_metric_applicability": {
+      "metadata_source": "每个冻结 scene manifest 的 bright_regions。",
+      "bright_peak_abs_error": "只对预生成 bright_regions 非空的 scene 计算。",
+      "bright_local_integral_absolute_relative_error": "对 bright_regions 非空的 scene 计算原 signed relative integral error 的绝对值。",
+      "empty_bright_regions": "预先定义为不适用。每个 group/seed/noise/look 下，M0 和 M1 必须共同不适用或共同为有限值；输出 applicable 与 inapplicable scene group 数。",
+      "all_other_metrics": "每个冻结 group、seed、noise 和 look 都必须有限。"
+    },
+    "changes_to_parent_gate": "无。该补充只固定推理 batch 和由合成场景元数据决定的亮点指标适用集合。",
+    "screen_results_accessed": false,
+    "test_set_accessed": false
+  }
+}

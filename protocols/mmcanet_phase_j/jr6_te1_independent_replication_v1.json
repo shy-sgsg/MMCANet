@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-JR6-TE1-INDEPENDENT-REPLICATION-V1",
+  "frozen_at_utc": "2026-12-04T03:04:16Z",
+  "purpose": "以新合成场景和三个新训练 seed，独立复核 Phase I TE1 结构损失信号；不改变历史 A/B Final 或 Phase I gate。",
+  "historical_anchor": {
+    "phase_i_config": "configs/phase_i/i2_v1/i2_te1_edge0p05_5k_s20261204.json",
+    "phase_i_checkpoint_sha256": "63636fb1dc860f0e175d180122a1b4252af0697ed4cd4905664f8e440e88d1b4",
+    "phase_i_training_source_sha256": "21095c58dd38b68c93c37b5b13566c34907f9859bc8f2e18208b8b068b904cdc",
+    "phase_i_data_source_sha256": "26ce522109a3b9d04732a790ca674a4be382fd868c07f63846e1b8617f98b150",
+    "phase_i_model_source_sha256": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+    "phase_i_metric_source_sha256": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991",
+    "interpretation": "历史单 seed Selection 观察，只作提出复核问题的依据，不计入新 cohort 结果。"
+  },
+  "data_contract": {
+    "representation": "归一化 8-bit 表示域合成强度；不是定标 SAR 物理量。",
+    "hr_shape": [1, 128, 128],
+    "lr_shape": [1, 64, 64],
+    "forward_operator": "Phase I 冻结 Gaussian PSF reflect padding 后面积平均 2x 下采样；训练输入为 LR 乘性 Gamma 噪声，目标为 clean synthetic HR。",
+    "looks": [1, 2, 4, 8],
+    "scene_generator": "phase_i_global_domain_six_scene_v1",
+    "cohorts": {
+      "train": {
+        "group_role": "jr6_train",
+        "id_range": [210000000, 210008192],
+        "count": 8192,
+        "generator_mode": "independent"
+      },
+      "selection": {
+        "group_role": "jr6_selection",
+        "id_range": [220000000, 220000256],
+        "count": 256,
+        "generator_mode": "independent"
+      },
+      "screen_same_generator": {
+        "group_role": "screen_same_generator",
+        "id_range": [230000000, 230000512],
+        "count": 512,
+        "generator_mode": "independent"
+      },
+      "screen_second_generator": {
+        "group_role": "screen_second_generator",
+        "id_range": [240000000, 240000512],
+        "count": 512,
+        "generator_mode": "phase_g_port"
+      }
+    },
+    "roles_disjoint": true,
+    "data_seeds": "Phase I derive_seed with distinct frozen group IDs; noise seed is keyed by group ID and look count.",
+    "screens_not_used_for_training_or_checkpoint_selection": true
+  },
+  "training": {
+    "model": "edsr",
+    "parameters_expected": 194817,
+    "channels": 32,
+    "blocks": 8,
+    "multiscale": true,
+    "dual_branch": true,
+    "conditioned": false,
+    "embed_dim": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "batch_size": 8,
+    "updates": 40000,
+    "seeds": [202612041, 202612042, 202612043],
+    "online_noise": true,
+    "amp": true,
+    "amp_initial_scale": 32768,
+    "amp_growth_interval": 5000,
+    "warmup_updates": 500,
+    "schedule_horizon_updates": 40000,
+    "selection_every": 1000,
+    "selection_rule": "每个训练 seed 与 loss 使用同一固定 Selection 和四个 look；按 mean_psnr_db 最高点保存 best checkpoint；并列时保留较早 update。",
+    "paired_seed_initialization": true,
+    "losses": {
+      "M0": {
+        "loss_name": "pixel",
+        "weights": {"pixel": 1.0, "edge": 0.0}
+      },
+      "M1": {
+        "loss_name": "pixel_edge",
+        "weights": {"pixel": 1.0, "edge": 0.05},
+        "edge_definition": "精确复用 Phase I Scharr x/y 导数、reflect 边界、梯度 L1 差并取 0.5 均值；不改 TE1 含义。"
+      }
+    },
+    "source_code": "experiments/phase_i_structure_speckle_20261202_code/phase_i_training.py"
+  },
+  "screening": {
+    "evaluation_after_all_checkpoints": true,
+    "base_noise": "每个屏幕组使用预生成且哈希固定的独立 Gamma(shape=L, scale=1/L)，L=1/2/4/8。",
+    "spatial_correlated_stress": {
+      "enabled": true,
+      "screen_roles": ["screen_same_generator", "screen_second_generator"],
+      "looks": [4],
+      "sigma_lr_pixels": 1.0,
+      "construction": "每个 look 生成独立 circular-complex Gaussian 场，经单位方差归一化 Gaussian 频域滤波后取强度并对 looks 求均值。"
+    },
+    "metrics": [
+      "psnr_db", "ssim", "edge_position_error_px", "edge_amplitude_mae",
+      "edge_width_abs_error_px", "bright_point_pixel_mae", "bright_peak_abs_error",
+      "bright_local_integral_signed_relative_error", "flat_residual_noise_energy",
+      "residual_high_frequency_energy", "false_bright_structure_rate"
+    ],
+    "primary_metric": "edge_amplitude_mae",
+    "primary_research_target": "相对改善至少 10%，并在三个训练 seed 中方向一致。",
+    "psnr_noninferiority": "M1-M0 配对 95% CI 下界不低于 -0.05 dB。",
+    "guardrails": "亮结构与平坦/高频噪声指标不得恶化；对预登记次要比较使用 Holm 多重比较控制。",
+    "uncertainty": "按独立 scene group 配对 bootstrap；分别报告两个 screen 生成器和四个 look，另列空间相关 L=4 压力结果。"
+  },
+  "authorization_and_resources": {
+    "gpu_training_authorized": true,
+    "authorization_date": "2026-12-04",
+    "gpu_hours_cap": null,
+    "cpu_network_budget_seconds": 21600,
+    "network_response_body_limit_bytes": 3221225472,
+    "persistent_added_bytes_limit": 4294967296,
+    "minimum_free_disk_bytes": 5368709120,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false
+  },
+  "decision_boundary": {
+    "screen_results_are_development_only": true,
+    "no_historical_gate_promotion": true,
+    "negative_or_mixed_result_stops_te1_configuration": true
+  }
+}

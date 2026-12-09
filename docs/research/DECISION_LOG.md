@@ -1,5 +1,13 @@
 # 决策记录
 
+## D-2026-12-09-001 — 完成 Phase J-R，TE1 不晋级且暂停真实 RTC 训练
+
+- **事实：** JR1–JR5 的冻结实验/开发诊断已完成；JR5 两个新候选未提供合格组。JR6 的 M0/M1 × 三 seed 六条 CUDA run 均完成 40,000 updates；预登记 Screen 一次完成 30,720 行，test 与历史 confirmation flags 均为 false。Screen gate=`FAIL`：边缘幅值 MAE 相对恶化 0.236%（95% CI 相对改善 [−0.348%, −0.123%]，三个 seed 同向），PSNR 非劣通过，6 项护栏中 4 项未满足非劣要求。
+- **决定：** 不晋级 TE1；停止 N1 与其组合。N0 只保留为 SAR-only 任务基线。新合格 RTC development 地理组为 0，因此不启动真实 RTC 训练。N2/N4 等待无真值噪声估计器与观测模型验证。
+- **资源与边界：** 六条训练日志 elapsed 合计 44.91 小时；Screen batch32，运行 544.65 秒。不得将受控表示域结果外推为真实 SAR 质量。历史 Phase J/I gate 不改写；Screen 输出、数据数组和 checkpoint 不纳入 Git。
+- **后续：** 取得多个可审查、来源独立的真实 development 组后，冻结输入/独立 noisy pseudo-target 和分组协议，先以至少三个新 seed 训练 N0；更新数经预算预检后冻结。TE1 不沿用本 Screen 继续训练或调门槛。
+- **记录：** [Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)、[TE1 独立复核](PHASE_JR_TE1_REPLICATION_REPORT.md)、[下一模型设计](PHASE_JR_NEXT_MODEL_DESIGN.md)、[实验登记](EXPERIMENT_REGISTRY.md)。
+
 ## D-2026-12-03-001 — 完成 Phase I 可执行 Screen，不晋级候选；I6 等待外部认证
 
 - **事实：** 在起始提交 `d27c7833cfb150d9439bf2d22ab8bfde63b63b95` 上的隔离 Phase I 分支完成 I0–I5 可执行合成实验与 I7 汇总。I0 修正边缘定位统计后确认亮结构幅值/积分及边缘误差；I1 D0–D3 单 seed/40k 结果表现为数据规模×噪声方案交互；I2 TE1 在 Selection 上取得探索性指标改善而 T4 组合退化；I3 oracle 条件对无条件模型有 Screen 增益，但未接近 L1 专项模型的整体性能；N4 估计器接入恢复器后完成同 Screen 比较；I4 C0–C3 单 seed screen 中 C0 最高；I5 学习级联未超过 D3 40k EDSR。
@@ -8374,3 +8382,10 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **修正：** V1 的独立留出误拒率、检出率、M3 排序和 M0 留出通过率均撤回作资格证据，原始输出保留。冻结 J0 V2：采用不重叠 seed 并检查集合，M3 逐 ROI 使用 1000 次空间/时间块 bootstrap 标准误 studentize；V2 尚未运行。J3 覆盖门补齐后用已归档开发组数据重算为 V4；成员 ROI 覆盖与共同有效比例均通过，S23E015 仍因 ENL 增益不足而失败。
 - **证据边界：** V2 Q 结果标记为探索性，不用于资格判断；V3/V4 的评价组 A/B/I 像素未读取。没有重试超时组、没有运行 J4，也没有改变 Phase I6-R、C2、C3-B 或历史 gate。总体决策仍为 `REFINE`。
 - **记录：** [V1 有效性补充](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v1_validity_addendum.json)、[V2 冻结](../../experiments/phase_j_real_sar_reference_pilot_20261203/j0_v2_freeze_manifest.json)、[J3 重算](../../experiments/phase_j_real_sar_reference_pilot_20261203/reference_qualification_v4.json)。
+
+## D-2026-12-08-001 — 修正 JR2.3 共同支持的角色边界
+
+- **事实：** JR2.3 V1 在 A/B/I 堆叠档案上计算共同支持时，纳入了 I 角色 mask 与有限性检查；I 像元值没有用于指标。访问偏差已通过 post-run amendment 披露，原始 V1 输出完整保留。V1R1 使用独立冻结协议，只基于 Q/A/B 定义支持；其 66 行成员表和 12 行参考期数表与 V1 对应 CSV 的 SHA-256 完全相同。
+- **决定：** 后续描述分析以 V1R1 为准；V1 只作为带偏差说明的历史探索记录，不覆盖、不删除，也不作为独立泛化或正式资格证据。
+- **边界：** S23E015 仍是单组 development-only 描述诊断，不能识别纯纹理或纯散斑因果贡献；formal J3/J4、历史 gate、confirmation/test 状态均未改变，test 与历史 confirmation 载荷未访问。
+- **记录：** [V1 访问偏差 amendment](../../experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1/jr2_s23e015_postrun_access_amendment.json)、[V1R1 manifest](../../experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1r1/jr2_s23e015_run_manifest.json)、[V1R1 summary](../../experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1r1/jr2_s23e015_summary.json)。

@@ -1,0 +1,200 @@
+{
+  "amendment": {
+    "new_holdout_required": true,
+    "parent_outputs_preserved": true,
+    "parent_protocol_id": "PHASE-JR1-CORE-M0-M1-M2-M4-V1",
+    "parent_protocol_sha256": "6db6e58a7b210627914a5fce070d8769b123716d537da51207c0f8702b14c315",
+    "reason": "JR1 V1 已完成，但代码审查发现 M4 在 256x256 整幅场景上运行；真实 Q 流程在候选 32x32 同质 ROI 上运行，整幅 M4 输出不得支撑资格判断。V1 的 M1/M2 holdout 保持原解释，不用于 V2 校准或选择。V1 还显示名义 alpha=0.025 下的误拒率上界未达到冻结门槛，因此 V2 在新校准与新 holdout 前将每方法名义 alpha 冻结为 0.01。",
+    "screen_or_test_accessed": false
+  },
+  "data_contract": {
+    "change_contract": {
+      "affected_area_fraction": 0.25,
+      "change_forms": [
+        "none",
+        "step_from_index_6",
+        "linear",
+        "periodic"
+      ],
+      "cumulative_change_percent": [
+        0,
+        10,
+        20,
+        50
+      ],
+      "periodic_variation_percent_peak_to_peak": 20,
+      "registration_drift_pixels": [
+        0,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "registration_interpolation": "bilinear drift from zero at first date to signed maximum at last date; common valid interior mask"
+    },
+    "correlation": "沿用父协议的复数高斯空间相关与复数 AR(1) 时间相关合成设定；仅用于受控模拟，不表述为 RTC 噪声模型。",
+    "domain": "positive linear intensity representation",
+    "independent_unit": "one independently seeded latent map plus one full 12-date noise realization",
+    "latent_scenes": [
+      "uniform",
+      "heterogeneous",
+      "low_intensity",
+      "bright_structures"
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "shape": [
+      12,
+      256,
+      256
+    ],
+    "speckle": "N_t = (1/L) * sum_l |Z_(l,t)|^2; independent circular complex Gaussian looks give Gamma(shape=L, rate=L), E[N]=1, Var[N]=1/L"
+  },
+  "decision_targets": {
+    "M4_reporting": "report stable-null PASS rate and change/stress FAIL rate with exact binomial intervals; do not use M4 to retune M1/M2 thresholds",
+    "familywise_false_rejection_point_estimate_max": 0.05,
+    "primary_acceptance": "for each M1/M2 method: null false-rejection point estimate <= 0.05 and one-sided 95% exact upper bound <= 0.05",
+    "primary_power": {
+      "affected_area_fraction": 0.25,
+      "cumulative_change_percent": 20,
+      "persistent_from_observation_index": 6,
+      "report_one_sided_95_percent_lower_bound": true,
+      "target_point_estimate_min": 0.8
+    },
+    "qualification_language": "A simulated pass does not change any historical gate or qualify the old Phase I6-R scene."
+  },
+  "frozen_at_utc": "2026-12-04T06:00:01Z",
+  "history": {
+    "jr1_v1_m1_m2_use": "Exploratory holdout results remain reported under V1 alpha=0.025; the V2 run uses disjoint calibration and holdout seeds.",
+    "jr1_v1_m4_use": "Invalid for Q-rule qualification because V1 bootstrapped the full 256x256 scene rather than three 32x32 Q candidate ROIs.",
+    "jr1_v1_preserved": true,
+    "parent_v2_remains_unrun": true,
+    "reason": "Correct M4 spatial scope to match the actual Q implementation, use fresh seed streams, and freeze a more conservative null calibration before opening the new holdout."
+  },
+  "m3_scope_decision": {
+    "measured_full_scene_wall_seconds": 270.7152171229973,
+    "measured_peak_rss_kib": 315572,
+    "measured_scene_statistics_cpu_seconds": 271.146347026,
+    "measured_total_roi_bootstrap_draws": 1344000,
+    "per_roi_bootstrap_replicates": 1000,
+    "rationale": "单场景 M0-M3 统计耗时约 271 秒；仅 500 个 null 校准场景/每 looks 即超过本阶段 CPU 预算，故 M3 不进入本协议校准、留出或晋级判定。",
+    "status": "COST_DIAGNOSTIC_ONLY"
+  },
+  "methods": {
+    "M0": {
+      "formula": "per common-valid pixel: abs(OLS_slope_over_actual_day_number * date_span) / max(abs(12-date_mean), 1e-12)",
+      "role": "historical comparator only"
+    },
+    "M1": {
+      "definition": "non-overlapping ROI arithmetic linear-intensity mean by actual date; OLS full-span relative slope; Newey-West HAC lag=2 with Bartlett weights and finite-sample n/(n-p) correction; 95% normal interval",
+      "scene_statistic": "maximum absolute studentized effect over all predeclared ROIs and sizes {8,16,32}"
+    },
+    "M2": {
+      "definition": "Gamma(shape=L, scale=mu/L) intensity log likelihood; null has one mean across dates; alternative has one mean change point with at least 3 dates on either side",
+      "p_value": "empirical scene-level null; no asymptotic chi-square approximation",
+      "scene_statistic": "maximum log-likelihood-ratio over all predeclared ROIs, sizes, and allowed change points"
+    },
+    "M3": {
+      "definition": "parent V2 2x2 spatial block and circular length-3 residual time block bootstrap; 1000 repetitions per eligible ROI",
+      "role": "cost diagnostic only; excluded from this protocol's thresholds, comparisons, and decisions"
+    },
+    "M4": {
+      "aggregation": "Q 使用的三个低/中/高 ROI 联合判据：全 PASS→PASS，任一 FAIL→FAIL，否则 UNCERTAIN",
+      "block_size_pixels": 8,
+      "bootstrap_replicates": 2000,
+      "candidate_roi_count": 3,
+      "candidate_roi_size_pixels": 32,
+      "candidate_roi_texture_max": 0.3,
+      "decision": "PASS only when all date-wise 95% bootstrap intervals lie entirely within the frozen margin; otherwise FAIL or UNCERTAIN for insufficient support",
+      "definition": "严格复用 Q candidate ROI selection，在完整已知真值模拟图像中选择低/中/高三个 32x32 候选同质 ROI；每个 ROI 各自运行实际 Q temporal_equivalence（8x8 非重叠 block、2000 次 block bootstrap、±10% 区间），场景状态仅当三 ROI 全 PASS 时为 PASS，任一 FAIL 时为 FAIL，其余为 UNCERTAIN。",
+      "expected_complete_blocks_per_roi": 16,
+      "minimum_complete_blocks": 12,
+      "relative_equivalence_margin": [
+        -0.1,
+        0.1
+      ]
+    }
+  },
+  "outputs": [
+    "jr1_preflight_v2.json",
+    "jr1_m4_roi_sensitivity_v2.json",
+    "jr1_core_metrics.csv",
+    "jr1_core_summary.json",
+    "jr1_run_manifest.json"
+  ],
+  "parent_protocol": "protocols/mmcanet_phase_j/j0_metric_validation_v2_20261203.json",
+  "parent_protocol_sha256": "4f84f65f98e41bdfe362a91021fcc3ee0ebd06956b2e6fd5a90cbf5cbc431394",
+  "parent_status_unchanged": "NOT_RUN",
+  "previous_protocol": "protocols/mmcanet_phase_j/jr1_core_m0_m1_m2_m4_v1_20261204.json",
+  "previous_protocol_sha256": "6db6e58a7b210627914a5fce070d8769b123716d537da51207c0f8702b14c315",
+  "protocol_id": "PHASE-JR1-CORE-M0-M1-M2-M4-V2",
+  "purpose": "使用新的独立模拟种子复核 M0/M1/M2，并将 M4 严格限定到真实 Q 流程的三个 32x32 候选同质 ROI。",
+  "resources": {
+    "cpu_network_deadline_seconds": 18000,
+    "full_core_run_workers": 4,
+    "gpu_hours": 0,
+    "minimum_free_disk_bytes": 5368709120,
+    "network_response_body_limit_bytes": 3221225472,
+    "persistent_added_bytes_limit": 4294967296
+  },
+  "sampling": {
+    "calibration_seed_base": 2026120301,
+    "calibration_seed_offset": 20000,
+    "holdout_null_seed_offset": 20000,
+    "holdout_seed_base": 2026120901,
+    "holdout_step20_seed_offset": 10020000,
+    "performance_preflight": {
+      "n_independent_scenarios": 10,
+      "role": "training-side timing only; never used for calibration or efficacy decisions",
+      "seed_base": 2026121301,
+      "worker_counts": [
+        1,
+        2,
+        4
+      ]
+    },
+    "primary_20_percent_step_n_holdout_per_look": 200,
+    "primary_null_n_calibration_per_look": 500,
+    "primary_null_n_holdout_per_look": 200,
+    "seed_formula": {
+      "calibration": "calibration_seed_base + looks * 1000000 + calibration_seed_offset + index",
+      "null_holdout": "holdout_seed_base + looks * 1000000 + holdout_null_seed_offset + index",
+      "step20_holdout": "holdout_seed_base + looks * 1000000 + holdout_step20_seed_offset + index",
+      "stress": "holdout_seed_base + looks * 1000000 + stress_seed_offset + stratum_index * 100 + index"
+    },
+    "seed_streams_disjoint": true,
+    "stress_n_holdout_per_stratum_per_look": 30,
+    "stress_seed_offset": 500040000,
+    "stress_strata": [
+      "step10",
+      "step50",
+      "linear20",
+      "periodic20",
+      "spatial_sigma_0_5",
+      "spatial_sigma_1",
+      "spatial_sigma_2",
+      "temporal_rho_0_3",
+      "temporal_rho_0_6",
+      "spatial_temporal_rho_0_3",
+      "heterogeneous_null",
+      "low_intensity_null",
+      "registration_0_25",
+      "registration_0_5",
+      "registration_1"
+    ]
+  },
+  "schema_version": "1.0",
+  "statistics": {
+    "calibration_alpha_per_method": 0.01,
+    "calibration_quantile": "每 looks、每方法分别用 500 个全新校准场景的保守经验 higher quantile，alpha=0.01。",
+    "confidence_intervals": "one-sided exact 95% Clopper-Pearson bounds for false rejection and detection rates",
+    "multiple_testing": "在每个 method 内，对所有预设 ROI/尺寸/变化点取场景最大统计量；M1/M2 每方法使用冻结名义 alpha=0.01（familywise nominal 0.02），比最终 0.05 familywise 门槛更保守。",
+    "unit_of_inference": "scene; pixels, dates, and overlapping ROIs are not independent replicates"
+  }
+}

@@ -36,6 +36,10 @@ PHASE_I_GROUP_RANGES: dict[str, tuple[int, int]] = {
     "i1_diagnostic_v2": (130_000_000, 130_000_256),
     "i1_screen_v2": (140_000_000, 140_000_512),
     "i1_final_v2": (150_000_000, 150_000_512),
+    "jr6_train": (210_000_000, 210_008_192),
+    "jr6_selection": (220_000_000, 220_000_256),
+    "screen_same_generator": (230_000_000, 230_000_512),
+    "screen_second_generator": (240_000_000, 240_000_512),
 }
 
 

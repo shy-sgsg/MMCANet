@@ -432,3 +432,17 @@ ICMLA 2025 的对数正态乘性噪声 SDE 工作没有检验本项目的光学�
 ### H-Q2 补充观察：轻量 SwinIR-Joint（2026-12-02）
 
 在同训练组/新评价组的独立描述协议中，80,556 参数 SwinIR 三 seed 各训练 5,000 updates。L4 下它的 PSNR/SSIM 低于 EDSR、M2、M3；L1 下其 PSNR/SSIM 高于 M2/M3，但 edge-strength 绝对偏差更高。该观察削弱“当前轻量 SwinIR 在 L4 优于 M3”的可能性，但不能确认 M3 普遍胜过强 baseline：没有跨生成器验证、没有完整调参搜索、该补充不设 gate，也未匹配实测计算量。父 H1 `FAIL`、H2/H3 未判定均不变。见[补充报告](PHASE_H_SWINIR_DESCRIPTIVE_ADDENDUM.md)。
+
+## 2026-12-07 Phase J-R 假设状态
+
+- **受控纹理机制：** JR2 模拟支持“固有纹理限制空间 ENL 增益，即使时序平均降低真实噪声方差”；这只是设定观测模型内的结果。S23E015 仍无法把该机制确认为历史资格失败的主要原因。
+- **自中心化相关性：** JR3 精确复现残差和为零及 `−1/(T−1)` 平均相关；历史 `−0.196` 可由 T≈6 的自身均值中心化解释。真实散斑是否还具有时间相关性仍未定。
+- **双参考估计：** 独立、无偏且等方差的模拟中 S2 偏差较小；共享时间相关参考或存在变化时性能下降。尚无证据支持把 S2 直接用于真实 RTC 噪声置信度。
+- **有限噪声参考恢复：** JR4 支持同一 development 场景下比较 noisy-reference consistency 的可执行性，不支持真实 clean reconstruction、跨地理泛化或正式 J4。
+- **TE1：** Phase I 单 seed 信号仍待 JR6 的三 seed、双 Screen cohort 复核；Screen 前不接受或否定该假设。
+- **光学效用：** 本阶段模型与诊断均未使用 optical，因此不更新 Q1/H1–H6 的 optical 增益判断。
+## 2026-12-09 Phase J-R 假设更新
+
+- **TE1 边缘增益：未获支持。** JR6 三 seed × M0/M1 独立训练及一次 Screen 未通过预登记 gate；边缘幅值 MAE 方向三 seed 一致恶化，PSNR 非劣虽通过仍不足以晋级。停止 N1/N3，不追加训练。
+- **含噪参考恢复：方法假设开放。** JR4 证明同一 noisy reference 下的配对基线诊断可以执行，但 clean-reference 恢复质量、独立来源泛化与真实噪声估计仍缺证据。JR5 新合格地理组为 0。
+- **下一候选：** 仅在取得新合格来源组后，先以 N0 SAR-only EDSR/L1 作为任务基线；N2/N4 需等待无真值噪声估计和观测模型校准。

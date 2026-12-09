@@ -1,0 +1,57 @@
+{
+  "protocol_id": "PHASE-JR6-BATCH-PARALLELISM-PREFLIGHT-V1",
+  "schema_version": "1.0",
+  "frozen_at_utc": "2026-12-04T06:46:23Z",
+  "purpose": "在 JR6 全矩阵训练前，使用同一冻结模型、数据、优化器、噪声和更新数比较 batch32 与 batch64 的 CUDA 吞吐与峰值显存；该诊断只决定训练并行度，不读取 screen/test 数据，也不产生模型效果结论。",
+  "comparison": {
+    "batch_sizes": [32, 64],
+    "updates_per_run": 1000,
+    "paired_seeds": [2026124401, 2026124402, 2026124403],
+    "execution_order": [
+      {"batch_size": 32, "seed": 2026124401},
+      {"batch_size": 64, "seed": 2026124401},
+      {"batch_size": 64, "seed": 2026124402},
+      {"batch_size": 32, "seed": 2026124402},
+      {"batch_size": 32, "seed": 2026124403},
+      {"batch_size": 64, "seed": 2026124403}
+    ],
+    "adopt_batch64_rule": "batch64 的 paired samples_per_second 相对 batch32 中位提升至少 10%，三对中至少两对为正向，且所有 batch64 runs 均无 CUDA OOM；否则保留 batch32。",
+    "report": ["elapsed_seconds", "updates_per_second", "samples_per_second", "peak_cuda_allocated_bytes", "peak_cuda_reserved_bytes", "gpu_name", "gpu_total_memory_bytes"]
+  },
+  "training": {
+    "model": "edsr",
+    "channels": 32,
+    "blocks": 8,
+    "updates": 1000,
+    "learning_rate": 0.0003,
+    "optimizer": "Adam",
+    "loss_name": "pixel",
+    "loss_weights": {"pixel": 1.0},
+    "look_levels": [1, 2, 4, 8],
+    "online_noise": true,
+    "amp": true,
+    "amp_initial_scale": 32768,
+    "amp_growth_interval": 100000,
+    "warmup_updates": 500,
+    "schedule_horizon_updates": 40000,
+    "selection_every": 1000,
+    "conditioned": false
+  },
+  "data": {
+    "source": "experiments/phase_jr_te1_replication_20261204_v1/data_manifest.json 中既有 train 与 selection cohort",
+    "training_cohort_only": true,
+    "selection_cohort_used_for_runtime_only": true,
+    "screen_cohorts_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false
+  },
+  "resources": {
+    "gpu_training_authorized": true,
+    "gpu_hours_cap": null,
+    "temporary_outputs": "唯一 /tmp 目录；完整结果只保留精简 JSON 记录",
+    "test_set_accessed": false,
+    "test_set_used": false
+  }
+}

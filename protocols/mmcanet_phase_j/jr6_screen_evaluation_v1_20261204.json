@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-JR6-SCREEN-EVALUATION-V1",
+  "frozen_at_utc": "2026-12-04T08:23:49Z",
+  "purpose": "在六个训练 checkpoint 全部完成后，对 JR6 两个冻结 Screen 生成器进行一次性结构保真评价。",
+  "parent_training_protocol": {
+    "protocol_id": "PHASE-JR6-TE1-INDEPENDENT-REPLICATION-V1R2",
+    "path": "protocols/mmcanet_phase_j/jr6_te1_independent_replication_v1r2.json",
+    "sha256": "a3563632340b0da4e3923d5fd0e61ef3e487f16b185abe1e899e6477e7ef6052"
+  },
+  "data_access": {
+    "screen_roles": ["screen_same_generator", "screen_second_generator"],
+    "groups_per_role": 512,
+    "standard_noise": {
+      "model": "预生成、按 group 与 look 固定的独立 Gamma(shape=L, scale=1/L)",
+      "looks": [1, 2, 4, 8]
+    },
+    "spatial_correlated_stress": {
+      "enabled": true,
+      "looks": 4,
+      "sigma_lr_pixels": 1.0,
+      "group_roles": ["screen_same_generator", "screen_second_generator"]
+    },
+    "screen_open_condition": "require_complete_training_matrix 成功验证六个 checkpoint、配置、协议及训练源码哈希后，才允许校验并读取 screen payload。",
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false
+  },
+  "models": {
+    "variants": ["M0", "M1"],
+    "seeds": [202612041, 202612042, 202612043],
+    "checkpoint": "每个 variant/seed 按冻结 Selection PSNR 规则选出的 best.pt",
+    "shared_inputs_and_noise": true
+  },
+  "metrics": {
+    "primary": {
+      "name": "edge_amplitude_mae",
+      "direction": "lower",
+      "estimand": "在两个 Screen 生成器与四个独立 Gamma looks 条件上等权汇总，每个 group 先跨三个训练 seed 配对；报告 M1 相对 M0 的均值百分比降低及 95% scene-group bootstrap 区间。",
+      "target_relative_improvement_percent": 10.0,
+      "seed_consistency": "三个 seed 的标准 Screen pooled 相对改善均须大于 0。"
+    },
+    "psnr_noninferiority": {
+      "name": "psnr_db",
+      "direction": "higher",
+      "delta": "M1 - M0",
+      "lower_95_ci_bound_min_db": -0.05
+    },
+    "guardrails_lower_is_better": [
+      "bright_point_pixel_mae",
+      "bright_peak_abs_error",
+      "bright_local_integral_absolute_relative_error",
+      "flat_residual_noise_energy",
+      "residual_high_frequency_energy",
+      "false_bright_structure_rate"
+    ],
+    "secondary_holm_metrics": [
+      "ssim",
+      "edge_position_error_px",
+      "edge_width_abs_error_px",
+      "bright_point_pixel_mae",
+      "bright_peak_abs_error",
+      "bright_local_integral_absolute_relative_error",
+      "flat_residual_noise_energy",
+      "residual_high_frequency_energy",
+      "false_bright_structure_rate"
+    ],
+    "aggregate_decision": "主要 gate 在标准独立 Gamma 条件 pooled 后判定：edge amplitude 相对降低至少 10%，三个 seed 方向一致，PSNR 非劣下界不低于 -0.05 dB，且六项 guardrail 的 scene-group bootstrap 95% delta 上界均不高于 0。空间相关 L=4 为独立压力结果，不与主 gate 合并。",
+    "stratified_reporting": "分别报告两个 Screen 生成器、L=1/2/4/8 和两个空间相关 L=4 stress strata；分层结果用于解释，不改变 pooled 主 gate。"
+  },
+  "statistics": {
+    "inferential_unit": "scene group ID；同组三个训练 seed、方法及固定噪声配对。",
+    "bootstrap": {
+      "method": "按生成器×噪声条件分层重采样 group ID；同一重采样索引同时用于 M0/M1 和三个 seed。",
+      "replicates": 10000,
+      "seed": 202612045,
+      "interval": "percentile 95% CI"
+    },
+    "secondary_tests": {
+      "test": "配对 Wilcoxon signed-rank，按指标方向使用单侧检验。",
+      "multiplicity": "每个 Screen 生成器×噪声条件内，对列明的全部 secondary metrics 使用 Holm-Bonferroni 调整。",
+      "p_value_floor": 0.0001
+    },
+    "missing_or_nonfinite_metric": "正式评价失败；不得静默删除 group、方法、seed 或指标行。"
+  },
+  "outputs": {
+    "directory": "experiments/phase_jr_te1_replication_20261204_v1/screen_evaluation_v1",
+    "per_group_csv": "jr6_screen_per_group_metrics.csv",
+    "paired_summary_csv": "jr6_screen_paired_summary.csv",
+    "decision_json": "jr6_screen_decision.json",
+    "manifest_json": "jr6_screen_manifest.json",
+    "overwrite": false
+  }
+}

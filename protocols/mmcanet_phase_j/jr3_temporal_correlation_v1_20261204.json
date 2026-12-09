@@ -1,0 +1,43 @@
+{
+  "protocol_id": "PHASE-JR3-TEMPORAL-CORRELATION-V1",
+  "schema_version": "1.0",
+  "frozen_at_utc": "2026-12-04T07:39:01Z",
+  "purpose": "验证逐像素自身时间均值中心化会造成残差和为零及负相关，并比较独立参考、交叉拟合和基于日期差分的相关性估计；不据此开启 GLS 研究。",
+  "simulation": {
+    "image_shape": [32, 32],
+    "replicates_per_cell": 64,
+    "seed_base": 2026126001,
+    "n_looks": 4,
+    "time_counts": [4, 6, 8, 12, 24],
+    "true_temporal_power_correlation": [0.0, 0.1, 0.3, 0.6, 0.9],
+    "texture_cv": [0.0, 0.2, 0.5],
+    "scene_changes": [
+      {"name": "stable", "rule": "全部日期使用同一潜在地物强度"},
+      {"name": "step_10", "rule": "后半段整体提高 10%"},
+      {"name": "linear_10", "rule": "全序列线性增加 0% 至 10%"}
+    ],
+    "reference_lengths": "C1 uses unique values from [max(1,T//4), max(2,T//2), T]; C2 uses the opposite-parity dates as a two-fold cross-fit reference.",
+    "speckle_generator": "scripts/phase_j_statistics.py::gamma_speckle；L=4、单位均值 Gamma 强度 speckle；rho 是相邻日期功率相关系数，lag-k 目标为 rho^k。",
+    "texture_generator": "复用 JR2 的单位均值 log-normal 纹理字段；纹理 CV 为真值参数，逐场景记录实测值。"
+  },
+  "estimators": {
+    "C0": "历史定义 r_t=I_t/mean_t(I)-1；记录 max_p |sum_t r_t(p)| 与跨像素平均两两时间相关。独立同分布且可交换残差下的参考值为 -1/(T-1)。",
+    "C1": "每幅待测序列除以一组独立生成、同 looks 与同 rho 的含噪参考时间均值；按参考期数分层报告共享参考误差造成的相关偏差。",
+    "C2": "两折交叉拟合：偶数日期用奇数日期参考，奇数日期用偶数日期参考；报告折内共享参考导致的残差相关偏差。",
+    "C3": "已知变化真值 X_t 下，以 y_t=I_t/X_t-1 做相邻日期差分估计 rho_hat=1-0.5*mean((y_{t+1}-y_t)^2)/mean(y_t^2)；该方法是真值辅助协方差诊断，不能伪装成无监督真实数据估计。"
+  },
+  "metrics": ["centered_residual_sum_max_abs", "mean_pairwise_residual_correlation", "correlation_bias", "correlation_rmse", "reference_length", "texture_cv_sensitivity", "scene_change_sensitivity"],
+  "historical_comparison": {
+    "development_reported_centered_correlation": -0.196,
+    "rule": "只作外部描述性对照；不用于拟合、校准阈值或选方法。"
+  },
+  "decision_boundary": "除非非中心化修正估计在独立模拟中具有足够低偏差和 RMSE，否则不运行 GLS 时间加权均值；本协议不训练模型、不访问真实数据。",
+  "data_access": {
+    "real_data_accessed": false,
+    "S23E015_payload_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false
+  }
+}

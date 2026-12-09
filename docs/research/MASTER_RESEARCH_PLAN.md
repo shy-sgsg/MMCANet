@@ -1,5 +1,11 @@
 # 总研究计划
 
+## 2026-12-09 Phase J-R 结论与下一步
+
+JR1–JR5 已按各自协议完成：J0 新统计方法未形成合格资格器；受控 JR2 模拟支持固有纹理限制空间 ENL 增益，但不能将其归因为 S23E015 历史失败；JR3 尚无可用的无真值相关性估计器；JR4 是单组含噪参考开发性比较；JR5 新增合格地理组为 0。历史 J3/J4 与其他 gate 不变。
+
+JR6 的六条 40,000-update CUDA 训练及一次冻结 Screen 已完成。Screen 共 30,720 行，TE1 主指标边缘幅值 MAE 相对恶化 0.236%，PSNR 非劣通过，但 4/6 guardrail 未满足非劣要求，预登记 gate `FAIL`。N1（TE1）及其组合不晋级；N0 作为 SAR-only 基线保留。由于没有合格新 RTC 地理组，当前不启动真实 SAR 训练；下一阶段先获得可审查的来源组与独立参考，并冻结新任务协议。详见[Phase J-R 最终报告](PHASE_JR_FINAL_REPORT.md)、[TE1 复核报告](PHASE_JR_TE1_REPLICATION_REPORT.md)和[实施计划](PHASE_JR_IMPLEMENTATION_PLAN.md)。
+
 ## 2026-12-03 Phase J 第一轮执行结论
 
 Phase J 完成了 J1/J2 数据获取与 J3 开发组参考分析，但独立审查判定 J0 V1 的 calibration/null holdout seeds 重叠且 M3 未执行冻结的 studentization，故 V1 指标结论不再有效。J0 V2 已冻结、尚未运行。11 个候选组中只有一个开发组通过 Q，该组 A/B 参考 ENL 增益点估计均低于 1.5；独立评价组没有通过完整资格门。J3 覆盖门重算确认 S23E015 仍因 ENL 门失败。J4 CPU pilot 未启动，阶段决策 `REFINE`。详见 [Phase J 最终报告](PHASE_J_FINAL_REPORT.md)。

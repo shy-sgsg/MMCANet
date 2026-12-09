@@ -1,6 +1,6 @@
 # JDSR / MMCANet：面向高保真 SAR 的联合去斑与超分辨率
 
-> **当前研究状态（2026-12-03）：** Phase J 独立复核发现 J0 V1 calibration/null seeds 重叠且 M3 统计实现偏离协议；其误拒率、检出率和方法排序全部作废。J0 V2 已冻结但未运行。11 个新候选组中仅一个开发组通过 Q，其 A/B 参考未达到 ENL 目标；没有独立评价组通过完整资格，J4 未运行，决策 `REFINE`。这不重判 Phase I6-R，也不改变历史 gate 或总纲 v1.9。Phase I I6 的 OPERA/CDSE 栅格仍受认证阻塞。详见[Phase J 最终报告](docs/research/PHASE_J_FINAL_REPORT.md)、[Phase I 最终报告](docs/research/PHASE_I_FINAL_RESEARCH_REPORT.md)、[当前状态](docs/research/CURRENT_STATE.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。
+> **当前研究状态（2026-12-09）：** Phase J-R 的 JR1–JR5 已完成；J0 资格器未通过，JR5 新增合格地理组为 0。JR6 三 seed × M0/M1 CUDA 训练及一次冻结 Screen 已完成。Screen 30,720 行，预登记 gate `FAIL`：TE1 边缘幅值 MAE 相对恶化 0.236%，PSNR 非劣通过，亮点误差护栏 4/6 未通过；平坦噪声与高频残差护栏通过，因此不晋级 TE1；不启动真实 RTC 训练。详情见[Phase J-R 最终报告](docs/research/PHASE_JR_FINAL_REPORT.md)、[TE1 复核报告](docs/research/PHASE_JR_TE1_REPLICATION_REPORT.md)、[当前状态](docs/research/CURRENT_STATE.md)和[实验登记](docs/research/EXPERIMENT_REGISTRY.md)。原 Phase J/I gate、受保护数据访问状态与总纲 v1.9 不变。
 
 > **Phase D 执行记录：** 已完成 D0 Residual DDPM 失败分析、固定退化算子往返和零值支持审计；完成 EDSR 30 轮 SAR 任务适配及全 development 配对评价；完成 observation-aware diffusion 5 轮 Pilot 与 800 次后验 draw 评价并按结果 STOP。EDSR 与 D2 的全部运行限于 C1 v2 train/development SAR 输入；confirmation/test/Optical flags 均为 false。训练和评价过程无 CUDA OOM。已记录数据来源审计、配对限制与后续决策。
 

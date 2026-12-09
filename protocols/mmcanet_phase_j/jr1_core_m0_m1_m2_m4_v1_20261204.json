@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-JR1-CORE-M0-M1-M2-M4-V1",
+  "frozen_at_utc": "2026-12-04T05:00:00Z",
+  "purpose": "在已知真值的训练侧模拟中独立验证核心场景稳定性判据，并按预算决定是否保留 M3。",
+  "parent_protocol": "protocols/mmcanet_phase_j/j0_metric_validation_v2_20261203.json",
+  "parent_protocol_sha256": "4f84f65f98e41bdfe362a91021fcc3ee0ebd06956b2e6fd5a90cbf5cbc431394",
+  "parent_status_unchanged": "NOT_RUN",
+  "m3_scope_decision": {
+    "status": "COST_DIAGNOSTIC_ONLY",
+    "per_roi_bootstrap_replicates": 1000,
+    "measured_full_scene_wall_seconds": 270.7152171229973,
+    "measured_scene_statistics_cpu_seconds": 271.146347026,
+    "measured_peak_rss_kib": 315572,
+    "measured_total_roi_bootstrap_draws": 1344000,
+    "rationale": "单场景 M0-M3 统计耗时约 271 秒；仅 500 个 null 校准场景/每 looks 即超过本阶段 CPU 预算，故 M3 不进入本协议校准、留出或晋级判定。"
+  },
+  "data_contract": {
+    "shape": [12, 256, 256],
+    "domain": "positive linear intensity representation",
+    "speckle": "N_t = (1/L) * sum_l |Z_(l,t)|^2; independent circular complex Gaussian looks give Gamma(shape=L, rate=L), E[N]=1, Var[N]=1/L",
+    "correlation": "沿用父协议的复数高斯空间相关与复数 AR(1) 时间相关合成设定；仅用于受控模拟，不表述为 RTC 噪声模型。",
+    "looks": [1, 2, 4, 8, 16, 32, 64],
+    "latent_scenes": ["uniform", "heterogeneous", "low_intensity", "bright_structures"],
+    "change_contract": {
+      "cumulative_change_percent": [0, 10, 20, 50],
+      "change_forms": ["none", "step_from_index_6", "linear", "periodic"],
+      "affected_area_fraction": 0.25,
+      "periodic_variation_percent_peak_to_peak": 20,
+      "registration_drift_pixels": [0, 0.25, 0.5, 1.0],
+      "registration_interpolation": "bilinear drift from zero at first date to signed maximum at last date; common valid interior mask"
+    },
+    "independent_unit": "one independently seeded latent map plus one full 12-date noise realization"
+  },
+  "methods": {
+    "M0": {
+      "formula": "per common-valid pixel: abs(OLS_slope_over_actual_day_number * date_span) / max(abs(12-date_mean), 1e-12)",
+      "role": "historical comparator only"
+    },
+    "M1": {
+      "definition": "non-overlapping ROI arithmetic linear-intensity mean by actual date; OLS full-span relative slope; Newey-West HAC lag=2 with Bartlett weights and finite-sample n/(n-p) correction; 95% normal interval",
+      "scene_statistic": "maximum absolute studentized effect over all predeclared ROIs and sizes {8,16,32}"
+    },
+    "M2": {
+      "definition": "Gamma(shape=L, scale=mu/L) intensity log likelihood; null has one mean across dates; alternative has one mean change point with at least 3 dates on either side",
+      "scene_statistic": "maximum log-likelihood-ratio over all predeclared ROIs, sizes, and allowed change points",
+      "p_value": "empirical scene-level null; no asymptotic chi-square approximation"
+    },
+    "M3": {
+      "role": "cost diagnostic only; excluded from this protocol's thresholds, comparisons, and decisions",
+      "definition": "parent V2 2x2 spatial block and circular length-3 residual time block bootstrap; 1000 repetitions per eligible ROI"
+    },
+    "M4": {
+      "definition": "the actual Q-data temporal-equivalence implementation: 8x8 non-overlapping spatial block means; resample complete spatial blocks 2000 times; compare every date's draw mean with the same-draw temporal mean",
+      "block_size_pixels": 8,
+      "bootstrap_replicates": 2000,
+      "relative_equivalence_margin": [-0.1, 0.1],
+      "minimum_complete_blocks": 12,
+      "decision": "PASS only when all date-wise 95% bootstrap intervals lie entirely within the frozen margin; otherwise FAIL or UNCERTAIN for insufficient support"
+    }
+  },
+  "sampling": {
+    "seed_streams_disjoint": true,
+    "performance_preflight": {
+      "n_independent_scenarios": 10,
+      "seed_base": 2026120501,
+      "role": "training-side timing only; never used for calibration or efficacy decisions",
+      "worker_counts": [1, 2, 4]
+    },
+    "primary_null_n_calibration_per_look": 500,
+    "primary_null_n_holdout_per_look": 200,
+    "primary_20_percent_step_n_holdout_per_look": 200,
+    "stress_n_holdout_per_stratum_per_look": 30,
+    "calibration_seed_base": 2026120301,
+    "calibration_seed_offset": 10000,
+    "holdout_seed_base": 2026120901,
+    "holdout_null_seed_offset": 10000,
+    "holdout_step20_seed_offset": 10010000,
+    "stress_seed_offset": 500020000,
+    "seed_formula": {
+      "calibration": "calibration_seed_base + looks * 1000000 + calibration_seed_offset + index",
+      "null_holdout": "holdout_seed_base + looks * 1000000 + holdout_null_seed_offset + index",
+      "step20_holdout": "holdout_seed_base + looks * 1000000 + holdout_step20_seed_offset + index",
+      "stress": "holdout_seed_base + looks * 1000000 + stress_seed_offset + stratum_index * 100 + index"
+    },
+    "stress_strata": [
+      "step10", "step50", "linear20", "periodic20", "spatial_sigma_0_5", "spatial_sigma_1", "spatial_sigma_2",
+      "temporal_rho_0_3", "temporal_rho_0_6", "spatial_temporal_rho_0_3", "heterogeneous_null", "low_intensity_null",
+      "registration_0_25", "registration_0_5", "registration_1"
+    ]
+  },
+  "statistics": {
+    "multiple_testing": "within each method use the scene maximum across all ROIs/sizes/change points; allocate family alpha 0.05/2 to M1 and M2 by Bonferroni",
+    "calibration_quantile": "conservative empirical higher quantile at alpha=0.025, separately by looks and method",
+    "unit_of_inference": "scene; pixels, dates, and overlapping ROIs are not independent replicates",
+    "confidence_intervals": "one-sided exact 95% Clopper-Pearson bounds for false rejection and detection rates"
+  },
+  "decision_targets": {
+    "familywise_false_rejection_point_estimate_max": 0.05,
+    "primary_acceptance": "for each M1/M2 method: null false-rejection point estimate <= 0.05 and one-sided 95% exact upper bound <= 0.05",
+    "primary_power": {
+      "cumulative_change_percent": 20,
+      "affected_area_fraction": 0.25,
+      "persistent_from_observation_index": 6,
+      "target_point_estimate_min": 0.8,
+      "report_one_sided_95_percent_lower_bound": true
+    },
+    "M4_reporting": "report stable-null PASS rate and change/stress FAIL rate with exact binomial intervals; do not use M4 to retune M1/M2 thresholds",
+    "qualification_language": "A simulated pass does not change any historical gate or qualify the old Phase I6-R scene."
+  },
+  "resources": {
+    "cpu_network_deadline_seconds": 18000,
+    "network_response_body_limit_bytes": 3221225472,
+    "persistent_added_bytes_limit": 4294967296,
+    "minimum_free_disk_bytes": 5368709120,
+    "full_core_run_workers": 4,
+    "gpu_hours": 0
+  },
+  "outputs": [
+    "jr1_preflight_v1.json",
+    "jr1_core_metrics.csv",
+    "jr1_core_summary.json",
+    "jr1_run_manifest.json"
+  ],
+  "history": {
+    "parent_v2_remains_unrun": true,
+    "reason": "JR1 V1 removes the over-budget M3 method from the primary decision family and adds direct synthetic validation of the M4 rule actually used for Q data."
+  }
+}

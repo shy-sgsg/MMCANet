@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PHASE-JR4-DEVELOPMENT-NOISY-REFERENCE-PILOT-V1",
+  "frozen_at_utc": "2026-12-04T04:10:00Z",
+  "purpose": "在唯一已 Q-stage 通过的开发组 S23E015 上比较最小真实 RTC 重建基线；R1_A/R1_B 是独立日期集合的含噪时序均值，不是 clean ground truth，也不改变正式 J4 资格。",
+  "scope": {
+    "role": "development",
+    "group": "S23E015",
+    "q_stage_status": "Q_STAGE_PASS",
+    "inherited_reference_status": "FAIL",
+    "inherited_pilot_eligible": false,
+    "evaluation_groups_accessed": false,
+    "historical_confirmation_payload_accessed": false,
+    "test_set_accessed": false
+  },
+  "source_contract": {
+    "directory": "experiments/phase_j_real_sar_reference_pilot_20261203",
+    "q_archive": "q_windows_v3.npz",
+    "q_ingest_manifest": "q_ingest_manifest_v3.json",
+    "ab_i_archive": "ab_i_windows_v3.npz",
+    "ab_i_ingest_manifest": "ab_i_ingest_manifest_v3.json",
+    "reference_products": "reference_products_v4.npz",
+    "reference_qualification": "reference_qualification_v4.json",
+    "q_npz_members_read": ["S23E015_vv", "S23E015_mask", "S23E015_member_ids"],
+    "ab_i_npz_member_read": "S23E015_vv/S23E015_mask/S23E015_member_ids/S23E015_roles; only A/B rows enter reference means",
+    "reference_product_members_read": [
+      "S23E015_R1_A",
+      "S23E015_R1_B",
+      "S23E015_stable_mask",
+      "S23E015_Q_bright_top5_mask",
+      "S23E015_Q_median"
+    ],
+    "evaluation_group_raster_members_read": false
+  },
+  "data_contract": {
+    "domain": "Digital Earth Africa Sentinel-1 RTC VV linear intensity; existing source and product scaling retained, with no per-image display stretch or Gamma injection",
+    "hr_shape": [256, 256],
+    "lr_shape": [128, 128],
+    "downsample": "fixed non-overlapping 2x2 area mean",
+    "output_shape": [256, 256],
+    "q_dates": [
+      "2024-02-12T17:29:20.640856Z",
+      "2024-05-06T17:29:22.369260Z",
+      "2024-07-17T17:29:19.724294Z",
+      "2024-08-10T17:29:19.517537Z",
+      "2024-08-22T17:29:19.776478Z",
+      "2024-09-15T17:29:20.698521Z"
+    ],
+    "references": {
+      "R1_A": "arithmetic mean of the eight frozen A dates on common-valid support",
+      "R1_B": "arithmetic mean of the eight frozen B dates on common-valid support",
+      "independence": "Q dates are disjoint from A/B dates by the frozen group/date roles; residual spatial/temporal dependence is not assumed absent",
+      "qualification_limit": "both 8-member references failed the inherited 1.5 ENL-gain gate on at least one fixed low/mid/high ROI"
+    },
+    "evaluation_mask": "S23E015_stable_mask intersected with all six Q valid masks and finite R1_A/R1_B",
+    "fixed_rois_hr": [
+      {"name": "low", "row_off": 0, "col_off": 160, "size": 32},
+      {"name": "mid", "row_off": 64, "col_off": 192, "size": 32},
+      {"name": "high", "row_off": 160, "col_off": 128, "size": 32}
+    ],
+    "bright_roi": "S23E015_Q_bright_top5_mask frozen from the Q median; no method-specific selection"
+  },
+  "methods": {
+    "bicubic": {
+      "definition": "2x2 area-mean LR input followed by PyTorch bicubic interpolation with align_corners=false",
+      "postprocessing": "none"
+    },
+    "lee7_bicubic": {
+      "definition": "7x7 reflect-boundary uniform local mean/variance Lee filter on LR, followed by the same bicubic interpolation",
+      "noise_cv_squared": "per Q date, median of local variance/local-mean-squared over 7x7 window centers inside the three frozen HR ROIs mapped to 16x16 LR ROIs",
+      "weight": "clip((local_variance - noise_cv_squared * local_mean^2) / (local_variance + 1e-12), 0, 1)",
+      "postprocessing": "none"
+    }
+  },
+  "metrics": {
+    "per_image_and_reference": [
+      "mse",
+      "psnr_db",
+      "ssim",
+      "relative_mean_bias",
+      "gradient_magnitude_mae",
+      "reference_residual_variance"
+    ],
+    "per_fixed_homogeneous_roi": ["prediction_enl", "reference_enl", "relative_mean_bias"],
+    "edge": "reuse phase_j_reference_analysis.edge_difference with Q median edge locations; report position and width p95 relative to each noisy reference",
+    "bright_structure": "signed relative local-integral difference on the frozen Q top-5% bright mask",
+    "uncertainty": "report six Q-date values and descriptive mean/std only; dates share one geographic group and are not independent scene replicates",
+    "psnr_ssim_data_range": "one fixed pooled 1st-to-99th percentile range from finite stable-support Q, R1_A and R1_B values; record exact endpoints in run summary"
+  },
+  "figure": {
+    "sample_rule": "first chronological Q date only",
+    "panels": ["Q input", "bicubic", "Lee7+bicubic", "R1_A", "R1_B"],
+    "display_range": "shared fixed pooled 1st-to-99th percentile range; display only, not used in metrics"
+  },
+  "decision_boundary": {
+    "result_type": "single-group development description",
+    "clean_reference_claim": false,
+    "formal_j4_status_changed": false,
+    "independent_generalization_claim": false
+  }
+}

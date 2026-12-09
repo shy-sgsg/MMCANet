@@ -655,3 +655,7 @@ C3-A 只输入 SAR LR，故 Flow 相对 SAR-only 确定性基线的负差不能�
 ## 2026-11-24 SEN1-2 官方许可已核实；包级访问仍受阻
 
 TUM 官方开放数据页列出 SEN1-2 为 282,384 对配准 SAR–Optical patch；ISPRS 官方公告确认其按 CC-BY 发布并指向 TUM MediaTUM 记录。当前 MediaTUM 请求返回 HTTP 429，匿名 rsync 清单需要认证，故尚无新来源组或独立 development。该来源事实不建立本地 `data/` 与 SEN1-2 的逐图映射，也不改变 C2 v2 `UNJUDGED` 或 C3-B 资格。详见[新数据获取报告](PHASE_D_NEW_OPTICAL_DATA_ACQUISITION_20261124.md)。
+
+## 2026-12-09 Phase J-R 同步
+
+JR1–JR6 全程没有将 optical 作为输入、监督、筛选变量或评价依据。因此本阶段对 optical 的增量信息、错配风险和可靠回退能力没有新增观察；既有 Q1/Q2 状态和 C2/C3-B gate 保持不变。

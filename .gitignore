@@ -49,6 +49,7 @@ checkpoints/
 data/
 outputs/
 weights/
+experiments/phase_jr_te1_replication_20261204_v1/
 
 # ====================================
 # 3. MATLAB 仿真

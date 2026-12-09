@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "protocol_id": "phase_jr5_public_geographic_extension_v1_20261207",
+  "status": "FROZEN_BEFORE_NEW_GROUP_METADATA_QUERY_AND_RASTER_PIXEL_READ",
+  "frozen_at_utc": "2026-12-07T02:37:10Z",
+  "branch": "codex/phase-jr-reference-noise-and-edge-restoration",
+  "parent_research": {
+    "phase_jr_objective": "/home/shy/.codex/attachments/95cb946c-3fde-4c5e-8d0f-0d1beebaa13f/goal-objective.md",
+    "phase_i6r_candidate_protocol": "protocols/mmcanet_phase_i6r/deafrica_reference_v1_20261203.json",
+    "existing_phase_jr_development_group": "S23E015",
+    "qualification_status": "DEVELOPMENT_ONLY; JR1 M4 qualification did not pass"
+  },
+  "source": {
+    "provider": "Digital Earth Africa",
+    "product": "Sentinel-1 RTC gamma0 VV and mask",
+    "catalog": "https://explorer.digitalearth.africa/stac/",
+    "collection": "s1_rtc",
+    "anonymous_bucket": "s3://deafrica-sentinel-1",
+    "bucket_region": "af-south-1",
+    "metadata_only_query": true,
+    "credentials": false
+  },
+  "groups": [
+    {
+      "group_id": "garissa_kenya",
+      "region_code": "N00E039",
+      "longitude": 39.64,
+      "latitude": 0.45,
+      "year": 2023,
+      "intended_role": "development_only",
+      "basis": "既有 Phase I6R 冻结候选清单中的 Garissa inland landscape；与 S23E015 及 Kumasi 候选为不同且相距较远的地理区域。地表覆盖尚未独立核实。"
+    },
+    {
+      "group_id": "kumasi_ghana",
+      "region_code": "N06W002",
+      "longitude": -1.62,
+      "latitude": 6.69,
+      "year": 2023,
+      "intended_role": "development_only",
+      "basis": "既有 Phase I6R 冻结候选清单中的 Kumasi peri-urban/agricultural landscape；与 S23E015 及 Garissa 候选为不同且相距较远的地理区域。地表覆盖尚未独立核实。"
+    }
+  ],
+  "metadata_selection": {
+    "same_platform": true,
+    "instrument_mode": "IW",
+    "polarization": "VV",
+    "same_relative_orbit": true,
+    "same_orbit_direction": true,
+    "minimum_distinct_acquisition_dates": 12,
+    "date_selection": "按 UTC 日期排序后，以等距索引选择 12 个日期；相同日期以 item ID 字典序打破平局。",
+    "split_if_q_screen_passes": {
+      "input_indices_zero_based": [0, 11],
+      "reference_a_indices_zero_based": [1, 3, 5, 7, 9],
+      "reference_b_indices_zero_based": [2, 4, 6, 8, 10]
+    },
+    "metadata_pixel_boundary": "只读取 S3 列表、STAC sidecar 和 CARD4L metadata；禁止读取 VV、MASK、ANGLE 或 AREA 栅格像元。"
+  },
+  "q_screen": {
+    "purpose": "小批量开发数据可用性筛查，不是独立资格验证或阶段晋级。",
+    "date_indices_zero_based": [0, 2, 4, 7, 9, 11],
+    "assets": ["vv", "mask"],
+    "asset_grid": "依据冻结的 STAC proj metadata 选择并冻结 256x256 窗口；Q 日期间 CRS、shape 和 affine 必须相同。任何 SAR 像元读取前，窗口坐标、CRS、affine、像素索引和协议哈希必须写入独占文件。",
+    "window": {
+      "height_pixels": 256,
+      "width_pixels": 256,
+      "center": "每组冻结坐标；由首个入选日期 VV asset 的 STAC transform 换算到像素索引。",
+      "resize_or_warp": false
+    },
+    "mask_semantics": "仅 MASK==1 作为有效像元；保留 VV==0 的有效值，并分别报告 NoData/Invalid。",
+    "engineering_screen": {
+      "minimum_valid_fraction_per_date": 0.8,
+      "minimum_common_valid_fraction": 0.7,
+      "grid_mismatch": "失败并保留记录；不得换窗口或更换组。",
+      "role": "描述数据覆盖、配准和时序差异；不把 A/B 参考称为 clean ground truth。"
+    },
+    "after_screen": "仅当预先定义的网格和覆盖条件通过时，才读取其余 6 个 VV/MASK 窗口，构造开发 A/B 参考。任何通过组仍仅为 development-only。"
+  },
+  "network_policy": {
+    "cumulative_response_body_limit_bytes": 3221225472,
+    "persistent_state_file": "experiments/phase_jr5_public_development_20261207_v1/network_budget.json",
+    "maximum_new_persistent_bytes": 2147483648,
+    "minimum_free_disk_bytes": 5368709120,
+    "total_deadline_seconds": 14400,
+    "connect_timeout_seconds": 15,
+    "read_timeout_seconds": 20,
+    "range_chunk_size_bytes_max": 1048576,
+    "maximum_retries": 2,
+    "backoff_seconds": [1, 2],
+    "retry_only_transient_network_errors_and_http_429_5xx": true,
+    "strong_etag_required": true,
+    "every_raster_range_request_uses_if_match": true,
+    "download_full_scene": false,
+    "cancel_resumable_byte_budget_test": "tests/test_phase_j_public_data.py"
+  },
+  "land_cover": {
+    "preferred_independent_source": "ESA WorldCover 10 m 2021 v200 public COG",
+    "official_source": "https://esa-worldcover.org/en/data-access",
+    "use": "仅辅助描述冻结区域内的地表覆盖；不按 SAR 结果挑选窗口。若无法在同一磁盘/网络/截止时间预算内安全读取，则标注未核实，不阻塞 SAR 开发筛查。"
+  },
+  "interpretation": {
+    "new_groups_are_independent_geographic_candidates": true,
+    "new_groups_are_independent_confirmation": false,
+    "clean_sar_ground_truth": false,
+    "test_set_accessed": false,
+    "historical_confirmation_accessed": false,
+    "historical_evaluation_groups_reopened": false,
+    "phase_jr1_gate_changed": false
+  },
+  "output_root": "experiments/phase_jr5_public_development_20261207_v1"
+}

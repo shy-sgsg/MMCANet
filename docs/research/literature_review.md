@@ -924,3 +924,7 @@ Amieva et al. 的已发表 IW→SM 工作是直接 SAR 联合超分与去斑先�
 官方 Sentinel-1 产品定义区分 IW GRD HR 的约 20×22 m 空间分辨率与 10×10 m 像元间距；SLC 则保留复数 I/Q 和相位。目录 OData 可查询 acquisition、footprint/geofootprint、长度和 checksum，下载还需要目录授权。该差异意味着 PNG/GRD/SLC 不能按同一物理表示评价。[ESA 产品定义](https://sentinels.copernicus.eu/documents/247904/1877131/Sentinel-1-Product-Definition.pdf)，[OData 文档](https://documentation.dataspace.copernicus.eu/APIs/OData.html)。
 
 SAR2SAR 的多时相路线要求 co-registration 与时间变化补偿；MERLIN 依赖复数 single-look 数据和 transfer-function 统计假设。二者只提供候选方法资格，不构成现成本地来源或 SAR-O/超分 baseline。[SAR2SAR](https://arxiv.org/abs/2006.15037)，[MERLIN](https://arxiv.org/abs/2110.13148)。完整路线与解锁清单见[Phase H5 资格报告](PHASE_H_REAL_SAR_DATA_QUALIFICATION.md)。
+
+## 2026-12-09 Phase J-R 文献状态同步
+
+本阶段以既有项目代码、冻结协议和已授权 development 数据为主，没有增加可核验的新论文或改变相关工作判断。JR1–JR6 的结果是项目内部模拟/开发观察，不作为 prior art 或新颖性证据；`related_work_matrix.csv` 因无新文献记录而保持不变。JR5 使用的官方 DE Africa Sentinel-1 RTC 产品说明链接见[真实数据扩展报告](PHASE_JR_REAL_DATA_EXTENSION.md)。

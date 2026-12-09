@@ -1,0 +1,259 @@
+{
+  "amendment": {
+    "batch_parallelism_preflight": {
+      "adopt_batch64": false,
+      "batch64_median_paired_gain": 0.07115039538884593,
+      "batch64_positive_pairs": 2,
+      "protocol": "protocols/mmcanet_phase_j/jr6_batch_parallelism_preflight_v1_20261204.json",
+      "protocol_sha256": "a049c60621cc3d88a29524d095b02fc069bac19f2f87a9aba8526acb9b198e7b",
+      "result": "experiments/phase_jr_te1_replication_20261204_v1/batch_parallelism_preflight_v1.json",
+      "result_sha256": "3bb77d7bfeb8904b33fe1bdef9256d59e842d0765606badd24cc7bf8eb8ba08d",
+      "temporary_outputs_removed": true
+    },
+    "changes": {
+      "batch_size": {
+        "from": 32,
+        "reason": "冻结的 batch32/64 预检六 run、三组配对：batch64 中位配对 samples/s 提升 7.1%，一组下降 5.9%，未达到预登记的 10% 门槛。",
+        "to": 32
+      },
+      "run_namespace": {
+        "from": "runs",
+        "reason": "与 V1/V1R1 历史 run 隔离；不覆盖此前中断或已完成的产物。",
+        "to": "runs_v1r2"
+      },
+      "training_resume": {
+        "from": "只保留 best.pt；被 SIGTERM 中断后不能精确续跑",
+        "to": "每 500 updates 原子保存完整可恢复状态；不改变模型、loss、优化器、40,000 updates 或 best 选择规则"
+      }
+    },
+    "parent_protocol_id": "PHASE-JR6-TE1-INDEPENDENT-REPLICATION-V1R1",
+    "parent_protocol_sha256": "b334eb85ebf80da9a44e526d1a88f647d512a374eace4afd638f219c7d9a3ab3",
+    "preserved_prior_amendment": {
+      "changes": {
+        "amp_growth_interval": {
+          "from": 5000,
+          "interpretation": "保持初始 loss scale=32768 覆盖完整训练周期，避免训练器在 step 前检测到 Inf 后直接失败。",
+          "to": 100000
+        },
+        "batch_size": {
+          "from": 8,
+          "interpretation": "每个 update 的样本数增加为四倍；40,000 updates、优化器、学习率、seed、网络与 loss 权重保持不变。",
+          "to": 32
+        }
+      },
+      "historical_confirmation_payload_accessed": false,
+      "parent_protocol_id": "PHASE-JR6-TE1-INDEPENDENT-REPLICATION-V1",
+      "parent_protocol_sha256": "534e23bf047f3f10cf6be238ff05a5d42390254d28c20723413c3314664aff63",
+      "preserved_failure_attempt": "experiments/phase_jr_te1_replication_20261204_v1/runs/M0_seed_202612041",
+      "reason": "保留首次训练失败并做配置级修订。M0 seed 202612041 在 update 10260 出现非有限梯度；输入、预测和 loss 有限，GradScaler scale 为 131072，唯一非有限参数为 network.conv_last.bias。旧 TE1 成功 run 的训练在 5000 updates 结束，未使用增长后的 scale。用户随后要求提高并行度。",
+      "screen_results_accessed": false,
+      "selection_observations_seen_through_update": 10000,
+      "test_set_accessed": false
+    },
+    "screen_results_accessed": false,
+    "screen_results_used": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "training_interrupted_attempt_preserved": "experiments/phase_jr_te1_replication_20261204_v1/runs/M0_seed_202612041_attempt_04"
+  },
+  "authorization_and_resources": {
+    "authorization_date": "2026-12-04",
+    "cpu_network_budget_seconds": 21600,
+    "gpu_hours_cap": null,
+    "gpu_training_authorized": true,
+    "historical_confirmation_payload_accessed": false,
+    "historical_confirmation_payload_used": false,
+    "minimum_free_disk_bytes": 5368709120,
+    "network_response_body_limit_bytes": 3221225472,
+    "persistent_added_bytes_limit": 4294967296,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "training_run_output_limit": "遵守既有持久化新增上限与 5 GiB 最低磁盘余量；不设置 GPU 小时上限。"
+  },
+  "data_contract": {
+    "cohorts": {
+      "screen_same_generator": {
+        "count": 512,
+        "generator_mode": "independent",
+        "group_role": "screen_same_generator",
+        "id_range": [
+          230000000,
+          230000512
+        ]
+      },
+      "screen_second_generator": {
+        "count": 512,
+        "generator_mode": "phase_g_port",
+        "group_role": "screen_second_generator",
+        "id_range": [
+          240000000,
+          240000512
+        ]
+      },
+      "selection": {
+        "count": 256,
+        "generator_mode": "independent",
+        "group_role": "jr6_selection",
+        "id_range": [
+          220000000,
+          220000256
+        ]
+      },
+      "train": {
+        "count": 8192,
+        "generator_mode": "independent",
+        "group_role": "jr6_train",
+        "id_range": [
+          210000000,
+          210008192
+        ]
+      }
+    },
+    "data_seeds": "Phase I derive_seed with distinct frozen group IDs; noise seed is keyed by group ID and look count.",
+    "forward_operator": "Phase I 冻结 Gaussian PSF reflect padding 后面积平均 2x 下采样；训练输入为 LR 乘性 Gamma 噪声，目标为 clean synthetic HR。",
+    "hr_shape": [
+      1,
+      128,
+      128
+    ],
+    "looks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "lr_shape": [
+      1,
+      64,
+      64
+    ],
+    "representation": "归一化 8-bit 表示域合成强度；不是定标 SAR 物理量。",
+    "roles_disjoint": true,
+    "scene_generator": "phase_i_global_domain_six_scene_v1",
+    "screens_not_used_for_training_or_checkpoint_selection": true
+  },
+  "decision_boundary": {
+    "negative_or_mixed_result_stops_te1_configuration": true,
+    "no_historical_gate_promotion": true,
+    "screen_results_are_development_only": true
+  },
+  "frozen_at_utc": "2026-12-04T07:25:18Z",
+  "historical_anchor": {
+    "interpretation": "历史单 seed Selection 观察，只作提出复核问题的依据，不计入新 cohort 结果。",
+    "phase_i_checkpoint_sha256": "63636fb1dc860f0e175d180122a1b4252af0697ed4cd4905664f8e440e88d1b4",
+    "phase_i_config": "configs/phase_i/i2_v1/i2_te1_edge0p05_5k_s20261204.json",
+    "phase_i_data_source_sha256": "26ce522109a3b9d04732a790ca674a4be382fd868c07f63846e1b8617f98b150",
+    "phase_i_metric_source_sha256": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991",
+    "phase_i_model_source_sha256": "e53c7241dd6466ecbd8a1c8a10da624213ebc8112be44800fc6f71e498b58175",
+    "phase_i_training_source_sha256": "21095c58dd38b68c93c37b5b13566c34907f9859bc8f2e18208b8b068b904cdc"
+  },
+  "protocol_id": "PHASE-JR6-TE1-INDEPENDENT-REPLICATION-V1R2",
+  "purpose": "以新合成场景和三个新训练 seed，独立复核 Phase I TE1 结构损失信号；不改变历史 A/B Final 或 Phase I gate。",
+  "schema_version": "1.0",
+  "screening": {
+    "base_noise": "每个屏幕组使用预生成且哈希固定的独立 Gamma(shape=L, scale=1/L)，L=1/2/4/8。",
+    "evaluation_after_all_checkpoints": true,
+    "guardrails": "亮结构与平坦/高频噪声指标不得恶化；对预登记次要比较使用 Holm 多重比较控制。",
+    "metrics": [
+      "psnr_db",
+      "ssim",
+      "edge_position_error_px",
+      "edge_amplitude_mae",
+      "edge_width_abs_error_px",
+      "bright_point_pixel_mae",
+      "bright_peak_abs_error",
+      "bright_local_integral_signed_relative_error",
+      "flat_residual_noise_energy",
+      "residual_high_frequency_energy",
+      "false_bright_structure_rate"
+    ],
+    "primary_metric": "edge_amplitude_mae",
+    "primary_research_target": "相对改善至少 10%，并在三个训练 seed 中方向一致。",
+    "psnr_noninferiority": "M1-M0 配对 95% CI 下界不低于 -0.05 dB。",
+    "spatial_correlated_stress": {
+      "construction": "每个 look 生成独立 circular-complex Gaussian 场，经单位方差归一化 Gaussian 频域滤波后取强度并对 looks 求均值。",
+      "enabled": true,
+      "looks": [
+        4
+      ],
+      "screen_roles": [
+        "screen_same_generator",
+        "screen_second_generator"
+      ],
+      "sigma_lr_pixels": 1.0
+    },
+    "uncertainty": "按独立 scene group 配对 bootstrap；分别报告两个 screen 生成器和四个 look，另列空间相关 L=4 压力结果。"
+  },
+  "training": {
+    "amp": true,
+    "amp_growth_interval": 100000,
+    "amp_initial_scale": 32768,
+    "batch_size": 32,
+    "blocks": 8,
+    "channels": 32,
+    "checkpoint_every_updates": 500,
+    "conditioned": false,
+    "dual_branch": true,
+    "embed_dim": 32,
+    "learning_rate": 0.0003,
+    "losses": {
+      "M0": {
+        "loss_name": "pixel",
+        "weights": {
+          "edge": 0.0,
+          "pixel": 1.0
+        }
+      },
+      "M1": {
+        "edge_definition": "精确复用 Phase I Scharr x/y 导数、reflect 边界、梯度 L1 差并取 0.5 均值；不改 TE1 含义。",
+        "loss_name": "pixel_edge",
+        "weights": {
+          "edge": 0.05,
+          "pixel": 1.0
+        }
+      }
+    },
+    "model": "edsr",
+    "multiscale": true,
+    "online_noise": true,
+    "optimizer": "Adam",
+    "paired_seed_initialization": true,
+    "parameters_expected": 194817,
+    "phase_i_primitives": [
+      "experiments/phase_i_structure_speckle_20261202_code/phase_i_data.py",
+      "experiments/phase_i_structure_speckle_20261202_code/phase_i_models.py",
+      "experiments/phase_i_structure_speckle_20261202_code/phase_i_training.py"
+    ],
+    "resource_ledger": "training_resource_ledger_v1r2.csv",
+    "resume_state_contract": {
+      "atomic_replace": true,
+      "remove_after_complete": true,
+      "restore_rule": "从最后一个完整 resume_state.pt 继续；裁去该 update 后的日志行，并恢复此前 best state。",
+      "save_every_updates": 500,
+      "state": [
+        "model",
+        "optimizer",
+        "scheduler",
+        "GradScaler",
+        "update",
+        "best selection state",
+        "rolling log state",
+        "training RNG",
+        "Python/NumPy/PyTorch/CUDA RNG",
+        "protocol/data/config/code fingerprints"
+      ]
+    },
+    "runs_subdirectory": "runs_v1r2",
+    "schedule_horizon_updates": 40000,
+    "seeds": [
+      202612041,
+      202612042,
+      202612043
+    ],
+    "selection_every": 1000,
+    "selection_rule": "每个训练 seed 与 loss 使用同一固定 Selection 和四个 look；按 mean_psnr_db 最高点保存 best checkpoint；并列时保留较早 update。",
+    "source_code": "scripts/phase_jr6_training.py",
+    "updates": 40000,
+    "warmup_updates": 500
+  }
+}
