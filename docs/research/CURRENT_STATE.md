@@ -8,6 +8,7 @@
 - **Screen 与证据：** Screen 仅访问一次；26 个冻结 run 覆盖 3 个 cohort × 512 组，共恢复出 39,936 个唯一方法-seed-cohort-group 结果。原始 writer 重复写入曾使验证失败；恢复仅删除字段逐项完全相同的重复行，原 CSV 已 gzip 无损归档并验证解压 SHA。官方 analyze-screen 因 edge 指标缺失 fail-closed；后续仅按冻结统计函数完成路线 B 和描述统计，不填补缺失、不修改 gate。Screen、test、confirmation 与 JR6 Screen 的访问标记保持 false。
 - **运行与复现：** 正式 A 主矩阵 5 个方法 × 3 seed、每条 20,000 更新；B1/B3 各 3 seed × 20,000 更新；B2/B5 和三项目标扰动诊断各 10,000 更新。B4 Gamma NLL 在第 1,768 步按协议记 FAIL。Freeze SHA256 为 0057e7952a2236697abfdf7f4fb4cf425a604cfc429f3a3c3c7334882d7b9bf2，v5 协议 SHA256 为 453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4。
 - **边界与下一步：** 结论只针对 normalized synthetic intensity 和 noisy pseudo-target；不作真实散斑、辐射精度、跨传感器泛化或物理一致性主张。真实 SAR 训练仍 NOT_RUN；审查请求已准备，等待外部 ChatGPT 审查后再冻结后续问题。
+- **Git 与空间：** Phase K 交付提交 `4714c776c6182d5246ad94108c21ca7479fd8323` 已推送至 `origin/codex/phase-k-decomposed-joint-restoration`，推送后本地 HEAD、upstream 与远端 ref 完全一致。82份未压缩训练日志、35 MB展开逐组CSV和被v2替代旧图均已在哈希确认归档后清理；唯一 Screen 预测及原始失败证据保留本机。当前分区约26 GB可用，1 TB外置盘未用于本阶段。
 
 
 
