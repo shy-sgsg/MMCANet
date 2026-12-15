@@ -1,0 +1,13 @@
+{
+  "amp": true,
+  "best_selection_metric": 29.027541905641556,
+  "best_step": 19000,
+  "device": "cuda",
+  "elapsed_s": 11645.303281667002,
+  "peak_allocated_bytes": 1676749312,
+  "peak_reserved_bytes": 2189426688,
+  "selection_target_role": "clean_selection_reference",
+  "status": "complete",
+  "updates": 20000,
+  "updates_per_second": 1.7174305826354606
+}

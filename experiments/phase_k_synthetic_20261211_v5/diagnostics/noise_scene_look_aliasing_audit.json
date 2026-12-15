@@ -1,0 +1,530 @@
+{
+  "audit_id": "phase-k-scene-look-aliasing-v1",
+  "date": "2026-12-12",
+  "finding": "各 cohort 起点均为8的倍数；scene_type 由 index mod 8 产生，looks 由 index mod 4 产生。因此每个 scene_type 仅对应一个 looks。Screen-C 的 condition 也由同一 group index mod 4 产生，每个 scene_type 仅对应一个 stress condition。",
+  "independent_looks_effect_identifiable_within_scene": false,
+  "method": "只读取冻结的 group ID 范围与场景/looks 索引公式；未生成图像或读取 Screen/test/confirmation payload。",
+  "protocol_or_training_changed": false,
+  "roles": {
+    "noisy_validation": {
+      "counts_by_scene_type_and_looks": {
+        "continuous_texture": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "geometric_shapes": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        },
+        "multilevel_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "multiscale_nonstationary": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "sparse_bright_points": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "texture_bright_mixture": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "thin_lines": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "uniform_background": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        }
+      },
+      "group_count": 512,
+      "group_id_start": 750000000,
+      "group_id_stop_exclusive": 750000512,
+      "group_start_mod_8": 0,
+      "looks_per_scene_type": {
+        "continuous_texture": [
+          2
+        ],
+        "geometric_shapes": [
+          1
+        ],
+        "multilevel_steps": [
+          4
+        ],
+        "multiscale_nonstationary": [
+          8
+        ],
+        "sparse_bright_points": [
+          2
+        ],
+        "texture_bright_mixture": [
+          4
+        ],
+        "thin_lines": [
+          8
+        ],
+        "uniform_background": [
+          1
+        ]
+      }
+    },
+    "screen_a": {
+      "counts_by_scene_type_and_looks": {
+        "continuous_texture": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "geometric_shapes": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        },
+        "multilevel_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "multiscale_nonstationary": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "sparse_bright_points": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "texture_bright_mixture": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "thin_lines": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "uniform_background": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        }
+      },
+      "group_count": 512,
+      "group_id_start": 720000000,
+      "group_id_stop_exclusive": 720000512,
+      "group_start_mod_8": 0,
+      "looks_per_scene_type": {
+        "continuous_texture": [
+          2
+        ],
+        "geometric_shapes": [
+          1
+        ],
+        "multilevel_steps": [
+          4
+        ],
+        "multiscale_nonstationary": [
+          8
+        ],
+        "sparse_bright_points": [
+          2
+        ],
+        "texture_bright_mixture": [
+          4
+        ],
+        "thin_lines": [
+          8
+        ],
+        "uniform_background": [
+          1
+        ]
+      }
+    },
+    "screen_b": {
+      "counts_by_scene_type_and_looks": {
+        "continuous_texture": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "geometric_shapes": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        },
+        "multilevel_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "multiscale_nonstationary": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "sparse_bright_points": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "texture_bright_mixture": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "thin_lines": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "uniform_background": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        }
+      },
+      "group_count": 512,
+      "group_id_start": 730000000,
+      "group_id_stop_exclusive": 730000512,
+      "group_start_mod_8": 0,
+      "looks_per_scene_type": {
+        "continuous_texture": [
+          2
+        ],
+        "geometric_shapes": [
+          1
+        ],
+        "multilevel_steps": [
+          4
+        ],
+        "multiscale_nonstationary": [
+          8
+        ],
+        "sparse_bright_points": [
+          2
+        ],
+        "texture_bright_mixture": [
+          4
+        ],
+        "thin_lines": [
+          8
+        ],
+        "uniform_background": [
+          1
+        ]
+      }
+    },
+    "screen_c": {
+      "counts_by_scene_type_and_looks": {
+        "continuous_texture": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "geometric_shapes": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        },
+        "multilevel_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "multiscale_nonstationary": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "sparse_bright_points": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "texture_bright_mixture": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "thin_lines": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "uniform_background": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        }
+      },
+      "group_count": 512,
+      "group_id_start": 740000000,
+      "group_id_stop_exclusive": 740000512,
+      "group_start_mod_8": 0,
+      "looks_per_scene_type": {
+        "continuous_texture": [
+          2
+        ],
+        "geometric_shapes": [
+          1
+        ],
+        "multilevel_steps": [
+          4
+        ],
+        "multiscale_nonstationary": [
+          8
+        ],
+        "sparse_bright_points": [
+          2
+        ],
+        "texture_bright_mixture": [
+          4
+        ],
+        "thin_lines": [
+          8
+        ],
+        "uniform_background": [
+          1
+        ]
+      }
+    },
+    "selection": {
+      "counts_by_scene_type_and_looks": {
+        "continuous_texture": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "geometric_shapes": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        },
+        "multilevel_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "multiscale_nonstationary": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "sparse_bright_points": {
+          "1": 0,
+          "2": 64,
+          "4": 0,
+          "8": 0
+        },
+        "texture_bright_mixture": {
+          "1": 0,
+          "2": 0,
+          "4": 64,
+          "8": 0
+        },
+        "thin_lines": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 64
+        },
+        "uniform_background": {
+          "1": 64,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        }
+      },
+      "group_count": 512,
+      "group_id_start": 710000000,
+      "group_id_stop_exclusive": 710000512,
+      "group_start_mod_8": 0,
+      "looks_per_scene_type": {
+        "continuous_texture": [
+          2
+        ],
+        "geometric_shapes": [
+          1
+        ],
+        "multilevel_steps": [
+          4
+        ],
+        "multiscale_nonstationary": [
+          8
+        ],
+        "sparse_bright_points": [
+          2
+        ],
+        "texture_bright_mixture": [
+          4
+        ],
+        "thin_lines": [
+          8
+        ],
+        "uniform_background": [
+          1
+        ]
+      }
+    },
+    "train": {
+      "counts_by_scene_type_and_looks": {
+        "continuous_texture": {
+          "1": 0,
+          "2": 1024,
+          "4": 0,
+          "8": 0
+        },
+        "geometric_shapes": {
+          "1": 1024,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        },
+        "multilevel_steps": {
+          "1": 0,
+          "2": 0,
+          "4": 1024,
+          "8": 0
+        },
+        "multiscale_nonstationary": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 1024
+        },
+        "sparse_bright_points": {
+          "1": 0,
+          "2": 1024,
+          "4": 0,
+          "8": 0
+        },
+        "texture_bright_mixture": {
+          "1": 0,
+          "2": 0,
+          "4": 1024,
+          "8": 0
+        },
+        "thin_lines": {
+          "1": 0,
+          "2": 0,
+          "4": 0,
+          "8": 1024
+        },
+        "uniform_background": {
+          "1": 1024,
+          "2": 0,
+          "4": 0,
+          "8": 0
+        }
+      },
+      "group_count": 8192,
+      "group_id_start": 700000000,
+      "group_id_stop_exclusive": 700008192,
+      "group_start_mod_8": 0,
+      "looks_per_scene_type": {
+        "continuous_texture": [
+          2
+        ],
+        "geometric_shapes": [
+          1
+        ],
+        "multilevel_steps": [
+          4
+        ],
+        "multiscale_nonstationary": [
+          8
+        ],
+        "sparse_bright_points": [
+          2
+        ],
+        "texture_bright_mixture": [
+          4
+        ],
+        "thin_lines": [
+          8
+        ],
+        "uniform_background": [
+          1
+        ]
+      }
+    }
+  },
+  "screen_c_stress_condition_mapping": {
+    "continuous_texture": [
+      "condition_1"
+    ],
+    "geometric_shapes": [
+      "condition_0"
+    ],
+    "multilevel_steps": [
+      "condition_2"
+    ],
+    "multiscale_nonstationary": [
+      "condition_3"
+    ],
+    "sparse_bright_points": [
+      "condition_1"
+    ],
+    "texture_bright_mixture": [
+      "condition_2"
+    ],
+    "thin_lines": [
+      "condition_3"
+    ],
+    "uniform_background": [
+      "condition_0"
+    ]
+  },
+  "screen_c_stress_effect_identifiable_within_scene": false,
+  "source_sha256": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e"
+}

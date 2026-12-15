@@ -1,0 +1,14 @@
+{
+  "best_selection_metric_db": 29.677593864500523,
+  "best_step": 6000,
+  "decision_attempt": "decide-csd was invoked before A3-C1 reached 8k/9k/10k; protocol correctly failed closed; no decision file was created",
+  "event": "Codex server restart recovery",
+  "failed_attempt_log": "experiments/phase_k_synthetic_20261211_v5/train_followup_stdout.log",
+  "failure_json_present": false,
+  "last_complete_train_log_step": 6000,
+  "recorded_utc": "2026-12-10T20:47:01.103600+00:00",
+  "resume_checkpoint_step": 6000,
+  "run_id": "k_a3_c1_s2026121001",
+  "screen_or_test_accessed": false,
+  "training_source_hash_matches": true
+}

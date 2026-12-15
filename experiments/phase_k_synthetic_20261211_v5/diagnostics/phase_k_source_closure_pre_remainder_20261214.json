@@ -1,0 +1,504 @@
+{
+  "aggregate_completed_runs_match": true,
+  "branch": "codex/phase-k-decomposed-joint-restoration",
+  "completed_run_reconciliations": [
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "8ae16c5ec0a584c622b7ca208e1873358ed5369170527ddbd8541e9da2815bcd",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a0_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "4a6fae6b90315c661351c2b7b99108a9f32ec0c1da98937aa1e4b9a1b4ebddd9",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a0_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "02be6f5f5714cf0644d54ea81a6629cf004211a6d27e3e51d52826723b9d58c3",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a0_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "7d4fa1c8b78b87d69e5148ae0f51a0c2641e1eee69fae70a7f22f7499fd8b681",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a0_s2026121103"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "691ba24ab7e9999530557ebfb92e3ce66af396023af0cc8ab5870f32b928aaac",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a1_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "b01f1f2f002483c5feb9b9a4f9f2511f565a71e7ede4396785d7fe23617928ff",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a1_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "8ef8e7702c97256260962fd5b2495856653c00226715f39ebbaaa5985c928537",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a1_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "6bb51f1c1167a1f2b915fa1da4049e1c1c9ab9ba81d619dcb5df4dd0fb5045ea",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a1_s2026121103"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "cbf26f7225f798d3cdd4bfa5f45e26f0231ae79899f04c2352cddbf8dc635a70",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a2_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "b4432acd1ff631ad1526380515238f9ac08df0e978c05e93a1fe85da519441db",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c1_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "1b904aa89af8a438a850c61d3d5412b5280f6992d215886f9626041092d2434e",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "ec49d7b92b9896d7b892e937584f9744766507250ef49709a5a8da6450770396",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "b74ade8d2241fffa738adb88ba440f43d64882732e9aa7c9591392f4a6c2afea",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "b5afe143750c278ad7701c347d82aa597c3aa8ca845295bd3eccec5377d4dcc2",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121103"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "e219995e2c29ce95da4a87d3466a1087a25890089831879fb138e002fbf377de",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "77eddafe2224bdd9cac2c052cd1b9f964b4caa0184549f923334562971ee5f57",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "0513fd5973f8fbff46b66e13bda482a05077b8c00b275ecd3b223631b6251086",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "924a456c897269079b3798b72a77e5d3322be7412752bfeacae981fee4e9d69f",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121103"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "fe4ccc7dcea5f5aec9f0a98ad9e4e194c2dda81a2777fe0b447f885c64fc75b1",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "6ae91139db43b87dfad34689e68a725f7c5513769da0907e08bd8ffabdede534",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "82785cc8c2b0b0b63ddcb6c452eccc1d5bcfc9ba1d73dfd47a90ee6da740e067",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "fd746188a38174d5f84080d92b0ed49cfa9fbbbd51b5bb66b009ae2743e9f70a",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121103"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "dbaa2b68133332822f4ce573ef126cbef17c7aa7e07f5fdcbf2e217e98ce4b9d",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b1_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "af1a5622db2d9e59ddb547e8b6504863e7195cb933665a2e5a24108bb217816e",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b1_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "e19b75dade36b6f57d89f580a4aecbf44ab5440ee25c3122c7e083d2c0345968",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b1_s2026121103"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "4768929b29252448551dc2096033ff732dc34bd80dcd6782151a0483e3631b89",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b2_s2026121001"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "f81c8b6016daca291da54c2c7ac440c19dc8e526d667a3cc7220026ae5258e20",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b3_s2026121101"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "130b1a53ac9902449e8661902f6de89df2196f8bdb31dd9c407825a8d2435c1e",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b3_s2026121102"
+    },
+    {
+      "all_declared_sources_match": true,
+      "declared_source_count": 6,
+      "manifest_sha256": "a3aa4798e049bf9ead1a56d3b646a0f96313128d72463a2617666b4808ef571c",
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_b3_s2026121103"
+    }
+  ],
+  "failed_run_reconciliation": {
+    "failure_record_sha256": "b42c3f360154181f25505d4b148e9f8cbf2fb77f6666c2635540092c94d94d2d",
+    "resume_checkpoint_step": 1500,
+    "run_id": "k_b4_s2026121001",
+    "status": "failed_nonfinite_gradient",
+    "trainer_source_matches": true,
+    "training_source_sha256": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f"
+  },
+  "files": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_metrics.py": {
+      "role": "metric mask and baseline metric dependencies",
+      "sha256": "5863366abd3e11ee87ee77d3e6e3ff57ee21e34a82813a5dbab841cd1ed1764a"
+    },
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": {
+      "role": "vendored EDSR, SwinIR, and DN-to-SR baseline implementations",
+      "sha256": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243"
+    },
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_metrics.py": {
+      "role": "bright-structure metric dependency",
+      "sha256": "3de4a7f00560d6b632a7225110442da0cb8e208eab1c6e5d1517d8fdd83aebcf"
+    },
+    "experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py": {
+      "role": "recovery metric implementation",
+      "sha256": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991"
+    },
+    "protocols/phase_k/phase_k_protocol_v5.json": {
+      "role": "frozen experiment protocol",
+      "sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4"
+    },
+    "protocols/phase_k/phase_k_qualitative_sample_protocol_v2.json": {
+      "role": "frozen qualitative sample selection protocol",
+      "sha256": "0aa824099dac1b792ed6eb613fa25fb67bc7f0588669248331b05e76a4854454"
+    },
+    "scripts/phase_k_data.py": {
+      "role": "synthetic cohorts and degradation",
+      "sha256": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e"
+    },
+    "scripts/phase_k_figures.py": {
+      "role": "15-figure generation",
+      "sha256": "b7d63d071a29b5ab78123f1a69be45b48e7c536f0f3e0974360a1cbef7b239c0"
+    },
+    "scripts/phase_k_losses.py": {
+      "role": "pixel, decomposition, and noisy-target losses",
+      "sha256": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7"
+    },
+    "scripts/phase_k_metrics.py": {
+      "role": "SAR representation-domain metrics",
+      "sha256": "54b5ba228081292202761ddda4f42f4d00c8c6f966bee6a5883617cc392d3c9f"
+    },
+    "scripts/phase_k_models.py": {
+      "role": "joint restoration models",
+      "sha256": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e"
+    },
+    "scripts/phase_k_robustness.py": {
+      "role": "target perturbation and robustness conditions",
+      "sha256": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0"
+    },
+    "scripts/phase_k_screen_capture.py": {
+      "role": "one-time qualitative capture wrapper",
+      "sha256": "45f98e24901dff01e711639f122b4455d1cdc1efde38b4d0e4a97030e8bb1ab7"
+    },
+    "scripts/phase_k_screen_integrity.py": {
+      "role": "Screen and capture hash-chain validation",
+      "sha256": "1dffec97c7a4beca9018da0a3496431ab60bb616f181e5b74de513286ae3f236"
+    },
+    "scripts/phase_k_screen_validation.py": {
+      "role": "cohort-local Screen validation",
+      "sha256": "549be81cce1d997a6d1471b07e10be86324735ba5012b22f434448f96af3ec02"
+    },
+    "scripts/phase_k_statistics.py": {
+      "role": "paired and guardrail statistics",
+      "sha256": "ea1f73476267c216807124792bb35dd15d2d21d43876c20ecefcc936bf4246e7"
+    },
+    "scripts/phase_k_theory.py": {
+      "role": "C/P decomposition and noisy-target theory helpers",
+      "sha256": "d2fb25013eebddac30a790417950845be796369713c4ea0ec48fba73cd94ed72"
+    },
+    "scripts/phase_k_training.py": {
+      "role": "trainer and checkpoint contract",
+      "sha256": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f"
+    },
+    "scripts/run_phase_k.py": {
+      "role": "runner and training/evaluation dispatch",
+      "sha256": "ff49b832983a87eeb12a94ed6b93fb55cc3d1acefcda25ba6eae089631369be4"
+    }
+  },
+  "parent_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "record_id": "phase_k_source_closure_pre_remainder_20261214",
+  "recorded_utc": "2026-12-14T12:07:42Z",
+  "scope": "Pre-change Phase K training/evaluation/Screen code closure after B4 failure and before adding failed-run continuation or Screen integrity fixes.",
+  "screen_accessed": false,
+  "test_or_confirmation_accessed": false
+}

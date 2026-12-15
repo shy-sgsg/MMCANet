@@ -1,0 +1,14 @@
+{
+  "best_selection_metric": -2.081898868083954,
+  "best_selection_step": 1000,
+  "exception": "FloatingPointError: step 1768 梯度范数非有限",
+  "failure_diagnostic": "experiments/phase_k_synthetic_20261211_v5/diagnostics/k_b4_s2026121001_nonfinite_gradient_20261214/failure_record.json",
+  "failure_step": 1768,
+  "failure_type": "nonfinite_gradient",
+  "resume_checkpoint_step": 1500,
+  "run_id": "k_b4_s2026121001",
+  "screen_accessed": false,
+  "status": "failed",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

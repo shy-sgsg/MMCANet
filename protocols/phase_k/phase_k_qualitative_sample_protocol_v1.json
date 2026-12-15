@@ -1,0 +1,14 @@
+{
+  "capture_rule": "Screen-A/B/C 各 cohort 内，对 8 种 scene type 分别按 group_id 升序取前 4 组；共 32 组/cohort。",
+  "date": "2026-12-12",
+  "figure_rule": "误差图使用全部预选组，不因模型指标或视觉外观删选。单样本分解/剖面示例固定用每种 scene type 中 group_id 最小的一组。",
+  "historical_confirmation_accessed": false,
+  "historical_jr6_screen_accessed": false,
+  "parent_protocol": "phase_k_protocol_v5.json",
+  "parent_protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+  "prohibited_selection": "不得根据预测优势、失败幅度、PSNR/SSIM 或人工视觉偏好增删样本；定性图件不用于选模、调参或晋级。",
+  "protocol_id": "phase_k_qualitative_sample_protocol_v1",
+  "scope": "Screen 结果的固定定性图件样本；不修改训练、Selection、指标、gate 或 checkpoint freeze。",
+  "screen_access_count": 1,
+  "test_set_accessed": false
+}

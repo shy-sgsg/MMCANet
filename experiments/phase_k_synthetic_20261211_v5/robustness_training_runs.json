@@ -1,0 +1,41 @@
+{
+  "local_10pct": {
+    "amp": true,
+    "best_selection_metric": 0.025027741212397814,
+    "best_step": 10000,
+    "device": "cuda",
+    "elapsed_s": 2872.469447940006,
+    "peak_allocated_bytes": 388923392,
+    "peak_reserved_bytes": 448790528,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 10000,
+    "updates_per_second": 3.481325104143931
+  },
+  "rho_0p3": {
+    "amp": true,
+    "best_selection_metric": 0.015449618571437895,
+    "best_step": 10000,
+    "device": "cuda",
+    "elapsed_s": 2994.517700537981,
+    "peak_allocated_bytes": 387638272,
+    "peak_reserved_bytes": 446693376,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 10000,
+    "updates_per_second": 3.339435929266154
+  },
+  "shift_0p5": {
+    "amp": true,
+    "best_selection_metric": 0.01318881253246218,
+    "best_step": 10000,
+    "device": "cuda",
+    "elapsed_s": 2828.0116853109794,
+    "peak_allocated_bytes": 390208512,
+    "peak_reserved_bytes": 448790528,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 10000,
+    "updates_per_second": 3.536053281512647
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "active_run_at_capture": "k_a3_c2_s2026121102",
+  "active_run_reconciliation": {
+    "all_declared_sources_match_closure": true,
+    "completion_manifest_sha256": "b5afe143750c278ad7701c347d82aa597c3aa8ca845295bd3eccec5377d4dcc2",
+    "declared_source_count": 6,
+    "per_source_matches": {
+      "phase_k_data.py": true,
+      "phase_k_losses.py": true,
+      "phase_k_models.py": true,
+      "phase_k_robustness.py": true,
+      "phase_k_training.py": true,
+      "run_phase_k.py": true
+    },
+    "run_id": "k_a3_c2_s2026121103",
+    "status": "completed_after_capture"
+  },
+  "branch": "codex/phase-k-decomposed-joint-restoration",
+  "completed_run_reconciliation": {
+    "all_declared_sources_match_closure": true,
+    "completion_manifest_sha256": "924a456c897269079b3798b72a77e5d3322be7412752bfeacae981fee4e9d69f",
+    "declared_source_count": 6,
+    "per_source_matches": {
+      "phase_k_data.py": true,
+      "phase_k_losses.py": true,
+      "phase_k_models.py": true,
+      "phase_k_robustness.py": true,
+      "phase_k_training.py": true,
+      "run_phase_k.py": true
+    },
+    "run_id": "k_a4_s2026121103"
+  },
+  "completed_run_reconciliations": [
+    {
+      "all_declared_sources_match_closure": true,
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121101"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121102"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "b5afe143750c278ad7701c347d82aa597c3aa8ca845295bd3eccec5377d4dcc2",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a3_c2_s2026121103"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "77eddafe2224bdd9cac2c052cd1b9f964b4caa0184549f923334562971ee5f57",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121101"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "0513fd5973f8fbff46b66e13bda482a05077b8c00b275ecd3b223631b6251086",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121102"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "924a456c897269079b3798b72a77e5d3322be7412752bfeacae981fee4e9d69f",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a4_s2026121103"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "6ae91139db43b87dfad34689e68a725f7c5513769da0907e08bd8ffabdede534",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121101"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "82785cc8c2b0b0b63ddcb6c452eccc1d5bcfc9ba1d73dfd47a90ee6da740e067",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121102"
+    },
+    {
+      "all_declared_sources_match_closure": true,
+      "completion_manifest_sha256": "fd746188a38174d5f84080d92b0ed49cfa9fbbbd51b5bb66b009ae2743e9f70a",
+      "declared_source_count": 6,
+      "per_source_matches": {
+        "phase_k_data.py": true,
+        "phase_k_losses.py": true,
+        "phase_k_models.py": true,
+        "phase_k_robustness.py": true,
+        "phase_k_training.py": true,
+        "run_phase_k.py": true
+      },
+      "run_id": "k_a5_s2026121103"
+    }
+  ],
+  "declared_run_fingerprint_paths": [
+    "run_phase_k.py",
+    "phase_k_data.py",
+    "phase_k_models.py",
+    "phase_k_losses.py",
+    "phase_k_training.py",
+    "phase_k_robustness.py"
+  ],
+  "files": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_metrics.py": {
+      "role": "metric mask and baseline metric dependencies",
+      "sha256": "5863366abd3e11ee87ee77d3e6e3ff57ee21e34a82813a5dbab841cd1ed1764a"
+    },
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": {
+      "role": "vendored EDSR, SwinIR, and DN-to-SR baseline implementations",
+      "sha256": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243"
+    },
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_metrics.py": {
+      "role": "bright-structure metric dependency",
+      "sha256": "3de4a7f00560d6b632a7225110442da0cb8e208eab1c6e5d1517d8fdd83aebcf"
+    },
+    "experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py": {
+      "role": "recovery metric implementation",
+      "sha256": "0e003568cdfa8ac6d560d09a62018fb495bc1a71d066d8b88dc2501cc6e3f991"
+    },
+    "protocols/phase_k/phase_k_protocol_v5.json": {
+      "role": "frozen experiment protocol",
+      "sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4"
+    },
+    "protocols/phase_k/phase_k_qualitative_sample_protocol_v2.json": {
+      "role": "frozen qualitative sample selection protocol",
+      "sha256": "0aa824099dac1b792ed6eb613fa25fb67bc7f0588669248331b05e76a4854454"
+    },
+    "scripts/phase_k_data.py": {
+      "role": "synthetic cohorts and degradation",
+      "sha256": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e"
+    },
+    "scripts/phase_k_figures.py": {
+      "role": "15-figure generation",
+      "sha256": "b7d63d071a29b5ab78123f1a69be45b48e7c536f0f3e0974360a1cbef7b239c0"
+    },
+    "scripts/phase_k_losses.py": {
+      "role": "pixel, decomposition, and noisy-target losses",
+      "sha256": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7"
+    },
+    "scripts/phase_k_metrics.py": {
+      "role": "SAR representation-domain metrics",
+      "sha256": "54b5ba228081292202761ddda4f42f4d00c8c6f966bee6a5883617cc392d3c9f"
+    },
+    "scripts/phase_k_models.py": {
+      "role": "joint restoration models",
+      "sha256": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e"
+    },
+    "scripts/phase_k_robustness.py": {
+      "role": "target perturbation and robustness conditions",
+      "sha256": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0"
+    },
+    "scripts/phase_k_screen_capture.py": {
+      "role": "one-time qualitative capture wrapper",
+      "sha256": "45f98e24901dff01e711639f122b4455d1cdc1efde38b4d0e4a97030e8bb1ab7"
+    },
+    "scripts/phase_k_screen_integrity.py": {
+      "role": "Screen and capture hash-chain validation",
+      "sha256": "1dffec97c7a4beca9018da0a3496431ab60bb616f181e5b74de513286ae3f236"
+    },
+    "scripts/phase_k_screen_validation.py": {
+      "role": "cohort-local Screen validation",
+      "sha256": "549be81cce1d997a6d1471b07e10be86324735ba5012b22f434448f96af3ec02"
+    },
+    "scripts/phase_k_statistics.py": {
+      "role": "paired and guardrail statistics",
+      "sha256": "ea1f73476267c216807124792bb35dd15d2d21d43876c20ecefcc936bf4246e7"
+    },
+    "scripts/phase_k_theory.py": {
+      "role": "C/P decomposition and noisy-target theory helpers",
+      "sha256": "d2fb25013eebddac30a790417950845be796369713c4ea0ec48fba73cd94ed72"
+    },
+    "scripts/phase_k_training.py": {
+      "role": "trainer and checkpoint contract",
+      "sha256": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f"
+    },
+    "scripts/run_phase_k.py": {
+      "role": "runner and training/evaluation dispatch",
+      "sha256": "ff49b832983a87eeb12a94ed6b93fb55cc3d1acefcda25ba6eae089631369be4"
+    }
+  },
+  "historical_source_map_omissions": [
+    "scripts/phase_k_theory.py",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py",
+    "scripts/phase_k_metrics.py",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_metrics.py",
+    "experiments/phase_i_structure_speckle_20261202_code/phase_i_metrics.py",
+    "experiments/phase_h_sar_jdsr_20261202/phase_h_metrics.py",
+    "scripts/phase_k_statistics.py",
+    "scripts/phase_k_screen_validation.py",
+    "scripts/phase_k_screen_integrity.py",
+    "scripts/phase_k_screen_capture.py",
+    "scripts/phase_k_figures.py"
+  ],
+  "parent_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "post_capture_reconciled_utc": "2026-12-14T01:57:36.183667+00:00",
+  "record_id": "phase_k_source_closure_20261213",
+  "recorded_utc": "2026-12-13T04:30:43.469317+00:00",
+  "scope": "Phase K training, evaluation, Screen capture/integrity, metrics, and figure source closure; repository-local code only; dependency packages are recorded in each run environment.",
+  "screen_accessed": false,
+  "screen_test_or_confirmation_payload_accessed": false,
+  "test_or_confirmation_accessed": false
+}

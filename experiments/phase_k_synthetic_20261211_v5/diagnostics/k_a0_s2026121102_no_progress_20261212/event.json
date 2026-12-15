@@ -1,0 +1,48 @@
+{
+  "active_logs_trimmed_to_checkpoint": true,
+  "captured_files": {
+    "selection_log.csv": {
+      "bytes": 335,
+      "sha256": "dd7c5c67e37417dca7431a8eddbb1988f91abb5d026a9a59442cf8f21dffff69"
+    },
+    "train_log.csv": {
+      "bytes": 7852,
+      "sha256": "e4c4a3f293d7652199aa5d2c490a1d779901a77ebb2289ee1d459f5bde436a04"
+    }
+  },
+  "event_id": "k_a0_s2026121102_no_progress_20261212",
+  "last_selection_log_row": {
+    "elapsed_s": "2157.135497573996",
+    "selection_metric": "30.50166954472661",
+    "selection_rule": "psnr",
+    "step": "6000"
+  },
+  "last_train_log_row": {
+    "coarse": "0.0",
+    "elapsed_s": "2228.4215838429955",
+    "grad_norm_coarse": "",
+    "grad_norm_pixel": "",
+    "grad_norm_structure": "",
+    "grad_norm_total": "0.17681629668712912",
+    "loss": "0.020788446068763733",
+    "lr": "0.00023431250667782104",
+    "pixel": "0.020788446068763733",
+    "step": "6200",
+    "structure": "0.0",
+    "valid_structure_fraction": "0.0"
+  },
+  "latest_observed_step_after_resume": 6500,
+  "log_file_mtime_local": "2026-12-12T11:58:33.002635+08:00",
+  "note": "Training log remained at step 6200 for more than three hours while the process stayed alive. The exact pre-resume logs are preserved here; later resume will restore the complete step-6000 state and trim uncheckpointed rows in the active run directory.",
+  "process_command": "python -u -m scripts.run_phase_k train-formal-a --resume",
+  "process_pid": 434612,
+  "recorded_utc": "2026-12-12T07:34:50.768073+00:00",
+  "recovered_utc": "2026-12-12T07:45:06.492956+00:00",
+  "recovery_process_pid": 471335,
+  "recovery_status": "RUNNING_SINGLE_PROCESS",
+  "resume_checkpoint_step": 6000,
+  "resumed_from_checkpoint_step": 6000,
+  "run_path": "experiments/phase_k_synthetic_20261211_v5/runs/k_a0_s2026121102",
+  "screen_accessed": false,
+  "test_or_confirmation_accessed": false
+}

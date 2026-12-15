@@ -1,0 +1,51 @@
+{
+  "K-A0": {
+    "best_selection_metric": 30.839380372315645,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  },
+  "K-A1": {
+    "best_selection_metric": 29.92999365925789,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  },
+  "K-A2": {
+    "best_selection_metric": 30.054529882967472,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  },
+  "K-A3-C1": {
+    "best_selection_metric": 30.026447106152773,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  },
+  "K-A3-C2": {
+    "best_selection_metric": 30.066301938146353,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  },
+  "K-A4": {
+    "best_selection_metric": 29.15412074327469,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  },
+  "K-A5": {
+    "best_selection_metric": 31.17346104606986,
+    "best_step": 10000,
+    "selection_target_role": "clean_selection_reference",
+    "status": "paused",
+    "step": 10000
+  }
+}

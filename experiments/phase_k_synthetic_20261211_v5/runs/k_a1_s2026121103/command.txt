@@ -1,0 +1,1 @@
+/home/shy/.codex/worktrees/9664/JDSR/scripts/run_phase_k.py train-formal-a --resume

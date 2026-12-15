@@ -1,0 +1,11 @@
+{
+  "command": "nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv,noheader",
+  "exit_code": 1,
+  "followup_evidence": "The existing Phase K training session remained attached and reported completion of step 14,000; no process restart or intervention occurred.",
+  "interpretation": "The separate monitor command could not query the driver. This is not evidence that the active CUDA training run failed.",
+  "observed_date_local": "2026-12-13",
+  "observed_output": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "record_id": "gpu_monitor_nvidia_smi_failure_20261213",
+  "screen_accessed": false,
+  "test_or_confirmation_accessed": false
+}

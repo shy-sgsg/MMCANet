@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -c from scripts.run_phase_k import _run_training_case; _run_training_case(method_id='K-A4', seed=2026121001, updates=20000, cache={}, stop_after_updates=10000, resume=False)

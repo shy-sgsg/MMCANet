@@ -1,0 +1,32 @@
+{
+  "event_id": "phase-k-screen-writer-duplicate-row-failure-20261215",
+  "recorded_utc": "2026-12-15T12:43:36Z",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:scripts /home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_k_screen_capture",
+  "screen_access_count": 1,
+  "screen_inference_completed_runs": 26,
+  "failure": {
+    "exception": "ValueError",
+    "message": "Screen 存在重复方法、seed、cohort、group 行：('K-A0', 2026121101, 'screen_a', 720000000)",
+    "validator": "scripts/phase_k_screen_validation.py",
+    "raised_from": "scripts/run_phase_k.py:evaluate_screen"
+  },
+  "raw_csv": {
+    "path": "experiments/phase_k_synthetic_20261211_v5/screen_per_group_metrics.csv",
+    "sha256": "6bc782efafc1461aa93f5fdb8cef57971baf183ee6fa249025f94e510439ac28",
+    "bytes": 578447066,
+    "rows_without_header": 658944,
+    "unique_method_seed_cohort_group_keys": 39936,
+    "expected_unique_rows": 39936
+  },
+  "capture_outputs_present": {
+    "prediction_npz_files": 78,
+    "cohort_npz_files": 3,
+    "capture_manifest_written": false,
+    "screen_access_completed_written": false
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "historical_confirmation_accessed": false,
+  "historical_jr6_screen_accessed": false,
+  "disposition": "原始逐图度量CSV与已捕获预测均保留；禁止重新执行Screen。将先检查同键重复行是否逐字段完全一致，再决定能否用可追溯、无损的重复行消除恢复固定分析输入。"
+}

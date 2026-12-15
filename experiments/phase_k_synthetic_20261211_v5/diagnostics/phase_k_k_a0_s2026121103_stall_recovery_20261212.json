@@ -1,0 +1,62 @@
+{
+  "best_selection_metric": 30.801133055239916,
+  "best_selection_step": 10000,
+  "checkpoint_contract": {
+    "config_hash_matches": true,
+    "optimizer_scheduler_scaler_rng_state_present": true,
+    "resume_state_sha256": "96adce901094c0dfb29eed712da22b39b82dbc3f078298fff0c6573087a90977",
+    "training_source_hash_matches": true
+  },
+  "historical_confirmation_accessed": false,
+  "incident_id": "phase-k-k-a0-s2026121103-no-progress-20261212",
+  "last_logged_step": 10800,
+  "latest_complete_checkpoint_step": 10500,
+  "observation": "训练日志约2小时45分钟未更新；唯一进程仍存活但CPU约53%，GPU利用率连续为0%，GPU进程保留约928 MiB。",
+  "observed_local": "2026-12-12T20:50:13.346884+08:00",
+  "preserved_attempt_directory": "experiments/phase_k_synthetic_20261211_v5/runs/_interrupted/k_a0_s2026121103_no_progress_20261212",
+  "preserved_files": {
+    "best.pt": {
+      "bytes": 795115,
+      "sha256": "e6bb45b4d4d780e32300dd9bbaf3c37be093e1b602882af0ae7ad8acd2316710"
+    },
+    "last.pt": {
+      "bytes": 794987,
+      "sha256": "c2136fab61666f4f2d0fce459dc47d896fbc9ca5e370d2d1f722cd1a0eab7271"
+    },
+    "queue_stdout.log": {
+      "bytes": 4879,
+      "sha256": "91fd6305e113aef80421ef8062d9f69abd7cd6780fa6dea06667b545efdee053"
+    },
+    "resume_state.pt": {
+      "bytes": 3195753,
+      "sha256": "96adce901094c0dfb29eed712da22b39b82dbc3f078298fff0c6573087a90977"
+    },
+    "selection_log.csv": {
+      "bytes": 533,
+      "sha256": "3a391d64dac4e9c79b0ac65b1f9e5e738b345285d5e4581034d69732b916c538"
+    },
+    "train_log.csv": {
+      "bytes": 13499,
+      "sha256": "7dbf3a4417cb170b2361b6ee729cda3864e656be0ff9956e0fc0d372132b8a6d"
+    }
+  },
+  "process": {
+    "disposition": "SIGTERM sent; exited before archive",
+    "other_phase_k_training_processes": 0,
+    "pid": 471335
+  },
+  "recorded_utc": "2026-12-12T12:50:13.346825+00:00",
+  "resolution": "保留step10800原始活动日志与step10500完整checkpoint副本；同一冻结配置已使用单进程--resume，从10500恢复并完成20,000更新。恢复器将活动日志截断到完整状态步数，没有拼接其后300步未检查点更新。",
+  "resume_completion": {
+    "completed_updates": 20000,
+    "best_step": 20000,
+    "best_selection_metric_psnr_db": 30.991940174251795,
+    "elapsed_s": 6904.363465866991,
+    "best_checkpoint_sha256": "8955cd65b1206a282548d1f41e14b8ac4179dc48ec2b5ff169b1f9ecf9b2af59"
+  },
+  "run_id": "k_a0_s2026121103",
+  "screen_accessed": false,
+  "status": "RUN_COMPLETE_AFTER_CHECKPOINT_RECOVERY",
+  "test_set_accessed": false,
+  "train_log_last_modified_local": "2026-12-12T18:01:30.829862+08:00"
+}

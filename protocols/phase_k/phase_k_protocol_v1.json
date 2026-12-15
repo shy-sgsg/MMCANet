@@ -1,0 +1,172 @@
+{
+  "protocol_id": "phase-k-joint-restoration-v1",
+  "created_utc": "2026-12-10",
+  "status": "FROZEN_BEFORE_SCREEN",
+  "parent_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "branch": "codex/phase-k-decomposed-joint-restoration",
+  "research_scope": {
+    "route_a": "coarse-intensity and subpixel-structure decomposition for controlled synthetic SAR joint despeckling and x2 SR",
+    "route_b": "independent noisy-target supervision under known synthetic truth",
+    "data_domain": "normalized synthetic intensity representation [0,1]",
+    "real_sensor_claims": false,
+    "historical_gates_modified": false,
+    "historical_test_confirmation_or_jr6_screen_accessed": false
+  },
+  "data": {
+    "hr_size": [128, 128],
+    "lr_size": [64, 64],
+    "channels": 1,
+    "intensity_range": [0.0, 1.0],
+    "per_image_minmax": false,
+    "roles": {
+      "train": {"start": 700000000, "count": 8192},
+      "selection": {"start": 710000000, "count": 512},
+      "screen_a": {"start": 720000000, "count": 512},
+      "screen_b": {"start": 730000000, "count": 512},
+      "screen_c": {"start": 740000000, "count": 512},
+      "noisy_validation": {"start": 750000000, "count": 512}
+    },
+    "scene_types": [
+      "uniform_background",
+      "continuous_texture",
+      "multilevel_steps",
+      "thin_lines",
+      "geometric_shapes",
+      "sparse_bright_points",
+      "texture_bright_mixture",
+      "multiscale_nonstationary"
+    ],
+    "scene_balance": "equal count per scene type in full role cohorts",
+    "generator_a": {
+      "name": "numpy_scipy",
+      "version": "phase_k_numpy_scipy_v1",
+      "seed_namespace": "phase-k:numpy_scipy:scene"
+    },
+    "generator_b": {
+      "name": "fourier_analytic",
+      "version": "phase_k_fourier_analytic_v1",
+      "seed_namespace": "phase-k:fourier_analytic:scene",
+      "shares_scene_render_helpers_with_a": false
+    },
+    "standard_observation": {
+      "equation": "Y = area_downsample2(gaussian_blur(X, sigma=0.8, kernel=5x5, reflect)) * Gamma(L, rate=L)",
+      "looks": [1, 2, 4, 8],
+      "input_speckle_mean": 1.0,
+      "input_speckle_variance": "1/L",
+      "input_noise_seed_independent_of_scene": true
+    },
+    "screen_a": {"generator": "numpy_scipy", "sigma": 0.8, "noise_correlation_scale": 0.0, "new_scene_and_noise_ids": true},
+    "screen_b": {"generator": "fourier_analytic", "sigma": 0.8, "noise_correlation_scale": 0.0, "new_scene_and_noise_ids": true},
+    "screen_c": {
+      "conditions_per_four_group_cycle": [
+        {"sigma": 0.5, "noise_correlation_scale": 0.5, "intensity_scale": 0.6, "structure_scale": 0.75},
+        {"sigma": 1.2, "noise_correlation_scale": 1.0, "intensity_scale": 1.4, "structure_scale": 1.25},
+        {"sigma": 0.5, "noise_correlation_scale": 1.0, "intensity_scale": 1.4, "structure_scale": 0.75},
+        {"sigma": 1.2, "noise_correlation_scale": 0.5, "intensity_scale": 0.6, "structure_scale": 1.25}
+      ],
+      "stress_only": true
+    },
+    "noisy_target": {
+      "equation": "R = X * Gamma(L_R, rate=L_R)",
+      "reference_looks": 4,
+      "reference_noise_independent_of_input_noise": true,
+      "four_target_average": "arithmetic mean of four independent noisy HR targets"
+    },
+    "array_policy": "cohorts materialize in memory; no large arrays are committed or copied into the repository"
+  },
+  "route_a": {
+    "models": {
+      "K-A0": {"name": "vendored BasicSR EDSR task adaptation", "features": 32, "blocks": 8, "loss": "clean_l1"},
+      "K-A1": {"name": "capacity-matched direct HR positive-output network", "features": 32, "blocks": 8, "loss": "clean_l1"},
+      "K-A2": {"name": "CSD-JDSR decomposition, no auxiliary supervision", "features": 32, "blocks": 8, "loss": "pixel_l1"},
+      "K-A3-C1": {"name": "CSD-JDSR plus coarse/structure supervision", "lambda_coarse": 0.25, "lambda_structure": 0.02},
+      "K-A3-C2": {"name": "CSD-JDSR plus coarse/structure supervision", "lambda_coarse": 0.5, "lambda_structure": 0.05}
+    },
+    "csd": {
+      "coarse_equation": "C=mean(TL,TR,BL,BR)",
+      "proportion_equation": "P_k=X_k/sum_j(X_j)",
+      "reconstruction_equation": "X_k=4*C*P_k",
+      "pixel_shuffle_order": ["TL", "TR", "BL", "BR"],
+      "valid_proportion_mask": "sum(block)>1e-4",
+      "zero_block_proportion": [0.0, 0.0, 0.0, 0.0],
+      "low_energy_nonzero_block": "keep exact proportion for reconstruction but exclude from proportion auxiliary loss",
+      "coarse_loss": "mean absolute error over all blocks",
+      "structure_loss": "sum four-class cross entropy over valid blocks divided by valid-block count",
+      "probability_log_epsilon": 1e-8,
+      "coarse_prediction_hard_copied_from_observation": false,
+      "psf_included_in_coarse_decomposition": false
+    },
+    "parameter_match": {"K-A1_vs_K-A2_max_relative_difference": 0.05},
+    "initial_screen": {"seeds": [2026121001], "updates": 10000, "selection_every": 1000, "batch_size": 128},
+    "convergence_extension_rule": "If any A0/A1/A2/A3-C1/A3-C2 model improves group-mean Selection PSNR by at least 0.05 dB in each of the 8k→9k and 9k→10k intervals, resume all five paired initial models to 20k updates; otherwise freeze their 10k Selection checkpoints.",
+    "formal_models": ["K-A0", "K-A1", "Selection-best of K-A2/K-A3-C1/K-A3-C2"],
+    "formal_seeds": [2026121001, 2026121002, 2026121003],
+    "formal_updates_each": 20000,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "schedule": "CosineAnnealingLR with frozen horizon equal to configured updates",
+    "amp": "CUDA FP16 autocast with GradScaler",
+    "checkpoint_every": 500,
+    "selection_rule": "maximum mean per-scene PSNR on clean Selection",
+    "optional_models": {"K-A4 SwinIR": "NOT_RUN unless measured budget remains after primary matrix", "K-A5 DN-SR cascade": "NOT_RUN unless measured budget remains after primary matrix"}
+  },
+  "route_b": {
+    "shared_model": "K-A1 direct_hr with Softplus pixel output",
+    "methods": {
+      "K-B0": {"target": "clean HR", "loss": "L1", "reuse": "K-A1 only if entire training and selection contract matches"},
+      "K-B1": {"target": "clean HR", "loss": "MSE", "selection": "clean Selection PSNR"},
+      "K-B2": {"target": "independent noisy HR", "loss": "L1", "exploratory_seed_count": 1},
+      "K-B3": {"target": "independent noisy HR", "loss": "MSE", "primary_noninferiority_comparator": "K-B1"},
+      "K-B4": {"target": "independent noisy HR", "loss": "Gamma NLL at L_R=4", "fp32_sensitive_terms": true, "exploratory_seed_count": 1},
+      "K-B5": {"target": "mean of four independent noisy HR targets", "loss": "MSE", "exploratory_seed_count": 1}
+    },
+    "primary_methods_seeds": [2026121001, 2026121002, 2026121003],
+    "primary_updates_each": 20000,
+    "exploratory_updates": 10000,
+    "batch_size": 128,
+    "selection": "clean methods use clean Selection PSNR; noisy methods use only independent noisy-validation loss; clean oracle selection is separate and never selects deployed checkpoint",
+    "noninferiority": {"comparison": "K-B3 noisy-MSE minus K-B1 clean-MSE", "margin_db": -0.15, "confidence": 0.95, "bootstrap": "paired scene-group and seed bootstrap, 10000 replicates"},
+    "robustness_training_subset": {
+      "reference_input_rho": [0.0, 0.1, 0.3, 0.6],
+      "reference_intensity_change": [0.0, 0.05, 0.1, 0.2],
+      "other_conditions": ["global radiometric bias", "local scene change", "0.25/0.5/1.0 HR-pixel misalignment", "spatially correlated speckle"],
+      "training_vs_inference_stress_reported_separately": true
+    }
+  },
+  "statistics": {
+    "metrics": ["PSNR", "SSIM", "RMSE", "MAE", "mean intensity bias", "flat residual variance", "flat output ENL", "flat residual spatial correlation", "low/high-frequency residual energy", "edge amplitude MAE", "edge position error", "edge width error", "thin-line retention", "bright pixel MAE", "bright peak error", "bright local integral error", "false bright structure rate"],
+    "primary_structure_metric": "edge_amplitude_mae",
+    "edge_definition": "Scharr gradient magnitude; independent reference/prediction interior q90 edge masks, nearest-neighbor amplitude pairing",
+    "paired_unit": "independent scene group with paired model outputs within seed",
+    "bootstrap": {"hierarchical": ["seed", "group"], "replicates": 10000, "one_sided_alpha": 0.05, "seed": 2026121999},
+    "route_a_success": {
+      "screen_a_and_b_separate": true,
+      "psnr_path": {"point_delta_db_at_least": 0.05, "one_sided_95_lower_bound_above": 0.0},
+      "edge_path": {"relative_error_reduction_at_least": 0.05, "one_sided_95_lower_bound_above": 0.0},
+      "holm_familywise_alpha": 0.05,
+      "holm_tests": ["Screen-A PSNR", "Screen-A edge", "Screen-B PSNR", "Screen-B edge"],
+      "other_psnr_noninferiority_margin_db": -0.15,
+      "screen_b_catastrophic_point_delta_floor_db": -0.5,
+      "screen_c_role": "separate stress guardrail, never pooled with Screen-A/B"
+    },
+    "oracle_outputs": ["true C + predicted P", "predicted C + true P"],
+    "oracle_ranked_as_deployable_method": false
+  },
+  "resources": {
+    "preflight_record": "experiments/phase_k_synthetic_20261210/preflight_v2/preflight.json",
+    "selected_batch_size": 128,
+    "selected_precision": "CUDA FP16 autocast plus GradScaler",
+    "gpu_preflight": "batch 128 AMP stable; peak allocated about 771 MB; maximum measured throughput about 276 samples/s",
+    "minimum_free_disk_gib": 5,
+    "suggested_gpu_hours": 48,
+    "suggested_hours_are_hard_limit": false
+  },
+  "screen_access": {
+    "open_only_after": ["all formal checkpoints frozen", "protocol SHA recorded", "evaluator frozen", "input cohort manifests fixed"],
+    "access_count": 1,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_accessed": false,
+    "historical_jr6_screen_accessed": false
+  }
+}

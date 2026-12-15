@@ -1,0 +1,78 @@
+{
+  "checkpoint_sha256": {
+    "best.pt": "95ff8cbff2d3728dbe2c0d56b27bf3be3948e802eb01374b6b2da356b0ded89b",
+    "last.pt": "8c0088dd7588bcc0ad790532a9df7bf603143cfd6265a1c162fbf49bf0d9e397",
+    "resume_state.pt": "8a73a353f5c07367cd8ba162fca00884405dc3c163521025a0ff2b38cab3dd7b"
+  },
+  "command": "/home/shy/.codex/worktrees/9664/JDSR/scripts/run_phase_k.py train-route-b-primary --resume",
+  "completed_updates": 20000,
+  "config_sha256": "7d1f9ea176b31347f1e73069a5dfda34b3e1006ee99df8e0facce9a4b8c99451",
+  "configured_updates": 20000,
+  "environment": {
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu_count": 1,
+    "gpu_driver_versions": [
+      "580.196.07"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "numpy": "2.3.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7",
+    "scipy": "1.16.3",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128"
+  },
+  "git_branch": "codex/phase-k-decomposed-joint-restoration",
+  "git_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "git_dirty": true,
+  "git_dirty_entries": 255,
+  "input_fingerprint": {
+    "blocks": 8,
+    "features": 32,
+    "method_id": "K-B3",
+    "model_name": "direct_hr",
+    "phase_k_source_sha256": {
+      "phase_k_data.py": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e",
+      "phase_k_losses.py": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7",
+      "phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+      "phase_k_robustness.py": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0",
+      "phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+      "run_phase_k.py": "ff49b832983a87eeb12a94ed6b93fb55cc3d1acefcda25ba6eae089631369be4"
+    },
+    "protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+    "robustness_condition": {},
+    "selection_manifest_sha256": "438005b99dbe5a85434d96579afc2b3fcd6adfb6fdb11da0cdba0d36044baa7a",
+    "selection_target_mode": "noisy",
+    "target_mode": "noisy",
+    "train_manifest_sha256": "a32178e4b1c265a3776f86b6298157e15b4d6784ba9e7ba846425f62cfe4d8f4"
+  },
+  "input_fingerprint_sha256": "02e531f8d757708bda2a29f83961ea109ca86a74985ceece9dfff056dde69857",
+  "method": "noisy_mse",
+  "run_id": "k_b3_s2026121102",
+  "runtime": {
+    "amp": true,
+    "best_selection_metric": 0.02469406253658235,
+    "best_step": 20000,
+    "device": "cuda",
+    "elapsed_s": 5360.69321229498,
+    "peak_allocated_bytes": 392778752,
+    "peak_reserved_bytes": 452984832,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.730860768926142
+  },
+  "seed": 2026121102,
+  "selection_sample_count": 512,
+  "selection_target_role": "noisy_validation_target",
+  "started_utc": "2026-12-14T07:58:30.163575+00:00",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_sample_count": 8192,
+  "training_source_sha256": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+  "updated_utc": "2026-12-14T09:27:50.907469+00:00"
+}

@@ -1,0 +1,194 @@
+{
+  "created_utc": "2026-12-10T15:57:32.807006+00:00",
+  "environment": {
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "free_memory_before_bytes": 3565813760,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128"
+  },
+  "models": {
+    "K-A4": {
+      "conv_macs_per_forward": null,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 7.300967174933248,
+        "median_latency_ms": 6.912480499522644,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 9.853588498936006,
+        "peak_allocated_bytes": 24000512,
+        "peak_reserved_bytes": 3393191936,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "macs_limit": "模型包含 Linear/注意力算子，当前 Conv2d hook 不能给出完整 MACs",
+      "optimizer_preflight_amp_fp16": [
+        {
+          "amp": true,
+          "amp_vs_fp32": {
+            "loss_abs_delta": 6.318092346191406e-06,
+            "output_max_abs_delta": 0.0016069412231445312,
+            "output_relative_l2_delta": 0.00043729826575145125
+          },
+          "batch_size": 32,
+          "free_bytes_before": 3540647936,
+          "loss_after_preflight": 0.5225584506988525,
+          "mean_step_seconds": 0.27787280866626435,
+          "measured_steps": 3,
+          "median_step_seconds": 0.2736016179987928,
+          "peak_allocated_bytes": 849395712,
+          "peak_reserved_bytes": 926941184,
+          "samples_per_second": 115.16060226833204,
+          "status": "PASS",
+          "total_bytes": 3942383616,
+          "updates_per_second": 3.5987688208853763,
+          "warmup_steps": 2
+        },
+        {
+          "amp": true,
+          "amp_vs_fp32": {
+            "loss_abs_delta": 3.6776065826416016e-05,
+            "output_max_abs_delta": 0.0014960765838623047,
+            "output_relative_l2_delta": 0.0005756940227001905
+          },
+          "batch_size": 64,
+          "free_bytes_before": 3452567552,
+          "loss_after_preflight": 0.5297181606292725,
+          "mean_step_seconds": 0.545417825333061,
+          "measured_steps": 3,
+          "median_step_seconds": 0.5472461019999173,
+          "peak_allocated_bytes": 1679605760,
+          "peak_reserved_bytes": 1786773504,
+          "samples_per_second": 117.34123277125789,
+          "status": "PASS",
+          "total_bytes": 3942383616,
+          "updates_per_second": 1.8334567620509046,
+          "warmup_steps": 2
+        },
+        {
+          "amp": true,
+          "batch_size": 128,
+          "error": "CUDA out of memory. Tried to allocate 128.00 MiB. GPU 0 has a total capacity of 3.67 GiB of which 92.62 MiB is free. Process 47184 has 55.97 MiB memory in use. Including non-PyTorch memory, this process has 3.30 GiB memory in use. Of the allocated memory 2.98 GiB is allocated by PyTorch, and 209.46 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memo",
+          "free_bytes_before": 3452567552,
+          "status": "OOM"
+        }
+      ],
+      "parameters_total_trainable": [
+        80556,
+        80556
+      ]
+    },
+    "K-A5": {
+      "conv_macs_per_forward": 1442709504,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 7.4770027748400025,
+        "median_latency_ms": 7.339811999372614,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 8.550941800422152,
+        "peak_allocated_bytes": 22246400,
+        "peak_reserved_bytes": 136314880,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "optimizer_preflight_amp_fp16": [
+        {
+          "amp": true,
+          "amp_vs_fp32": {
+            "loss_abs_delta": 7.68899917602539e-06,
+            "output_max_abs_delta": 0.0007261224091053009,
+            "output_relative_l2_delta": 0.0006966633955016732
+          },
+          "batch_size": 32,
+          "free_bytes_before": 128581632,
+          "loss_after_preflight": 0.4669662415981293,
+          "mean_step_seconds": 0.27039265566660714,
+          "measured_steps": 3,
+          "median_step_seconds": 0.27012327299962635,
+          "peak_allocated_bytes": 415557632,
+          "peak_reserved_bytes": 3395289088,
+          "samples_per_second": 118.34640967266452,
+          "status": "PASS",
+          "total_bytes": 3942383616,
+          "updates_per_second": 3.6983253022707663,
+          "warmup_steps": 2
+        },
+        {
+          "amp": true,
+          "amp_vs_fp32": {
+            "loss_abs_delta": 9.417533874511719e-06,
+            "output_max_abs_delta": 0.0005029141902923584,
+            "output_relative_l2_delta": 0.0005444696871563792
+          },
+          "batch_size": 64,
+          "free_bytes_before": 3450470400,
+          "loss_after_preflight": 0.26141899824142456,
+          "mean_step_seconds": 0.5877850326663369,
+          "measured_steps": 3,
+          "median_step_seconds": 0.5850419319995126,
+          "peak_allocated_bytes": 808773632,
+          "peak_reserved_bytes": 1000341504,
+          "samples_per_second": 108.88334415335541,
+          "status": "PASS",
+          "total_bytes": 3942383616,
+          "updates_per_second": 1.7013022523961783,
+          "warmup_steps": 2
+        },
+        {
+          "amp": true,
+          "amp_vs_fp32": {
+            "loss_abs_delta": 1.2278556823730469e-05,
+            "output_max_abs_delta": 0.00045795738697052,
+            "output_relative_l2_delta": 0.0006896127597428858
+          },
+          "batch_size": 128,
+          "free_bytes_before": 3450470400,
+          "loss_after_preflight": 0.43404620885849,
+          "mean_step_seconds": 1.021542012666032,
+          "measured_steps": 3,
+          "median_step_seconds": 1.0229487019987573,
+          "peak_allocated_bytes": 1595205632,
+          "peak_reserved_bytes": 1904214016,
+          "samples_per_second": 125.30076924192686,
+          "status": "PASS",
+          "total_bytes": 3942383616,
+          "updates_per_second": 0.9789122597025536,
+          "warmup_steps": 2
+        }
+      ],
+      "parameters_total_trainable": [
+        352642,
+        352642
+      ]
+    }
+  },
+  "run_id": "phase-k-preflight-v4-20261210",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

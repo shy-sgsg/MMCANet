@@ -1,4 +1,43 @@
+## 2026-12-15 Phase K 训练结束、Screen待执行
+
+- 三项冻结鲁棒训练均完成10,000更新并通过checkpoint、101/10行日志、六项源码指纹、test flags与训练后源码闭包核验；source closure记录包含B5和三项鲁棒run。`profile-models`已完成。Screen捕获链目前核验捕获脚本、validator源码与定性协议SHA；图件入口核验并记录开始/分析完成marker哈希。Phase K全套73项测试及相关Python编译通过。
+- 全仓裸`pytest tests`在AISAR因缺少`tifffile`/`rasterio`无法收集3个Phase J测试模块。使用已有环境分区后仍有跨Phase I/J失败：AISAR其余测试660通过、53失败；base环境Phase J栅格测试8通过、5失败，包含固定deadline已过的协议测试。不要将该部分验证表述为全仓通过。
+- 当前系统盘可用约25 GiB，高于协议5 GiB最低值；1TB外置盘未使用。freeze与所有Screen marker尚不存在；不得根据Selection或Screen之外的值提前裁决，下一步完成覆盖审计、freeze与单次Screen。
+
 # 研究风险与证据边界
+
+## 2026-12-15 Phase K Selection量程核验
+
+- **输出域与指标差异：** 在不读取Screen/test/confirmation的前提下，按冻结Selection或noisy-validation角色对26个checkpoint各推理512张。K-A0/K-A4/K-A5约0.56%–0.63%的输出像素超出[0,1]；clean正式方法的逐run raw/clipped PSNR均值差小于0.0017 dB。B3 `rho_0p3` 的noisy-validation单图最大绝对差0.1259 dB。该核验说明裁剪可能影响个别含噪目标样本，不能据此改变既定raw预测评价器、增加后处理或选择checkpoint。
+- **诊断失败与修正：** 首次脚本将noisy-validation target误判为必须落在[0,1]而在K-B2停止；乘性噪声参考本来允许超过1。失败事件已单独留档，未产生结果文件；修复后要求预测和target为有限值、并记录target范围，第二次运行完整覆盖26项。结果见[Selection量程审计](../../experiments/phase_k_synthetic_20261211_v5/diagnostics/phase_k_selection_output_range_audit_20261215.json)。
+- **解释范围：** clean Selection差异仅用于说明当前raw输出合同；noisy-validation的PSNR对含噪目标只代表目标一致性。不得把此诊断描述为Screen性能或clean-reference恢复质量。
+
+## 2026-12-13 Phase K 服务重启恢复风险
+
+- **服务重启恢复与进程视图：** Codex 服务重启时，A1 seed `2026121103` 最后完整记录在step11,000；随后按原命令 `train-formal-a --resume` 恢复至20,000更新。runner 跳过了全部已完成 seed，没有重新初始化该 run。恢复前仅能确认命令会话列表为空且低权限 `nvidia-smi` 不可用，未记录 checkpoint SHA；恢复后 GPU 权限视图确认只有一个 Phase K runner，同时另有 RadarDistill 训练进程占用同一 GPU。今后重启训练前须先用 GPU 权限进程视图核查计算进程，再启动恢复命令。详见 A1 seed 3 重启诊断。
+
+## 2026-12-12 Phase K 执行风险更新
+
+- **并发恢复：** 服务重启后，低权限进程清单未显示由授权 GPU 上下文运行的旧作业；曾有三个相同 `train-formal-a --resume` 进程竞争写同一 run。该尝试及其日志/状态均已原样归档，标为无效。此后重启前必须通过 GPU 权限进程视图确认是否已有训练实例；不能只按不完整的进程列表判断“无任务”。
+- **checkpoint 间隔：** v5 每500步保存完整恢复状态。单进程恢复会按 checkpoint step 截断 `train_log.csv` 与 `selection_log.csv` 的未提交尾行，再按 RNG/optimizer 状态确定性续训；checkpoint 与日志可追溯。若确认存在并发写入、checkpoint 来源不明或无完整状态，则整次 attempt 原样归档，不将其拼入正式 run。
+- **长时间无进展：** K-A0 seed `2026121102` 的唯一进程曾保持存活但三小时以上没有超过 step6200 的日志更新；从step6000恢复后已完成20,000更新。seed `2026121103` 再次在step10800后停滞约2小时45分；日志、checkpoint、stdout均已哈希归档，step10500完整状态的配置/源码及优化器、调度器、scaler、RNG合同通过核验，单进程从此状态恢复并完成20,000更新。后续仍以实际日志/设备状态判断停滞，不并发写入。
+- **统计与样本：** Screen 的单侧 bootstrap p 值已在开屏前改为零假设中心化；定性样本协议冻结为按 group ID 预选并全量展示，禁止按模型得失删选。两者仍须在 Screen 完成后审计实际 manifest 与行覆盖。
+- **Screen cohort 与完整性：** 独立审查发现旧 runner 比较 A/B/C group ID 的跨 cohort 相等性，与 v5 不同 namespace 冲突；同时原实现没有把 scene/looks 等 CSV 元数据绑定到 cohort manifest。新增 cohort-aware 校验及 CSV、capture manifest、cohort/prediction NPZ 的 SHA 链已完成定向测试；正式 `analyze-screen` 尚待训练结束后接入 helper，再验证。
+- **噪声/场景混杂：** 冻结 v5 中 looks 完全由 group index `%4` 分配，而 scene type 由 `%8` 分配；Screen-C stress 也按 `%4` 分配。因每个 scene type 只对应单一 looks 和 stress，分层差异不能独立归因到噪声等级或 stress 条件；不得据此晋级或声称独立噪声鲁棒性。
+- **源码闭包：** 独立审查发现旧训练指纹漏掉 `phase_k_theory.py` 的传递依赖，capture 之后的旧分析入口也未校验 Screen CSV SHA。训练运行中不改已冻结源文件；队列结束后需把理论依赖补入 runner 指纹并修复 analyze-screen 哈希/metadata 校验，历史 run manifest 保持原样并披露闭包缺口。
+- **Selection/Screen PSNR：** `_selection_value` 对 raw prediction 计算 PSNR，统一评价器会先剪裁到 `[0,1]`。checkpoint freeze 前需仅用既有 Selection 数据核查正式模型输出范围并量化两种 PSNR 差；若存在越界，按现有 Selection 记录说明差异，不读 Screen/test 后改选 checkpoint。
+- **K8 来源身份：** Mendeley 2026 Sentinel-1 多时相数据页列 CC BY 4.0，但本地 Phase E 记录确认同一 DOI 已用作 GT25 VV 表示域合成代理，不是新独立来源；单景 SAR 与 GT25 没有直接配对键，且数据不含光学配对。页面许可证不免除底层 Sentinel-1/WorldCover 归属要求。
+- **状态：** A0 seed `2026121102` 已完成正式20k训练，Selection最佳30.9377 dB；完整 A/B 与 robustness 矩阵仍在进行。Screen/test/confirmation 未访问；Phase K 主结论仍未形成。
+
+## 2026-12-11 Phase K v5 训练中风险更新
+
+- **计算成本：** 共同 batch64、LR `3e-4`、FP16 AMP 预检通过；初始估计核心矩阵约54–62 GPU小时，尚未含所有验证与写盘开销。当前 A0 三 seed elapsed 为6,592.9–7,092.6秒，A1 两 seed elapsed 为11,290.8/13,983.2秒；A1 两次观察均较 A0 更长，仍要等待完整矩阵后再重估总时长。该数值仅为预计工时；不设 GPU 小时硬上限，运行时记录更新数、实际吞吐和磁盘空间。
+- **显存余量：** 当前 GPU 为4 GiB。SwinIR batch128 出现真实 CUDA OOM，batch64通过；初筛和正式训练固定 batch64，运行过程中留意桌面占用、峰值分配与真实 OOM。
+- **表示域：** 数据是 `[0,1]` normalized synthetic intensity，Gamma speckle 是受控合成退化，不是经传感器定标的真实 SAR 乘性模型；不得作真实辐射或跨传感器主张。
+- **数据/统计：** Screen 是一次性新队列，需在冻结全部正式、探索、鲁棒 checkpoint、manifest、统计代码和协议 SHA 后访问。v4 对 A/B 分别预登记13项 Bonferroni 单侧护栏和最小有效覆盖，分析必须保持 A/B/C 分层、seed/group 配对；不得因失败重开 Screen。
+- **监督适用性：** noisy-target 无偏结论依赖 `E[N2|X,Y]=1` 与配准/场景稳定等假设；输入—参考相关、辐射偏差、局部变化及错配会产生偏差。合成压力结果不能直接证明真实多时相 SAR 可用性。
+- **真实数据：** 当前没有确认许可、来源组和可配准独立日期的真实训练队列；K8 只核查来源和实现，不启动无资格真实训练。
+- **训练状态：** v4 的 A0 在4081步遇到动态 scale 262144 时，最终输出 bias 梯度非有限；同 checkpoint、同 RNG、scale4096 的重放到该步梯度有限。v5 A0 已在新目录从头启动，52项定向测试与七候选 batch64 CUDA 梯度预检通过；后续 run 仍对任何非有限 loss/梯度 fail-closed，不把中途 Selection 或训练完成解释为 gate 通过。
 
 ## 2026-12-09 Phase J-R 结项风险更新
 
@@ -1776,3 +1815,19 @@ train/development 的冻结 C1 原始相对路径与派生 x2_light 输入在 gr
 - 首轮 COG 读取一次产生无 Range HTTP 200，实际响应字节无法由日志确定；资源账本按 78,994,593 字节上界保守计入，累计上界仍低于 1 GiB。
 
 - **网络截止/取消：** 读取 body 前现按剩余总 deadline 设置 socket timeout，降低单次阻塞越过 deadline 的风险；`cancel_event` 在阻塞读取期间的即时中断仍未实现或独立验证。后续网络轮次前须解决或明确采用有限 read timeout 的取消边界。
+
+
+## 2026-12-14 Phase K Gamma NLL 数值风险
+
+K-B4在固定GradScaler 4,096下于step1,768发生可复现的AMP反向梯度溢出，step1,500恢复点精确重放确认同一步失败；预测最小值约`2.98e-8`，接近Gamma NLL epsilon。冻结协议要求fail-closed，因此本轮不通过未登记的损失、epsilon或scaler修改挽救该run。B4记为`FAIL`；B5与鲁棒路线继续。若后续研究此问题，须先制定单独版本化的数值稳定协议，并重新开始独立run。
+
+
+## 2026-12-15 Phase K 结果风险
+
+- **Route A统计不可评分：** edge_amplitude_mae 在定义域不满足时返回未定义；Screen-A/B共出现24/1536与6/1536个两方法均未定义配对行。冻结paired bootstrap拒绝任何非有限值，Route A主检验为NOT_EVALUABLE；不得把剩余子集当作通过或用插补改门槛。
+- **Route A其他护栏：** Screen-A的亮峰相对误差增加点估计0.0332、校正上界0.0771，超过0.05容忍线上界；Route A Screen-A护栏失败。PSNR点差在A/B均低于预登记+0.05 dB，CSD不晋级。
+- **Route B适用范围：** noisy-MSE通过Screen-A/B的−0.15 dB非劣与护栏，但Screen-C区间下界−0.1617 dB未过同一非劣界；只因该路线的冻结Screen-C规则使用−0.5 dB点差底线，整体gate才通过。应把Screen-C差异保留在摘要、报告和后续问题中。
+- **含噪目标假设：** MSE机制结论依赖E[N₂|X,Y]=1；训练目标相关/局部变化的压力只覆盖单seed有限条件。rho=0.3训练条件在三个Screen cohort均出现明显低分，只能描述该受控条件。
+- **恢复记录：** Screen writer输出曾包含658,944行，其中39,936个唯一身份键；恢复只剔除完整字段一致的同键重复。官方分析入口因缺失边缘值fail-closed，报告使用冻结函数完成Route B并把Route A记为NOT_EVALUABLE。不得把该流程写成原始official analyze-screen通过。
+- **数据与claim：** 所有算法数字来自受控normalized synthetic intensity，Gamma speckle与PSF为预设合成设置；无真实SAR clean-reference、sensor calibration、真实泛化或投稿准备证据。
+- **审查：** 当前由主代理完成第二遍源码/协议审计；没有可用的独立审查服务或获准委派 reviewer。本阶段独立外部审查尚待ChatGPT按请求文件完成，故审查项状态为PARTIAL。

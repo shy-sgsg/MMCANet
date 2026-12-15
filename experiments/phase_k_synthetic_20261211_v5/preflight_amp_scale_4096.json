@@ -1,0 +1,237 @@
+{
+  "all_models_pass": true,
+  "amp_scaler": {
+    "backend": "torch.amp.GradScaler",
+    "backoff_factor": 0.5,
+    "growth_factor": 2.0,
+    "growth_interval": 1000000,
+    "init_scale": 4096.0,
+    "policy": "在本协议所有训练 run 中固定 scale；growth_interval 大于任何 run 的 updates，防止自动放大后触发 FP16 卷积输出偏置梯度归约溢出；遇到非有限 loss/梯度仍 fail-closed。"
+  },
+  "batch_size": 64,
+  "cuda_runtime": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_total_memory_bytes": 3942383616,
+  "learning_rate": 0.0003,
+  "models": {
+    "K-A0": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 3.7610530853271484e-05,
+          "output_max_abs_delta": 0.0006359964609146118,
+          "output_relative_l2_delta": 0.00098403450101614
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3553034240,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.2605549693107605,
+        "maximum_gradient_norm": 2.797034186999449,
+        "mean_step_seconds": 0.32443950916634395,
+        "measured_steps": 6,
+        "median_step_seconds": 0.3246888064995801,
+        "peak_allocated_bytes": 486985728,
+        "peak_reserved_bytes": 587202560,
+        "samples_per_second": 197.2632746376966,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 3.0822386662140095,
+        "warmup_steps": 2
+      }
+    ],
+    "K-A1": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 8.910894393920898e-06,
+          "output_max_abs_delta": 0.00026994943618774414,
+          "output_relative_l2_delta": 0.00023511942708864808
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3529965568,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.2544194757938385,
+        "maximum_gradient_norm": 0.3164854421803241,
+        "mean_step_seconds": 0.26927892633314815,
+        "measured_steps": 6,
+        "median_step_seconds": 0.26917962249990524,
+        "peak_allocated_bytes": 387639296,
+        "peak_reserved_bytes": 446693376,
+        "samples_per_second": 237.67177354539837,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 3.7136214616468495,
+        "warmup_steps": 2
+      }
+    ],
+    "K-A2": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 1.1593103408813477e-05,
+          "output_max_abs_delta": 0.00026413798332214355,
+          "output_relative_l2_delta": 0.00025651638861745596
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3498508288,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.2661309242248535,
+        "maximum_gradient_norm": 0.2261294832677385,
+        "mean_step_seconds": 0.29059001949948043,
+        "measured_steps": 6,
+        "median_step_seconds": 0.2905666594988361,
+        "peak_allocated_bytes": 417830400,
+        "peak_reserved_bytes": 530579456,
+        "samples_per_second": 220.2415627014142,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 3.441274417209597,
+        "warmup_steps": 2
+      }
+    ],
+    "K-A3-C1": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 1.150369644165039e-05,
+          "output_max_abs_delta": 0.00032401084899902344,
+          "output_relative_l2_delta": 0.00020155803940724581
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3462856704,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.2530987858772278,
+        "maximum_gradient_norm": 0.34290163961189485,
+        "mean_step_seconds": 0.29395897716616065,
+        "measured_steps": 6,
+        "median_step_seconds": 0.2938588004990379,
+        "peak_allocated_bytes": 417830400,
+        "peak_reserved_bytes": 530579456,
+        "samples_per_second": 217.71745369703038,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 3.4018352140160997,
+        "warmup_steps": 2
+      }
+    ],
+    "K-A3-C2": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 7.718801498413086e-06,
+          "output_max_abs_delta": 0.00023236870765686035,
+          "output_relative_l2_delta": 0.00016238496755249798
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3496411136,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.2514762580394745,
+        "maximum_gradient_norm": 0.24028439946080127,
+        "mean_step_seconds": 0.2916327988332341,
+        "measured_steps": 6,
+        "median_step_seconds": 0.2911498465000477,
+        "peak_allocated_bytes": 417830400,
+        "peak_reserved_bytes": 530579456,
+        "samples_per_second": 219.45405405719626,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 3.4289695946436916,
+        "warmup_steps": 2
+      }
+    ],
+    "K-A4": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 2.6941299438476562e-05,
+          "output_max_abs_delta": 0.0012611150741577148,
+          "output_relative_l2_delta": 0.00075011100852862
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3496411136,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.3073478937149048,
+        "maximum_gradient_norm": 6.042487833165598,
+        "mean_step_seconds": 0.5497541790003501,
+        "measured_steps": 6,
+        "median_step_seconds": 0.5498702204995425,
+        "peak_allocated_bytes": 1679605760,
+        "peak_reserved_bytes": 1769996288,
+        "samples_per_second": 116.41566802889051,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 1.8189948129514142,
+        "warmup_steps": 2
+      }
+    ],
+    "K-A5": [
+      {
+        "amp": true,
+        "amp_scaler": {
+          "enabled": true,
+          "growth_interval": 1000000,
+          "init_scale": 4096.0
+        },
+        "amp_vs_fp32": {
+          "loss_abs_delta": 1.615285873413086e-05,
+          "output_max_abs_delta": 0.0005449950695037842,
+          "output_relative_l2_delta": 0.0007814668933860958
+        },
+        "batch_size": 64,
+        "free_bytes_before": 3448176640,
+        "learning_rate": 0.0003,
+        "loss_after_preflight": 0.2660621404647827,
+        "maximum_gradient_norm": 6.879858760363593,
+        "mean_step_seconds": 0.5921605218333449,
+        "measured_steps": 6,
+        "median_step_seconds": 0.5920542950007075,
+        "peak_allocated_bytes": 808773632,
+        "peak_reserved_bytes": 983564288,
+        "samples_per_second": 108.07880235219713,
+        "status": "PASS",
+        "total_bytes": 3942383616,
+        "updates_per_second": 1.6887312867530802,
+        "warmup_steps": 2
+      }
+    ]
+  },
+  "protocol_id": "phase-k-joint-restoration-v5",
+  "protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+  "purpose": "v5 固定 GradScaler scale 的 batch64 CUDA 数值/显存预检；不是训练结果",
+  "python": "3.13.7",
+  "screen_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128"
+}

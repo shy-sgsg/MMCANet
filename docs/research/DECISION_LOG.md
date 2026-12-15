@@ -1,5 +1,766 @@
 # 决策记录
 
+## D-2026-12-13-001 — 完成 K-A0 正式矩阵与 K-A1 首个 seed
+
+- **证据：** K-A0 seeds `2026121101–2026121103` 均完成20,000 updates，best Selection PSNR 分别为30.9317、30.9377、30.9919 dB。K-A1 seed `2026121101` 完成20,000 updates，best Selection PSNR 30.1240726 dB（step19,000）、终点30.1233281 dB、elapsed 11,290.8秒、峰值 allocated 384,760,320 bytes（366.9 MiB）、best checkpoint SHA256 `3d492877d8a9c18eab60772fd3b6be7d4ca4056acff72cd86f02ffd0ab12f6f6`。队列已进入 K-A1 seed `2026121102`。
+- **决定：** 只登记训练与 Selection 完成，冻结设置、候选、阈值和后续 Screen 顺序均不变；继续正式 A/B 与鲁棒性矩阵。
+- **单位更正：** 此前若将 A0 的 `482,790,912` allocated bytes 写作 `482.8 MiB`，该值实际是十进制 MB；正确换算为460.4 MiB。原始 runtime/checkpoint 数值不变。
+- **边界：** 本记录只使用训练日志、Selection 日志和 run manifest；没有访问 Screen、test、历史 confirmation 或 JR6 Screen，不作算法或泛化结论。
+
+## D-2026-12-13-002 — 完成 K-A1 第二个正式 seed
+
+- **证据：** K-A1 seed `2026121102` 完成20,000 updates；best Selection PSNR 30.0465464 dB（step18,000）、终点30.0426815 dB、elapsed 13,983.2秒、峰值 allocated 384,470,528 bytes（366.7 MiB）、best checkpoint SHA256 `a2943c9705c3d7ba70b9891bec67b4cfec890c3d772790a8c6da1e383c9c9412`。运行 manifest 状态为 complete，且正式单进程队列已启动 K-A1 seed `2026121103`。
+- **决定：** 登记第二个 seed 的训练与 Selection 完成；v5 协议、参数、seed 和 Selection 规则保持不变，继续执行正式 A/B 与鲁棒性矩阵。
+- **边界：** 仅读取该 run 的训练/Selection 日志、manifest 与 checkpoint SHA；未访问 Screen、test、历史 confirmation 或 JR6 Screen，不作算法或泛化结论。
+
+## D-2026-12-13-003 — 恢复并完成 K-A1 第三个正式 seed
+
+- **证据：** 服务重启后的 run 日志与 Selection 最后记录为step11,000，elapsed 7,681.7秒；`resume_state.pt` 为2,613,949 bytes，mtime 2026-12-13 06:54（Asia/Shanghai）。使用原命令 `train-formal-a --resume` 恢复，A0 三 seed及A1前两 seed 被识别为 complete 并跳过；A1 seed `2026121103` 完成20,000 updates。best Selection PSNR 30.2265996 dB（step20,000），elapsed 13,844.9秒，峰值 allocated/reserved 383,444,480/446,693,376 bytes（365.7/426.0 MiB），best checkpoint SHA256 `1773958b60add3e8ff65e572d58ce817c34ca79c476f8c277a59835a6fc41d49`。
+- **恢复边界：** 重启前没有采集 `resume_state.pt` 的SHA256，因此不能提供恢复输入字节级哈希；恢复后完整训练通过最终 manifest、更新数、日志与checkpoint SHA核验。未重新训练已完成 seed。GPU权限视图在恢复启动后核验到一个 Phase K runner和一个来自RadarDistill项目的训练进程，没有第二个 Phase K writer；未干预其他进程。恢复前低权限进程视图无法访问驱动，此检查时序缺口已记录。
+- **决定：** 登记 A1 三 seed 正式训练完成；冻结协议与全部训练设置保持不变，继续正式 A 路线下一候选 K-A3-C2。
+- **边界：** 仅使用训练/Selection/run manifest；Screen、test、confirmation 与 JR6 Screen 未访问，不作算法或泛化结论。
+- **记录：** [服务重启恢复诊断](../../experiments/phase_k_synthetic_20261211_v5/diagnostics/phase_k_a1_s2026121103_restart_recovery_20261213.json)。
+
+## D-2026-12-13-004 — 继续 K-A3-C2 正式训练
+
+- **证据：** K-A3-C2 seed `2026121101` 完成4,000/20,000更新；Selection PSNR 在1k/2k/3k/4k分别为27.1605/28.4049/28.9466/29.2387 dB，step4,000 Selection elapsed 3,136.2秒。训练损失与输出均为有限值，未见训练异常。
+- **决定：** 保持冻结候选、seed、batch64、更新数与 Selection 规则不变，继续单进程队列；不上调参数、不用当前 Selection 趋势作最终方法判断。
+- **边界：** 仅读取正式 run 训练日志和 Selection 日志；Screen、test、历史 confirmation 与 JR6 Screen 未访问，CSD 尚未完成，不形成算法或泛化结论。
+
+## D-2026-12-13-005 — K-A3-C2 seed 1 完成四分之一训练预算
+
+- **证据：** K-A3-C2 seed `2026121101` 完成5,000/20,000更新。Selection PSNR 在1k至5k分别为27.1605、28.4049、28.9466、29.2387、29.4142 dB；step5,000 Selection elapsed 3,839.1秒。当前训练与反向梯度日志均有限。
+- **决定：** 继续同一冻结训练，不按中途指标改变候选、设置或正式比较矩阵；待训练完成后按冻结计划推进模型 freeze 与一次性 Screen。
+- **边界：** 仅使用训练和 Selection 证据；未访问 Screen、test、历史 confirmation 或 JR6 Screen，不作性能晋级判断。
+
+## D-2026-12-13-006 — K-A3-C2 seed 1 完成 6,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成6,000/20,000更新；Selection PSNR 在2k/3k/4k/5k/6k分别为28.4049/28.9466/29.2387/29.4142/29.5793 dB，step6,000 elapsed 4,588.6秒。训练记录中损失、梯度与预测均有限。
+- **决定：** 维持冻结配置和单进程队列，继续当前 run；不根据中途 Selection 改动网络、损失权重或晋级规则。
+- **边界：** Screen、test、历史 confirmation 和 JR6 Screen 均未访问；Selection 只用于冻结的训练过程，不作为最终方法结论。
+
+## D-2026-12-13-007 — K-A3-C2 seed 1 完成 7,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成7,000/20,000更新；Selection PSNR 在3k/4k/5k/6k/7k分别为28.9466/29.2387/29.4142/29.5793/29.7436 dB，step7,000 elapsed 5,353.3秒。train log 的损失、梯度与预测均有限。
+- **决定：** 继续冻结训练，不据 Selection 进展改变候选、权重或运行预算；完成后再按协议统一 freeze 和评价。
+- **边界：** 未访问 Screen、test、历史 confirmation 或 JR6 Screen；不将该单 seed 中间值解释为泛化或方法晋级证据。
+
+## D-2026-12-13-009 — K-A3-C2 seed 1 完成 9,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成9,000/20,000更新。Selection PSNR 在5k/6k/7k/8k/9k分别为29.4142/29.5793/29.7436/29.8300/29.8765 dB；8k→9k 增幅0.0465 dB，step9,000 Selection elapsed 6,645.5秒。训练损失和梯度有限。
+- **决定：** 不以这一段中途斜率调整训练；保持协议中的20,000步预算、候选和评估程序不变。
+- **边界：** Screen 与历史受保护数据均未访问；结果只用于 Selection 过程记录，不能作为最终性能结论。
+
+## D-2026-12-13-010 — K-A3-C2 seed 1 完成 10,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成10,000/20,000更新。Selection PSNR 在6k/7k/8k/9k/10k分别为29.5793/29.7436/29.8300/29.8765/29.9418 dB；9k→10k 增幅0.0653 dB，step10,000 Selection elapsed 6,948.0秒。日志中的训练损失、梯度与预测均有限。
+- **决定：** 正式 seed 依冻结计划训练到20,000步；不因中途 Selection 增幅提前结束或调整训练矩阵。
+- **边界：** 该值来自 Selection，Screen、test、历史 confirmation 与 JR6 Screen 未访问；不作算法晋级或泛化判断。
+
+## D-2026-12-13-011 — K-A3-C2 seed 1 的 Selection 曲线趋平，预算不变
+
+- **证据：** K-A3-C2 seed `2026121101` 完成12,000/20,000更新。Selection PSNR 在8k/9k/10k/11k/12k分别为29.8300/29.8765/29.9418/30.0296/30.0305 dB；11k→12k 增幅0.0009 dB，step12,000 elapsed 7,539.1秒。
+- **决定：** 当前单 seed Selection 局部平台不改变预冻结20,000步预算或训练矩阵；继续运行以保留充分训练比较。
+- **边界：** 这是 Selection 观察，不访问 Screen/test/confirmation，也不用于提前停训或作候选晋级结论。
+
+## D-2026-12-13-012 — K-A3-C2 seed 1 完成 16,000 步，保持原预算
+
+- **证据：** K-A3-C2 seed `2026121101` 完成16,000/20,000更新。Selection PSNR 在12k/13k/14k/15k/16k分别为30.0305/30.0922/30.1280/30.1542/30.1518 dB；15k→16k 微降0.0024 dB，step16,000 elapsed 8,720.6秒。
+- **决定：** 局部 Selection 波动不构成改变冻结预算的依据，继续至20,000步。
+- **边界：** 未访问 Screen、test、confirmation 或 JR6 Screen；不将 Selection 单点波动解释为泛化变化。
+
+## D-2026-12-13-013 — K-A3-C2 seed 1 完成 17,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成17,000/20,000更新。Selection PSNR 在13k/14k/15k/16k/17k分别为30.0922/30.1280/30.1542/30.1518/30.1925 dB；16k→17k 回升0.0407 dB，Selection elapsed 9,016.0秒。
+- **决定：** 保持协议中20,000步正式训练预算，继续剩余3,000步；不根据中途波动改动候选或训练参数。
+- **边界：** Screen 与历史受保护数据未访问；当前结果仅为单 seed Selection 过程数据。
+
+## D-2026-12-13-014 — K-A3-C2 seed 1 完成 19,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成19,000/20,000更新；Selection PSNR 在15k/16k/17k/18k/19k分别为30.1542/30.1518/30.1925/30.1933/30.1945 dB。18k→19k 增幅0.0011 dB，Selection elapsed 9,605.6秒。
+- **决定：** 完成冻结的最后1,000步，不据平台提前停训；完成后核验 manifest 与 checkpoint，再进入既定后续矩阵。
+- **边界：** 仅为单 seed Selection 记录；未访问 Screen、test、历史 confirmation 或 JR6 Screen。
+
+## D-2026-12-13-015 — 完成 K-A3-C2 seed 1，继续 seed 2
+
+- **证据：** K-A3-C2 seed `2026121101` 完成20,000更新；best Selection PSNR 30.1946094 dB（step20,000），elapsed 9,904.85秒；峰值 allocated/reserved 490,648,064/618,659,840 bytes（467.9/590.0 MiB）。`best.pt` SHA256 为 `f7251c7f41084d7bf113902db234a8d84884103d7e8e8a21c336a5297ee4e194`；manifest 声明的 best/last/resume_state SHA 均逐文件核对通过。seed `2026121102` 已在同一 runner 中开始，达到step500。
+- **决定：** 登记 seed 1 complete，按冻结队列继续 K-A3-C2 后续配对 seed；不据单 seed Selection 判定参数化效果。
+- **边界：** manifest 的 test access/use flags 均为 false；Screen、test、confirmation 和 JR6 Screen 未访问。
+
+## D-2026-12-13-016 — K-A3-C2 seed 2 开始正式训练
+
+- **证据：** seed `2026121101` 的完成 manifest 与三个 checkpoint 文件哈希逐一匹配。正式队列随后启动 K-A3-C2 seed `2026121102`，完成1,000/20,000更新；step1,000 Selection PSNR 为27.8741 dB，训练记录有限。
+- **决定：** 保持 seed 与配置不变，继续第二个 CSD 正式 seed；不与已完成 seed 的中间 Selection 直接作性能比较。
+- **边界：** 只查看训练/Selection 日志和 seed 1 完成 manifest；未访问 Screen、test、历史 confirmation 或 JR6 Screen。
+
+## D-2026-12-13-017 — K-A3-C2 seed 2 完成 2,000 步
+
+- **证据：** seed `2026121102` 完成2,000/20,000更新；Selection PSNR 在1k/2k分别为27.8741/28.6477 dB，step2,000 elapsed 592.6秒。训练损失、梯度与预测均有限。
+- **决定：** 继续该冻结 seed；不以不同 seed 的中间 Selection 分数作对照结论。
+- **边界：** 仅为训练/Selection 过程观测；Screen、test、历史 confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-018 — K-A3-C2 seed 2 完成 3,000 步
+
+- **证据：** seed `2026121102` 完成3,000/20,000更新；Selection PSNR 在1k/2k/3k为27.8741/28.6477/29.0100 dB，2k→3k 增加0.3623 dB，step3,000 elapsed 889.7秒。loss/gradient 均有限。
+- **决定：** 继续冻结 seed 和训练计划；不与 seed 1 的中途曲线比较。
+- **边界：** 只登记 Selection 与训练日志；未访问 Screen、test、confirmation 或 JR6 Screen。
+
+## D-2026-12-13-019 — K-A3-C2 seed 2 完成 4,000 步
+
+- **证据：** seed `2026121102` 完成4,000/20,000更新；Selection PSNR 在1k/2k/3k/4k为27.8741/28.6477/29.0100/29.2856 dB，step4,000 Selection elapsed 1,188.7秒。训练 loss 与梯度有限。
+- **决定：** 保持冻结训练矩阵继续运行，不以 seed 2 中途分数比较 seed 1 或其他方法。
+- **边界：** 仅使用 train/Selection 日志；Screen、test、confirmation、JR6 Screen 均未访问。
+
+## D-2026-12-13-020 — K-A3-C2 seed 2 完成四分之一预算
+
+- **证据：** seed `2026121102` 完成5,000/20,000更新；Selection PSNR 在1k至5k为27.8741、28.6477、29.0100、29.2856、29.4548 dB；step5,000 elapsed 1,485.5秒。训练损失、梯度有限。
+- **决定：** 按冻结计划继续至20,000更新，不据中间值改变配置或比较矩阵。
+- **边界：** 仅为该 seed 的训练/Selection 记录；无 Screen、test、confirmation 或 JR6 Screen 访问。
+
+## D-2026-12-13-021 — K-A3-C2 seed 2 完成 6,000 步
+
+- **证据：** seed `2026121102` 完成6,000/20,000更新；Selection PSNR 在2k/3k/4k/5k/6k为28.6477/29.0100/29.2856/29.4548/29.5748 dB，step6,000 elapsed 1,782.2秒。训练记录均为有限值。
+- **决定：** 沿用20,000步冻结预算继续训练，不据单 seed 中途分数改变配置。
+- **边界：** 未访问 Screen、test、confirmation 或 JR6 Screen；这些值仅属于 Selection 过程数据。
+
+## D-2026-12-13-022 — K-A3-C2 seed 2 完成 7,000 步
+
+- **证据：** seed `2026121102` 完成7,000/20,000更新；Selection PSNR 在3k/4k/5k/6k/7k分别为29.0100/29.2856/29.4548/29.5748/29.6845 dB，Selection elapsed 2,078.8秒。训练日志有限。
+- **决定：** 继续冻结 seed 和计划，不基于单 seed 中间值改变模型选择或损失设置。
+- **边界：** 仅使用训练/Selection 数据；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-023 — K-A3-C2 seed 2 完成 8,000 步
+
+- **证据：** seed `2026121102` 训练日志到8,200/20,000更新；最新Selection检查点step8,000的PSNR为29.7889 dB，Selection elapsed 2,378.2秒。训练损失和梯度记录有限。
+- **决定：** 保持冻结训练预算与单进程队列，按计划继续；不依据单 seed 中间 Selection 值调整候选或配置。
+- **边界：** 结果仅来自训练/Selection；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-024 — K-A3-C2 seed 2 完成 9,000 步
+
+- **证据：** seed `2026121102` 训练日志到9,400/20,000更新；最新Selection检查点step9,000的PSNR为29.8745 dB，Selection elapsed 2,674.3秒。当前训练日志中的损失和梯度为有限值。
+- **决定：** 沿用冻结配置与20,000步预算，单进程继续；不根据单 seed 中途值调整模型选择或损失。
+- **边界：** 仅为训练/Selection 过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-025 — K-A3-C2 seed 2 完成 10,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到10,000/20,000更新；Selection PSNR为29.8800 dB，Selection elapsed 2,973.8秒。step10,000训练损失、各加权项与梯度记录均有限。
+- **决定：** 保持冻结协议、seed 和批量设置，继续单进程训练至20,000步。
+- **边界：** 仅为训练/Selection过程记录；未访问 Screen、test、confirmation 或 JR6 Screen。
+
+## D-2026-12-13-026 — K-A3-C2 seed 2 完成 11,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到11,000/20,000更新；Selection PSNR为29.9744 dB，Selection elapsed 3,269.3秒。训练损失、加权项与梯度记录均有限。
+- **决定：** 维持冻结设置与预算，按单进程队列继续。
+- **边界：** 仅为训练/Selection过程观察；未访问 Screen、test、confirmation 或 JR6 Screen。
+
+## D-2026-12-13-027 — K-A3-C2 seed 2 完成 12,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到12,000/20,000更新；Selection PSNR为30.0048 dB，Selection elapsed 3,567.9秒。训练损失、加权项与梯度记录均有限。
+- **决定：** 维持冻结协议、seed 与训练预算，按单进程队列继续。
+- **边界：** 仅为训练/Selection过程观察；未访问 Screen、test、confirmation 或 JR6 Screen。
+
+## D-2026-12-13-028 — K-A3-C2 seed 2 完成 13,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到13,000/20,000更新；Selection PSNR为29.9965 dB，Selection elapsed 3,866.1秒，相较12k的30.0048 dB回落0.0083 dB。训练损失、加权项与梯度记录均有限。
+- **决定：** 视为中途小幅波动，维持冻结预算、协议和训练队列，不按单点 Selection 改动配置。
+- **边界：** 仅为训练/Selection过程观察；未访问 Screen、test、confirmation 或 JR6 Screen。
+
+## D-2026-12-13-029 — K-A3-C2 seed 2 完成 14,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到14,000/20,000更新；Selection PSNR为30.0755 dB，Selection elapsed 4,162.8秒，较13k回升0.0789 dB。训练损失与梯度有限。独立监控命令 `nvidia-smi` 返回驱动连接错误；同一训练会话随后继续到14,000步。
+- **决定：** 不因独立监控命令错误重启训练；保持冻结设置继续。监控原始输出单独留档。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；没有第二个 Phase K runner。
+
+## D-2026-12-13-030 — K-A3-C2 seed 2 完成 15,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到15,000/20,000更新；Selection PSNR为30.1336 dB，Selection elapsed 4,458.6秒，较14k提升0.0581 dB；训练损失与梯度有限。源码闭包清单19个文件哈希逐项核验通过。
+- **决定：** 按冻结设置继续训练，不依据中途 Selection 变化更改候选或损失。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；未重启活动训练。
+
+## D-2026-12-13-031 — K-A3-C2 seed 2 完成 16,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到16,000/20,000更新；Selection PSNR为30.1578 dB，Selection elapsed 4,757.2秒，较15k提升0.0242 dB。训练日志有限。
+- **决定：** 保持冻结配置和20,000步预算，继续单进程运行。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；不把该 Selection 观察解释为模型效果。
+
+## D-2026-12-13-032 — K-A3-C2 seed 2 完成 17,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到17,000/20,000更新；Selection PSNR为30.1537 dB，Selection elapsed 5,053.5秒，较16k的30.1578 dB回落0.0041 dB；训练损失与梯度有限。
+- **决定：** 该幅度记为中途小波动；继续冻结训练，不调整模型或损失。
+- **边界：** 仅为训练/Selection观察，未访问 Screen、test、confirmation 或 JR6 Screen。
+
+## D-2026-12-13-033 — K-A3-C2 seed 2 完成 18,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到18,000/20,000更新；Selection PSNR为30.1797 dB，Selection elapsed 5,350.0秒，较17k的30.1537 dB提升0.0260 dB。训练记录有限。
+- **决定：** 按冻结预算继续至20,000步，不根据单 seed 中间结果变更配置。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；该值仅属于 Selection。
+
+## D-2026-12-13-034 — K-A3-C2 seed 2 完成 19,000 步
+
+- **证据：** seed `2026121102` 的训练与Selection日志均到19,000/20,000更新；Selection PSNR为30.1785 dB，Selection elapsed 5,646.2秒，较18k回落0.0011 dB；训练损失与梯度有限。
+- **决定：** 该变化为小幅波动，维持冻结计划，继续至20,000步。
+- **边界：** 仅为训练/Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-035 — 完成 K-A3-C2 seed 2，继续 seed 3
+
+- **证据：** seed `2026121102` 完成20,000更新，best/终点 Selection PSNR均为30.1808 dB（step20,000），elapsed 5,942.7秒，peak allocated/reserved 469.2/590.0 MiB。best/last/resume_state SHA256 分别为 `7236ff3669d885275a00f6139d409c05ff08d3076401d1f7145c2893c7542821`、`2e8e6e3aa8e9b5229964c6e2debfae545a45f7f2c596282e1fecd12dec13a7ae`、`35c87b597b081a90cae82cb8fb16732f635aec432e0017f930c62b2367bc60b6`；三者与 manifest 一致。训练日志201行无重复步、数值有限；6项源码指纹与闭包快照匹配，test flags false。
+- **决定：** 按原冻结队列在同一训练进程开始 seed `2026121103`；当前训练与Selection到step1,000/20,000，Selection PSNR 27.0984 dB。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。Selection 只记录过程，不构成算法效果结论。
+
+
+## D-2026-12-13-036 — K-A3-C2 seed 3 完成首个 Selection 检查点
+
+- **证据：** seed `2026121103` 训练与Selection均到1,000/20,000更新，Selection PSNR 27.0984 dB。训练损失与梯度有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；首个检查点仅属训练过程数据。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-037 — K-A3-C2 seed 3 完成第二个 Selection 检查点
+
+- **证据：** seed `2026121103` 的Selection完成2,000/20,000更新，PSNR为28.6190 dB，elapsed 596.1秒；训练日志已到step2,100/20,000，记录值有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-038 — K-A3-C2 seed 3 完成第三个 Selection 检查点
+
+- **证据：** seed `2026121103` 的Selection完成3,000/20,000更新，PSNR为29.1153 dB，elapsed 896.3秒；训练日志已到step3,100/20,000，记录值有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-039 — K-A3-C2 seed 3 完成第四个 Selection 检查点
+
+- **证据：** seed `2026121103` 的Selection完成4,000/20,000更新，PSNR为29.2691 dB，elapsed 1,192.9秒；训练日志已到step4,100/20,000，记录值有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-040 — K-A3-C2 seed 3 完成第五个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到5,000/20,000更新，Selection PSNR为29.5444 dB，elapsed 1,489.3秒；训练日志损失和梯度为有限值。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-041 — K-A3-C2 seed 3 完成第六个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到6,000/20,000更新，Selection PSNR为29.6391 dB，elapsed 1,785.7秒；训练记录有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-042 — K-A3-C2 seed 3 完成第七个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到7,000/20,000更新，Selection PSNR为29.6470 dB，elapsed 2,082.2秒；训练记录有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-043 — K-A3-C2 seed 3 完成第八个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到8,000/20,000更新，Selection PSNR为29.7676 dB，elapsed 2,378.4秒；训练记录有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-044 — K-A3-C2 seed 3 完成第九个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到9,000/20,000更新，Selection PSNR为29.8350 dB，elapsed 2,674.5秒；训练记录有限。
+- **决定：** 按冻结 seed 与20,000步预算继续；Selection检查点只用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-045 — K-A3-C2 seed 3 完成第十个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到10,000/20,000更新，Selection PSNR为29.8262 dB，elapsed 2,971.0秒；相较9,000步回落0.0088 dB，训练记录有限。
+- **决定：** 该单点波动不改变预登记配置或选点规则，继续至20,000步预算。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；此值仅作训练过程记录。
+
+## D-2026-12-13-046 — K-A3-C2 seed 3 完成第十二个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到12,000/20,000更新，Selection PSNR为29.9819 dB，elapsed 3,561.7秒；训练日志连续推进且记录有限。
+- **决定：** 按冻结预算继续至20,000步；Selection检查点只用于过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-047 — K-A3-C2 seed 3 完成第十三个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到13,000/20,000更新，Selection PSNR为29.9580 dB，elapsed 3,858.3秒；较12,000步回落0.0239 dB，训练记录有限。
+- **决定：** 按冻结计划继续至20,000步；此过程变化不用于提前选模或调参。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-048 — K-A3-C2 seed 3 完成第十四个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到14,000/20,000更新，Selection PSNR为30.0703 dB，elapsed 4,154.6秒；较13,000步回升0.1124 dB，训练记录有限。
+- **决定：** 按冻结预算继续至20,000步；不以单 seed Selection 趋势提前选模。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-049 — K-A3-C2 seed 3 完成第十五个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到15,000/20,000更新，Selection PSNR为30.1226 dB，elapsed 4,450.9秒；训练损失和梯度记录有限。
+- **决定：** 继续至冻结的20,000步终点，再按预登记规则汇总。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；此值仅作训练过程记录。
+
+## D-2026-12-13-050 — K-A3-C2 seed 3 完成第十八个 Selection 检查点
+
+- **证据：** seed `2026121103` 的训练与Selection均到18,000/20,000更新，Selection PSNR为30.1404 dB，elapsed 5,336.6秒；训练损失和梯度有限。
+- **决定：** 继续至冻结的20,000步终点，再按预登记规则汇总。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；此值仅作训练过程记录。
+
+## D-2026-12-13-051 — K-A3-C2 seed 3 完成 20,000 步
+
+- **证据：** manifest为complete，实际完成20,000/20,000更新；best/终点Selection PSNR 30.1454 dB（step20,000），elapsed 5,927.5秒，peak allocated/reserved 470.4/590.0 MiB。best/last/resume_state SHA256分别为 `a7b45c80c8d15a885eb59f6e3d70466c5a76063f5533120548474fde6acd0c59`、`b15dfac22617f395172ff46b070e7dd1a59f79d4dcfb0a10cec528d31191ce08`、`c85c599e5393521afba6e35702963e29897ebf825c70641a18a7fdb547482c40`，均与manifest一致。训练日志201行、Selection日志20行均步序唯一且数值有限；6/6源码指纹匹配19文件闭包快照，test flags为false。
+- **决定：** 标记 K-A3-C2 三 seed 训练完成，按冻结队列继续后续正式 A 项目；候选比较留待全矩阵与Screen流程完成。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；Selection用于训练选点，不支撑泛化主张。
+
+## D-2026-12-13-052 — K-A4 seed 1 完成首个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection到1,000/20,000更新，Selection PSNR为26.2904 dB，elapsed 553.2秒；训练记录有限。
+- **决定：** 按冻结配置和20,000步预算继续；该初始值仅为训练过程观察。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-053 — K-A4 seed 1 完成第二个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到2,000/20,000更新，Selection PSNR为26.4576 dB，elapsed 1,102.8秒；较1,000步上升0.1672 dB，训练记录有限。
+- **决定：** 按冻结配置和20,000步预算继续；过程分数不构成方法比较结论。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-054 — K-A4 seed 1 完成第三个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到3,000/20,000更新，Selection PSNR为26.9603 dB，elapsed 1,649.5秒；较2,000步上升0.5028 dB，训练记录有限。
+- **决定：** 继续按冻结配置训练至20,000步；过程指标不构成候选比较结论。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-055 — K-A4 seed 1 完成第四个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到4,000/20,000更新，Selection PSNR为27.5740 dB，elapsed 2,200.3秒；较3,000步上升0.6137 dB，训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程分数不触发停止或调参。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-056 — K-A4 seed 1 完成第五个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到5,000/20,000更新，Selection PSNR为27.9974 dB，elapsed 2,773.6秒；较4,000步上升0.4233 dB，训练记录有限。
+- **决定：** 按冻结配置与20,000步预算继续；过程结果不改变方法排名。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-057 — K-A4 seed 1 完成第六个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到6,000/20,000更新，Selection PSNR为28.2592 dB，elapsed 3,352.1秒；训练记录有限。
+- **决定：** 按冻结配置与预算继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；当前值只用于过程记录。
+
+## D-2026-12-13-058 — K-A4 seed 1 完成第七个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到7,000/20,000更新，Selection PSNR为28.3229 dB，elapsed 4,508.8秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程值只用于训练记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-059 — K-A4 seed 1 完成第八个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到8,000/20,000更新，Selection PSNR为28.4569 dB，elapsed 5,061.2秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程分数仅作训练监测。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-060 — K-A4 seed 1 完成第九个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到9,000/20,000更新，Selection PSNR为28.6055 dB，elapsed 5,610.1秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；Selection过程值不用于预先比较。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-061 — K-A4 seed 1 完成第十个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到10,000/20,000更新，Selection PSNR为28.6124 dB，elapsed 6,158.9秒；较9,000步提升0.0069 dB，训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；不以过程值改动候选。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-062 — K-A4 seed 1 完成第十一个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到11,000/20,000更新，Selection PSNR为28.7771 dB，elapsed 6,708.3秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程结果不用于提前调整。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-063 — K-A4 seed 1 完成第十二个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到12,000/20,000更新，Selection PSNR为28.8704 dB，elapsed 7,256.5秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；此过程分数不触发训练参数调整。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-064 — K-A4 seed 1 完成第十三个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到13,000/20,000更新，Selection PSNR为28.9017 dB，elapsed 7,806.1秒；训练记录有限。
+- **决定：** 按冻结预算继续训练至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-065 — K-A4 seed 1 完成第十四个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到14,000/20,000更新，Selection PSNR为28.9400 dB，elapsed 8,354.7秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程分数不影响预登记决策。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-066 — K-A4 seed 1 完成第十五个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到15,000/20,000更新，Selection PSNR为28.9936 dB，elapsed 8,903.7秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程结果不改动选择规则。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-067 — K-A4 seed 1 完成第十七个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到17,000/20,000更新，Selection PSNR为29.0235 dB，elapsed 9,998.7秒；训练记录有限。
+- **决定：** 按冻结预算继续至20,000步；该过程结果不参与最终模型选择。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-068 — K-A4 seed 1 完成第十八个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到18,000/20,000更新，Selection PSNR为29.0260 dB，elapsed 10,548.2秒；训练损失与梯度记录有限。
+- **决定：** 按冻结计划继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-069 — K-A4 seed 1 完成第十九个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121101` 的训练与Selection均到19,000/20,000更新，Selection PSNR为29.0275 dB，elapsed 11,096.3秒；训练记录有限。
+- **决定：** 继续至冻结的20,000步终点。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-070 — K-A4 seed 1 完成 20,000 步
+
+- **证据：** manifest为complete，完成20,000/20,000更新；best Selection 29.0275 dB（step19,000），终点29.0272 dB；elapsed 11,645.3秒，peak allocated/reserved 1,599.1/2,088.0 MiB。三项checkpoint哈希一致；训练日志201行、Selection日志20行均步序唯一且数值有限；6/6源码指纹匹配19文件闭包，test flags false。
+- **决定：** 标记 K-A4 seed1 完成，按原冻结串行队列继续剩余 seed。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问；候选比较等待完整矩阵。
+
+## D-2026-12-13-071 — K-A4 seed 2 完成首个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection到1,000/20,000更新，Selection PSNR为26.3472 dB，elapsed 550.5秒；训练记录有限。
+- **决定：** 按冻结配置与20,000步预算继续；首点仅用于训练过程记录。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-072 — K-A4 seed 2 完成第二个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到2,000/20,000更新，Selection PSNR为26.8055 dB，elapsed 1,099.2秒；较1,000步提高0.4583 dB，训练记录有限。
+- **决定：** 按冻结配置继续至20,000步，过程分数不改变训练或选点规则。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-073 — K-A4 seed 2 完成第三个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到3,000/20,000更新，Selection PSNR为27.4556 dB，elapsed 1,647.5秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程值不影响模型选择。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-074 — K-A4 seed 2 完成第四个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到4,000/20,000更新，Selection PSNR为27.6352 dB，elapsed 2,196.0秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-075 — K-A4 seed 2 完成第五个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到5,000/20,000更新，Selection PSNR为28.0119 dB，elapsed 2,744.4秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；过程值只用于监控。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-076 — K-A4 seed 2 完成第六个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到6,000/20,000更新，Selection PSNR为28.1588 dB，elapsed 3,293.0秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步，不据单次 Selection 值调整训练。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-077 — K-A4 seed 2 完成第七个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到7,000/20,000更新，Selection PSNR为28.3826 dB，elapsed 3,840.6秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-078 — K-A4 seed 2 完成第八个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到8,000/20,000更新，Selection PSNR为28.5769 dB，elapsed 4,388.1秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-079 — K-A4 seed 2 完成第九个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到9,000/20,000更新，Selection PSNR为28.7323 dB，elapsed 4,936.3秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-080 — K-A4 seed 2 完成第十个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到10,000/20,000更新，Selection PSNR为28.6172 dB，elapsed 5,484.5秒；较9,000步回落0.1151 dB，训练记录有限。
+- **决定：** 按冻结配置继续至20,000步；单点波动不触发调参或停止。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-081 — K-A4 seed 2 完成第十一个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到11,000/20,000更新，Selection PSNR为28.9040 dB，elapsed 6,033.4秒；训练记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-082 — K-A4 seed 2 完成第十二个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到12,000/20,000更新，Selection PSNR为28.9873 dB，elapsed 6,588.7秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-083 — K-A4 seed 2 完成第十三个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到13,000/20,000更新，Selection PSNR为28.9280 dB，elapsed 7,142.8秒；训练 loss 与梯度记录有限。
+- **决定：** 该检查点低于12,000步值，按预登记规则继续冻结训练，不依据单点波动提前停止。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-084 — K-A4 seed 2 完成第十四个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到14,000/20,000更新，Selection PSNR为29.0737 dB，elapsed 7,697.6秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步，单个检查点波动不触发配置变更。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-085 — K-A4 seed 2 完成第十五个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到15,000/20,000更新，Selection PSNR为29.0935 dB，elapsed 8,250.1秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-086 — K-A4 seed 2 完成第十六个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到16,000/20,000更新，Selection PSNR为29.1330 dB，elapsed 8,804.8秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-087 — K-A4 seed 2 完成第十七个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到17,000/20,000更新，Selection PSNR为29.1294 dB，elapsed 9,362.4秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步；该值与16,000步相近，不触发配置变更。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-088 — K-A4 seed 2 完成第十八个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到18,000/20,000更新，Selection PSNR为29.1566 dB，elapsed 9,917.5秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-089 — K-A4 seed 2 完成第十九个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121102` 的训练与Selection均到19,000/20,000更新，Selection PSNR为29.1512 dB，elapsed 10,473.8秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置完成剩余1,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-090 — K-A4 seed 2 完成20,000步
+
+- **证据：** run manifest 标记 complete，训练日志201行、Selection日志20行，步序连续且数值有限；best Selection PSNR为29.1566 dB（step18,000），终点为29.1508 dB，elapsed 11,030.1秒；peak allocated/reserved为1,599.7/2,088.0 MiB。best/last/resume_state SHA256分别为`0f194abc0dee86853470522d040223573a9987e42dad6e48bfef3a0a225103e8`、`e5a9ca36ecf2728249b0e1b76a774a5250299976a6033af288d355b4ba1c1270`、`70b6c1a0335cc51db3dcbd4a533216196c01b6d395cb74f66675fafac24adc8c`，均与manifest一致；六项已声明源码指纹匹配闭包，test flags false。
+- **决定：** 按冻结串行队列继续 K-A4 seed3。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-091 — K-A4 seed 3 完成第一个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到1,000/20,000更新，Selection PSNR为25.8470 dB，elapsed 556.0秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-092 — K-A4 seed 3 完成第二个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到2,000/20,000更新，Selection PSNR为26.6578 dB，elapsed 1,112.1秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-093 — K-A4 seed 3 完成第三个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到3,000/20,000更新，Selection PSNR为27.5137 dB，elapsed 1,668.4秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-094 — K-A4 seed 3 完成第四个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到4,000/20,000更新，Selection PSNR为27.8706 dB，elapsed 2,225.1秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-095 — K-A4 seed 3 完成第五个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到5,000/20,000更新，Selection PSNR为28.2891 dB，elapsed 2,781.9秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-096 — K-A4 seed 3 完成第六个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到6,000/20,000更新，Selection PSNR为28.5859 dB，elapsed 3,338.5秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-097 — K-A4 seed 3 完成第七个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到7,000/20,000更新，Selection PSNR为28.7851 dB，elapsed 3,895.1秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-098 — K-A4 seed 3 完成第八个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到8,000/20,000更新，Selection PSNR为28.9227 dB，elapsed 4,451.5秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-099 — K-A4 seed 3 完成第九个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到9,000/20,000更新，Selection PSNR为29.0093 dB，elapsed 5,008.0秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步；单个 Selection 结果不构成阶段结论。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-100 — K-A4 seed 3 完成第十个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到10,000/20,000更新，Selection PSNR为29.0393 dB，elapsed 5,564.7秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-101 — K-A4 seed 3 完成第十一个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到11,000/20,000更新，Selection PSNR为29.1098 dB，elapsed 6,121.9秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-102 — K-A4 seed 3 完成第十二个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到12,000/20,000更新，Selection PSNR为29.1724 dB，elapsed 6,678.7秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-103 — K-A4 seed 3 完成第十三个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到13,000/20,000更新，Selection PSNR为29.2255 dB，elapsed 7,235.1秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-104 — K-A4 seed 3 完成第十四个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到14,000/20,000更新，Selection PSNR为29.2266 dB，elapsed 7,791.8秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-105 — K-A4 seed 3 完成第十五个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到15,000/20,000更新，Selection PSNR为29.2903 dB，elapsed 8,348.2秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-106 — K-A4 seed 3 完成第十六个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到16,000/20,000更新，Selection PSNR为29.2901 dB，elapsed 8,904.8秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-107 — K-A4 seed 3 完成第十七个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到17,000/20,000更新，Selection PSNR为29.3040 dB，elapsed 9,461.4秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-108 — K-A4 seed 3 完成第十八个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到18,000/20,000更新，Selection PSNR为29.3157 dB，elapsed 10,017.8秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-109 — K-A4 seed 3 完成第十九个 Selection 检查点
+
+- **证据：** K-A4 seed `2026121103` 训练与Selection均到19,000/20,000更新，Selection PSNR为29.3058 dB，elapsed 10,574.7秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置完成剩余1,000步，不按单点波动改设置。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-14-110 — K-A4 seed 3 完成20,000步并启动 K-A5 seed 1
+
+- **证据：** K-A4 seed `2026121103` 的manifest标记complete，20,000 updates；best/终点 Selection PSNR为29.3157/29.3127 dB（best step18,000），elapsed 11,131.3秒，peak allocated/reserved为1,600.3/2,090.0 MiB。训练日志201行、Selection日志20行连续且数值有限；best/last/resume_state SHA256分别为`39c7a6390af49b011a77df3ea898f789296f66f3406f2ca50260d43d0e8dd9e0`、`f483388173fd1bab0caea1aeb615c86258fbe8b1db6edf979c812f517c0a2248`、`cc39b4662b9d5126e3f5b0d5864d5fe1711218879a2579783070eadfc458d4f6`，均与manifest一致；六项源码指纹匹配闭包，test flags false。K-A5 seed `2026121101` 已开始，当前100步。
+- **决定：** 按冻结队列继续 K-A5 seed1。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-14-111 — K-A5 seed 1 完成首个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到1,000/20,000更新，Selection PSNR为29.6250 dB，elapsed 602.0秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-14-112 — K-A5 seed 1 完成第二个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到2,000/20,000更新，Selection PSNR为30.2319 dB，elapsed 1,201.3秒；训练 loss 与梯度记录有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+## D-2026-12-13-008 — K-A3-C2 seed 1 完成 8,000 步
+
+- **证据：** K-A3-C2 seed `2026121101` 完成8,000/20,000更新。Selection PSNR 在4k/5k/6k/7k/8k分别为29.2387/29.4142/29.5793/29.7436/29.8300 dB；step8,000 elapsed 6,108.4秒。train log 各损失和梯度均为有限值。
+- **决定：** 维持冻结配置，继续正式 seed；当前 Selection 趋势不改变候选选择或最终评价规则。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 仍未访问；结果仅代表复用 Selection 上的训练过程观察。
+
+## D-2026-12-12-001 — 隔离并发恢复尝试，正式 seed 干净重训
+
+- **证据：** K-A0 seed `2026121102` 发现三个 `train-formal-a --resume` 进程同时运行；同一步训练日志有不同 elapsed 值，checkpoint 写入来源无法确认。
+- **决定：** 三个已核实 Phase K 进程均发 SIGTERM；整个竞争 run 移入 `runs/_interrupted/k_a0_s2026121102_concurrent_20261212/`，不用于正式结果。400步无 checkpoint 的先前尝试亦独立保留。相同 frozen seed/config 在干净 run 路径从 step1 重训。
+- **边界：** 不改 v5 训练参数、seed、Selection 决策或 gate；不访问 Screen/test/confirmation。事件和文件哈希在 `diagnostics/phase_k_recovery_20261212.json`。
+
+## D-2026-12-12-002 — 修正冻结前的单侧 bootstrap p 值
+
+代码审查发现旧实现直接统计未中心化 bootstrap draws 落在 null 以下；对偏斜分布不对应零假设单侧尾概率。现改为将 bootstrap 分布中心平移到 null 后比较观测统计量，并以偏斜已知样例、非零 null 与原 Phase K 统计测试验证。没有改动协议阈值，且 Screen 尚未开启。
+
+## D-2026-12-12-003 — 开屏前补 cohort 元数据与产物完整性校验
+
+- **证据：** 独立只读审查发现旧 Screen runner 将 A/B/C 的 group ID 集合相互比较，而冻结 v5 使用不同 ID namespace；同时未核验 scene type、looks 与真实 cohort 清单的对应关系，分析/图件入口也未比较完成标记记录的 CSV 和定性捕获文件哈希。
+- **决定：** 在 Screen 前加入 cohort 内完整覆盖和冻结元数据核对；捕获 manifest 记录每个 run×cohort prediction NPZ 的 group IDs 与 SHA256，图件入口验证 CSV、capture manifest、cohort NPZ 和 prediction NPZ 的哈希链。runner 的正式评价/分析入口及其传递源码指纹在训练队列结束后统一修改，避免训练中改变源指纹。v5 生成器映射保持不变。
+- **验证：** 14 项 Screen 元数据、哈希链与定性捕获测试通过；Phase K 全量68项测试及相关脚本 `py_compile` 通过；实际 Screen 尚未访问。
+- **解释边界：** looks 按 group index `%4`、scene type 按 `%8` 分配，Screen-C stress 也依 `%4` 分配，故每个 scene type 只对应一个 looks/stress 条件；相应分层仅为耦合分布的描述，不能识别独立噪声或压力效应。
+
+## D-2026-12-12-004 — 从 step 6000 完整状态恢复停滞训练
+
+- **证据：** K-A0 seed `2026121102` 训练进程保持存活，但 train/selection 日志三小时以上无更新；日志尾为 step 6200，而 `resume_state.pt`、`last.pt` 均来自完整 step 6000 状态。
+- **决定：** 将未提交日志原样复制到 `diagnostics/k_a0_s2026121102_no_progress_20261212/` 并记录 SHA256；停止唯一进程，从 step 6000 checkpoint 单进程恢复。运行器按恢复合同将活动日志截断到 step 6000 并重算后续更新；恢复后已观察到 step 6500，继续监控。
+- **边界：** 不拼接未检查点化的 step 6001–6200 到正式轨迹，不修改协议、配置、seed 或模型；Screen/test/confirmation 未访问。
+
+## D-2026-12-12-005 — 完成 K8 来源/许可复核并排除既有数据作为新候选
+
+- **事实：** Mendeley Data 上的 2026 Sentinel-1 多时相去斑数据页列明 CC BY 4.0、512×512 全球 VV/VH 样本、5–25 景多时相参考及坐标/GEE ID；配套论文标注 GRD-HD 产品并说明参考由多时相平均构建。项目既有 Phase E 记录确认相同 DOI 已用于 GT25 VV 表示域合成代理，单景 SAR 包与 GT25 没有同地点/轨道/极化直接配对键。SAR2SAR 仓库列 GPL-3.0、MERLIN 关联代码列 MIT；这些代码许可证不代表各自影像数据许可。SDS-SAR 与 Speckle2Void 可见仓库根目录没有 LICENSE，相关数据包权利未从 README 确立。
+- **决定：** 完成来源/许可复核；该 Mendeley 数据属于已用来源，不计为新独立候选，也不重下载、不重用既有 split/roles。当前审查范围没有建立新的真实 SAR–optical 或可独立分组真实训练 cohort；Phase K 按冻结计划继续合成路线。
+- **边界：** 本桌面调查不访问本地影像载荷，不改变 Phase K v5 训练或 Screen 阶段资格。调查证据见[真实数据路线核验](PHASE_K_REAL_DATA_ROUTE.md)。
+
+## D-2026-12-12-006 — 完成恢复后的首个正式 A seed
+
+- **证据：** K-A0 seed `2026121102` 从 step6000 完整状态单进程恢复后完成20,000更新；Selection最佳 PSNR 为30.9377 dB（step18000），终点为30.9368 dB，elapsed 7,092.6秒。best checkpoint SHA256 `50b8887631ff2a3cce5640b55ecf9240ab2fd9b7622b748a36ad790ecec26de6`；同一 `train-formal-a --resume` 队列继续执行其余冻结模型/seed。
+- **决定：** 仅登记为训练与 Selection 完成；保持协议、Selection 入选方法、训练设置和 Screen gate 不变。继续单进程完成剩余 A/B 与鲁棒性矩阵。
+- **边界：** Selection 不是独立 Screen，不用于泛化或晋级结论；未访问 Screen、test、历史 confirmation 或 JR6 Screen。
+
+## D-2026-12-12-007 — 从完整 checkpoint 恢复第二次停滞的正式 seed
+
+- **证据：** K-A0 seed `2026121103` 训练日志最后更新在step10800，约2小时45分未再变化；唯一进程仍占约53% CPU，但GPU利用率持续为0%。运行目录里的最新完整状态为step10500，配置哈希、`phase_k_training.py` 源码哈希及optimizer/scheduler/scaler/RNG状态均通过核验。
+- **决定：** 停止该无进展进程；将step10800尾日志、Selection日志、checkpoint与队列 stdout 原样复制到 `_interrupted/k_a0_s2026121103_no_progress_20261212/` 并记录SHA256。沿用同一run/config从完整step10500 checkpoint单进程恢复；恢复器截断活动日志未检查点化的10501–10800尾部。恢复后训练已到step10900。
+- **边界：** 不修改模型、协议、seed 或超参数；无第二写入者。Screen、test、confirmation未访问。
+
+## D-2026-12-12-008 — 完成恢复后的 A0 第三个正式 seed
+
+- **证据：** K-A0 seed `2026121103` 从step10500完整状态恢复后完成20,000更新；Selection最佳 PSNR 30.991940 dB（step20000），elapsed 6,904.4秒，峰值allocated 460.4 MiB，best checkpoint SHA256 `8955cd65b1206a282548d1f41e14b8ac4179dc48ec2b5ff169b1f9ecf9b2af59`。
+- **决定：** 登记该正式训练完成，继续同一 `train-formal-a --resume` 队列执行其余冻结 A 方法与 seed；不据 Selection 得分形成算法或泛化裁决。
+- **边界：** Screen、test、历史 confirmation 与 JR6 Screen 均未访问；协议、seed、阈值不变。
+
+## D-2026-12-11-005 — 从 v5 新目录重启 A 路线初筛
+
+- **事实：** v4 A0 的 scale=262,144 梯度溢出已在相同 checkpoint/RNG 下复现；固定 scale=4,096 的同一步检查通过。v5 七个候选的共同 batch64 CUDA 预检全部通过，v5 Route B Monte Carlo 结果也已重跑并写入新根目录。
+- **决定：** 按 v5 冻结协议从 `experiments/phase_k_synthetic_20261211_v5/` 开始初筛，不使用 v4 checkpoint 或 `--resume`。初筛期间只记录 Selection 曲线，不访问 Screen，也不改变候选、更新数或判断规则。
+- **执行证据：** K-A0 从 step 1 启动；截至本记录训练日志超过1,000/10,000步，梯度范数有限，last/resume checkpoint 正常写出。RTX 3050 Laptop 利用率约90–97%，当前约946 MiB 显存；根 NVMe 余量约59 GiB。
+- **范围：** 所有历史 test、confirmation、JR6 Screen、Phase I Final 仍未访问；1TB/2TB 外置盘不是本阶段输入/输出。当前没有算法晋级结论。
+- **下一步：** 完成七候选初筛和 Selection 决策，再按 v5 训练 A/B 矩阵并于完整 checkpoint freeze 后一次性评价新 Screen。
+
+## D-2026-12-11-004 — 保留 v4 AMP 失败并冻结 v5 固定缩放
+
+- **事实：** v4 的 K-A0 初筛 seed `2026121001` 在第4,081步因梯度范数非有限而停止；第4,000步有完整恢复检查点，Selection PSNR 为30.2303 dB。恢复状态中的 GradScaler scale 为262,144，growth interval 为2,000。按相同 checkpoint 与 RNG 重放后，只有最终输出卷积 bias 梯度非有限；临时副本把 scale 改为4,096，在相同步骤得到有限梯度范数0.6050705和有限 bias 梯度−0.2519531。
+- **决定：** v4 run 与 v1–v4 协议原件保留为失败证据，不修改旧配置或续接旧轨迹。冻结 v5：FP16 GradScaler 初始 scale=4,096、growth interval=1,000,000（覆盖所有预登记训练长度），新产物写入 `experiments/phase_k_synthetic_20261211_v5/`，从头重启所有训练。若新正式训练仍遇非有限 loss/梯度，继续 fail-closed 并保留诊断。
+- **验证：** scaler 配置回归测试通过；52项 Phase K 定向测试通过；Phase K Python 编译通过；A0/A1/A2/A3-C1/C2/A4/A5 均以 batch64 在固定 scale 下完成 CUDA 前向、反向和有限梯度预检，状态全 PASS，最高预检梯度范数6.88。
+- **资源与边界：** v5 协议 SHA256 `453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4`。v5 正式训练尚未开始，Screen/test/历史 confirmation/JR6 Screen/Phase I Final 均未访问；所有历史 gate 不变。
+- **下一步：** 以 v5 新目录启动 A 初筛，不使用 `--resume`；保持同一冻结数据、batch、LR、模型和 Selection 规则。初筛完成后再按既定规则执行正式 A/B 矩阵。
+
+## D-2026-12-11-003 — 按 Phase K v4 启动 A 路线初筛
+
+- **事实：** v4 协议、51 项定向测试、Python 编译和 CUDA 预检已完成。A 路线运行器已启动；截至登记时 K-A0 seed `2026121001` 达 1,400/10,000 updates，1,000-step Selection PSNR 为 29.1774 dB。该值为训练中途选择日志，非最终结果。
+- **决定：** 继续按 v4 执行七个候选的 10k Selection-only 初筛及协议规定的全体续训决策；训练期间不读取 Screen，不按中途波动更改方法、预算或门槛。
+- **边界与资源：** 当前 run 使用系统 NVMe 根盘和 CUDA；不依赖外置盘。根盘约余 59 GiB。Phase K 结论仍限于 normalized synthetic intensity；所有历史 test、confirmation、JR6 Screen 和 Phase I Final 保持封存。
+- **下一步：** 初筛结束后按预登记规则选择最多一个 CSD 主候选并进入正式 A/B 训练；完整 checkpoint freeze 前不触发 Screen。
+
+## D-2026-12-11-002 — Phase K v4 分离正式 seed 并补齐冻结护栏
+
+- **事实：** 只读审查发现 v3 正式 seed 列表包含初筛 seed `2026121001`，且 checkpoint freeze 未强制覆盖全部方法/seed/鲁棒条件；Screen 分析对缺失配对采用交集，Route A/B 也未执行已要求的辐射、平坦区噪声和亮结构护栏。此时正式训练与新 Screen 均未启动。
+- **决定：** 保留 v1–v3 原件，新增训练前协议 v4，SHA256 `7621e241936cedc026bbf173a3ef136eca8d78dd5b71cfb09a554fcdf0899513`。正式三 seed 改为 `2026121101–2026121103`；冻结必须覆盖 A 正式、B 主比较、B 探索和三项鲁棒训练；Screen 必须有每种方法/seed/condition 的完整一致 group 集；A/B 各有13项 Bonferroni 单侧护栏和最小有效覆盖，C 继续独立压力门。
+- **验证：** 51 项 Phase K 定向测试通过，新增测试覆盖正式 seed 隔离、checkpoint 覆盖、Screen 同组完整性、配对矩阵拒绝缺失和所有预登记 guardrail；9 个 Phase K Python 文件 `py_compile` 通过。A/B 统计不读取 Screen payload。
+- **资源/边界：** GPU 小时仅为耗时估计，不设硬上限；共同 batch64/FP16 AMP/LR `3e-4` 预检证据不变。历史 JR6 TE1 `FAIL`、Phase I Final、test/confirmation 与其他历史 gate 不变；随后已按 v4 启动 A 初筛，尚未访问 Screen。
+- **下一步：** 完成 A 初筛并只用 Selection 选择/延长；正式 checkpoint 齐全并通过 freeze 覆盖校验后，才开一次新 Screen。
+
+## D-2026-12-11-001 — Phase K 训练前冻结共同 batch64 协议
+
+- **事实：** K-A0/A1/A2/A3-C1/A4/A5 在 RTX 3050 Laptop 4 GiB 上完成 FP16 AMP 预检。SwinIR batch128 OOM、batch64 通过；正式学习率 `3e-4` 下 batch64 全部通过。训练器3步 smoke 成功，未作为算法结果。Phase K 定向测试43项通过；Route B model mapping、noisy target clipping/cache mutation 与 seed1 resume defects 已用回归测试覆盖并修复。
+- **决定：** 保留未用于训练的 v1/v2 协议原件，当前冻结协议为 v3，SHA256 `e9e35f400d0e607e2de01050fade1b9df4b0081b3fd3aa5328a7db33ec3e5fbe`。A 路线将 K-A4/A5 纳入统一模型矩阵；所有方法共同 batch64。预计54–62 GPU小时只作估算，不作为硬上限。
+- **边界：** 当前 Phase K 正式训练及 Screen 均未启动；Phase K test/confirmation/JR6 Screen payload 未访问。历史 JR6 TE1 gate `FAIL`、Phase I Final、C3-B 与其他历史状态不变。结论仅适用于 normalized synthetic intensity。
+- **下一步：** 按 v3 跑7个 A 初筛候选；所有 checkpoint 冻结前禁止开启一次性 Screen。
+
 ## D-2026-12-09-001 — 完成 Phase J-R，TE1 不晋级且暂停真实 RTC 训练
 
 - **事实：** JR1–JR5 的冻结实验/开发诊断已完成；JR5 两个新候选未提供合格组。JR6 的 M0/M1 × 三 seed 六条 CUDA run 均完成 40,000 updates；预登记 Screen 一次完成 30,720 行，test 与历史 confirmation flags 均为 false。Screen gate=`FAIL`：边缘幅值 MAE 相对恶化 0.236%（95% CI 相对改善 [−0.348%, −0.123%]，三个 seed 同向），PSNR 非劣通过，6 项护栏中 4 项未满足非劣要求。
@@ -8396,3 +9157,1311 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **决定：** 后续描述分析以 V1R1 为准；V1 只作为带偏差说明的历史探索记录，不覆盖、不删除，也不作为独立泛化或正式资格证据。
 - **边界：** S23E015 仍是单组 development-only 描述诊断，不能识别纯纹理或纯散斑因果贡献；formal J3/J4、历史 gate、confirmation/test 状态均未改变，test 与历史 confirmation 载荷未访问。
 - **记录：** [V1 访问偏差 amendment](../../experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1/jr2_s23e015_postrun_access_amendment.json)、[V1R1 manifest](../../experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1r1/jr2_s23e015_run_manifest.json)、[V1R1 summary](../../experiments/phase_jr2_s23e015_texture_diagnostic_20261207_v1r1/jr2_s23e015_summary.json)。
+
+
+## D-2026-12-14-113 — K-A5 seed 1 完成第三个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到3,000/20,000更新，Selection PSNR为30.4723 dB，Selection elapsed为1,798.6秒。截至step3,100，训练及Selection日志中数值字段均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-114 — K-A5 seed 1 完成第四个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到4,000/20,000更新，Selection PSNR为30.5959 dB，Selection elapsed为2,393.7秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-115 — K-A5 seed 1 完成第五个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到5,000/20,000更新，Selection PSNR为30.7356 dB，Selection elapsed为2,990.4秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-116 — K-A5 seed 1 完成第六个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到6,000/20,000更新，Selection PSNR为30.8309 dB，Selection elapsed为3,586.4秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-117 — K-A5 seed 1 完成第七个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到7,000/20,000更新，Selection PSNR为30.9101 dB，Selection elapsed为4,182.1秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-118 — K-A5 seed 1 完成第八个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到8,000/20,000更新，Selection PSNR为31.0981 dB，Selection elapsed为4,777.1秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-119 — K-A5 seed 1 完成第九个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到9,000/20,000更新，Selection PSNR为31.0348 dB，Selection elapsed为5,373.0秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-120 — K-A5 seed 1 完成第十个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到10,000/20,000更新，Selection PSNR为31.0979 dB，Selection elapsed为5,969.5秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-121 — K-A5 seed 1 完成第十一个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到11,000/20,000更新，Selection PSNR为31.2238 dB，Selection elapsed为6,565.7秒；截至step11,100，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-122 — K-A5 seed 1 完成第十二个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到12,000/20,000更新，Selection PSNR为31.2614 dB，Selection elapsed为7,160.6秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-123 — K-A5 seed 1 完成第十三个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到13,000/20,000更新，Selection PSNR为31.2574 dB，Selection elapsed为7,756.9秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-124 — K-A5 seed 1 完成第十四个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到14,000/20,000更新，Selection PSNR为31.2508 dB，Selection elapsed为8,353.1秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-125 — K-A5 seed 1 完成第十五个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到15,000/20,000更新，Selection PSNR为31.3219 dB，Selection elapsed为8,949.4秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-126 — K-A5 seed 1 完成第十六个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到16,000/20,000更新，Selection PSNR为31.3068 dB，Selection elapsed为9,545.5秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-127 — K-A5 seed 1 完成第十七个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到17,000/20,000更新，Selection PSNR为31.3149 dB，Selection elapsed为10,141.7秒；截至step17,100，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-128 — K-A5 seed 1 完成第十八个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到18,000/20,000更新，Selection PSNR为31.3306 dB，Selection elapsed为10,737.5秒；截至该检查点，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-129 — K-A5 seed 1 完成第十九个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121101` 训练与Selection均到19,000/20,000更新，Selection PSNR为31.3459 dB，Selection elapsed为11,333.5秒；截至step19,100，训练与Selection日志数值均有限。
+- **决定：** 按冻结配置继续至20,000步。
+- **边界：** Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-130 — 完成 K-A5 seed 1 正式训练
+
+- **证据：** K-A5 seed `2026121101` 完成20,000/20,000更新；best与终点Selection PSNR均为31.3481996 dB（step20,000），elapsed 11,928.4秒，峰值allocated/reserved为767.3/2,090.0 MiB，updates/s为1.6767。best/last/resume checkpoint SHA256分别为 `9fa4e35ac02e53ec359ba01ff085937cf55881f2914a5335895db48db09f6d8d`、`c894fc2bad6de24f828120e31e02edbfbbd579fb003498e8fc54cd16176d2f1f`、`d6749cb2d360966c0c2e1ac3019bbad4de93454e494b7b10edd8e2fa5c3f5003`，均与manifest一致。训练日志201行、Selection日志20行步序唯一递增且数值有限；6项源码指纹与闭包一致；`test_set_accessed=false`、`test_set_used=false`。来源闭包已登记该完成manifest SHA256 `6ae91139db43b87dfad34689e68a725f7c5513769da0907e08bd8ffabdede534`。
+- **决定：** 保持v5协议与训练配置，串行队列继续 K-A5 seed `2026121102`。
+- **边界：** 本记录不构成算法结论；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-131 — K-A5 seed 2 完成首个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到1,000/20,000更新，Selection PSNR为29.6057 dB，step1,000耗时约597.1秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-132 — K-A5 seed 2 完成第二个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到2,000/20,000更新，Selection PSNR为28.5198 dB，step2,000耗时约1,187.1秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-133 — K-A5 seed 2 完成第三个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到3,000/20,000更新，Selection PSNR为30.5468 dB，step3,000耗时约1,777.1秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-134 — K-A5 seed 2 完成第四个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到4,000/20,000更新，Selection PSNR为30.3669 dB，step4,000耗时约2,366.7秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-135 — K-A5 seed 2 完成第五个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到5,000/20,000更新，Selection PSNR为30.7939 dB，step5,000耗时约2,956.5秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-136 — K-A5 seed 2 完成第六个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到6,000/20,000更新，Selection PSNR为30.9446 dB，step6,000耗时约3,546.4秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-137 — K-A5 seed 2 完成第七个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到7,000/20,000更新，Selection PSNR为30.8117 dB，step7,000耗时约4,136.2秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-138 — K-A5 seed 2 完成第八个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到8,000/20,000更新，Selection PSNR为30.7807 dB，step8,000耗时约4,725.7秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-139 — K-A5 seed 2 完成第九个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到9,000/20,000更新，Selection PSNR为31.0054 dB，step9,000耗时约5,315.5秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-140 — K-A5 seed 2 完成第十个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到10,000/20,000更新，Selection PSNR为30.9847 dB，step10,000耗时约5,905.3秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-141 — K-A5 seed 2 完成第十一个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到11,000/20,000更新，Selection PSNR为31.1845 dB，step11,000耗时约6,494.8秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-142 — K-A5 seed 2 完成第十二个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到12,000/20,000更新，Selection PSNR为31.1210 dB，step12,000耗时约7,082.1秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-143 — K-A5 seed 2 完成第十三个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到13,000/20,000更新，Selection PSNR为31.2260 dB，step13,000耗时约7,671.6秒；截至step13,400，训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-144 — K-A5 seed 2 完成第十四个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到14,000/20,000更新，Selection PSNR为31.2651 dB，step14,000耗时约8,258.6秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-145 — K-A5 seed 2 完成第十五个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到15,000/20,000更新，Selection PSNR为31.2954 dB，step15,000耗时约8,845.7秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-146 — K-A5 seed 2 完成第十六个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到16,000/20,000更新，Selection PSNR为31.3028 dB，step16,000耗时约9,432.8秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-147 — K-A5 seed 2 完成第十七个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到17,000/20,000更新，Selection PSNR为31.2977 dB，step17,000耗时约10,019.9秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-148 — K-A5 seed 2 完成第十八个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到18,000/20,000更新，Selection PSNR为31.3146 dB，step18,000耗时约10,607.0秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-149 — K-A5 seed 2 完成第十九个 Selection 检查点
+
+- **证据：** K-A5 seed `2026121102` 训练与Selection均到19,000/20,000更新，Selection PSNR为31.3183 dB，step19,000耗时约11,194.1秒；当前训练与Selection日志数值均有限。
+- **决定：** 保持冻结配置继续至20,000步。
+- **边界：** 仅记录训练及Selection过程观察；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-150 — 完成 K-A5 seed 2 正式训练
+
+- **证据：** K-A5 seed `2026121102` 完成20,000/20,000更新；best与终点Selection PSNR均为31.3222560 dB（step20,000），elapsed 11,781.2秒，峰值allocated/reserved为770.0/2,090.0 MiB，updates/s为1.6976。best/last/resume checkpoint SHA256分别为 `76dd231a75ad197805c5f7c6a3d1ea2958478e57a3f524bf2d9700c81171041f`、`331b0b681b0514a06fb8d114ea3ff5163d1fb662c5a4ada9f08ff2339d80e39d`、`0d9b0ed049bdcccaf244290b1e650cc1ea1fcda4d45ba9e4b17a1fbc54bf4fa9`，均与manifest一致。训练日志201行、Selection日志20行步序唯一递增且数值有限；6项源码指纹与闭包一致；`test_set_accessed=false`、`test_set_used=false`。来源闭包完成manifest SHA256为 `82785cc8c2b0b0b63ddcb6c452eccc1d5bcfc9ba1d73dfd47a90ee6da740e067`。
+- **决定：** 保持v5协议与训练配置，串行队列继续 K-A5 seed `2026121103`。
+- **边界：** 本记录不构成算法结论；Screen、test、confirmation 与 JR6 Screen 未访问。
+
+
+## D-2026-12-14-151 — K-A5 seed 3 首个正式 Selection 检查点
+
+- K-A5 seed `2026121103` 在 step 1,000 完成首次正式 Selection，PSNR 为 29.7034886 dB；训练耗时累计 587.0 秒。
+- 检查时训练日志含 11 行（step 1 及每 100 步至 1,000），Selection 日志含 1 行；步序唯一、数值有限。此后训练已继续，当前日志步数为 1200。run 尚未完成；未读取 Screen、test 或历史 confirmation。
+- 六份状态入口已同步到该检查点；本记录不构成阶段结论，冻结队列保持不变。
+
+
+## D-2026-12-14-152 — K-A5 seed 3 Selection 检查点 2,000
+
+- K-A5 seed `2026121103` 完成 step 2,000 Selection，PSNR 为 29.9936822 dB；当前 best 为 29.9936822 dB（step 2000）。累计训练耗时 1174.1 秒。
+- 训练日志21行、Selection日志2行步序唯一、数值有限；checkpoint 文件正在滚动写入且 run 未完成。test flags 为 false，Screen/test/历史 confirmation 均未访问。
+- 六份状态入口已同步；保持冻结训练队列。
+
+
+## D-2026-12-14-153 — K-A5 seed 3 Selection 检查点 3,000
+
+- K-A5 seed `2026121103` 完成 step 3,000 Selection，PSNR 为 30.5513834 dB；当前 best 为 30.5513834 dB（step 3000）。累计耗时 1761.1 秒。
+- 训练日志31行、Selection日志3行步序唯一、数值有限；训练继续中。test flags 为 false，未访问 Screen、test 或历史 confirmation。
+- 六份状态入口已同步，保持冻结队列。
+
+
+## D-2026-12-14-154 — K-A5 seed 3 Selection 检查点 4,000
+
+- K-A5 seed `2026121103` 完成 step 4,000 Selection，PSNR 为 30.4036912 dB；当前 best 为 30.5513834 dB（step 3000）。累计耗时 2348.2 秒。
+- 训练日志41行、Selection日志4行步序唯一且数值有限；Screen/test/历史 confirmation 未访问，训练继续中。
+- 六份状态入口已同步。保持冻结训练顺序。
+
+
+## D-2026-12-14-155 — K-A5 seed 3 Selection 检查点 5,000
+
+- K-A5 seed `2026121103` 完成 step 5,000 Selection，PSNR 为 30.8258442 dB；当前 best 为 30.8258442 dB（step 5000）。累计耗时 2935.2 秒。
+- 训练日志51行、Selection日志5行步序唯一且数值有限；test flags false，Screen/test/历史 confirmation 未访问，训练继续中。
+- 六份状态入口已同步，保持冻结训练队列。
+
+
+## D-2026-12-14-156 — K-A5 seed 3 Selection 检查点 6,000
+
+- K-A5 seed `2026121103` 完成 step 6,000 Selection，PSNR 为 30.8618116 dB；当前 best 为 30.8618116 dB（step 6000）。累计训练耗时 3522.6 秒。
+- 训练日志61行、Selection日志6行步序唯一且数值有限；训练继续中，test flags false，Screen/test/confirmation 未访问。
+- 六份状态入口已同步，继续冻结队列。
+
+
+## D-2026-12-14-157 — K-A5 seed 3 Selection 检查点 7,000
+
+- K-A5 seed `2026121103` 完成 step 7,000 Selection，PSNR 为 30.9838138 dB；当前 best 为 30.9838138 dB（step 7000）。累计耗时 4109.7 秒。
+- 训练日志71行、Selection日志7行步序唯一且数值有限；训练继续中，Screen/test/confirmation 未访问，test flags false。
+- 六份状态入口已同步，按冻结队列继续。
+
+
+## D-2026-12-14-158 — K-A5 seed 3 Selection 检查点 8,000
+
+- K-A5 seed `2026121103` 完成 step 8,000 Selection，PSNR 为 30.9970512 dB；当前 best 为 30.9970512 dB（step 8000）。累计耗时 4696.7 秒。
+- 训练日志81行、Selection日志8行步序唯一且数值有限；Screen/test/历史 confirmation 未访问，test flags false。训练继续中。
+- 六份状态入口已同步，继续冻结队列。
+
+
+## D-2026-12-14-159 — K-A5 seed 3 Selection 检查点 9,000
+
+- K-A5 seed `2026121103` 完成 step 9,000 Selection，PSNR 为 31.1229296 dB；当前 best 为 31.1229296 dB（step 9000）。累计耗时 5283.7 秒。
+- 训练日志91行、Selection日志9行步序唯一且数值有限；训练继续中，test flags false，Screen/test/confirmation 未访问。
+- 六份状态入口已同步，保持冻结训练队列。
+
+
+## D-2026-12-14-160 — K-A5 seed 3 Selection 检查点 10,000
+
+- K-A5 seed `2026121103` 完成 step 10,000 Selection，PSNR 为 31.1644650 dB；当前 best 为 31.1644650 dB（step 10000）。累计训练耗时 5870.8 秒。
+- 训练日志101行、Selection日志10行步序唯一且数值有限；训练继续中，test flags false，Screen/test/历史 confirmation 未访问。
+- 六份状态入口已同步，保持冻结队列。
+
+
+## D-2026-12-14-161 — K-A5 seed 3 Selection 检查点 11,000
+
+- K-A5 seed `2026121103` 完成 step 11,000 Selection，PSNR 为 31.2257870 dB；当前 best 为 31.2257870 dB（step 11000）。累计耗时 6457.8 秒。
+- 训练日志111行、Selection日志11行步序唯一且数值有限；test flags false，Screen/test/confirmation 未访问，训练继续中。
+- 六份状态入口已同步，继续冻结队列。
+
+
+## D-2026-12-14-162 — K-A5 seed 3 Selection 检查点 12,000
+
+- K-A5 seed `2026121103` 完成 step 12,000 Selection，PSNR 为 31.2203590 dB；当前 best 为 31.2257870 dB（step 11000）。累计训练耗时 7044.9 秒。
+- 训练日志121行、Selection日志12行步序唯一且数值有限；训练继续中，Screen/test/历史 confirmation 未访问，test flags false。
+- 六份状态入口已同步，维持冻结队列。
+
+
+## D-2026-12-14-163 — K-A5 seed 3 Selection 检查点 14,000
+
+- K-A5 seed `2026121103` 完成 step 14,000 Selection，PSNR 为 31.2945267 dB；当前 best 为 31.2945267 dB（step 14000）。累计耗时 8219.0 秒。
+- 训练日志141行、Selection日志14行步序唯一、数值有限；test flags false，Screen/test/confirmation 未访问，训练继续中。
+- 六份状态入口已同步，冻结队列不变。
+
+
+## D-2026-12-14-164 — K-A5 seed 3 Selection 检查点 15,000
+
+- K-A5 seed `2026121103` 完成 step 15,000 Selection，PSNR 为 31.3066562 dB；当前 best 为 31.3066562 dB（step 15000）。累计训练耗时 8806.1 秒。
+- 训练日志151行、Selection日志15行步序唯一且数值有限；Screen/test/confirmation 未访问，test flags false，训练继续中。
+- 六份状态入口已同步，继续执行冻结队列。
+
+
+## D-2026-12-14-165 — K-A5 seed 3 Selection 检查点 16,000
+
+- K-A5 seed `2026121103` 完成 step 16,000 Selection，PSNR 为 31.2655894 dB；当前 best 为 31.3066562 dB（step 15000）。累计耗时 9393.2 秒。
+- 训练日志161行、Selection日志16行步序唯一且数值有限；test flags false，未访问 Screen/test/confirmation，训练继续中。
+- 六份状态入口已同步，保持冻结队列。
+
+
+## D-2026-12-14-166 — K-A5 seed 3 Selection 检查点 17,000
+
+- K-A5 seed `2026121103` 完成 step 17,000 Selection，PSNR 为 31.3370440 dB；当前 best 为 31.3370440 dB（step 17000）。累计耗时 9980.3 秒。
+- 训练日志171行、Selection日志17行步序唯一且数值有限；Screen/test/confirmation 未访问，test flags false，训练继续中。
+- 六份状态入口已同步，冻结队列不变。
+
+
+## D-2026-12-14-167 — K-A5 seed 3 Selection 检查点 18,000
+
+- K-A5 seed `2026121103` 完成 step 18,000 Selection，PSNR 为 31.3476621 dB；当前 best 为 31.3476621 dB（step 18000）。累计耗时 10567.5 秒。
+- 训练日志181行、Selection日志18行步序唯一且数值有限；Screen/test/confirmation 未访问，test flags false，训练继续中。
+- 六份状态入口已同步，冻结队列保持不变。
+
+
+## D-2026-12-14-168 — K-A5 seed 3 Selection 检查点 19,000
+
+- K-A5 seed `2026121103` 完成 step 19,000 Selection，PSNR 为 31.3422847 dB；当前 best 为 31.3476621 dB（step 18000）。累计耗时 11154.6 秒。
+- 训练日志191行、Selection日志19行步序唯一且数值有限；Screen/test/confirmation 未访问，test flags false，训练继续中。
+- 六份状态入口已同步，继续冻结队列。
+
+
+## D-2026-12-14-169 — 完成 K-A5 seed 3 正式训练
+
+- K-A5 seed `2026121103` 已完成20,000/20,000更新；best/终点 Selection PSNR 为 31.3506903/31.3506903 dB（best step 20000），elapsed 11741.8秒，峰值 allocated/reserved 770.0/2090.0 MiB，吞吐 1.7033 updates/s。
+- manifest 状态 complete，configured/completed updates、test flags 已核对；best/last/resume_state 三项 checkpoint SHA256 均匹配 manifest：`a22506dd1b9f23e09c477561df2798ca5c2723dfe0e1549ed522ebe7e57faee2` / `d7def7fa4016260d4512b6d8b2664fe089ff41b727f0035464c17578b1a32b59` / `3bc1a4eadaaa91c15d7915d5a550f05e104365860cbed1ff46f90ee5eabf324a`。训练日志201行、Selection日志20行步序完整唯一且数值有限。
+- 六项正式源码指纹均匹配闭包快照；run manifest SHA256 `fd746188a38174d5f84080d92b0ed49cfa9fbbbd51b5bb66b009ae2743e9f70a`，闭包 SHA256 `c88f520cab72087a68b683d8cac2953380b79676a86f75856b1479b211691662`。
+- A路线正式队列结束；Screen/test/历史 confirmation 仍未访问。下一步按冻结顺序启动 B1/B3 主比较。
+
+
+## D-2026-12-14-170 — 启动 Route B B1/B3 主比较
+
+- Route A 正式矩阵已完成；依冻结 v5 协议启动 `train-route-b-primary --resume`，按 B1 后 B3、各三配对 seed、每 run 20,000 updates 顺序执行。
+- 当前首个 run 为 K-B1 seed `2026121101`，日志已推进到 step 100；环境 manifest 记录 `cuda`、RTX 3050 Laptop、PyTorch 2.8.0+cu128。Selection 尚未开始；Screen/test/历史 confirmation 未访问。
+- 队列在独立 worktree、batch64、固定协议与源码指纹下单进程运行；待每个 run 完成后核验哈希与日志再登记。
+
+
+## D-2026-12-14-171 — K-B1 seed 1 首个 Selection 检查点
+
+- K-B1 seed `2026121101` 完成 step 1,000 Selection，PSNR 为 27.1784478 dB；累计训练耗时 268.4 秒。
+- 检查时训练日志11行（step 1 及每100步至1,000）、Selection日志1行；步序唯一、数值有限。当前训练继续至 step 1200。
+- Screen、test、confirmation 未访问；六份状态入口已同步。
+
+
+## D-2026-12-14-172 — K-B1 seed 1 Selection 检查点 3,000
+
+- K-B1 seed `2026121101` 完成 step 3,000 Selection，PSNR 为 28.6101692 dB；当前 best 为 28.6101692 dB（step 3000）。累计训练耗时 804.2 秒。
+- 训练日志31行、Selection日志3行步序唯一且数值有限；训练继续中，Screen/test/confirmation 未访问。
+- 六份状态入口已同步，冻结队列不变。
+
+
+## D-2026-12-14-173 — K-B1 seed 1 Selection 检查点 5,000
+
+- K-B1 seed `2026121101` 完成 step 5,000 Selection，PSNR 为 29.0596068 dB；当前 best 为 29.0596068 dB（step 5000）。累计训练耗时 1339.9 秒。
+- 训练日志52行、Selection日志5行步序唯一且数值有限；训练继续中，Screen/test/confirmation 未访问。
+- 六份状态入口已同步。
+
+
+## D-2026-12-14-174 — K-B1 seed 1 Selection 检查点 8,000
+
+- K-B1 seed `2026121101` 完成 step 8,000 Selection，PSNR 为 29.5989813 dB；当前 best 为 29.5989813 dB（step 8000）。累计耗时 2143.6 秒。
+- 训练日志82行、Selection日志8行步序唯一且数值有限；训练继续中，Screen/test/confirmation 未访问。
+- 六份状态入口已同步，保持冻结队列。
+
+
+## D-2026-12-14-175 — K-B1 seed 1 Selection 检查点 10,000
+
+- K-B1 seed `2026121101` 完成 step 10,000 Selection，PSNR 为 29.7122766 dB；当前 best 为 29.7122766 dB（step 10000）。累计耗时 2679.5 秒。
+- 训练日志102行、Selection日志10行步序唯一且数值有限；训练继续中，Screen/test/confirmation 未访问。
+- 六份状态入口已同步。
+
+
+## D-2026-12-14-176 — K-B1 seed 1 Selection 检查点 12,000
+
+- K-B1 seed `2026121101` 完成 step 12,000 Selection，PSNR 为 29.8210610 dB；当前 best 为 29.8210610 dB（step 12000）。累计耗时 3215.3 秒。
+- 训练日志122行、Selection日志12行步序唯一且数值有限；训练继续中，Screen/test/confirmation 未访问。
+- 六份状态入口已同步，继续冻结队列。
+
+
+## D-2026-12-14-177 — K-B1 seed 1 Selection 检查点 14,000
+
+- K-B1 seed `2026121101` 完成 step 14,000 Selection，PSNR 为 29.8353746 dB；当前 best 为 29.8729269 dB（step 13,000）。截至记录时训练推进至 14,400/20,000，累计耗时 3,858.0 秒。
+- 训练日志145行、Selection日志14行；步序唯一递增且数值字段有限。Selection 下降不改变冻结预算或训练参数，继续至20,000步。
+- Screen、test、confirmation 未访问；六份状态入口已同步，冻结队列不变。
+
+
+## D-2026-12-14-178 — K-B1 seed 1 Selection 检查点 15,000
+
+- K-B1 seed `2026121101` 完成 step 15,000 Selection，PSNR 为 29.8948435 dB，为当前 best。训练到15,000/20,000步，累计耗时 4,018.4 秒。
+- 训练日志复核推进到step15,200（153行），Selection日志15行；步序唯一递增且数值字段有限。保持冻结预算与参数，继续至20,000步。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-179 — K-B1 seed 1 Selection 检查点 16,000
+
+- K-B1 seed `2026121101` 完成 step 16,000 Selection，PSNR 为 29.8935216 dB；当前 best 为 29.8948435 dB（step 15,000）。Selection 耗时 4,287.2 秒。
+- 截至复核训练日志推进到16,400步（165行），Selection日志16行；步序唯一递增且数值字段有限。保持冻结设置继续至20,000步。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-180 — K-B1 seed 1 Selection 检查点 17,000
+
+- K-B1 seed `2026121101` 完成 step 17,000 Selection，PSNR 为 29.9098772 dB；当前 best 为 29.9098772 dB（step 17,000）。训练日志复核至 step 17,100，累计耗时 4581.9 秒。
+- 训练日志172行、Selection日志17行；步序唯一递增且数值字段有限。保持冻结预算继续至20,000步。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-181 — K-B1 seed 1 Selection 检查点 18,000
+
+- K-B1 seed `2026121101` 完成 step 18,000 Selection，PSNR 为 29.9374288 dB；当前 best 为 29.9374288 dB（step 18,000）。
+- 训练日志推进到 step 18,100（182行，累计 4849.9 秒），Selection 日志18行；步序唯一递增、数值字段有限。保持冻结预算继续至20,000步。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-182 — K-B1 seed 1 Selection 检查点 19,000
+
+- K-B1 seed `2026121101` 完成 step 19,000 Selection，PSNR 为 29.9488868 dB；当前 best 为 29.9488868 dB（step 19,000）。
+- 训练日志复核至 step 19,400（195行，累计 5197.9 秒），Selection日志19行；步序唯一递增且数值字段有限。按冻结预算继续至20,000步。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-183 — K-B1 seed 1 正式训练完成
+
+- K-B1 seed `2026121101` 完成20,000/20,000更新；best/终点 Selection PSNR 29.9599/29.9599 dB（step 20,000）；elapsed 5359.1秒；peak allocated/reserved 369.7/426.0 MiB；3.732 updates/s；best SHA256 `d311bfe716cbea26f5c705ff4d8ac1498fa039dedb10954aeb9f62724e32dc22`；manifest SHA256 `dbaa2b68133332822f4ce573ef126cbef17c7aa7e07f5fdcbf2e217e98ce4b9d` 且 checkpoint、日志、6项源码闭包均核验通过，test flags false
+- `last.pt` SHA256 `9d7c5188ebee1df0a39e901aab9b9bb27e56afa2a46baf2742f96a72cf7f6091`；`resume_state.pt` SHA256 `972ace07f30839e2b4dadfb960023ee295ca3e73f1e4779c5186480547bc889c`。训练日志201行、Selection日志20行，步序完整唯一且数值字段有限。
+- B1/B3 主比较队列按原冻结顺序继续下一个 seed；Screen、test、confirmation 未访问。
+
+
+## D-2026-12-14-184 — K-B1 seed 2 首个 Selection 检查点
+
+- K-B1 seed `2026121102` 完成 step 1,000 Selection，PSNR 为 27.1194864 dB；训练日志截至 step 1,200（13行，elapsed 321.4秒），Selection日志1行。
+- 两份日志步序唯一递增且数值字段有限；训练按冻结 v5 配置继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-185 — K-B1 seed 2 Selection 检查点 2,000
+
+- K-B1 seed `2026121102` 完成 step 2,000 Selection，PSNR 为 28.0453339 dB；训练日志复核至 step 2,200（23行，elapsed 589.4秒），Selection日志2行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结设置继续训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-186 — K-B1 seed 2 Selection 检查点 3,000
+
+- K-B1 seed `2026121102` 完成 step 3,000 Selection，PSNR 为 28.5192302 dB；训练日志复核至 step 3,100（32行，elapsed 830.7秒），Selection日志3行。
+- 两份日志步序唯一递增且数值字段有限；继续使用冻结设置训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-187 — K-B1 seed 2 Selection 检查点 4,000
+
+- K-B1 seed `2026121102` 完成 step 4,000 Selection，PSNR 为 28.8786118 dB；训练日志复核至 step 4,200（43行，elapsed 1125.4秒），Selection日志4行。
+- 两份日志步序唯一递增且数值字段有限；继续按冻结设置训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-188 — K-B1 seed 2 Selection 检查点 5,000
+
+- K-B1 seed `2026121102` 完成 step 5,000 Selection，PSNR 为 29.1236946 dB；训练日志复核到 step 5,100（52行，elapsed 1366.7秒），Selection日志5行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结训练预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-189 — K-B1 seed 2 Selection 检查点 6,000
+
+- K-B1 seed `2026121102` 完成 step 6,000 Selection，PSNR 为 29.2034311 dB；训练日志复核至 step 6,100（62行，elapsed 1634.7秒），Selection日志6行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结训练设置。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-190 — K-B1 seed 2 Selection 检查点 7,000
+
+- K-B1 seed `2026121102` 完成 step 7,000 Selection，PSNR 为 29.4926608 dB；训练日志复核至 step 7,200（73行，elapsed 1929.4秒），Selection日志7行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结训练配置。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-191 — K-B1 seed 2 Selection 检查点 8,000
+
+- K-B1 seed `2026121102` 完成 step 8,000 Selection，PSNR 为 29.5940414 dB；训练日志复核至 step 8,300（84行，elapsed 2224.2秒），Selection日志8行。
+- 两份日志步序唯一递增且数值字段有限；继续按冻结设置训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-192 — K-B1 seed 2 Selection 检查点 10,000
+
+- K-B1 seed `2026121102` 完成 step 10,000 Selection，PSNR 为 29.7234835 dB；训练日志复核至 step 10,200（103行，elapsed 2733.4秒），Selection日志10行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结训练预算继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-193 — K-B1 seed 2 Selection 检查点 11,000
+
+- K-B1 seed `2026121102` 完成 step 11,000 Selection，PSNR 为 29.8062575 dB；训练日志复核至 step 11,100（112行，elapsed 2974.7秒），Selection日志11行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结预算继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-194 — K-B1 seed 2 Selection 检查点 12,000
+
+- K-B1 seed `2026121102` 完成 step 12,000 Selection，PSNR 为 29.8953963 dB；训练日志复核至 step 12,100（122行，elapsed 3242.6秒），Selection日志12行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结预算继续训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-195 — K-B1 seed 2 Selection 检查点 13,000
+
+- K-B1 seed `2026121102` 完成 step 13,000 Selection，PSNR 为 29.7798503 dB；当前 best 为 29.8953963 dB（step 12,000）。
+- 训练日志复核至 step 13,200（133行，elapsed 3537.3秒），Selection日志13行；步序唯一递增且数值字段有限。保持20,000步冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，训练队列不变。
+
+
+## D-2026-12-14-196 — K-B1 seed 2 Selection 检查点 14,000
+
+- K-B1 seed `2026121102` 完成 step 14,000 Selection，PSNR 为 29.9609897 dB；当前 best 为 29.9609897 dB（step 14,000）。
+- 训练日志复核至 step 14,300（144行，elapsed 3832.1秒），Selection日志14行；步序唯一递增且数值字段有限。按冻结预算继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-197 — K-B1 seed 2 Selection 检查点 15,000
+
+- K-B1 seed `2026121102` 完成 step 15,000 Selection，PSNR 为 29.9380918 dB；当前 best 为 29.9609897 dB（step 14,000）。
+- 训练日志复核到 step 15,200（153行，elapsed 4073.4秒），Selection日志15行；步序唯一递增且数值字段有限。中途变化不调整冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-198 — K-B1 seed 2 Selection 检查点 16,000
+
+- K-B1 seed `2026121102` 完成 step 16,000 Selection，PSNR 为 29.9862877 dB；当前 best 为 29.9862877 dB（step 16,000）。
+- 训练日志复核至 step 16,700（168行，elapsed 4474.9秒），Selection日志16行；步序唯一递增且数值字段有限。继续至冻结终点。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-199 — K-B1 seed 2 Selection 检查点 18,000
+
+- K-B1 seed `2026121102` 完成 step 18,000 Selection，PSNR 为 30.0215181 dB；当前 best 为 30.0215181 dB（step 18,000）。
+- 训练日志复核至 step 18,200（183行，elapsed 4877.3秒），Selection日志18行；步序唯一递增且数值字段有限。保持20,000步预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-200 — K-B1 seed 2 正式训练完成
+
+- K-B1 seed `2026121102` 完成20,000/20,000更新；best/终点 Selection PSNR 30.0215/30.0146 dB（best step18,000）；elapsed 5359.9秒；peak allocated/reserved 370.9/428.0 MiB；3.731 updates/s；best SHA256 `43cddb7e20df9eeb01d21343b363c4031226152f54a961720bd96125911fab3e`；manifest SHA256 `af1a5622db2d9e59ddb547e8b6504863e7195cb933665a2e5a24108bb217816e`，checkpoint、日志、6项源码闭包核验通过，test flags false。当前 K-B1 seed 3 `2026121103` 已到300/20,000步（训练日志4行），Selection尚未开始
+- `last.pt` SHA256 `3727b30ce71ed457c01451c90e54b20004fd248fd94ea08ba18115a3485ca5bc`；`resume_state.pt` SHA256 `44d0ac43011afc181f0f1309a8fbedac5758f45ac0a2c6bcdd778d3c0822d477`。训练日志201行、Selection日志20行；步序完整唯一且数值字段有限。
+- Route A 三 seed 正式比较状态为完成；B1/B3 主队列已继续 seed 3。Screen、test、confirmation 未访问。
+
+
+## D-2026-12-14-201 — K-B1 seed 3 首个 Selection 检查点
+
+- K-B1 seed `2026121103` 完成 step 1,000 Selection，PSNR 为 27.4167742 dB；训练日志复核至 step 1,100（12行，elapsed 294.7秒），Selection日志1行。
+- 两份日志步序唯一递增且数值字段有限；训练按冻结配置继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步。
+
+
+## D-2026-12-14-202 — K-B1 seed 3 Selection 检查点 2,000
+
+- K-B1 seed `2026121103` 完成 step 2,000 Selection，PSNR 为 28.2340946 dB；训练日志复核到 step 2,300（24行，elapsed 616.2秒），Selection日志2行。
+- 两份日志步序唯一递增且数值字段有限；继续按冻结配置训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-203 — K-B1 seed 3 Selection 检查点 3,000
+
+- K-B1 seed `2026121103` 完成 step 3,000 Selection，PSNR 为 28.7689779 dB；训练日志复核到 step 3,000（31行，elapsed 803.3秒），Selection日志3行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结训练配置。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-204 — K-B1 seed 3 Selection 检查点 4,000
+
+- K-B1 seed `2026121103` 完成 step 4,000 Selection，PSNR 为 29.1032884 dB；训练日志复核到 step 4,200（43行，elapsed 1125.7秒），Selection日志4行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结训练预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-205 — K-B1 seed 3 Selection 检查点 5,000
+
+- K-B1 seed `2026121103` 完成 step 5,000 Selection，PSNR 为 29.2375785 dB；训练日志复核至 step 5,200（53行，elapsed 1393.7秒），Selection日志5行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-206 — K-B1 seed 3 Selection 检查点 6,000
+
+- K-B1 seed `2026121103` 完成 step 6,000 Selection，PSNR 为 29.4570773 dB；训练日志复核到 step 6,100（62行，elapsed 1635.0秒），Selection日志6行。
+- 两份日志步序唯一递增且数值字段有限；按冻结配置继续训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-207 — K-B1 seed 3 Selection 检查点 7,000
+
+- K-B1 seed `2026121103` 完成 step 7,000 Selection，PSNR 为 29.6195342 dB；训练日志复核到 step 7,200（73行，elapsed 1929.8秒），Selection日志7行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结预算继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-208 — K-B1 seed 3 Selection 检查点 8,000
+
+- K-B1 seed `2026121103` 完成 step 8,000 Selection，PSNR 为 29.6251800 dB；训练日志复核至 step 8,100（82行，elapsed 2171.0秒），Selection日志8行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结设置继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-209 — K-B1 seed 3 Selection 检查点 9,000
+
+- K-B1 seed `2026121103` 完成 step 9,000 Selection，PSNR 为 29.7744786 dB；训练日志复核到 step 9,200（93行，elapsed 2465.8秒），Selection日志9行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结训练设置。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-210 — K-B1 seed 3 Selection 检查点 10,000
+
+- K-B1 seed `2026121103` 完成 step 10,000 Selection，PSNR 为 29.7391609 dB；训练日志复核到 step 10,200（103行，elapsed 2733.7秒），Selection日志10行。
+- 两份日志步序唯一递增且数值字段有限；Selection 波动不改变冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-211 — K-B1 seed 3 Selection 检查点 12,000
+
+- K-B1 seed `2026121103` 完成 step 12,000 Selection，PSNR 为 29.9108407 dB；训练日志复核至 step 12,100（122行，elapsed 3242.9秒），Selection日志12行。
+- 两份日志步序唯一递增且数值字段有限；按冻结预算继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-212 — K-B1 seed 3 Selection 检查点 13,000
+
+- K-B1 seed `2026121103` 完成 step 13,000 Selection，PSNR 为 29.9947591 dB；当前 best 为 29.9947591 dB（step 13,000）。
+- 训练日志复核到 step 13,200（133行，elapsed 3537.6秒），Selection日志13行；步序唯一递增且数值字段有限。
+- Screen、test、confirmation 未访问；六份状态入口已同步，继续冻结预算。
+
+
+## D-2026-12-14-213 — K-B1 seed 3 Selection 检查点 14,000
+
+- K-B1 seed `2026121103` 完成 step 14,000 Selection，PSNR 为 29.8644856 dB；当前 best 为 29.9947591 dB（step 13,000）。
+- 训练日志复核至 step 14,100（142行，elapsed 3779.0秒），Selection日志14行；步序唯一递增且数值字段有限。波动不改变冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-215 — K-B1 seed 3 Selection 检查点 16,000
+
+- K-B1 seed `2026121103` 完成 step 16,000 Selection，PSNR 为 30.0562575 dB；step15,000为 30.0179951 dB。当前 best 为 30.0562575 dB（step 16,000）。
+- 训练日志复核至 step 16,100（162行，elapsed 4314.9秒），Selection日志16行；步序唯一递增且数值字段有限。继续冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-216 — K-B1 seed 3 Selection 检查点 18,000
+
+- K-B1 seed `2026121103` 完成 step 18,000 Selection，PSNR 为 30.0552575 dB；当前 best 为 30.0562575 dB（step 16,000）。
+- 训练日志复核至 step 18,100（182行，elapsed 4850.7秒），Selection日志18行；步序唯一递增且数值字段有限。保持冻结20,000步预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-217 — K-B1 seed 3 正式训练完成
+
+- K-B1 seed `2026121103` 完成20,000/20,000更新；best/终点 Selection PSNR 30.0629/30.0629 dB（best step20,000）；elapsed 5360.0秒；peak allocated/reserved 372.1/428.0 MiB；3.731 updates/s；best SHA256 `34f1d323afcd03159560a8aaad9042efc4a371967ceca9c3159f40f74e7cf75f`；manifest SHA256 `e19b75dade36b6f57d89f580a4aecbf44ab5440ee25c3122c7e083d2c0345968`，checkpoint、日志、6项源码闭包核验通过，test flags false。当前 K-B3 seed `2026121101` 已到300/20,000步（训练日志4行），Selection尚未开始
+- `last.pt` SHA256 `d4bf194ce04c2e82241a3abe7d8ba60661517905e959da3df43cb22e9000e7a5`；`resume_state.pt` SHA256 `656a4cbf73cad7054fe8f248db5b41d7aa97f07ab54c273238b2e4d2c68314bd`。训练日志201行、Selection日志20行，步序完整唯一且数值字段有限。
+- B1三 seed 正式训练全部完成；runner 已继续至 B3 seed 1。Screen、test、confirmation 未访问。
+
+
+## D-2026-12-14-218 — K-B3 seed 1 首个 Selection 检查点
+
+- K-B3 seed `2026121101` 完成 step 1,000 Selection，loss 为 0.025471956；按冻结的 loss 选择规则，较低值更优。训练日志复核至 step 1,300（14行，elapsed 348.1秒），Selection日志1行。
+- 两份日志步序唯一递增且数值字段有限；继续按冻结配置训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步。
+
+
+## D-2026-12-14-219 — K-B3 seed 1 Selection 检查点 3,000
+
+- K-B3 seed `2026121101` 完成 step 3,000 Selection，loss 为 0.024994132；相较 step1,000的0.025471956下降，当前更优。训练日志复核到 step 3,200（33行，elapsed 857.3秒），Selection日志3行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结训练配置。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-220 — K-B3 seed 1 Selection 检查点 5,000
+
+- K-B3 seed `2026121101` 完成 step 5,000 Selection，loss 为 0.024872497；较 step3,000进一步下降，按冻结规则更优。训练日志复核至 step 5,500（56行，elapsed 1473.6秒），Selection日志5行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结设置训练。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-221 — K-B3 seed 1 Selection 检查点 7,000
+
+- K-B3 seed `2026121101` 完成 step 7,000 Selection，loss 为 0.024815852；较 step5,000继续下降，当前更优。训练日志复核至 step 7,400（75行，elapsed 1983.0秒），Selection日志7行。
+- 两份日志步序唯一递增且数值字段有限；按冻结设置继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-222 — K-B3 seed 1 Selection 检查点 9,000
+
+- K-B3 seed `2026121101` 完成 step 9,000 Selection，loss 为 0.024767603，当前更优。训练日志复核到 step 9,600（97行，elapsed 2572.8秒），Selection日志9行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步。
+
+
+## D-2026-12-14-223 — K-B3 seed 1 Selection 检查点 14,000
+
+- K-B3 seed `2026121101` 完成 step 14,000 Selection，loss 为 0.024718302，较前一最佳继续下降。训练日志复核到 step 14,300（144行，elapsed 3833.0秒），Selection日志14行。
+- 两份日志步序唯一递增且数值字段有限；继续冻结20,000步预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-224 — K-B3 seed 1 Selection 检查点 16,000
+
+- K-B3 seed `2026121101` 完成 step 16,000 Selection，loss 为 0.024708480，当前更优。训练日志复核到 step 16,900（170行，elapsed 4529.5秒），Selection日志16行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结预算继续。
+- Screen、test、confirmation 未访问；六份状态入口已同步，队列不变。
+
+
+## D-2026-12-14-225 — K-B3 seed 1 Selection 检查点 18,000
+
+- K-B3 seed `2026121101` 完成 step 18,000 Selection，loss 为 0.024703795，当前最优。训练日志复核到 step 18,400（185行，elapsed 4931.9秒），Selection日志18行。
+- 两份日志步序唯一递增且数值字段有限；保持冻结训练预算。
+- Screen、test、confirmation 未访问；六份状态入口已同步。
+
+
+## D-2026-12-14-226 — K-B3 seed 1 正式训练完成
+
+- K-B3 seed `2026121101` 完成20,000/20,000更新；best/终点 Selection loss 0.024700/0.024700（best step20,000）；elapsed 5361.1秒；peak allocated/reserved 373.4/430.0 MiB；3.731 updates/s；best SHA256 `29744c9e26f61386be89d8c0b54abe42c49e325238620ecf6db21b18db847c76`；manifest SHA256 `f81c8b6016daca291da54c2c7ac440c19dc8e526d667a3cc7220026ae5258e20`，checkpoint、日志、6项源码闭包核验通过，test flags false。当前 K-B3 seed `2026121102` 已到700/20,000步（训练日志8行），Selection尚未开始
+- `last.pt` SHA256 `3eac751dcd985902bc1bbcd4afc245b32b9e753423ebc9487c44230b8d04d338`；`resume_state.pt` SHA256 `070f6c1967f2475a15a4ae637aad21a591b9bd1ae2d88fb6075bdd999924b7f0`。训练日志201行、Selection日志20行，步序完整唯一且数值字段有限。
+- B3 seed2 已启动；Screen、test、confirmation 未访问。
+
+
+## D-2026-12-14-227 — K-B3 seed 2 Selection 进度（step 2,000）
+
+- 训练日志已推进至 step 2,400（25 行，含表头）；step 2,000 Selection loss 为 0.0251251189，较 step 1,000 的 0.0254919489 低，按冻结规则当前更优。Selection 日志共3行，步序唯一。
+- 当前记录仅描述 Selection 阶段进展，不构成 Screen 结果或阶段结论；正式训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-228 — K-B3 seed 2 Selection 进度（step 3,000）
+
+- 训练日志已推进至 step 3,400（35 行，含表头）；step 3,000 Selection loss 为 0.0250253025，较 step 2,000 的 0.0251251189 继续下降，按冻结规则成为当前最低值。Selection 日志共4行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-229 — K-B3 seed 2 Selection 进度（step 4,000）
+
+- 训练日志已推进至 step 4,100（42 行，含表头）；step 4,000 Selection loss 为 0.0249304052，较 step 3,000 的 0.0250253025 继续下降，按冻结规则成为当前最低值。Selection 日志共5行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-230 — K-B3 seed 2 Selection 进度（step 5,000）
+
+- 训练日志已推进至 step 5,000（51 行，含表头）；step 5,000 Selection loss 为 0.0248728597，较 step 4,000 的 0.0249304052 继续下降，按冻结规则成为当前最低值。Selection 日志共6行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。项目分区余量约36 GiB，1TB外置盘未用于本阶段。
+
+
+## D-2026-12-14-231 — K-B3 seed 2 Selection 进度（step 6,000）
+
+- 训练日志已推进至 step 6,100（62 行，含表头）；step 6,000 Selection loss 为 0.0248336990，较 step 5,000 的 0.0248728597 略低，按冻结规则成为当前最低值。Selection 日志共7行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-232 — K-B3 seed 2 Selection 进度（step 7,000）
+
+- 训练日志已推进至 step 7,100（72 行，含表头）；step 7,000 Selection loss 为 0.0248213140，较 step 6,000 的 0.0248336990 略低，按冻结规则成为当前最低值。Selection 日志共8行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-233 — K-B3 seed 2 Selection 进度（step 8,000）
+
+- 训练日志已推进至 step 8,000（81 行，含表头）；step 8,000 Selection loss 为 0.0247786466，较 step 7,000 的 0.0248213140 继续下降，按冻结规则成为当前最低值。Selection 日志共9行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-234 — K-B3 seed 2 Selection 进度（step 9,000）
+
+- 训练日志已推进至 step 9,000（91 行，含表头）；step 9,000 Selection loss 为 0.0247591450，较 step 8,000 的 0.0247786466 继续下降，按冻结规则成为当前最低值。Selection 日志共10行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-235 — K-B3 seed 2 Selection 进度（step 10,000）
+
+- 训练日志已推进至 step 10,000（101 行，含表头）；step 10,000 Selection loss 为 0.0247456338，较 step 9,000 的 0.0247591450 继续下降，按冻结规则成为当前最低值。Selection 日志共11行，步序唯一。
+- 当前已完成一半计划更新；该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论。训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-236 — K-B3 seed 2 Selection 进度（step 11,000）
+
+- 训练日志已推进至 step 11,200（113 行，含表头）；step 11,000 Selection loss 为 0.0247382198，较 step 10,000 的 0.0247456338 继续小幅下降，按冻结规则成为当前最低值。Selection 日志共12行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-237 — K-B3 seed 2 Selection 进度（step 13,000）
+
+- 训练日志已推进至 step 13,100（132 行，含表头）；step 12,000/13,000 Selection loss 分别为 0.0247232013/0.0247182967，step 13,000 较前一最佳继续下降。Selection 日志共14行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-238 — K-B3 seed 2 Selection 进度（step 14,000）
+
+- 训练日志已推进至 step 14,700（148 行，含表头）；step 14,000 Selection loss 为 0.0247092023，较 step 13,000 的 0.0247182967 继续下降，按冻结规则成为当前最低值。Selection 日志共15行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-239 — K-B3 seed 2 Selection 进度（step 15,000）
+
+- 训练日志已推进至 step 15,100（152 行，含表头）；step 15,000 Selection loss 为 0.0247039592，较 step 14,000 的 0.0247092023 继续小幅下降，按冻结规则成为当前最低值。Selection 日志共16行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-240 — K-B3 seed 2 Selection 进度（step 16,000）
+
+- 训练日志已推进至 step 16,100（162 行，含表头）；step 16,000 Selection loss 为 0.0246998365，较 step 15,000 的 0.0247039592 继续小幅下降，按冻结规则成为当前最低值。Selection 日志共17行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-241 — K-B3 seed 2 Selection 进度（step 17,000）
+
+- 训练日志已推进至 step 17,000（171 行，含表头）；step 17,000 Selection loss 为 0.0246959361，较 step 16,000 的 0.0246998365 继续小幅下降，按冻结规则成为当前最低值。Selection 日志共18行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-242 — K-B3 seed 2 Selection 进度（step 18,000）
+
+- 训练日志已推进至 step 18,000（181 行，含表头）；step 18,000 Selection loss 为 0.0246950481，较 step 17,000 的 0.0246959361 小幅下降，按冻结规则成为当前最低值。Selection 日志共19行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；训练继续串行运行，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-243 — K-B3 seed 2 Selection 进度（step 19,000）
+
+- 训练日志已推进至 step 19,000（191 行，含表头）；step 19,000 Selection loss 为 0.0246945890，较 step 18,000 的 0.0246950481 极小幅下降，按冻结规则成为当前最低值。Selection 日志共20行，步序唯一。
+- 该记录仅覆盖 Selection 阶段，不构成 Screen 结果或阶段结论；正式训练还剩1,000步，test/confirmation/Screen 未访问。
+
+
+## D-2026-12-14-244 — K-B3 seed 2 完成，seed 3 启动
+
+- K-B3 seed `2026121102` 完成20,000/20,000更新；best/终点 Selection loss 均为0.0246940625（step20,000）；elapsed 5360.7秒；peak allocated/reserved 392.8/453.0 MiB；3.731 updates/s。best SHA256 `95ff8cbff2d3728dbe2c0d56b27bf3be3948e802eb01374b6b2da356b0ded89b`；manifest SHA256 `130b1a53ac9902449e8661902f6de89df2196f8bdb31dd9c407825a8d2435c1e`。
+- 三项 checkpoint SHA 与 manifest 匹配；训练/Selection 日志分别201/20行、步序唯一且有限；六项正式训练源码与闭包快照匹配；test_set_accessed/test_set_used 均为 false。
+- 原串行队列已启动 seed `2026121103`，落盘到 step500（训练日志6行），Selection尚未开始。Screen、test 与 confirmation 仍未访问。
+
+
+## D-2026-12-14-245 — K-B3 seed 3 Selection 启动
+
+- K-B3 seed `2026121103` 已完成 step 1,000 Selection，loss 为0.0253830743；训练日志推进至 step1,100（12行，含表头），Selection日志2行。该值仅为本 seed 早期 Selection 观察。
+- K-B3 seed2 的20k完成记录、checkpoint与manifest哈希、201/20行日志、六项源码闭包与 test flags 均已核验通过；Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-246 — K-B3 seed 3 Selection 进度（step 2,000）
+
+- seed `2026121103` 的 step 2,000 Selection loss 为0.0250974805，低于 step1,000 的0.0253830743；当前日志到step2,000，训练日志21行、Selection日志3行。该观察仅用于训练中 Selection。
+- seed2完成验收仍通过；本次不访问 Screen/test/confirmation，阶段裁决等待全部训练与一次性 Screen。
+
+
+## D-2026-12-14-247 — K-B3 seed 3 Selection 进度（step 3,000）
+
+- seed `2026121103` 的 step 3,000 Selection loss 为0.0249759250，低于 step2,000 的0.0250974805；训练日志到step3,100（32行，含表头），Selection日志4行。该观察仅用于训练中 Selection。
+- seed2完成验收结论不变；本次不访问 Screen/test/confirmation，待全矩阵完成后再冻结并执行一次性 Screen。
+
+
+## D-2026-12-14-248 — K-B3 seed 3 Selection 进度（step 4,000）
+
+- seed `2026121103` 的 step 4,000 Selection loss 为0.0248820467，低于 step3,000 的0.0249759250；训练日志到step4,300（44行，含表头），Selection日志5行。当前最佳仅为本 seed 的训练中 Selection 观察。
+- Screen/test/confirmation 未访问，阶段裁决待所有冻结训练与一次性 Screen 完成。
+
+
+## D-2026-12-14-249 — K-B3 seed 3 Selection 进度（step 5,000）
+
+- seed `2026121103` 的 step5,000 Selection loss 为0.0248482870，低于 step4,000 的0.0248820467；训练日志到step5,600（57行，含表头），Selection日志6行。当前最佳是训练中 Selection 观察。
+- Screen/test/confirmation 未访问，原串行队列继续。
+
+
+## D-2026-12-14-250 — K-B3 seed 3 Selection 进度（step 6,000）
+
+- seed `2026121103` 的 step6,000 Selection loss 为0.0248234309，低于 step5,000 的0.0248482870；训练日志到step6,100（62行，含表头），Selection日志7行。当前最佳仍是训练中 Selection 观察。
+- Screen/test/confirmation 未访问，冻结训练队列继续。
+
+
+## D-2026-12-14-251 — K-B3 seed 3 Selection 进度（step 7,000）
+
+- seed `2026121103` 的 step7,000 Selection loss 为0.0247849505，低于 step6,000 的0.0248234309；训练日志到step7,000（71行，含表头），Selection日志8行。该结果仅是训练中 Selection 观察。
+- Screen/test/confirmation 未访问；冻结队列继续。
+
+
+## D-2026-12-14-252 — K-B3 seed 3 Selection 进度（step 8,000）
+
+- seed `2026121103` 的 step8,000 Selection loss 为0.0247563892，低于 step7,000 的0.0247849505；训练日志到step8,100（82行，含表头），Selection日志9行。当前最佳为训练中 Selection 观察。
+- Screen/test/confirmation 未访问，串行训练队列继续。
+
+
+## D-2026-12-14-253 — K-B3 seed 3 Selection 进度（step 9,000）
+
+- seed `2026121103` 的 step9,000 Selection loss 为0.0247349835，低于 step8,000 的0.0247563892；训练日志到step9,100（92行，含表头），Selection日志10行。当前最低值仅代表该 seed 的训练中 Selection。
+- Screen/test/confirmation 未访问，冻结队列继续。
+
+
+## D-2026-12-14-254 — K-B3 seed 3 Selection 进度（step 10,000）
+
+- seed `2026121103` 的 step10,000 Selection loss 为0.0247268714，低于 step9,000 的0.0247349835；训练日志到step10,100（102行，含表头），Selection日志11行。已完成计划更新的一半。
+- 当前最低值仅是训练中 Selection 观察；Screen/test/confirmation 未访问，串行训练继续。
+
+
+## D-2026-12-14-255 — K-B3 seed 3 Selection 进度（step 11,000）
+
+- seed `2026121103` 的 step11,000 Selection loss 为0.0247085022，较 step10,000 的0.0247268714 继续小幅下降；训练日志到step11,100（112行，含表头），Selection日志12行。
+- 该值仍为训练中 Selection 观察；Screen/test/confirmation 未访问，串行训练继续。
+
+
+## D-2026-12-14-256 — K-B3 seed 3 Selection 进度（step 12,000）
+
+- seed `2026121103` 的 step12,000 Selection loss 为0.0247015508，较 step11,000 的0.0247085022 继续下降；训练日志到step12,000（121行，含表头），Selection日志13行。
+- 结果仍为训练中 Selection 观察；Screen/test/confirmation 未访问，串行队列继续。
+
+
+## D-2026-12-14-257 — K-B3 seed 3 Selection 进度（step 13,000）
+
+- seed `2026121103` 的 step13,000 Selection loss 为0.0246946353，较 step12,000 的0.0247015508 继续下降；训练日志到step13,100（132行，含表头），Selection日志14行。
+- 该数值仅为训练中 Selection 观察；Screen/test/confirmation 未访问，串行队列继续。
+
+
+## D-2026-12-14-258 — K-B3 seed 3 Selection 进度（step 14,000）
+
+- seed `2026121103` 的 step14,000 Selection loss 为0.0246906462，较 step13,000 的0.0246946353 继续小幅下降；训练日志到step14,000（141行，含表头），Selection日志15行。
+- 该结果仅为训练中 Selection 观察；Screen/test/confirmation 未访问，队列继续。
+
+
+## D-2026-12-14-259 — K-B3 seed 3 Selection 进度（step 15,000）
+
+- seed `2026121103` 的 step15,000 Selection loss 为0.0246809672，低于 step14,000 的0.0246906462；训练日志到step15,000（151行，含表头），Selection日志16行。当前最佳仍为训练中 Selection 观察。
+- Screen/test/confirmation 未访问，训练按冻结协议继续。
+
+
+## D-2026-12-14-260 — K-B3 seed 3 Selection 进度（step 16,000）
+
+- seed `2026121103` 的 step16,000 Selection loss 为0.0246794189，较 step15,000 的0.0246809672 极小幅下降；训练日志到step16,100（162行，含表头），Selection日志17行。
+- 当前最佳值只代表训练中 Selection 观察；Screen/test/confirmation 未访问，冻结队列继续。
+
+
+## D-2026-12-14-261 — K-B3 seed 3 Selection 进度（step 17,000）
+
+- seed `2026121103` 的 step17,000 Selection loss 为0.0246753662，较 step16,000 的0.0246794189 继续小幅下降；训练日志到step17,100（172行，含表头），Selection日志18行。
+- 当前最低值仅代表训练中 Selection；Screen/test/confirmation 未访问，队列继续。
+
+
+## D-2026-12-14-262 — K-B3 seed 3 Selection 进度（step 18,000）
+
+- seed `2026121103` 的 step18,000 Selection loss 为0.0246729099，较 step17,000 的0.0246753662 略低；训练日志到step18,100（182行，含表头），Selection日志19行。
+- 当前最佳仅为训练中 Selection 观察；Screen/test/confirmation 未访问，冻结队列继续。
+
+
+## D-2026-12-14-263 — K-B3 seed 3 Selection 进度（step 19,000）
+
+- seed `2026121103` 的 step19,000 Selection loss 为0.0246727446，较 step18,000 的0.0246729099 极小幅下降；训练日志到step19,000（191行，含表头），Selection日志20行。
+- 训练还剩1,000步；当前最低值仅代表训练中 Selection。Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-264 — K-B3 三 seed 主比较训练完成
+
+- K-B3 seed `2026121103` 完成20,000/20,000更新；best/终点 Selection loss 均为0.0246721588（step20,000）；elapsed 5362.7秒；peak allocated/reserved 390.2/453.0 MiB；3.729 updates/s。best SHA256 `22fd6e2a0f3d00d8b45094e7e9e827a29999976dd3885da2dc09340701984506`；manifest SHA256 `a3aa4798e049bf9ead1a56d3b646a0f96313128d72463a2617666b4808ef571c`。
+- 三项 checkpoint 哈希与 manifest 匹配；训练/Selection 日志分别201/20行、步序唯一且有限；六项源码与闭包快照一致；test_set_accessed/test_set_used 均为 false。
+- K-B1、K-B3 各三 seed 主比较训练全部完成。下一项是冻结的 B2/B4/B5 单 seed 探索训练；Screen/test/confirmation 仍未访问。
+
+
+## D-2026-12-14-265 — K-B2 探索训练启动
+
+- B2 run `k_b2_s2026121001` 使用 noisy_l1、seed `2026121001`、batch64、10,000更新；截至本记录训练日志到step300（5行，含表头），Selection 尚未开始；冻结 config 的 test_set_accessed/test_set_used 均为 false。
+- B1/B3 六个主比较 run 全部完成并通过相应完整性核验；B2/B4/B5 和有限鲁棒训练继续串行队列。Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-266 — K-B2 Selection 进度（step 1,000）
+
+- B2 `k_b2_s2026121001` 的 step1,000 Selection loss 为0.1068842085；训练日志到step1,100（12行，含表头），Selection日志2行。该数值是 noisy_l1 训练中的 noisy-validation Selection 观察。
+- config 中 test flags false；Screen/test/confirmation 未访问，B2 继续单进程训练。
+
+
+## D-2026-12-14-267 — K-B2 Selection 进度（step 2,000）
+
+- B2 `k_b2_s2026121001` 的 step2,000 Selection loss 为0.1059102686，低于 step1,000 的0.1068842085；训练日志到step2,100（22行，含表头），Selection日志3行。
+- 该值为 noisy_l1 训练中的 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-268 — K-B2 Selection 进度（step 3,000）
+
+- B2 `k_b2_s2026121001` 的 step3,000 Selection loss 为0.1054969961，低于 step2,000 的0.1059102686；训练日志到step3,000（31行，含表头），Selection日志4行。
+- 该值为 noisy_l1 的 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-269 — K-B2 Selection 进度（step 4,000）
+
+- B2 `k_b2_s2026121001` 的 step4,000 Selection loss 为0.1053756392，低于 step3,000 的0.1054969961；训练日志到step4,100（42行，含表头），Selection日志5行。
+- 该值为 noisy_l1 的 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-270 — K-B2 Selection 进度（step 5,000）
+
+- B2 `k_b2_s2026121001` 的 step5,000 Selection loss 为0.1052344423，低于 step4,000 的0.1053756392；训练日志到step5,100（52行，含表头），Selection日志6行。已完成计划更新的一半。
+- 该值为 noisy_l1 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-271 — K-B2 Selection 进度（step 6,000）
+
+- B2 `k_b2_s2026121001` 的 step6,000 Selection loss 为0.1051558321，低于 step5,000 的0.1052344423；训练日志到step6,000（61行，含表头），Selection日志7行。
+- 该值为 noisy_l1 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-272 — K-B2 Selection 进度（step 7,000）
+
+- B2 `k_b2_s2026121001` 的 step7,000 Selection loss 为0.1050968152，低于 step6,000 的0.1051558321；训练日志到step7,200（73行，含表头），Selection日志8行。
+- 当前值为 noisy_l1 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-273 — K-B2 Selection 进度（step 8,000）
+
+- B2 `k_b2_s2026121001` 的 step8,000 Selection loss 为0.1050876444，较 step7,000 的0.1050968152 略低；训练日志到step8,200（83行，含表头），Selection日志9行。
+- 该值是 noisy_l1 的 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-274 — K-B2 Selection 进度（step 9,000）
+
+- B2 `k_b2_s2026121001` 的 step9,000 Selection loss 为0.1050622063，低于 step8,000 的0.1050876444；训练日志到step9,100（92行，含表头），Selection日志10行。
+- 当前结果是 noisy_l1 noisy-validation Selection 观察；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-14-275 — K-B2完成，B4继续
+
+- K-B2 `k_b2_s2026121001` 完成10,000/10,000更新，noisy-validation Selection最佳/终点loss为0.1050602328（step10,000）。三项checkpoint哈希、101行训练日志、10行Selection日志、6项源码指纹均核验通过；test flags false。best SHA256 `67d76d89212640f2c6c20d99edfeb0c18bbe58ccca3041f90acc1097d096754e`，manifest SHA256 `4768929b29252448551dc2096033ff732dc34bd80dcd6782151a0483e3631b89`。
+- 同一单写入队列已开始K-B4 Gamma NLL；记录时step800/10,000，尚未产生Selection结论。保持训练源码冻结；Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-276 — K-B4 Selection进度（step 1,000）
+
+- K-B4 `gamma_nll` seed `2026121001` 的 noisy-validation Selection loss 为−2.0818988681；训练日志已到step1,300，运行继续。
+- 该值仅是预登记 noisy-validation loss 选点；Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-277 — K-B4固定scale下梯度溢出，保留失败并续队列
+
+- B4于step1,768报`FloatingPointError: step 1768 梯度范数非有限`；最后完整checkpoint为step1,500，step1,000 noisy-validation Selection loss为−2.0818988681。原始日志与恢复点SHA已归档。
+- 使用相同step1,500恢复状态、训练数据和随机状态在授权GPU上重放，step1,767有限、step1,768再现inf；scale为4,096，预测最小值`2.9818853e-8`、target含0。该现象定位为固定scale的AMP反向溢出；协议明确固定scale并fail-closed，故不改loss/epsilon/scaler，B4记为`FAIL`。
+- 增加失败标记门控的`--skip-method K-B4`与单写入锁，以不覆盖失败run的方式继续B5；freeze覆盖将明确记录失败方法并要求所有其他运行完整。Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-278 — K-B5 Selection进度（step 1,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step1,000 noisy-validation Selection loss为0.0082143836，训练日志loss为0.0093985330；运行继续。
+- 仅用于训练过程选择；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-279 — K-B5 Selection进度（step 2,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step2,000 noisy-validation Selection loss为0.0077801149，优于step1,000的0.0082143836；训练loss为0.0061692074。
+- 该值仅用于noisy-validation checkpoint选择；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-280 — K-B5 Selection进度（step 3,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step3,000 noisy-validation Selection loss为0.0076611568，低于step2,000的0.0077801149；best step更新至3,000。
+- 该值仅用于noisy-validation checkpoint选择；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-281 — K-B5 Selection进度（step 4,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step4,000 noisy-validation Selection loss为0.0075810800，低于step3,000的0.0076611568；best step更新至4,000。
+- 训练仍在运行；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-282 — K-B5 Selection进度（step 5,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step5,000 noisy-validation Selection loss为0.0075370756，低于step4,000的0.0075810800；best step更新至5,000。
+- 训练完成10,000步协议的一半；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-283 — K-B5 Selection进度（step 6,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step6,000 noisy-validation Selection loss为0.0075053701；未优于当前best step5,000的0.0075370756。
+- 运行继续至10,000；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-14-284 — K-B5 Selection进度（step 7,000）
+
+- K-B5 `multi_noisy_mse` seed `2026121001` step7,000 noisy-validation Selection loss为0.0074866952，仍未优于step5,000当前best 0.0075370756。
+- 训练继续至10,000；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-001 — K-B5完成并通过运行完整性核验
+
+- K-B5 `multi_noisy_mse` seed `2026121001` 完成10,000/10,000更新；noisy-validation best/终点loss 0.0074695756（step10,000），耗时4,929.5秒，peak allocated/reserved 369.7/426.0 MiB，吞吐2.029 updates/s。
+- best SHA256 `d7a825a9e078920381207facde5b1ad575e981652a181f7c76db294828143bfb`；best/last/resume_state哈希、101/10行日志、6项源码指纹和test flags均通过核验。Route B摘要登记B2 complete、B4 failed并跳过、B5 complete。
+- 开始串行执行`rho_0p3`、`local_10pct`、`shift_0p5`；Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-002 — K-B3 rho_0p3 鲁棒训练进度（step 1,000）
+
+- 鲁棒 run `k_b3_rho_0p3_s2026121001` 已完成 step1,000 Selection；noisy-validation loss 为 `0.0160550487`，elapsed `288.0592` 秒；训练日志已推进到step1,400。
+- 训练严格按冻结协议由单写入者串行运行；本记录只报告 Selection 进度，不作方法结论。其余 `local_10pct` 与 `shift_0p5` 尚未开始；test flags false，Screen/test/confirmation 未访问。
+
+
+## D-2026-12-15-003 — K-B3 rho_0p3 鲁棒训练进度（step 2,000）
+
+- `k_b3_rho_0p3_s2026121001` step2,000 noisy-validation Selection loss为 `0.0157017353`（elapsed `577.7415` 秒），较step1,000的 `0.0160550487` 下降；train log已推进至step2,100。
+- 该值是冻结协议的Selection结果，训练按单写入者继续；不构成Screen结论。`local_10pct` 与 `shift_0p5` 尚未开始，test flags false。
+
+
+## D-2026-12-15-004 — K-B3 rho_0p3 鲁棒训练进度（step 3,000）
+
+- `k_b3_rho_0p3_s2026121001` step3,000 noisy-validation Selection loss为 `0.0156034187`（elapsed `880.0467` 秒），低于step2,000的 `0.0157017353`；train log已推进至step3,100。
+- 继续按冻结协议串行训练，不作Screen或阶段结论。test flags false；`local_10pct`、`shift_0p5` 尚未开始。
+
+
+## D-2026-12-15-005 — K-B3 rho_0p3 鲁棒训练进度（step 4,000）
+
+- `k_b3_rho_0p3_s2026121001` step4,000 noisy-validation Selection loss为 `0.0155500876`（elapsed `1,219.1855` 秒），低于step3,000的 `0.0156034187`。训练日志与 Selection 日志均更新到step4,000。
+- 训练继续按冻结配置串行运行；本结果仍只作 Selection 监控。test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-006 — K-B3 rho_0p3 鲁棒训练半程（step 5,000）
+
+- `k_b3_rho_0p3_s2026121001` 完成10,000步协议的一半。step5,000 noisy-validation Selection loss为 `0.0155120442`（elapsed `1,534.5586` 秒），低于step4,000的 `0.0155500876`；训练日志已推进至step5,100。
+- 队列继续按冻结协议执行，Selection趋势仅作选择集记录；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-007 — K-B3 rho_0p3 鲁棒训练进度（step 6,000）
+
+- `k_b3_rho_0p3_s2026121001` step6,000 noisy-validation Selection loss为 `0.0154841657`（elapsed `1,814.5046` 秒），低于step5,000的 `0.0155120442`；训练与Selection日志均到step6,000。
+- 冻结队列继续运行，当前仅完成第一项条件的60%。test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-008 — K-B3 rho_0p3 鲁棒训练进度（step 7,000）
+
+- `k_b3_rho_0p3_s2026121001` step7,000 noisy-validation Selection loss为 `0.0154647053`（elapsed `2,094.9562` 秒），低于step6,000的 `0.0154841657`；train log已推进至step7,100。
+- 队列继续按冻结协议执行，不据Selection趋势提前形成鲁棒性结论。test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-009 — K-B3 rho_0p3 鲁棒训练进度（step 8,000）
+
+- `k_b3_rho_0p3_s2026121001` step8,000 noisy-validation Selection loss为 `0.0154575348`（elapsed `2,379.2996` 秒），低于step7,000的 `0.0154647053`；训练日志亦到step8,000。
+- 训练继续至10,000步；当前结果仅为Selection记录，不作为独立 Screen 结论。test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-010 — K-B3 rho_0p3 鲁棒训练进度（step 9,000）
+
+- `k_b3_rho_0p3_s2026121001` step9,000 noisy-validation Selection loss为 `0.0154507172`（elapsed `2,665.2623` 秒），低于step8,000的 `0.0154575348`；train log已推进至step9,100。
+- 第一项鲁棒训练尚差1,000步；完成后先做run合同与文件核验，再继续冻结队列。test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-011 — K-B3 rho_0p3鲁棒条件完成
+
+- `k_b3_rho_0p3_s2026121001` 完成10,000/10,000更新；noisy-validation best Selection loss为 `0.0154496186`（step10,000），elapsed `2,994.5`秒，peak allocated/reserved `369.7/426.0` MiB，throughput `3.339` updates/s。best checkpoint SHA256 `d4af4a460ab8d9504de8a7099383f93ccb0fd39a282f99c7819e251561bd95ec`；manifest SHA256 `69e55d854f1e6e8cf0846f9234faa238cdf7758da2693f7ae5a2f7713c47fd3a`。
+- best/last/resume_state哈希、101/10行有限唯一日志、6项当前源码与预登记闭包匹配、test flags false，均通过只读完整性核验。该值仅为Selection结果。
+
+## D-2026-12-15-012 — K-B3 local_10pct鲁棒训练进度（step 2,000）
+
+- `k_b3_local_10pct_s2026121001` step2,000 Selection noisy-validation loss为 `0.0253449546`（elapsed `594.6733`秒）；训练日志到step2,500。该run继续按冻结协议训练，test flags false。
+
+
+## D-2026-12-15-013 — K-B3 local_10pct鲁棒训练进度（step 4,000）
+
+- `k_b3_local_10pct_s2026121001` step4,000 noisy-validation Selection loss为 `0.0251343101`（elapsed `1,159.5641`秒），较step2,000的 `0.0253449546` 下降；train log已到step4,100。
+- 该run继续至10,000步；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-014 — K-B3 local_10pct 鲁棒训练半程（step 5,000）
+
+- `k_b3_local_10pct_s2026121001` 完成10,000步协议的一半；step5,000 noisy-validation Selection loss为 `0.0251019830`（elapsed `1,451.2103`秒），较step4,000的 `0.0251343101` 下降；train log到step5,200。
+- run继续按冻结协议运行；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-015 — K-B3 local_10pct鲁棒训练进度（step 6,000）
+
+- `k_b3_local_10pct_s2026121001` step6,000 noisy-validation Selection loss为 `0.0250637480`（elapsed `1,740.6927`秒），较step5,000的 `0.0251019830` 下降；train log到step6,200。
+- 训练继续至10,000步；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-016 — K-B3 local_10pct 鲁棒训练进度（step 7,000）
+
+- `k_b3_local_10pct_s2026121001` step7,000 noisy-validation Selection loss为 `0.0250448077`（elapsed `2,024.2897`秒），低于step6,000的 `0.0250637480`；train log到step7,100。
+- 训练继续至10,000步；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-017 — K-B3 local_10pct鲁棒训练进度（step 8,000）
+
+- `k_b3_local_10pct_s2026121001` step8,000 noisy-validation Selection loss为 `0.0250369979`（elapsed `2,311.2155`秒），低于step7,000的 `0.0250448077`；train log到step8,100。
+- 训练继续至10,000步；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-018 — K-B3 local_10pct鲁棒训练进度（step 9,000）
+
+- `k_b3_local_10pct_s2026121001` step9,000 noisy-validation Selection loss为 `0.0250289969`（elapsed `2,590.9856`秒），低于step8,000的 `0.0250369979`；train log到step9,100。
+- 尚差1,000步；完成后核验checkpoint与日志，再串行执行最后一个冻结条件。test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-019 — K-B3 local_10pct鲁棒条件完成
+
+- `k_b3_local_10pct_s2026121001` 完成10,000/10,000更新；best noisy-validation Selection loss `0.0250277412`（step10,000），elapsed `2,872.5`秒，peak allocated/reserved `370.9/428.0` MiB，throughput `3.481` updates/s。best SHA256 `8b31f2a1de38076000cc37ec500683f22c567e2901c863ae0221dc62d53e8b45`；manifest SHA256 `a946731984302f363c50faca282ea770dab530e7c00bf9c78d25a6d53aff331c`。
+- 三项checkpoint哈希、101/10行有限唯一日志、6项当前源码与预登记闭包匹配及test flags false，均通过只读完整性核验。runner 已启动最后条件 `shift_0p5`，当前train log到step200；Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-020 — K-B3 shift_0p5鲁棒训练进度（step 1,000）
+
+- `k_b3_shift_0p5_s2026121001` step1,000 Selection loss为 `0.0138944184`（elapsed `279.3266`秒）；train log已到step1,100。
+- 该数字只描述错位压力条件的Selection过程，不与其他条件直接比较。训练继续至10,000步；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-021 — K-B3 shift_0p5鲁棒训练进度（step 2,000）
+
+- `k_b3_shift_0p5_s2026121001` step2,000 noisy-validation Selection loss为 `0.0134933094`（elapsed `564.7484`秒）；train log到step2,100。
+- 该值继续作为此错位压力条件的Selection记录，不跨条件比较。训练继续至10,000步；test flags false，Screen/test/confirmation未访问。
+
+
+## D-2026-12-15-022 — K-B3 shift_0p5鲁棒训练进度（step 3,000）
+
+- `k_b3_shift_0p5_s2026121001` step3,000 noisy-validation Selection loss为 `0.0133778640`（elapsed `903.4712`秒）；训练与Selection日志均到step3,000。
+- 训练继续至10,000步；结果仅描述此错位条件的Selection过程。test flags false，Screen/test/confirmation未访问。
+## D-2026-12-15-023 — 完成冻结前 Selection 输出量程审计
+
+- **证据：** 按 v5 覆盖集对26个checkpoint逐一严格加载，并只在固定`selection`或`noisy_validation`角色上各推理512组图；run/config/checkpoint/Selection输入哈希与协议、训练闭包均被记录。输出审计JSON SHA256 `24b36572ac1928e9327bbda33c679ce02ce2dd40ea445ed4d2bdcbf17485a4ce`。clean正式方法的逐run平均raw与clip后PSNR差小于0.0017 dB；K-A0/A4/A5约0.56%–0.63%输出像素越过[0,1]；B3 `rho_0p3` noisy-validation单图最大绝对差0.1259 dB。
+- **失败与更正：** 首次尝试在K-B2处错误拒绝了允许超过1的乘性噪声target，之前18个模型只完成内存推理且未写出结果。失败事件已归档；代码更正为检查有限性并记录target范围后重新完成26项审计，5项定向测试通过。
+- **决定：** 保持协议中raw prediction的评价定义和冻结的checkpoint选择，不增加clip/postprocessing，也不据Selection诊断作算法晋级或失败判断。Screen仍未访问，freeze待执行。
+- **边界：** noisy-validation PSNR只表示对含噪目标的一致性；输出量程审计不替代Screen、不代表clean-reference恢复质量。
+
+## D-2026-12-15-024 — 冻结Phase K Screen checkpoint
+
+- **证据：** 预登记要求的26个checkpoint均通过覆盖审计；best checkpoint、配置、manifest、Selection输入、环境、训练/Selection日志及v5协议哈希匹配。`_load_frozen_runs()`逐项复核并加载26个run元数据成功。B4由有效failed标记排除；Screen与test flags均为false。
+- **决定：** 一次性写入`checkpoint_freeze_v2.json`，SHA256 `0057e7952a2236697abfdf7f4fb4cf425a604cfc429f3a3c3c7334882d7b9bf2`。正式启动Screen前不再更改代码、协议、模型或选择规则。
+- **下一步：** 使用`python -m scripts.phase_k_screen_capture`唯一调用Screen-A/B/C evaluator并同步捕获固定定性样本；该流程完成后才运行一次`analyze-screen`。
+- **边界：** freeze的`screen_access_count=0`；历史test、confirmation和JR6 Screen均未访问。
+
+
+## D-2026-12-15-025 — 单次 Phase K Screen writer 重复行及无损恢复
+
+- **事实：** 唯一一次 Screen 已完成26个冻结 run 的推理，但 CSV writer 在每个 batch 中重复写累计行。原文件有658,944条数据行、39,936个预期唯一身份键；Screen验证器按重复键 fail-closed。test、confirmation 与 JR6 Screen 标记均为 false。
+- **恢复：** 仅当相同方法、seed、cohort、group 身份键下整行所有字段完全相同才保留一行。恢复后39,936个唯一行通过冻结组元数据验证。原始文件 gzip 后逐字节解压 SHA256 匹配，原失败 CSV与恢复清单均保留。本次未重新推理或再访问 Screen。
+- **决定：** 将恢复 CSV 作为同一次 Screen 的可审查派生输入，并披露 writer 缺陷；不修改历史 Screen 结果、不重跑 Screen。
+- **证据：** [原失败记录](../../experiments/phase_k_synthetic_20261211_v5/diagnostics/phase_k_screen_writer_duplicate_failure_20261215.json)、[恢复清单](../../experiments/phase_k_synthetic_20261211_v5/diagnostics/phase_k_screen_csv_recovery_20261215.json)、[压缩原始 CSV](../../experiments/phase_k_synthetic_20261211_v5/diagnostics/screen_per_group_metrics_failed_raw_20261215.csv.gz)。
+
+## D-2026-12-15-026 — Route A 官方分析因主要 edge 指标缺失而停止评分
+
+- **事实：** 冻结 official analyze-screen 首次且唯一一次尝试在Route A的paired_group_bootstrap(edge_amplitude_mae) fail-closed，错误为paired_differences必须有限。指标合同对少于8个有效内部梯度像素或预测边缘幅值不超过1e-8返回未定义。Screen-A 24/1536、Screen-B 6/1536配对行两方法均未定义，不能给出完整主统计。
+- **决定：** Route A primary_gate_status=NOT_EVALUABLE；没有插补、移除组、改变统计代码或修改 gate。仅用冻结统计函数计算与该缺项相互独立的Route B和现有护栏，所有结果与原失败记录并存。
+- **边界：** Screen仍只访问一次；test、confirmation、JR6 Screen未打开。
+
+## D-2026-12-15-027 — Phase K 最终方向为继续含噪监督研究
+
+- **Route A：** K-A3-C2 对容量匹配K-A1的Screen-A/B平均PSNR点差为+0.0382/+0.0495 dB，均未达+0.05 dB冻结点估计条件；主要edge检验不可评分，且Screen-A亮峰误差护栏失败。CSD不晋级。
+- **Route B：** K-B3 noisy-MSE 对K-B1 clean-MSE的Screen-A/B点差为−0.0171/+0.0001 dB，对应95% CI [−0.0465,+0.0126]、[−0.0077,+0.0075]；A/B非劣与13项护栏通过。Screen-C点差−0.0604 dB，95% CI [−0.1617,+0.0386]，未过−0.15 dB非劣，但通过冻结−0.5 dB点差灾难底线。
+- **决定：** 依冻结Route B总体规则，最终方向为CONTINUE_NOISY_SUPERVISION。该决定限于受控synthetic intensity，不声明真实SAR应用、跨传感器泛化或投稿准备。
+- **后续：** 不重开本阶段Screen；待ChatGPT review后另行冻结关注Screen-C非劣差距的下一项研究协议。

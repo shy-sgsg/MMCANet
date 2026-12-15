@@ -1,0 +1,11 @@
+{
+  "aggregation": "按method_id、base_method_id、robustness_condition、seed、cohort分组，对有限值算术平均；每项附valid_count，未定义值不填补。",
+  "source_csv": "experiments/phase_k_synthetic_20261211_v5/screen_per_group_metrics.csv",
+  "source_csv_sha256": "c0ddf80d082e99099ff8786d3be1c1057cb6a9d570f74cb4d38d9f1c35258d95",
+  "source_group_rows": 39936,
+  "summary_csv": "experiments/phase_k_synthetic_20261211_v5/screen_seed_summary.csv",
+  "summary_csv_sha256": "8cf3986ede3d92fc636b2e1e79bfe4fd6ac8a2e56a53837e203ad19f00fba6ae",
+  "summary_rows": 78,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

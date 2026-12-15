@@ -1,0 +1,16 @@
+{
+  "analysis_scope_status": "COMPLETE_WITH_ROUTE_A_PRIMARY_NOT_EVALUABLE",
+  "analysis_sha256": "8e171cd095d1d62b820705d6ea3f34c6b779bc20a435a4ef633650c7e0390ed9",
+  "capture_manifest_sha256": "e5b798a0f4c192b92f164943423a9a0755a48953c7f498baf40ad2a10a5356a4",
+  "checkpoint_freeze_sha256": "0057e7952a2236697abfdf7f4fb4cf425a604cfc429f3a3c3c7334882d7b9bf2",
+  "completed_utc": "2026-12-15T13:05:08.101221+00:00",
+  "route_a_primary_gate_status": "NOT_EVALUABLE",
+  "route_b_overall_gate_passes": true,
+  "screen_access_completed_sha256": "444e8d80ec8c32f501da485dd7083d21e14ad4402262561c3f199629fc6c7ffc",
+  "screen_access_count": 1,
+  "screen_access_started_sha256": "b1988ae5dd8ea89767f89bc9ca2ac3bfa38f1ab84ce7ce0f07123fb32399bf35",
+  "screen_csv_sha256": "c0ddf80d082e99099ff8786d3be1c1057cb6a9d570f74cb4d38d9f1c35258d95",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

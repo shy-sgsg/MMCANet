@@ -1,0 +1,43 @@
+{
+  "K-B2": {
+    "amp": true,
+    "best_selection_metric": 0.10506023280322552,
+    "best_step": 10000,
+    "device": "cuda",
+    "elapsed_s": 2741.2587034489843,
+    "peak_allocated_bytes": 383444480,
+    "peak_reserved_bytes": 446693376,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 10000,
+    "updates_per_second": 3.6479592339892055
+  },
+  "K-B4": {
+    "best_selection_metric": -2.081898868083954,
+    "best_selection_step": 1000,
+    "exception": "FloatingPointError: step 1768 梯度范数非有限",
+    "failure_diagnostic": "experiments/phase_k_synthetic_20261211_v5/diagnostics/k_b4_s2026121001_nonfinite_gradient_20261214/failure_record.json",
+    "failure_step": 1768,
+    "failure_type": "nonfinite_gradient",
+    "resume_checkpoint_step": 1500,
+    "run_id": "k_b4_s2026121001",
+    "screen_accessed": false,
+    "skipped_from_retry": true,
+    "status": "failed",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "K-B5": {
+    "amp": true,
+    "best_selection_metric": 0.007469575561117381,
+    "best_step": 10000,
+    "device": "cuda",
+    "elapsed_s": 4929.459750645037,
+    "peak_allocated_bytes": 387638272,
+    "peak_reserved_bytes": 446693376,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 10000,
+    "updates_per_second": 2.0286198702994716
+  }
+}

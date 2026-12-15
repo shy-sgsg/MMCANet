@@ -1,0 +1,392 @@
+{
+  "amp": true,
+  "amp_scaler": {
+    "enabled": true,
+    "growth_interval": 1000000,
+    "init_scale": 4096.0
+  },
+  "batch_size": 64,
+  "checkpoint_every": 500,
+  "device": "cuda",
+  "input_fingerprint_sha256": "4b52b9732985703d48c605ee349d89557698e7d5d1f61553bde5d5d79b06191e",
+  "lambda_coarse": 0.0,
+  "lambda_structure": 0.0,
+  "learning_rate": 0.0003,
+  "loss_name": "clean_l1",
+  "model_signature": {
+    "class": "scripts.phase_k_models.TensorAdapter",
+    "parameters": 352642,
+    "state_shapes": {
+      "network.denoiser.network.body.0.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.0.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.0.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.0.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.1.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.1.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.1.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.1.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.2.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.2.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.2.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.2.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.3.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.3.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.3.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.3.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.4.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.4.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.4.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.4.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.5.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.5.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.5.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.5.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.6.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.6.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.6.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.6.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.7.conv1.bias": [
+        32
+      ],
+      "network.denoiser.network.body.7.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.body.7.conv2.bias": [
+        32
+      ],
+      "network.denoiser.network.body.7.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.conv_after_body.bias": [
+        32
+      ],
+      "network.denoiser.network.conv_after_body.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.denoiser.network.conv_first.bias": [
+        32
+      ],
+      "network.denoiser.network.conv_first.weight": [
+        32,
+        1,
+        3,
+        3
+      ],
+      "network.denoiser.network.conv_last.bias": [
+        1
+      ],
+      "network.denoiser.network.conv_last.weight": [
+        1,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.0.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.0.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.0.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.0.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.1.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.1.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.1.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.1.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.2.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.2.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.2.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.2.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.3.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.3.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.3.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.3.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.4.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.4.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.4.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.4.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.5.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.5.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.5.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.5.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.6.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.6.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.6.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.6.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.7.conv1.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.7.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.body.7.conv2.bias": [
+        32
+      ],
+      "network.super_resolver.network.body.7.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.conv_after_body.bias": [
+        32
+      ],
+      "network.super_resolver.network.conv_after_body.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.conv_first.bias": [
+        32
+      ],
+      "network.super_resolver.network.conv_first.weight": [
+        32,
+        1,
+        3,
+        3
+      ],
+      "network.super_resolver.network.conv_last.bias": [
+        1
+      ],
+      "network.super_resolver.network.conv_last.weight": [
+        1,
+        32,
+        3,
+        3
+      ],
+      "network.super_resolver.network.upsample.0.bias": [
+        128
+      ],
+      "network.super_resolver.network.upsample.0.weight": [
+        128,
+        32,
+        3,
+        3
+      ]
+    }
+  },
+  "seed": 2026121101,
+  "selection_count": 512,
+  "selection_every": 1000,
+  "selection_rule": "psnr",
+  "selection_target_role": "clean_selection_reference",
+  "target_shape": [
+    1,
+    128,
+    128
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_count": 8192,
+  "train_input_shape": [
+    1,
+    64,
+    64
+  ],
+  "updates": 20000
+}

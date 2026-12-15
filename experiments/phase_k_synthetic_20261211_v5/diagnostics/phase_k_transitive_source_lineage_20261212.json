@@ -1,0 +1,19 @@
+{
+  "note": "Supplemental lineage only. Existing training manifests remain unchanged; runner training and Screen source lists will include phase_k_theory.py before checkpoint freeze and Screen.",
+  "parent_branch": "codex/phase-k-decomposed-joint-restoration",
+  "parent_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "record_id": "phase_k_transitive_source_lineage_20261212",
+  "recorded_utc": "2026-12-12T07:37:25.298692+00:00",
+  "screen_accessed": false,
+  "test_or_confirmation_accessed": false,
+  "training_dependency_not_in_historical_source_sha_map": {
+    "path": "scripts/phase_k_theory.py",
+    "reason": "phase_k_models.py imports reconstruct_subpixels from this module; historical phase_k_source_sha256 did not include it",
+    "sha256": "d2fb25013eebddac30a790417950845be796369713c4ea0ec48fba73cd94ed72"
+  },
+  "vendored_baseline_dependency": {
+    "git_blob_sha": "284118c254d0aa4636de120a01dc0a3a3c1db701",
+    "path": "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py",
+    "sha256": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243"
+  }
+}

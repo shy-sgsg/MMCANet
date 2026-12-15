@@ -1,0 +1,17 @@
+{
+  "audit_id": "phase-k-selection-output-range-v1",
+  "attempt": 1,
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /home/shy/anaconda3/envs/AISAR/bin/python scripts/phase_k_selection_range_audit.py --device cuda --batch-size 16",
+  "completed_in_memory_before_failure": 18,
+  "failure": {
+    "exception": "ValueError",
+    "message": "Selection target必须位于固定[0,1]强度域",
+    "run_at_failure": "K-B2 seed=2026121001",
+    "cause": "乘性参考噪声下noisy_validation target可以超过[0,1]；审计脚本错误地将其按干净target域检查"
+  },
+  "screen_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "recorded_utc": "2026-12-15T07:53:30Z",
+  "disposition": "首次审计未写出结果。已修正为仅要求target有限，并记录实际target范围；随后进行一次重新审计。"
+}

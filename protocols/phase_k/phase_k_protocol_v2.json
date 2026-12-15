@@ -1,0 +1,433 @@
+{
+  "branch": "codex/phase-k-decomposed-joint-restoration",
+  "created_utc": "2026-12-10",
+  "data": {
+    "array_policy": "cohorts materialize in memory; no large arrays are committed or copied into the repository",
+    "channels": 1,
+    "generator_a": {
+      "name": "numpy_scipy",
+      "seed_namespace": "phase-k:numpy_scipy:scene",
+      "version": "phase_k_numpy_scipy_v1"
+    },
+    "generator_b": {
+      "name": "fourier_analytic",
+      "seed_namespace": "phase-k:fourier_analytic:scene",
+      "shares_scene_render_helpers_with_a": false,
+      "version": "phase_k_fourier_analytic_v1"
+    },
+    "hr_size": [
+      128,
+      128
+    ],
+    "intensity_range": [
+      0.0,
+      1.0
+    ],
+    "lr_size": [
+      64,
+      64
+    ],
+    "noisy_target": {
+      "equation": "R = X * Gamma(L_R, rate=L_R)",
+      "four_target_average": "arithmetic mean of four independent noisy HR targets",
+      "reference_looks": 4,
+      "reference_noise_independent_of_input_noise": true
+    },
+    "per_image_minmax": false,
+    "roles": {
+      "noisy_validation": {
+        "count": 512,
+        "start": 750000000
+      },
+      "screen_a": {
+        "count": 512,
+        "start": 720000000
+      },
+      "screen_b": {
+        "count": 512,
+        "start": 730000000
+      },
+      "screen_c": {
+        "count": 512,
+        "start": 740000000
+      },
+      "selection": {
+        "count": 512,
+        "start": 710000000
+      },
+      "train": {
+        "count": 8192,
+        "start": 700000000
+      }
+    },
+    "scene_balance": "equal count per scene type in full role cohorts",
+    "scene_types": [
+      "uniform_background",
+      "continuous_texture",
+      "multilevel_steps",
+      "thin_lines",
+      "geometric_shapes",
+      "sparse_bright_points",
+      "texture_bright_mixture",
+      "multiscale_nonstationary"
+    ],
+    "screen_a": {
+      "generator": "numpy_scipy",
+      "new_scene_and_noise_ids": true,
+      "noise_correlation_scale": 0.0,
+      "sigma": 0.8
+    },
+    "screen_b": {
+      "generator": "fourier_analytic",
+      "new_scene_and_noise_ids": true,
+      "noise_correlation_scale": 0.0,
+      "sigma": 0.8
+    },
+    "screen_c": {
+      "conditions_per_four_group_cycle": [
+        {
+          "intensity_scale": 0.6,
+          "noise_correlation_scale": 0.5,
+          "sigma": 0.5,
+          "structure_scale": 0.75
+        },
+        {
+          "intensity_scale": 1.4,
+          "noise_correlation_scale": 1.0,
+          "sigma": 1.2,
+          "structure_scale": 1.25
+        },
+        {
+          "intensity_scale": 1.4,
+          "noise_correlation_scale": 1.0,
+          "sigma": 0.5,
+          "structure_scale": 0.75
+        },
+        {
+          "intensity_scale": 0.6,
+          "noise_correlation_scale": 0.5,
+          "sigma": 1.2,
+          "structure_scale": 1.25
+        }
+      ],
+      "stress_only": true
+    },
+    "standard_observation": {
+      "equation": "Y = area_downsample2(gaussian_blur(X, sigma=0.8, kernel=5x5, reflect)) * Gamma(L, rate=L)",
+      "input_noise_seed_independent_of_scene": true,
+      "input_speckle_mean": 1.0,
+      "input_speckle_variance": "1/L",
+      "looks": [
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  },
+  "parent_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "protocol_id": "phase-k-joint-restoration-v2",
+  "research_scope": {
+    "data_domain": "normalized synthetic intensity representation [0,1]",
+    "historical_gates_modified": false,
+    "historical_test_confirmation_or_jr6_screen_accessed": false,
+    "real_sensor_claims": false,
+    "route_a": "coarse-intensity and subpixel-structure decomposition for controlled synthetic SAR joint despeckling and x2 SR",
+    "route_b": "independent noisy-target supervision under known synthetic truth"
+  },
+  "resources": {
+    "anticipated_training_hours_range": [
+      54,
+      62
+    ],
+    "gpu_preflight": "实际 K-A0/A1/A2/A3-C1/A4/A5 均在 batch64 AMP 通过；SwinIR batch128 OOM。K-A4、K-A5 因资源预检可行而纳入统一训练矩阵。",
+    "minimum_free_disk_gib": 5,
+    "preflight_record": [
+      "experiments/phase_k_synthetic_20261210/preflight_v2/preflight.json",
+      "experiments/phase_k_synthetic_20261210/preflight_v3/preflight.json",
+      "experiments/phase_k_synthetic_20261210/preflight_v4/preflight.json"
+    ],
+    "selected_batch_size": 64,
+    "selected_precision": "CUDA FP16 autocast plus GradScaler",
+    "suggested_gpu_hours": 48,
+    "suggested_hours_are_hard_limit": false
+  },
+  "route_a": {
+    "amp": "CUDA FP16 autocast with GradScaler",
+    "batch_size": 64,
+    "checkpoint_every": 500,
+    "convergence_extension_rule": "If any initial candidate among K-A0/A1/A2/A3-C1/A3-C2/A4/A5 improves group-mean Selection PSNR by at least 0.05 dB in each of the 8k→9k and 9k→10k intervals, resume every initial candidate to 20k updates; otherwise freeze their 10k Selection checkpoints.",
+    "csd": {
+      "coarse_equation": "C=mean(TL,TR,BL,BR)",
+      "coarse_loss": "mean absolute error over all blocks",
+      "coarse_prediction_hard_copied_from_observation": false,
+      "low_energy_nonzero_block": "keep exact proportion for reconstruction but exclude from proportion auxiliary loss",
+      "pixel_shuffle_order": [
+        "TL",
+        "TR",
+        "BL",
+        "BR"
+      ],
+      "probability_log_epsilon": 1e-08,
+      "proportion_equation": "P_k=X_k/sum_j(X_j)",
+      "psf_included_in_coarse_decomposition": false,
+      "reconstruction_equation": "X_k=4*C*P_k",
+      "structure_loss": "sum four-class cross entropy over valid blocks divided by valid-block count",
+      "valid_proportion_mask": "sum(block)>1e-4",
+      "zero_block_proportion": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "formal_models": [
+      "K-A0",
+      "K-A1",
+      "Selection-best of K-A2/K-A3-C1/K-A3-C2",
+      "K-A4",
+      "K-A5"
+    ],
+    "formal_seeds": [
+      2026121001,
+      2026121002,
+      2026121003
+    ],
+    "formal_updates_each": 20000,
+    "initial_screen": {
+      "batch_size": 64,
+      "candidate_models": [
+        "K-A0",
+        "K-A1",
+        "K-A2",
+        "K-A3-C1",
+        "K-A3-C2",
+        "K-A4",
+        "K-A5"
+      ],
+      "seeds": [
+        2026121001
+      ],
+      "selection_every": 1000,
+      "updates": 10000
+    },
+    "learning_rate": 0.0003,
+    "models": {
+      "K-A0": {
+        "blocks": 8,
+        "features": 32,
+        "loss": "clean_l1",
+        "name": "vendored BasicSR EDSR task adaptation"
+      },
+      "K-A1": {
+        "blocks": 8,
+        "features": 32,
+        "loss": "clean_l1",
+        "name": "capacity-matched direct HR positive-output network"
+      },
+      "K-A2": {
+        "blocks": 8,
+        "features": 32,
+        "loss": "pixel_l1",
+        "name": "CSD-JDSR decomposition, no auxiliary supervision"
+      },
+      "K-A3-C1": {
+        "lambda_coarse": 0.25,
+        "lambda_structure": 0.02,
+        "name": "CSD-JDSR plus coarse/structure supervision"
+      },
+      "K-A3-C2": {
+        "lambda_coarse": 0.5,
+        "lambda_structure": 0.05,
+        "name": "CSD-JDSR plus coarse/structure supervision"
+      },
+      "K-A4": {
+        "depths": [
+          2,
+          2
+        ],
+        "features": 32,
+        "heads": [
+          2,
+          2
+        ],
+        "loss": "clean_l1",
+        "name": "lightweight single-channel SwinIR-Joint",
+        "window_size": 4
+      },
+      "K-A5": {
+        "blocks_per_stage": 8,
+        "features": 32,
+        "loss": "clean_l1",
+        "name": "two-stage EDSR denoise then x2 SR cascade"
+      }
+    },
+    "optimizer": "Adam",
+    "optional_models": {},
+    "parameter_match": {
+      "K-A1_vs_K-A2_max_relative_difference": 0.05
+    },
+    "resource_rationale": "K-A4 在 batch128 AMP OOM；K-A0/A1/A2/A3-C1/A5 在 batch128 通过。全部核心和候选模型均在 batch64 AMP 通过，故为公平比较统一使用 batch64。",
+    "schedule": "CosineAnnealingLR with frozen horizon equal to configured updates",
+    "selection_rule": "maximum mean per-scene PSNR on clean Selection"
+  },
+  "route_b": {
+    "batch_size": 64,
+    "exploratory_updates": 10000,
+    "methods": {
+      "K-B0": {
+        "loss": "L1",
+        "reuse": "K-A1 only if entire training and selection contract matches",
+        "target": "clean HR"
+      },
+      "K-B1": {
+        "loss": "MSE",
+        "selection": "clean Selection PSNR",
+        "target": "clean HR"
+      },
+      "K-B2": {
+        "exploratory_seed_count": 1,
+        "loss": "L1",
+        "target": "independent noisy HR"
+      },
+      "K-B3": {
+        "loss": "MSE",
+        "primary_noninferiority_comparator": "K-B1",
+        "target": "independent noisy HR"
+      },
+      "K-B4": {
+        "exploratory_seed_count": 1,
+        "fp32_sensitive_terms": true,
+        "loss": "Gamma NLL at L_R=4",
+        "target": "independent noisy HR"
+      },
+      "K-B5": {
+        "exploratory_seed_count": 1,
+        "loss": "MSE",
+        "target": "mean of four independent noisy HR targets"
+      }
+    },
+    "noninferiority": {
+      "bootstrap": "paired scene-group and seed bootstrap, 10000 replicates",
+      "comparison": "K-B3 noisy-MSE minus K-B1 clean-MSE",
+      "confidence": 0.95,
+      "margin_db": -0.15
+    },
+    "primary_methods_seeds": [
+      2026121001,
+      2026121002,
+      2026121003
+    ],
+    "primary_updates_each": 20000,
+    "robustness_training_subset": {
+      "other_conditions": [
+        "global radiometric bias",
+        "local scene change",
+        "0.25/0.5/1.0 HR-pixel misalignment",
+        "spatially correlated speckle"
+      ],
+      "reference_input_rho": [
+        0.0,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "reference_intensity_change": [
+        0.0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "training_vs_inference_stress_reported_separately": true
+    },
+    "selection": "clean methods use clean Selection PSNR; noisy methods use only independent noisy-validation loss; clean oracle selection is separate and never selects deployed checkpoint; common batch64 for all methods",
+    "shared_model": "K-A1 direct_hr with Softplus pixel output"
+  },
+  "screen_access": {
+    "access_count": 1,
+    "historical_confirmation_accessed": false,
+    "historical_jr6_screen_accessed": false,
+    "open_only_after": [
+      "all formal checkpoints frozen",
+      "protocol SHA recorded",
+      "evaluator frozen",
+      "input cohort manifests fixed"
+    ],
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "statistics": {
+    "bootstrap": {
+      "hierarchical": [
+        "seed",
+        "group"
+      ],
+      "one_sided_alpha": 0.05,
+      "replicates": 10000,
+      "seed": 2026121999
+    },
+    "edge_definition": "Scharr gradient magnitude; independent reference/prediction interior q90 edge masks, nearest-neighbor amplitude pairing",
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "RMSE",
+      "MAE",
+      "mean intensity bias",
+      "flat residual variance",
+      "flat output ENL",
+      "flat residual spatial correlation",
+      "low/high-frequency residual energy",
+      "edge amplitude MAE",
+      "edge position error",
+      "edge width error",
+      "thin-line retention",
+      "bright pixel MAE",
+      "bright peak error",
+      "bright local integral error",
+      "false bright structure rate"
+    ],
+    "oracle_outputs": [
+      "true C + predicted P",
+      "predicted C + true P"
+    ],
+    "oracle_ranked_as_deployable_method": false,
+    "paired_unit": "independent scene group with paired model outputs within seed",
+    "primary_structure_metric": "edge_amplitude_mae",
+    "route_a_success": {
+      "edge_path": {
+        "one_sided_95_lower_bound_above": 0.0,
+        "relative_error_reduction_at_least": 0.05
+      },
+      "holm_familywise_alpha": 0.05,
+      "holm_tests": [
+        "Screen-A PSNR",
+        "Screen-A edge",
+        "Screen-B PSNR",
+        "Screen-B edge"
+      ],
+      "other_psnr_noninferiority_margin_db": -0.15,
+      "psnr_path": {
+        "one_sided_95_lower_bound_above": 0.0,
+        "point_delta_db_at_least": 0.05
+      },
+      "screen_a_and_b_separate": true,
+      "screen_b_catastrophic_point_delta_floor_db": -0.5,
+      "screen_c_role": "separate stress guardrail, never pooled with Screen-A/B"
+    }
+  },
+  "status": "FROZEN_BEFORE_TRAINING",
+  "supersedes_protocol": {
+    "path": "protocols/phase_k/phase_k_protocol_v1.json",
+    "reason": "实际候选模型预检显示 SwinIR 在 batch128 OOM、batch64 稳定；为纳入可行的 SwinIR 和级联对照，训练前统一固定 batch64。",
+    "sha256": "0224c13ba2af91241de3213fb39b5d2ac0a649419b9e6edff110151674d3cd67"
+  },
+  "version_change_before_training": {
+    "decision": "K-A4 和 K-A5 在 batch64 AMP 下预检通过；所有方法共用 batch64 与相同更新数。",
+    "preflight_records": [
+      "experiments/phase_k_synthetic_20261210/preflight_v3/preflight.json",
+      "experiments/phase_k_synthetic_20261210/preflight_v4/preflight.json"
+    ],
+    "screen_accessed": false,
+    "training_started": false
+  }
+}

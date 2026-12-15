@@ -1,0 +1,67 @@
+{
+  "record_id": "phase_k_a1_s2026121103_restart_recovery_20261213",
+  "event_date_local": "2026-12-13",
+  "run_id": "k_a1_s2026121103",
+  "run_directory": "experiments/phase_k_synthetic_20261211_v5/runs/k_a1_s2026121103",
+  "method": "K-A1",
+  "seed": 2026121103,
+  "protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+  "interruption": {
+    "cause": "Codex daemon/server restart",
+    "last_train_log_step": 11000,
+    "last_train_log_elapsed_seconds": 7681.685493661003,
+    "last_selection_step": 11000,
+    "last_selection_psnr_db": 30.057057056576014,
+    "resume_state_size_bytes_before_resume": 2613949,
+    "resume_state_mtime_local_before_resume": "2026-12-13 06:54:16.871932776 +08:00",
+    "resume_state_sha256_captured_before_resume": false,
+    "resume_state_sha256_gap_reason": "服务重启后恢复前未采集该文件SHA256；恢复训练按正常checkpoint周期更新文件，因此不能事后把完成态哈希当作恢复输入哈希。"
+  },
+  "recovery": {
+    "command": "/home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.run_phase_k train-formal-a --resume",
+    "resume_checkpoint_step": 11000,
+    "first_confirmed_post_resume_log_step": 11100,
+    "already_complete_runs_skipped": [
+      "K-A0/2026121101",
+      "K-A0/2026121102",
+      "K-A0/2026121103",
+      "K-A1/2026121101",
+      "K-A1/2026121102"
+    ],
+    "completed_updates": 20000,
+    "manifest_started_utc": "2026-12-12T22:55:49.947073+00:00",
+    "manifest_completed_utc": "2026-12-13T00:38:31.604883+00:00",
+    "runtime_elapsed_seconds": 13844.894744206016,
+    "best_selection_psnr_db": 30.226599618792534,
+    "best_selection_step": 20000,
+    "peak_allocated_bytes": 383444480,
+    "peak_reserved_bytes": 446693376,
+    "checkpoint_sha256": {
+      "best.pt": "1773958b60add3e8ff65e572d58ce817c34ca79c476f8c277a59835a6fc41d49",
+      "last.pt": "b67184282d8bce98898afe823a3cc673465d0c214f58e74e038053c4c0312bbb",
+      "resume_state.pt": "9ca73b93209d80ee5e3d6ab6cc9d1f21d7cf972d833d865c89a56d9c1920dc5f"
+    }
+  },
+  "process_view": {
+    "pre_resume_command_sessions": "none",
+    "pre_resume_low_privilege_pgrep": "未显示训练Python进程",
+    "pre_resume_low_privilege_nvidia_smi": "无法连接NVIDIA驱动",
+    "elevated_gpu_process_view_timing": "恢复启动后核验",
+    "phase_k_runner_count": 1,
+    "separate_gpu_training_process": "RadarDistill项目的scripts/train_d2a_r9.py",
+    "gpu_utilization_percent": 100,
+    "gpu_memory_used_mib": 1634,
+    "gpu_memory_total_bytes": 4294967296,
+    "phase_k_process_memory_mib": 576,
+    "other_training_process_memory_mib": 418,
+    "other_process_interrupted": false
+  },
+  "access_flags": {
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "historical_confirmation_accessed": false,
+    "historical_jr6_screen_accessed": false,
+    "phase_k_screen_accessed": false
+  },
+  "interpretation": "该恢复只完成K-A1 seed 2026121103剩余训练步数，没有重训已完成seed或改变冻结配置。Selection是development选点记录，不构成独立泛化或算法晋级证据。GPU权限视图在恢复启动后确认只有一个Phase K writer；该时点另有RadarDistill训练进程共享GPU。"
+}

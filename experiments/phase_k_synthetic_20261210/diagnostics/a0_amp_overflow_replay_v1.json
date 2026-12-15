@@ -1,0 +1,48 @@
+{
+  "diagnostic_id": "phase_k_a0_amp_overflow_replay_v1",
+  "protocol_id": "phase-k-joint-restoration-v4",
+  "protocol_sha256": "7621e241936cedc026bbf173a3ef136eca8d78dd5b71cfb09a554fcdf0899513",
+  "run_id": "k_a0_s2026121001",
+  "run_status": "FAILED_NUMERICAL_CHECK",
+  "configured_updates": 20000,
+  "initial_screen_stop_after_updates": 10000,
+  "failure_step": 4081,
+  "checkpoint_step": 4000,
+  "checkpoint_scaler_state": {
+    "scale": 262144.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "growth_tracker": 0
+  },
+  "failure_observation": {
+    "gradient_norm": "infinity",
+    "parameter_tensors": 40,
+    "nonfinite_gradient_parameter_tensors": 1,
+    "failed_parameter_shape": [1],
+    "failed_parameter_name": "network.network.conv_last.bias",
+    "other_parameter_gradient_tensors_finite": true,
+    "loss_at_failure_recorded": false
+  },
+  "same_checkpoint_same_rng_replay": {
+    "default_scaler_scale": 262144.0,
+    "failure_reproduced_at_step": 4081,
+    "screen_accessed": false,
+    "test_set_accessed": false,
+    "historical_confirmation_accessed": false,
+    "historical_screen_accessed": false
+  },
+  "lower_scale_probe": {
+    "probe_location": "temporary copy under /tmp; original run files unchanged",
+    "scale": 4096.0,
+    "growth_tracker": 0,
+    "step": 4081,
+    "gradient_norm": 0.6050705406497009,
+    "conv_last_bias_gradient": [-0.251953125],
+    "gradient_finite": true,
+    "optimizer_update_applied": false
+  },
+  "assessment": "The exact-step replay shows a scale-sensitive FP16 overflow isolated to the final output bias gradient. The saved GradScaler scale had grown to 262144 under PyTorch defaults. A lower fixed scale produced finite gradients at the same restored step. Preserve the failed v4 run; use an explicit lower, non-growing scaler policy in a new protocol and a new output root before further training.",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

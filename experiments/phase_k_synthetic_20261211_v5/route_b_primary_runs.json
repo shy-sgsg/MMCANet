@@ -1,0 +1,81 @@
+{
+  "K-B0": "reused K-A1 exact clean-L1 contract when matched",
+  "K-B1_s2026121101": {
+    "amp": true,
+    "best_selection_metric": 29.959908559918404,
+    "best_step": 20000,
+    "device": "cuda",
+    "elapsed_s": 5359.099753647024,
+    "peak_allocated_bytes": 387638272,
+    "peak_reserved_bytes": 446693376,
+    "selection_target_role": "clean_selection_reference",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.731970091877729
+  },
+  "K-B1_s2026121102": {
+    "amp": true,
+    "best_selection_metric": 30.021518129855394,
+    "best_step": 18000,
+    "device": "cuda",
+    "elapsed_s": 5359.912268475979,
+    "peak_allocated_bytes": 388923392,
+    "peak_reserved_bytes": 448790528,
+    "selection_target_role": "clean_selection_reference",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.7314043585431182
+  },
+  "K-B1_s2026121103": {
+    "amp": true,
+    "best_selection_metric": 30.06292350962758,
+    "best_step": 20000,
+    "device": "cuda",
+    "elapsed_s": 5359.973398609,
+    "peak_allocated_bytes": 390208512,
+    "peak_reserved_bytes": 448790528,
+    "selection_target_role": "clean_selection_reference",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.7313618021295265
+  },
+  "K-B3_s2026121101": {
+    "amp": true,
+    "best_selection_metric": 0.024699961999431252,
+    "best_step": 20000,
+    "device": "cuda",
+    "elapsed_s": 5361.123326460976,
+    "peak_allocated_bytes": 391493632,
+    "peak_reserved_bytes": 450887680,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.730561448061771
+  },
+  "K-B3_s2026121102": {
+    "amp": true,
+    "best_selection_metric": 0.02469406253658235,
+    "best_step": 20000,
+    "device": "cuda",
+    "elapsed_s": 5360.69321229498,
+    "peak_allocated_bytes": 392778752,
+    "peak_reserved_bytes": 452984832,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.730860768926142
+  },
+  "K-B3_s2026121103": {
+    "amp": true,
+    "best_selection_metric": 0.02467215876094997,
+    "best_step": 20000,
+    "device": "cuda",
+    "elapsed_s": 5362.678587111004,
+    "peak_allocated_bytes": 390208512,
+    "peak_reserved_bytes": 452984832,
+    "selection_target_role": "noisy_validation_target",
+    "status": "complete",
+    "updates": 20000,
+    "updates_per_second": 3.729479526904567
+  }
+}

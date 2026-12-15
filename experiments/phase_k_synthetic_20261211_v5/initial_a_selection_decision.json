@@ -1,0 +1,45 @@
+{
+  "extend_all_initial_models_to_20k": true,
+  "extension_rule": "any initial A candidate gains >=0.05 dB in both 8k-9k and 9k-10k intervals",
+  "screen_accessed": false,
+  "selected_csd_model": "K-A3-C2",
+  "selection_psnr_by_csd_candidate": {
+    "K-A2": 30.054529882967472,
+    "K-A3-C1": 30.026447106152773,
+    "K-A3-C2": 30.066301938146353
+  },
+  "selection_psnr_last_two_1k_gains": {
+    "K-A0": [
+      0.017924737185239792,
+      0.10901887342333794
+    ],
+    "K-A1": [
+      0.021051917225122452,
+      0.10417861863970757
+    ],
+    "K-A2": [
+      0.0035006850957870483,
+      0.11457286402583122
+    ],
+    "K-A3-C1": [
+      -0.02437208965420723,
+      0.1198178119957447
+    ],
+    "K-A3-C2": [
+      -0.02183421328663826,
+      0.12396670132875443
+    ],
+    "K-A4": [
+      0.053765684366226196,
+      0.2087356187403202
+    ],
+    "K-A5": [
+      0.11022118479013443,
+      0.017433714121580124
+    ]
+  },
+  "status": "selection_decided_before_screen",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "tie_rule": "within 0.01 dB choose fewer auxiliary terms, then C1"
+}

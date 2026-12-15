@@ -1,0 +1,161 @@
+{
+  "branch": "codex/phase-k-decomposed-joint-restoration",
+  "parent_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "protocol_path": "protocols/phase_k/phase_k_protocol_v5.json",
+  "protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+  "record_id": "phase-k-final-training-closure-20261215",
+  "recorded_utc": "2026-12-15T07:01:57.203332+00:00",
+  "run_manifest_summary_path": "experiments/phase_k_synthetic_20261211_v5/robustness_training_runs.json",
+  "run_manifest_summary_sha256": "fe9b8a270b74e0f17b965cc41bd6e9a1843ee09d111e018c6614b0ffe5b6ee67",
+  "runs": [
+    {
+      "all_training_sources_match_current": true,
+      "best_selection_metric": 0.007469575561117381,
+      "best_step": 10000,
+      "checkpoint_sha256": {
+        "best.pt": "d7a825a9e078920381207facde5b1ad575e981652a181f7c76db294828143bfb",
+        "last.pt": "d5af25ceeb6ec59cbc0781c708791905a00494deb791c182a44c34fa061bf6ca",
+        "resume_state.pt": "39f1c5a1142a49b52e5d998a342b9d9793c9ab9257b91d2002aceffdc79a6217"
+      },
+      "completed_updates": 10000,
+      "configured_updates": 10000,
+      "elapsed_s": 4929.459750645037,
+      "manifest_path": "experiments/phase_k_synthetic_20261211_v5/runs/k_b5_s2026121001/manifest.json",
+      "manifest_sha256": "bd9dc9831ca8d2b9c3972d12dec6ad3fa417d2867f72330bfb4f9eac8c0c6660",
+      "method": "multi_noisy_mse",
+      "peak_allocated_bytes": 387638272,
+      "peak_reserved_bytes": 446693376,
+      "run_id": "k_b5_s2026121001",
+      "seed": 2026121001,
+      "selection_log_rows": 10,
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 101,
+      "training_source_sha256": {
+        "phase_k_data.py": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e",
+        "phase_k_losses.py": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7",
+        "phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+        "phase_k_robustness.py": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0",
+        "phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+        "run_phase_k.py": "66b2c38dbb18b5aa6f1529f3b464ccdfb636750d61db5c8699b25966b98b2c1f"
+      },
+      "updates_per_second": 2.0286198702994716
+    },
+    {
+      "all_training_sources_match_current": true,
+      "best_selection_metric": 0.015449618571437895,
+      "best_step": 10000,
+      "checkpoint_sha256": {
+        "best.pt": "d4af4a460ab8d9504de8a7099383f93ccb0fd39a282f99c7819e251561bd95ec",
+        "last.pt": "a20330aa486e873c313dbc32b18acf8096fbad3dda722dd969b627c292ca66cb",
+        "resume_state.pt": "3dc7ded81839a31941942f38ded56994a24fc98ae12e02dd1be34b623a7dc863"
+      },
+      "completed_updates": 10000,
+      "configured_updates": 10000,
+      "elapsed_s": 2994.517700537981,
+      "manifest_path": "experiments/phase_k_synthetic_20261211_v5/runs/k_b3_rho_0p3_s2026121001/manifest.json",
+      "manifest_sha256": "69e55d854f1e6e8cf0846f9234faa238cdf7758da2693f7ae5a2f7713c47fd3a",
+      "method": "noisy_mse",
+      "peak_allocated_bytes": 387638272,
+      "peak_reserved_bytes": 446693376,
+      "run_id": "k_b3_rho_0p3_s2026121001",
+      "seed": 2026121001,
+      "selection_log_rows": 10,
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 101,
+      "training_source_sha256": {
+        "phase_k_data.py": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e",
+        "phase_k_losses.py": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7",
+        "phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+        "phase_k_robustness.py": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0",
+        "phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+        "run_phase_k.py": "66b2c38dbb18b5aa6f1529f3b464ccdfb636750d61db5c8699b25966b98b2c1f"
+      },
+      "updates_per_second": 3.339435929266154
+    },
+    {
+      "all_training_sources_match_current": true,
+      "best_selection_metric": 0.025027741212397814,
+      "best_step": 10000,
+      "checkpoint_sha256": {
+        "best.pt": "8b31f2a1de38076000cc37ec500683f22c567e2901c863ae0221dc62d53e8b45",
+        "last.pt": "e7ad1714753027726fb6e63506f17d1589d762b889a4a3b12507a9afd8a6f05e",
+        "resume_state.pt": "6ab73a19c98b3f2bfbd8cb6d3f620171e9fa2545b6195bfad4de27017942e671"
+      },
+      "completed_updates": 10000,
+      "configured_updates": 10000,
+      "elapsed_s": 2872.469447940006,
+      "manifest_path": "experiments/phase_k_synthetic_20261211_v5/runs/k_b3_local_10pct_s2026121001/manifest.json",
+      "manifest_sha256": "a946731984302f363c50faca282ea770dab530e7c00bf9c78d25a6d53aff331c",
+      "method": "noisy_mse",
+      "peak_allocated_bytes": 388923392,
+      "peak_reserved_bytes": 448790528,
+      "run_id": "k_b3_local_10pct_s2026121001",
+      "seed": 2026121001,
+      "selection_log_rows": 10,
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 101,
+      "training_source_sha256": {
+        "phase_k_data.py": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e",
+        "phase_k_losses.py": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7",
+        "phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+        "phase_k_robustness.py": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0",
+        "phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+        "run_phase_k.py": "66b2c38dbb18b5aa6f1529f3b464ccdfb636750d61db5c8699b25966b98b2c1f"
+      },
+      "updates_per_second": 3.481325104143931
+    },
+    {
+      "all_training_sources_match_current": true,
+      "best_selection_metric": 0.01318881253246218,
+      "best_step": 10000,
+      "checkpoint_sha256": {
+        "best.pt": "fd19d282453c6896c2dcb9dc1db986a2d3304772ba4652d666d870b3029afe22",
+        "last.pt": "7965aa5c3a43593bd0fc8b728cfdd8c6294e662f9267699f3a3827ba92e6ed35",
+        "resume_state.pt": "2dd8450079102170c42b84a194100dd7ce6a516e7b7acb9d4772e459313c4d47"
+      },
+      "completed_updates": 10000,
+      "configured_updates": 10000,
+      "elapsed_s": 2828.0116853109794,
+      "manifest_path": "experiments/phase_k_synthetic_20261211_v5/runs/k_b3_shift_0p5_s2026121001/manifest.json",
+      "manifest_sha256": "76de623187ba2cc2f28d2c2697b2ebbba5eb2eb138fff3350eb6be33d301246c",
+      "method": "noisy_mse",
+      "peak_allocated_bytes": 390208512,
+      "peak_reserved_bytes": 448790528,
+      "run_id": "k_b3_shift_0p5_s2026121001",
+      "seed": 2026121001,
+      "selection_log_rows": 10,
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 101,
+      "training_source_sha256": {
+        "phase_k_data.py": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e",
+        "phase_k_losses.py": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7",
+        "phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+        "phase_k_robustness.py": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0",
+        "phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+        "run_phase_k.py": "66b2c38dbb18b5aa6f1529f3b464ccdfb636750d61db5c8699b25966b98b2c1f"
+      },
+      "updates_per_second": 3.536053281512647
+    }
+  ],
+  "scope": "K-B5与三项冻结鲁棒训练完成后的源码、run manifest、checkpoint、日志与test隔离标记闭包。Screen尚未访问。",
+  "screen_accessed": false,
+  "source_closure_before_b5_path": "experiments/phase_k_synthetic_20261211_v5/diagnostics/phase_k_source_closure_before_b5_20261214.json",
+  "source_closure_before_b5_sha256": "ec035f41537de70d96c821e49aaecc358271844f7022408df4f4899bfb06192d",
+  "test_or_confirmation_accessed": false,
+  "training_source_sha256": {
+    "phase_k_data.py": "8743a7da208e93723b3add573c3866638210cf6a61aa2670b15f202a5304a21e",
+    "phase_k_losses.py": "03876e2b4e9d45a1635a6eef10f4d0c96266acb6eebf9ca363e4b2c6bb75f8f7",
+    "phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "phase_k_robustness.py": "634048ac85550ad173adaad9d707c4f507a922d05ff9d44a57a2abf418de45a0",
+    "phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "run_phase_k.py": "66b2c38dbb18b5aa6f1529f3b464ccdfb636750d61db5c8699b25966b98b2c1f"
+  }
+}

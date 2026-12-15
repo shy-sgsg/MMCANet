@@ -1,0 +1,53 @@
+{
+  "amp_enabled": true,
+  "best_selection_metric": -2.081898868083954,
+  "best_step": 1000,
+  "configured_updates": 10000,
+  "error": "FloatingPointError: step 1768 梯度范数非有限",
+  "exact_replay": {
+    "amp_grad_scaler_scale": 4096.0,
+    "finite_through_step": 1767,
+    "grad_norm_at_failure": "inf",
+    "interpretation": "Gamma NLL loss/log/division is evaluated in FP32, but AMP-scaled backward through FP16 autocast overflows for a near-epsilon positive prediction; frozen protocol requires fail-closed and a fixed scale, so no scale/loss change was applied.",
+    "loss_at_failure": -2.292576789855957,
+    "prediction_max_at_failure": 1.9931669235229492,
+    "prediction_min_at_failure": 2.981885316444277e-08,
+    "replayed_from_checkpoint_step": 1500,
+    "reproduced_failure_step": 1768,
+    "same_sampling_generator_and_rng_states": true,
+    "target_max_at_failure": 3.091620445251465,
+    "target_min_at_failure": 0.0
+  },
+  "failure_step": 1768,
+  "grad_scaler_state": {
+    "_growth_tracker": 1500,
+    "backoff_factor": 0.5,
+    "growth_factor": 2.0,
+    "growth_interval": 1000000,
+    "scale": 4096.0
+  },
+  "manifest_exists": false,
+  "preserved_original_file_sha256": {
+    "best.pt": "814e5710061f242af4fd16dfc4762008346b7a20eda30650ce3c9b0a726cfa1e",
+    "command.txt": "29fe5a05294cd59445fa488e1d59f06e697faa91fbaa78afa8f4bc88c836a23e",
+    "config.json": "7da8257734bbfc9933c10c3761bdc289a4d3083df71735aba4202ed78838f4ab",
+    "environment.json": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+    "last.pt": "221f22e8e37e99b70ee0073ef9b7912d035f34b6d3b42bd5da34cdd3a5c3da60",
+    "resume_state.pt": "c911b0651946f76182c89a749f63162da4a7f005f22a67cac325e17d6f8254b9",
+    "selection_log.csv": "ac2f634370d1bcd4e4541264340f72508d8fdcbcb5db19d27a7c6022d88a6425",
+    "train_log.csv": "d24e34a8d8f2d7279c77d0faa2f563c06fe920493a27c334db66464600ff1d8c"
+  },
+  "record_id": "k_b4_s2026121001_nonfinite_gradient_20261214",
+  "resume_checkpoint_step": 1500,
+  "resume_copy": "resume_state_step1500.pt",
+  "run_id": "k_b4_s2026121001",
+  "runtime_exists": false,
+  "screen_accessed": false,
+  "selection_log_last_step": 1000,
+  "selection_log_rows": 1,
+  "status": "failed_nonfinite_gradient",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_log_last_step": 1700,
+  "training_log_rows": 18
+}

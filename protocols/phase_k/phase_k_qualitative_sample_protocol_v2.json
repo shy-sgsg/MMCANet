@@ -1,0 +1,18 @@
+{
+  "capture_rule": "Screen-A/B/C 各 cohort 内，对8种scene type分别按group_id升序取前4组；共32组/cohort。",
+  "comparison_montage_rule": "Screen-A 中每种scene type使用group_id最小的一组，固定展示HR参考、LR输入、K-A1 Direct-HR及Selection选中的CSD；此面板不画误差图。",
+  "date": "2026-12-12",
+  "decomposition_and_profile_rule": "单样本分解与中心行剖面使用Screen-A每种scene type内group_id最小的样本，正式seed固定为2026121101。",
+  "error_map_rule": "对Screen-A/B/C各cohort的32个固定group全部绘制选中CSD的预测误差图；使用预先指定正式seed 2026121101及固定误差色标[-0.2,0.2]。不得按方法指标或视觉效果删选。",
+  "historical_confirmation_accessed": false,
+  "historical_jr6_screen_accessed": false,
+  "parent_protocol": "phase_k_protocol_v5.json",
+  "parent_protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+  "prohibited_selection": "不得根据预测优势、失败幅度、PSNR/SSIM或人工视觉偏好增删样本；定性图件不用于选模、调参或晋级。",
+  "protocol_id": "phase_k_qualitative_sample_protocol_v2",
+  "scope": "Screen 定性样本展示；不修改训练、输入、指标、gate、checkpoint 或模型选择。",
+  "screen_access_count": 1,
+  "superseded_protocol_sha256": "78dc767e54a5b9d3ba6633a8bb348c63f94d7ddbffdeacaa1f6fc442b74b0a82",
+  "supersedes": "phase_k_qualitative_sample_protocol_v1.json",
+  "test_set_accessed": false
+}

@@ -1,0 +1,74 @@
+{
+  "checkpoint_sha256": {
+    "best.pt": "b0fdae0ca768167a5368d3d419455a4de009998d220d7d7e723c2314b28a08a3",
+    "last.pt": "4d72ac3ce319136362909dc6be9aebebd9aaeeb4940f63b92e7e2b512ad4c51a",
+    "resume_state.pt": "070700d05156e81eab2d86be9b0080e4e5c54cdeddd317f6306f5f7b91e7c90e"
+  },
+  "command": "Phase K GPU smoke only; 3 updates; not a research result",
+  "completed_updates": 3,
+  "config_sha256": "c6add17ae666fbd61db5902a08d80b93ed5eb0f1cbc4411460629b098cfbcfa4",
+  "configured_updates": 3,
+  "environment": {
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "device": "cuda",
+    "gpu_count": 1,
+    "gpu_driver_versions": [
+      "580.196.07"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "numpy": "2.3.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7",
+    "scipy": "1.16.3",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128"
+  },
+  "git_branch": "codex/phase-k-decomposed-joint-restoration",
+  "git_commit": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+  "git_dirty": true,
+  "git_dirty_entries": 29,
+  "input_fingerprint": {
+    "protocol_sha256": "e9e35f400d0e607e2de01050fade1b9df4b0081b3fd3aa5328a7db33ec3e5fbe",
+    "selection_group_ids": [
+      710000000,
+      710000001
+    ],
+    "smoke_only": true,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "train_group_ids": [
+      700000000,
+      700000001,
+      700000002,
+      700000003
+    ]
+  },
+  "input_fingerprint_sha256": "cc6833c5f02fcb6017db396bfa23820cba838a85d1086ffa69c049091b79de82",
+  "method": "clean_l1",
+  "run_id": "direct_hr",
+  "runtime": {
+    "amp": true,
+    "best_selection_metric": 14.439209938049316,
+    "best_step": 3,
+    "device": "cuda",
+    "elapsed_s": 0.5519142129996908,
+    "peak_allocated_bytes": 3027456,
+    "peak_reserved_bytes": 4194304,
+    "selection_target_role": "smoke_only_selection",
+    "status": "complete",
+    "updates": 3,
+    "updates_per_second": 5.4356273662437475
+  },
+  "seed": 2026121199,
+  "selection_sample_count": 2,
+  "selection_target_role": "smoke_only_selection",
+  "started_utc": "2026-12-10T16:09:35.223733+00:00",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_sample_count": 4,
+  "training_source_sha256": "a0ed4f2ea52579bd99e97b53837c3adf1157f13b3d3bcca6bf86e5aa4fa59124",
+  "updated_utc": "2026-12-10T16:09:35.916966+00:00"
+}

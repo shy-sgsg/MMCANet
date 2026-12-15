@@ -1,0 +1,196 @@
+{
+  "environment": {
+    "branch": "codex/phase-k-decomposed-joint-restoration",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "head": "d9b62e32679b795f10e2e0cbbd816c569abd9429",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128"
+  },
+  "models": {
+    "K-A0": {
+      "conv_macs_per_forward": 798621696,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 3.9113159000407904,
+        "median_latency_ms": 3.7584489909932017,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 4.657908054650759,
+        "peak_allocated_bytes": 4225536,
+        "peak_reserved_bytes": 27262976,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "parameters_total_trainable": [
+        194817,
+        194817
+      ]
+    },
+    "K-A1": {
+      "conv_macs_per_forward": 647626752,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 3.2935361319687217,
+        "median_latency_ms": 3.0789835145696998,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 4.875146329868583,
+        "peak_allocated_bytes": 2620928,
+        "peak_reserved_bytes": 27262976,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "parameters_total_trainable": [
+        158692,
+        158692
+      ]
+    },
+    "K-A2": {
+      "conv_macs_per_forward": 672858112,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 4.094509198330343,
+        "median_latency_ms": 3.934261010726914,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 4.789479120518079,
+        "peak_allocated_bytes": 2729472,
+        "peak_reserved_bytes": 27262976,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "parameters_total_trainable": [
+        164901,
+        164901
+      ]
+    },
+    "K-A3-C1": {
+      "conv_macs_per_forward": 672858112,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 4.36858267057687,
+        "median_latency_ms": 3.9439329702872783,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 6.3681628060294315,
+        "peak_allocated_bytes": 2729472,
+        "peak_reserved_bytes": 27262976,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "parameters_total_trainable": [
+        164901,
+        164901
+      ]
+    },
+    "K-A4": {
+      "conv_macs_not_available_reason": "模型包含 Linear/注意力算子，当前 Conv2d hook 不能给出完整 MACs",
+      "conv_macs_per_forward": null,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 7.574678705714177,
+        "median_latency_ms": 7.190907490439713,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 9.000206360360608,
+        "peak_allocated_bytes": 15480832,
+        "peak_reserved_bytes": 29360128,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "parameters_total_trainable": [
+        80556,
+        80556
+      ]
+    },
+    "K-A5": {
+      "conv_macs_per_forward": 1442709504,
+      "inference": {
+        "amp": true,
+        "device": "cuda",
+        "input_shape": [
+          1,
+          1,
+          64,
+          64
+        ],
+        "mean_latency_ms": 7.640428998274729,
+        "median_latency_ms": 7.12920751539059,
+        "output_shape": [
+          1,
+          1,
+          128,
+          128
+        ],
+        "p95_latency_ms": 9.656916125095446,
+        "peak_allocated_bytes": 13726720,
+        "peak_reserved_bytes": 29360128,
+        "repeats": 40,
+        "warmup": 10
+      },
+      "parameters_total_trainable": [
+        352642,
+        352642
+      ]
+    }
+  }
+}

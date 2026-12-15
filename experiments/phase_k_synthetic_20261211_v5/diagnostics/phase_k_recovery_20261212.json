@@ -1,0 +1,49 @@
+{
+  "cause": "three Phase K train-formal-a processes were found writing the same run directory; repeated step log rows had different elapsed times, so checkpoint provenance was not reliable",
+  "date": "2026-12-12",
+  "duplicate_steps": {
+    "1100": [
+      "435.1926822339883",
+      "453.8068120599928"
+    ],
+    "1200": [
+      "517.2212723679986",
+      "536.3912160829932"
+    ],
+    "1300": [
+      "600.1854584739922",
+      "618.6462007739901"
+    ]
+  },
+  "incident_id": "phase-k-k-a0-s2026121102-concurrent-write-20261212",
+  "last_logged_step": 1300,
+  "preserved_attempt_directory": "experiments/phase_k_synthetic_20261211_v5/runs/_interrupted/k_a0_s2026121102_concurrent_20261212",
+  "preserved_files": {
+    "last.pt": {
+      "bytes": 794987,
+      "sha256": "bbf7a617ff0e5376e994729f65073bbbe6ff5b2226dd730d4199c907b3930d76"
+    },
+    "resume_state.pt": {
+      "bytes": 3195817,
+      "sha256": "fbddb1111ee5ede8b47670316d6eb838c0a8cd2aecfa5e3d18c2f7873ac23519"
+    },
+    "selection_log.csv": {
+      "bytes": 96,
+      "sha256": "d7cdec811e3fb5bffcb36adbe0618ef44da0e5e4a23005b25ee75f0489f79c81"
+    },
+    "train_log.csv": {
+      "bytes": 2207,
+      "sha256": "1315ae2acd493d89d4801af5106a78a84ac323281b5815ba54738056e4dbe58f"
+    }
+  },
+  "processes": [
+    354859,
+    429077,
+    432275
+  ],
+  "resolution": "all three verified Phase K processes were sent SIGTERM; the entire attempt was moved without deletion; rerun the same frozen seed in a clean run directory from initialization",
+  "run_id": "k_a0_s2026121102",
+  "screen_accessed": false,
+  "status": "INVALID_CONCURRENT_ATTEMPT_ARCHIVED",
+  "test_set_accessed": false
+}
