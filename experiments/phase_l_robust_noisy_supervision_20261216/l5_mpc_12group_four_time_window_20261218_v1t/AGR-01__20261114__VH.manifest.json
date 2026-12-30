@@ -1,0 +1,133 @@
+{
+  "anonymous_sas_http_status": 200,
+  "asset": {
+    "href_without_query": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2026/11/14/IW/DV/S1D_IW_GRDH_1SDV_20261114T000458_20261114T000525_005456_00A6B4_03B0/measurement/iw-vh.rtc.tiff",
+    "raster_bands": [
+      {
+        "data_type": "float32",
+        "nodata": -32768,
+        "spatial_resolution": 10
+      }
+    ],
+    "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+  },
+  "asset_id": "AGR-01__20261114__VH",
+  "band": "vh",
+  "candidate_id": "AGR-01",
+  "cohort_attributes": {
+    "absolute_orbit": 5456,
+    "datetime": "2026-11-14T00:05:12.166355Z",
+    "instrument_mode": "IW",
+    "orbit_state": "ascending",
+    "platform": "sentinel-1d",
+    "polarizations": [
+      "VV",
+      "VH"
+    ],
+    "relative_orbit": 165
+  },
+  "credential_saved": false,
+  "date_utc": "2026-11-14",
+  "elapsed_seconds": 21.666,
+  "ended_utc": "2026-12-18T03:59:14+00:00",
+  "evaluation_l4_accessed": false,
+  "gdal_vsi_handler": "/vsicurl/",
+  "item_id": "S1D_IW_GRDH_1SDV_20261114T000458_20261114T000525_005456_00A6B4_rtc",
+  "item_metadata_http_status": 200,
+  "l6_evaluation_accessed": false,
+  "network_monitor": {
+    "max_bytes": 12582912,
+    "method": "ss -H -O -t -i -p -n, worker PID scoped",
+    "monitor_error": false,
+    "poll_interval_seconds": 0.025,
+    "poll_samples_with_worker_sockets": 234,
+    "socket_count_observed": 4,
+    "stop_reason": null,
+    "tcp_bytes_received_high_water_sum": 969227,
+    "worker_exit_code": 0
+  },
+  "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+  "proj_db_exists": true,
+  "protocol_id": "phase-l-l5-mpc-sentinel1-12group-window-read-v1t",
+  "protocol_sha256": "0940b9c3f60ad0c5d39398e238f6be2b1963d62c9e536c88daa68c2e8ff4efb4",
+  "range_body_bytes_read": 65536,
+  "range_body_sha256": "ec324d0d5ae3530d985b774dc9daba3932336441822a63f02cda5b69884d55c3",
+  "range_content_range": "bytes 0-65535/1920923382",
+  "range_http_status": 206,
+  "raster": {
+    "block_size_pixels": [
+      512,
+      512
+    ],
+    "crs_authority": "EPSG:32615",
+    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 15N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-93],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32615\"]]",
+    "dtype": "float32",
+    "geo_transform": [
+      385420.0,
+      10.0,
+      0.0,
+      4822350.0,
+      0.0,
+      -10.0
+    ],
+    "linear_units_to_meters": 1.0,
+    "nodata": -32768.0,
+    "nodata_pixel_count": 0,
+    "other_invalid_pixel_count": 0,
+    "pixel_spacing_meters": [
+      10.0,
+      10.0
+    ],
+    "pixel_spacing_native_units": [
+      10.0,
+      10.0
+    ],
+    "pixel_window_xy": [
+      7189,
+      17117
+    ],
+    "positive_fraction_among_valid": 1.0,
+    "raster_size_pixels": [
+      28663,
+      22636
+    ],
+    "valid_fraction": 1.0,
+    "valid_max": 0.5227185487747192,
+    "valid_median": 0.011262739077210426,
+    "valid_min": 0.0010851622791960835,
+    "valid_pixel_count": 65536,
+    "valid_quantiles_01_50_99": [
+      0.002750631666276604,
+      0.011262738611549139,
+      0.04993118271231654
+    ],
+    "window_center_map_xy": [
+      458591.1333470769,
+      4649897.125140672
+    ],
+    "window_geo_transform": [
+      457310.0,
+      10.0,
+      0.0,
+      4651180.0,
+      0.0,
+      -10.0
+    ],
+    "window_shape_pixels": [
+      256,
+      256
+    ]
+  },
+  "sample": {
+    "path": "AGR-01__20261114__VH.npz",
+    "sha256": "843471b11ca9bd0407ee9c33f4229dc0caae987d2db88ae8d46046df9789da62",
+    "size_bytes": 233359
+  },
+  "sas_expiry_utc": "2026-12-18T04:39:15Z",
+  "signed_url_saved": false,
+  "source_code_sha256": "c9aa95c512c2221a81d92e3726f9ec11dd2934aebb0e14aff6db5d4081f255a7",
+  "started_utc": "2026-12-18T03:58:53+00:00",
+  "status": "complete",
+  "stress_accessed": false,
+  "test_set_accessed": false
+}

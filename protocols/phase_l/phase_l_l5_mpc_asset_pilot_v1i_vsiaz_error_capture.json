@@ -1,0 +1,38 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1i",
+  "title_zh": "Phase L5 Azure VFS 脱敏 GDAL 错误采集补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1h_vsiaz.json",
+  "diagnostic_basis": {
+    "v1h_result": "GDAL /vsiaz/ 返回 CPLE_OpenFailed（错误号4）；TCP接收79,384字节，等同元数据、匿名SAS与64 KiB预检量级，未触及12 MiB上限。",
+    "local_binding_check": "GDAL 3.11.0 构建包含 /vsiaz/ handler。"
+  },
+  "amendment_reason_zh": "保持 v1h 的 /vsiaz/ 路径、数据窗口、凭证作用域和网络边界不变；在 GDAL 打开期间用进程内 CPLPushErrorHandler 收集错误，再仅将错误类别、编号与匹配到的 HTTP 状态码写入清单，原始消息及其中可能出现的 URL/签名不落盘、不打印。用于定位 CPLE_OpenFailed 的传输原因。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "vsi_handler": "/vsiaz/",
+    "range_preflight_bytes": 65536,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "raw_gdal_error_text_persisted": false,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1i.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1i"
+}

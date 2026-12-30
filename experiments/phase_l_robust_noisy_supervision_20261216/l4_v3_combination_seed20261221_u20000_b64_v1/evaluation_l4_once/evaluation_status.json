@@ -1,0 +1,12 @@
+{
+  "evaluation_l4_accessed": true,
+  "evaluation_l4_group_count": 512,
+  "evaluation_l4_group_ids_sha256": "b16f3235b358dbd13203dfea6883a9c607ebdaf237878a3bf660c957f0e1efcf",
+  "l6_evaluation_accessed": false,
+  "per_group_metrics_sha256": "cdf8d989d741c29ad8b6a0936403d7dfc3b2393cbadb2398c29c660c526233ad",
+  "status": "evaluation_complete",
+  "stress_accessed": false,
+  "summary_sha256": "06ff4b46746b40eae0a4696cb021909cc27345ee3865eefc35ac20080ccad969",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

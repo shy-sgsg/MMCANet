@@ -1,0 +1,71 @@
+{
+  "all_checks_pass": true,
+  "audit_id": "l2_m4_fixed_integrity_audit_20261218_v1",
+  "audited_at_local": "2026-12-18 20:15:34 CST",
+  "checks": {
+    "best_last_resume_checkpoint_hashes": true,
+    "config_manifest_freeze_hash_closure": true,
+    "evaluation_stress_test_matrix_flags_false": true,
+    "input_fingerprint_hash": true,
+    "run_complete": true,
+    "selection_log_40_unique_monotonic_finite": true,
+    "source_hashes": true,
+    "test_flags_false": true,
+    "train_log_201_unique_monotonic_finite": true
+  },
+  "completed_updates": 20000,
+  "hashes": {
+    "best_checkpoint_sha256": "fc8e2aaf0809e3817caee2b960f260093d8355348ee15cd859b776b7a3bb162d",
+    "checkpoint_freeze_sha256": "e3265a9c013d1ba16a1febf5a896cef521c6f49a3767c6702be2c2541c0cabbb",
+    "config_sha256": "19ae44444d8f1bd70d54fc077353392b573abe0ec7d47c3fe450c707d26a7e83",
+    "last_checkpoint_sha256": "7e8e4d96ee595ff2169bfd22c01ca5ddb4b24ed82625962228dfedbe907c1642",
+    "manifest_sha256": "d3b50fd77725ae9ba593ad9b9a2655464c8e398097c8205b397488c24db36594",
+    "resume_state_sha256": "1f2d27590773de1fa4e094719439201f612384b6f4e390f6f9094d44ed35f341",
+    "selection_log_sha256": "37525d4c0e3b381b605e783f2f078030a468499f38577189ecd139d5df2a82fd",
+    "train_log_sha256": "1a3ec91cf572d0bb90485d8cad0e49b9b1a407aeddbde981af65b8ca265488fa"
+  },
+  "interpretation_boundary": "单seed、development_l2 checkpoint选择观察；最佳Selection比clean控制best低0.1812 dB。它只支持该run内的描述，不作方法晋级或泛化结论。L2矩阵中M=4 dynamic与M=8 fixed/dynamic仍未完成；test/evaluation/stress未访问。",
+  "log_rows": {
+    "selection": 40,
+    "train": 201
+  },
+  "matrix_after_run": {
+    "completed_runs": [
+      "clean_m1_s20261219",
+      "m1_single_s20261219",
+      "m2_fixed_s20261219",
+      "m2_dynamic_s20261219",
+      "m4_fixed_s20261219"
+    ],
+    "current_run": "m4_dynamic_s20261219",
+    "evaluation_l4_accessed": null,
+    "l6_evaluation_accessed": null,
+    "status": "running",
+    "stress_accessed": null,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "metrics": {
+    "best_minus_clean_control_db": -0.18124119192361832,
+    "best_selection_psnr_db": 30.493536442518234,
+    "best_step": 7500,
+    "clean_control_best_selection_psnr_db": 30.674777634441853,
+    "final_selection_psnr_db": 30.333076260983944
+  },
+  "protocol": "Phase L multi-reference candidate v1",
+  "role": "development_l2",
+  "run_id": "m4_fixed_s20261219",
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.493536442518234,
+    "best_step": 7500,
+    "completed_updates": 20000,
+    "device": "cuda",
+    "elapsed_s": 6722.831274605996,
+    "peak_allocated_bytes": 493284864,
+    "peak_reserved_bytes": 882900992,
+    "status": "complete",
+    "updates_per_second": 2.9749370738405356
+  },
+  "scope": "独立静态完整性、日志与哈希闭包审计；不是科学晋级审查"
+}

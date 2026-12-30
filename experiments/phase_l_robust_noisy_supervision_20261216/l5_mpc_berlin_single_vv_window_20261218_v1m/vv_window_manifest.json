@@ -1,0 +1,37 @@
+{
+  "band": "vv",
+  "credential_saved": false,
+  "elapsed_seconds": 8.006,
+  "ended_utc": "2026-12-18T02:29:52+00:00",
+  "evaluation_l4_accessed": false,
+  "failure_message": "URLError",
+  "failure_stage": "item_metadata_request",
+  "failure_type": "URLError",
+  "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+  "l6_evaluation_accessed": false,
+  "network_monitor": {
+    "max_bytes": 12582912,
+    "method": "ss -H -O -t -i -p -n, worker PID scoped",
+    "monitor_error": false,
+    "poll_interval_seconds": 0.025,
+    "poll_samples_with_worker_sockets": 86,
+    "socket_count_observed": 2,
+    "stop_reason": null,
+    "tcp_bytes_received_high_water_sum": 5128,
+    "worker_exit_code": 1
+  },
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1m",
+  "protocol_sha256": "8eefb568c1912eb4623562c8e5ae5a05734b95e9880e10eb098559e4c7ae060a",
+  "range_preflight_limit_bytes": 65536,
+  "signed_url_saved": false,
+  "source_code_sha256": "01d6d6013eacbec471c1e3569f87cb40cb24bcd0087cb0dd2b501de2e66374a1",
+  "started_utc": "2026-12-18T02:29:44+00:00",
+  "status": "failed",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "window_shape_pixels": [
+    256,
+    256
+  ]
+}

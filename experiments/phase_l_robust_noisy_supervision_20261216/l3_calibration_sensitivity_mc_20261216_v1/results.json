@@ -1,0 +1,337 @@
+{
+  "all_bias_checks_passed": true,
+  "bias_checks_passed": 18,
+  "bias_checks_total": 18,
+  "conditions_count": 6,
+  "created_utc": "2026-12-16T14:24:53.447067+00:00",
+  "interpretation_zh": "该敏感性筛查量化块相关噪声与场景强度异质对独立校准 looks 权重的影响；块复制和 lognormal 像元场是控制变量，不是物理 SAR 成像模型。",
+  "protocol_id": "phase_l_l3_calibration_sensitivity_mc_v1",
+  "protocol_sha256": "cfe9b21fd80ca20a2b17a555cdf4cdf6620358e1f8ecee324e92475f11d246b7",
+  "records": [
+    {
+      "bias_checks_passed": 3,
+      "bias_checks_total": 3,
+      "calibration_pixel_count": 1024,
+      "condition_useful_under_protocol_rule": true,
+      "estimated_weight_mse_ratio_vs_equal_mean": 0.5707757602034229,
+      "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0045832651060669,
+      "mean_normalized_estimated_weight_vector": [
+        0.033503701923799124,
+        0.0333509866612656,
+        0.06678615287988426,
+        0.06680486093442012,
+        0.13332625752728272,
+        0.1334522172514477,
+        0.2663570338579818,
+        0.26641878896391846
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.004174507892140435,
+          "bias_mc_standard_error": 0.0026902410312671277,
+          "five_se_bias_check": true,
+          "mse": 0.014484982731961669,
+          "mse_mc_standard_error": 0.0005295696404305042
+        },
+        "independent_calibration_weight": {
+          "bias": -0.0019161605771282491,
+          "bias_mc_standard_error": 0.002033241184503931,
+          "five_se_bias_check": true,
+          "mse": 0.008267677030368875,
+          "mse_mc_standard_error": 0.00026387765597241726
+        },
+        "known_looks_oracle": {
+          "bias": -0.0019140285030363304,
+          "bias_mc_standard_error": 0.002028596639926957,
+          "five_se_bias_check": true,
+          "mse": 0.008229956955828793,
+          "mse_mc_standard_error": 0.0002641939279368719
+        }
+      },
+      "noise_spatial_block_size_pixels": 1,
+      "oracle_weight_vector": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.13333333333333333,
+        0.13333333333333333,
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "scene_intensity_cv": 0.0
+    },
+    {
+      "bias_checks_passed": 3,
+      "bias_checks_total": 3,
+      "calibration_pixel_count": 1024,
+      "condition_useful_under_protocol_rule": true,
+      "estimated_weight_mse_ratio_vs_equal_mean": 0.6044712684523257,
+      "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0394096733125715,
+      "mean_normalized_estimated_weight_vector": [
+        0.0342597848668508,
+        0.034771372062210565,
+        0.06736715538259795,
+        0.0672738495867636,
+        0.13367314335555402,
+        0.13487601246898256,
+        0.2640364077424577,
+        0.26374227453458277
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.0006383619322552186,
+          "bias_mc_standard_error": 0.00275183611099996,
+          "five_se_bias_check": true,
+          "mse": 0.015138038867581515,
+          "mse_mc_standard_error": 0.0005864542277579244
+        },
+        "independent_calibration_weight": {
+          "bias": -0.0017327214429334564,
+          "bias_mc_standard_error": 0.002139168445238231,
+          "five_se_bias_check": true,
+          "mse": 0.009150509556167606,
+          "mse_mc_standard_error": 0.0003082901229665416
+        },
+        "known_looks_oracle": {
+          "bias": -0.0011910839979245326,
+          "bias_mc_standard_error": 0.002098398028149787,
+          "five_se_bias_check": true,
+          "mse": 0.008803563975891403,
+          "mse_mc_standard_error": 0.00029077947219367984
+        }
+      },
+      "noise_spatial_block_size_pixels": 16,
+      "oracle_weight_vector": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.13333333333333333,
+        0.13333333333333333,
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "scene_intensity_cv": 0.0
+    },
+    {
+      "bias_checks_passed": 3,
+      "bias_checks_total": 3,
+      "calibration_pixel_count": 1024,
+      "condition_useful_under_protocol_rule": true,
+      "estimated_weight_mse_ratio_vs_equal_mean": 0.5923303667896331,
+      "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0373024467788652,
+      "mean_normalized_estimated_weight_vector": [
+        0.04427621192157791,
+        0.04428514977201059,
+        0.08204312775907929,
+        0.08201256905932762,
+        0.1436479825270437,
+        0.14361727067198732,
+        0.23023760842100632,
+        0.22988007986796719
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.0022214083879835314,
+          "bias_mc_standard_error": 0.002673518974948334,
+          "five_se_bias_check": true,
+          "mse": 0.014293194370334376,
+          "mse_mc_standard_error": 0.0004942006469761765
+        },
+        "independent_calibration_weight": {
+          "bias": -0.0019940533827994215,
+          "bias_mc_standard_error": 0.002057492416769414,
+          "five_se_bias_check": true,
+          "mse": 0.00846629306397568,
+          "mse_mc_standard_error": 0.00026661316840687885
+        },
+        "known_looks_oracle": {
+          "bias": -0.0023929319344287102,
+          "bias_mc_standard_error": 0.0020199245729772357,
+          "five_se_bias_check": true,
+          "mse": 0.008161836588996831,
+          "mse_mc_standard_error": 0.0002590650401821426
+        }
+      },
+      "noise_spatial_block_size_pixels": 1,
+      "oracle_weight_vector": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.13333333333333333,
+        0.13333333333333333,
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "scene_intensity_cv": 0.3
+    },
+    {
+      "bias_checks_passed": 3,
+      "bias_checks_total": 3,
+      "calibration_pixel_count": 1024,
+      "condition_useful_under_protocol_rule": true,
+      "estimated_weight_mse_ratio_vs_equal_mean": 0.5793879954735752,
+      "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0518039867243574,
+      "mean_normalized_estimated_weight_vector": [
+        0.045917031041301716,
+        0.04604663466201114,
+        0.08323993659337194,
+        0.08261576042193718,
+        0.14413008458529739,
+        0.1437299506503354,
+        0.22755231800257028,
+        0.22676828404317487
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.00010311465747989845,
+          "bias_mc_standard_error": 0.0026976465444930814,
+          "five_se_bias_check": true,
+          "mse": 0.014547327093784498,
+          "mse_mc_standard_error": 0.0005417187790070379
+        },
+        "independent_calibration_weight": {
+          "bias": -0.00036203322876206446,
+          "bias_mc_standard_error": 0.0020533669828203672,
+          "five_se_bias_check": true,
+          "mse": 0.00842854668436623,
+          "mse_mc_standard_error": 0.0002779638099622373
+        },
+        "known_looks_oracle": {
+          "bias": -0.00018411421256453808,
+          "bias_mc_standard_error": 0.0020021731194954234,
+          "five_se_bias_check": true,
+          "mse": 0.008013419601702909,
+          "mse_mc_standard_error": 0.0002586249550560017
+        }
+      },
+      "noise_spatial_block_size_pixels": 16,
+      "oracle_weight_vector": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.13333333333333333,
+        0.13333333333333333,
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "scene_intensity_cv": 0.3
+    },
+    {
+      "bias_checks_passed": 3,
+      "bias_checks_total": 3,
+      "calibration_pixel_count": 1024,
+      "condition_useful_under_protocol_rule": true,
+      "estimated_weight_mse_ratio_vs_equal_mean": 0.6522801612120203,
+      "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.1225552106596783,
+      "mean_normalized_estimated_weight_vector": [
+        0.06029741265634724,
+        0.060480662243661054,
+        0.09886344286841363,
+        0.09919133066278815,
+        0.14760257882779843,
+        0.1467616992736892,
+        0.19345276973549283,
+        0.19335010373180953
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": 0.002418406010112098,
+          "bias_mc_standard_error": 0.002687919401669644,
+          "five_se_bias_check": true,
+          "mse": 0.014448445196664071,
+          "mse_mc_standard_error": 0.0004995001782395548
+        },
+        "independent_calibration_weight": {
+          "bias": 0.0022975938260403443,
+          "bias_mc_standard_error": 0.0021706988688361163,
+          "five_se_bias_check": true,
+          "mse": 0.00942443416214308,
+          "mse_mc_standard_error": 0.0003223013170815288
+        },
+        "known_looks_oracle": {
+          "bias": 0.002405085988444108,
+          "bias_mc_standard_error": 0.002048649802734967,
+          "five_se_bias_check": true,
+          "mse": 0.008395519501089606,
+          "mse_mc_standard_error": 0.0002800638072235847
+        }
+      },
+      "noise_spatial_block_size_pixels": 1,
+      "oracle_weight_vector": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.13333333333333333,
+        0.13333333333333333,
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "scene_intensity_cv": 0.6
+    },
+    {
+      "bias_checks_passed": 3,
+      "bias_checks_total": 3,
+      "calibration_pixel_count": 1024,
+      "condition_useful_under_protocol_rule": true,
+      "estimated_weight_mse_ratio_vs_equal_mean": 0.6579159403140408,
+      "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.1578138943344671,
+      "mean_normalized_estimated_weight_vector": [
+        0.0625331269898127,
+        0.0623732057833619,
+        0.1001235879318792,
+        0.0996127606091991,
+        0.1459067170441125,
+        0.14687535094623416,
+        0.19128711906261442,
+        0.19128813163278605
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.001011583348615449,
+          "bias_mc_standard_error": 0.002813812318388888,
+          "five_se_bias_check": true,
+          "mse": 0.01582818528734218,
+          "mse_mc_standard_error": 0.0006250456184886683
+        },
+        "independent_calibration_weight": {
+          "bias": -0.0009493475877854938,
+          "bias_mc_standard_error": 0.002282314954985169,
+          "five_se_bias_check": true,
+          "mse": 0.010413615406786595,
+          "mse_mc_standard_error": 0.0003518000622441155
+        },
+        "known_looks_oracle": {
+          "bias": -0.0010815173187715317,
+          "bias_mc_standard_error": 0.0021210297017803265,
+          "five_se_bias_check": true,
+          "mse": 0.008994204904383648,
+          "mse_mc_standard_error": 0.0002919649283016749
+        }
+      },
+      "noise_spatial_block_size_pixels": 16,
+      "oracle_weight_vector": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.06666666666666667,
+        0.06666666666666667,
+        0.13333333333333333,
+        0.13333333333333333,
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "scene_intensity_cv": 0.6
+    }
+  ],
+  "replicates_per_condition": 2000,
+  "run_id": "l3_calibration_sensitivity_mc_20261216_v1",
+  "seed": 20261219,
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "useful_condition_count": 6
+}

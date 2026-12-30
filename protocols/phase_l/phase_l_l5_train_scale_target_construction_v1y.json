@@ -1,0 +1,75 @@
+{
+  "protocol_id": "phase-l-l5-train-scale-target-construction-v1y",
+  "title_zh": "Phase L5训练组RTC全局线性尺度与多时相目标构造",
+  "created_date": "2026-12-18",
+  "status": "FROZEN_BEFORE_TRAIN_ROLE_SCALE_CALIBRATION",
+  "purpose": "在已冻结的L5探索训练地理组内计算统一逐极化线性尺度，并固定真实RTC受控2×降采样与多时相含噪pseudo-target构造。仅支持本次已访问12组数据上的探索性建模；不定义clean reference、test或正式晋级队列。",
+  "evidence_inputs": {
+    "acquisition_protocol": "protocols/phase_l/phase_l_l5_mpc_sentinel1_12group_window_read_v1t.json",
+    "acquisition_protocol_sha256": "0940b9c3f60ad0c5d39398e238f6be2b1963d62c9e536c88daa68c2e8ff4efb4",
+    "acquisition_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_window_manifest.json",
+    "acquisition_manifest_sha256": "5b6109a48b795e3a8e88175c8866c77e0a1212c4bc0d34cc89185734766c7449",
+    "independent_asset_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_independent_audit.json",
+    "independent_asset_audit_sha256": "8fb5a2758ca4b19631dded70e9ac9562be986dff5feeb922d0e9c293b911c484",
+    "role_protocol": "protocols/phase_l/phase_l_l5_real_data_group_roles_v1x.json",
+    "role_protocol_sha256": "4f45016923c01ab87079fcc3c9c66b6fe42ac7bef8a82d0dcfabc2b313e8fa3b",
+    "role_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_real_data_group_roles_20261218_v1x/group_role_manifest.json",
+    "role_manifest_sha256": "3daa26a4d38b67f8fc535985cc8e39d6d1fe03b6e79826b665d55034bc85c6b4",
+    "role_groups": {
+      "exploratory_train": ["URB-01", "URB-02", "URB-03", "AGR-01", "AGR-02", "FOR-01", "FOR-02", "WAT-03"],
+      "exploratory_development": ["URB-04", "AGR-03", "FOR-03", "FOR-04"]
+    }
+  },
+  "data_domain": {
+    "source_product": "Planetary Computer Sentinel-1 RTC derived from GRD; provider float32 gamma-naught backscatter values as stored in v1t samples.",
+    "representation": "linear RTC intensity values; no dB/log transform, resampling, percentile clipping, per-image normalization, or change to stored source samples.",
+    "interpretation": "values are used in the provider RTC representation; this protocol does not independently establish radiometric calibration or physical ground truth."
+  },
+  "scale_calibration": {
+    "asset_role_read_for_pixel_values": "exploratory_train only",
+    "training_groups": 8,
+    "dates_per_group": 4,
+    "assets_per_polarization": 32,
+    "grouping": "compute VV and VH calibration independently; pool all valid pixels from the 32 train-role assets of that polarization with equal pixel weight.",
+    "scale_definition": "exact NumPy linear-interpolation 99.9th percentile over pooled valid training pixels for each polarization; use that value as the single divisor for every input and target of that polarization.",
+    "fixed_scale_per_polarization": true,
+    "normalization": "x_scaled = x_linear / scale_for_polarization",
+    "clipping": "none; retain values above 1 after scaling.",
+    "invalid_pixels": "exclude only pixels false in the provider valid_mask when estimating the scale; keep the source NoData value and mask unchanged in samples; abort if any train asset has less than 100% valid pixels, inconsistent with the qualified v1t panel.",
+    "development_pixels_read_for_calibration": false,
+    "scale_selection_by_development": false,
+    "required_quantiles_to_record": [0.5, 0.99, 0.999, 0.9999],
+    "bright_point_thresholds": "record the pooled training 99th and 99.9th intensity percentiles per polarization; later reports may use these fixed global thresholds for descriptive bright-pixel errors, without clipping or selecting samples by model advantage."
+  },
+  "controlled_pair_construction": {
+    "spatial_grid": "retain the audited 256x256 10 m RTC window; no spatial interpolation or registration adjustment.",
+    "synthetic_lr_degradation": "reshape each 256x256 source window into non-overlapping 2x2 blocks; compute the arithmetic mean of each block in linear intensity using float64 accumulation and cast to float32. This creates a controlled 128x128 LR representation from a 10 m RTC grid; it is not a native 20 m acquisition.",
+    "anchor_input": "for each site, polarization and acquisition date, use that date's RTC window as the single HR anchor and its 2x2 block mean as LR input.",
+    "ordinary_single_reference_target": "use the temporally nearest one of the other three dates from the same site and polarization; in an exact distance tie, choose the earlier date. Do not include the anchor date.",
+    "multi_reference_target": "arithmetic mean in the original linear intensity domain of the other three same-site, same-polarization dates; exclude the anchor date and use the fixed v1t chronological ordering.",
+    "development_target": "for every development anchor input, use the mean of the other three dates, excluding the anchor. This is a noisy temporal pseudo-target, never a clean reference.",
+    "additional_noise": "none; do not inject synthetic speckle into RTC measurements.",
+    "scene_change_and_noise_correlation": "unknown and not separately identifiable from the available RTC panel; no target is called independent, clean, or noise-only."
+  },
+  "access_boundary": {
+    "permitted_model_roles": ["exploratory_train", "exploratory_development"],
+    "all_12_groups_were_previously_pixel_accessed_for_qualification_or_description": true,
+    "exploratory_development_is_not_untouched_confirmation_or_test": true,
+    "forbidden_roles": ["project_test", "evaluation_l4", "l6_evaluation", "stress"],
+    "scope_flags": {
+      "training_started": false,
+      "model_evaluation_started": false,
+      "test_set_accessed": false,
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "stress_accessed": false
+    }
+  },
+  "outputs": {
+    "directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_global_scale_calibration_20261218_v1y",
+    "manifest": "calibration_manifest.json",
+    "behavior_if_output_exists": "fail without modifying any existing file",
+    "saved_pixel_arrays": false
+  },
+  "interpretation_limit": "固定全局尺度只改善可复现数值表示，不解决RTC时序相关、真实地物变化、配准误差或clean reference缺失。任何后续指标均须称为对含噪时相pseudo-target的一致性观察。"
+}

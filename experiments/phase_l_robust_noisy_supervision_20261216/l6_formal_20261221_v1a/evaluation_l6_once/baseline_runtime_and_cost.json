@@ -1,0 +1,74 @@
+{
+  "rows": [
+    {
+      "checkpoint_sha256": {},
+      "cohort": "evaluation",
+      "convolution_macs": {
+        "coverage": "non-neural resize/filter baseline; MAC estimate omitted"
+      },
+      "evaluation_elapsed_s": 7.998877019999782,
+      "group_count": 512,
+      "inference_elapsed_s": 0.026666936988476664,
+      "inference_latency_ms_per_group": 0.052083861305618484,
+      "method_id": "bicubic",
+      "parameter_count": 0,
+      "peak_memory_allocated_bytes": 17826304,
+      "peak_memory_reserved_bytes": 31457280,
+      "seed": 0,
+      "trainable_parameter_count": 0
+    },
+    {
+      "checkpoint_sha256": {},
+      "cohort": "evaluation",
+      "convolution_macs": {
+        "coverage": "non-neural resize/filter baseline; MAC estimate omitted"
+      },
+      "evaluation_elapsed_s": 7.99888218799606,
+      "group_count": 512,
+      "inference_elapsed_s": 0.17085300700273365,
+      "inference_latency_ms_per_group": 0.33369727930221416,
+      "method_id": "lee_bicubic",
+      "parameter_count": 0,
+      "peak_memory_allocated_bytes": 17826304,
+      "peak_memory_reserved_bytes": 31457280,
+      "seed": 0,
+      "trainable_parameter_count": 0
+    },
+    {
+      "checkpoint_sha256": {},
+      "cohort": "stress",
+      "convolution_macs": {
+        "coverage": "non-neural resize/filter baseline; MAC estimate omitted"
+      },
+      "evaluation_elapsed_s": 61.092315090005286,
+      "group_count": 4096,
+      "inference_elapsed_s": 0.09062046796316281,
+      "inference_latency_ms_per_group": 0.022124137686319045,
+      "method_id": "bicubic",
+      "parameter_count": 0,
+      "peak_memory_allocated_bytes": 17826304,
+      "peak_memory_reserved_bytes": 31457280,
+      "seed": 0,
+      "trainable_parameter_count": 0
+    },
+    {
+      "checkpoint_sha256": {},
+      "cohort": "stress",
+      "convolution_macs": {
+        "coverage": "non-neural resize/filter baseline; MAC estimate omitted"
+      },
+      "evaluation_elapsed_s": 61.09231983899372,
+      "group_count": 4096,
+      "inference_elapsed_s": 0.16929260877077468,
+      "inference_latency_ms_per_group": 0.04133120331317741,
+      "method_id": "lee_bicubic",
+      "parameter_count": 0,
+      "peak_memory_allocated_bytes": 17826304,
+      "peak_memory_reserved_bytes": 31457280,
+      "seed": 0,
+      "trainable_parameter_count": 0
+    }
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}

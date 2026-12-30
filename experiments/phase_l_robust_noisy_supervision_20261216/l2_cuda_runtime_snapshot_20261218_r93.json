@@ -1,0 +1,26 @@
+{
+  "observed_at_local": "2026-12-18T08:49:30.351+08:00",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch_build": "2.8.0+cu128",
+  "gpu_utilization_percent": 100,
+  "gpu_total_mib": 4096,
+  "gpu_used_mib": 2118,
+  "gpu_free_mib": 1643,
+  "temperature_c": 55,
+  "power_w": 21.1,
+  "compute_processes": [
+    {"pid": 919123, "role": "Phase L L2 resume", "gpu_memory_mib": 926},
+    {"pid": 335005, "role": "external training; left running", "gpu_memory_mib": 484}
+  ],
+  "filesystem_free_bytes": 22465347584,
+  "host_memory_available_bytes": 9815752704,
+  "host_swap_used_bytes": 6812495872,
+  "l2_status": "running",
+  "l2_current_run": "clean_m1_s20261219",
+  "l2_durable_checkpoint_update": 4000,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

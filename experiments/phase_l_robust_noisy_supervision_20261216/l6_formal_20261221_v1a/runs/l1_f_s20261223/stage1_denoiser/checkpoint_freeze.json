@@ -1,0 +1,9 @@
+{
+  "checkpoint": "checkpoints/best.pt",
+  "checkpoint_sha256": "6b13aeae31563c98e021f74457fd09a36442c78cae2aab26d8a4bd437c08c3c8",
+  "config_sha256": "e737d9af9cdd19fad104f72217a94fb1767c9fd48d1b662f2e787fff5f3fbc41",
+  "manifest_sha256": "460c6db4b9a6c26f469f19621ba3ead50f935b5aa08febce0eb9ef765f2c1dbe",
+  "run_id": "stage1_denoiser",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

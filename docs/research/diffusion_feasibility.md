@@ -380,3 +380,11 @@ Residual 采样 2,059.1 秒/200 张四 draw，SwinIR 单次推理 18.58 秒；�
 ## 2026-12-07 Phase J-R 同步
 
 JR6 的独立复核对象是确定性 EDSR 与 TE1 边缘损失，不是 diffusion/flow；JR7 当前也先提出低参数残差基线及 noisy-reference 监督消融。本阶段没有新增生成模型证据，既有 diffusion 可行性判断不变。
+
+## 2026-12-18 Phase L5同步
+
+L5 v1y/v1z仅冻结确定性Bicubic、Lee、EDSR与DN→SR真实RTC探索screen；本轮没有训练或评价Diffusion/Flow模型。既有生成模型可行性观察不变，也未据此作跨域推断。
+
+## 2026-12-30 07:56 CST Phase L最终同步
+
+L6没有训练或评价Diffusion/Flow模型。本阶段正式含噪监督结果未通过非劣门、randomized-M8未通过压力质量/容量门；不改变既有生成模型结论，也不提供生成模型相对确定性恢复的新证据。项目整体裁决与域边界见[Phase L报告第323节](PHASE_L_RESEARCH_REPORT.md)。

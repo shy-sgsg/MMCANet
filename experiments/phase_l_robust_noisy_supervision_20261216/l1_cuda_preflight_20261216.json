@@ -1,0 +1,38 @@
+{
+  "compute_process_rows": [
+    "47184, /usr/bin/nautilus, 47",
+    "516889, /usr/bin/resources, 30",
+    "2048320, /home/shy/anaconda3/envs/AISAR/bin/python, 1278",
+    "2048318, /home/shy/anaconda3/envs/AISAR/bin/python, 1366"
+  ],
+  "desktop_graphics_process_rows_ignored": [
+    "47184, /usr/bin/nautilus, 47",
+    "516889, /usr/bin/resources, 30"
+  ],
+  "environment": {
+    "cuda_available": true,
+    "cuda_runtime": "12.8",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128"
+  },
+  "foreign_compute_process_rows": [
+    "2048320, /home/shy/anaconda3/envs/AISAR/bin/python, 1278",
+    "2048318, /home/shy/anaconda3/envs/AISAR/bin/python, 1366"
+  ],
+  "gpu_rows": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 3470, 291, 100"
+  ],
+  "note_zh": "只运行 CUDA 并发预检；桌面图形进程已识别，两个外部 Python 训练进程触发 fail-closed。未分配模型、未启动 profile 或训练。",
+  "observed_local": "2026-12-16T15:45:10+08:00",
+  "observed_utc": "2026-12-16T07:45:10+00:00",
+  "output_directory_created": false,
+  "preflight": {
+    "exception": "RuntimeError",
+    "message": "GPU 上仍有其他计算进程，拒绝并发 profile：['2048320, /home/shy/anaconda3/envs/AISAR/bin/python, 1278', '2048318, /home/shy/anaconda3/envs/AISAR/bin/python, 1366']",
+    "status": "blocked"
+  },
+  "profile_started": false,
+  "record_type": "gpu_preflight_only",
+  "training_started": false
+}

@@ -1,0 +1,563 @@
+{
+  "code_state": {
+    "commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "dirty": true,
+    "protocol_sha256": "fb07f39c1903f5fc53a990c37c4780b0d16dcc50f73979ba6c25d50517ec9c80",
+    "runner_source_sha256": "9f071c7c5c270a94b86007535a9c66254d43aba7bb7a359a3315366b8d31e519",
+    "supervision_source_sha256": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f"
+  },
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l3_rrns_bias_mc --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_gamma_bias_mc_20261216_v1",
+  "condition_count": 9,
+  "ended_utc": "2026-12-16T07:57:14+00:00",
+  "environment": {
+    "cuda_runtime": "12.8",
+    "device": "CPU",
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128"
+  },
+  "figure": "figures/l3_rrns_gamma_target_bias.png",
+  "protocol": {
+    "clean_intensity_levels": [
+      0.05,
+      0.5,
+      0.9
+    ],
+    "estimators": [
+      "equal reference mean",
+      "lower sample median for even M, matching torch.Tensor.median",
+      "reliability_reference_weights(temperature=1.0, epsilon=0.0001)"
+    ],
+    "looks": 4,
+    "no_promotion_gate": true,
+    "noise_model": "G_common ~ Gamma(L*rho, rate=L), G_i_private ~ Gamma(L*(1-rho), rate=L), R_i=x*(G_common+G_i_private); rho=0/1 使用对应独立/完全相关极限。每个边缘 Gamma(L, rate=L)，均值 1、方差 1/L、参考间相关 rho。",
+    "reference_correlations": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "reference_count": 8,
+    "seed_base": 20261216,
+    "trials_per_condition": 100000
+  },
+  "results": [
+    {
+      "clean_intensity": 0.05,
+      "empirical_pairwise_correlation": 0.0005610990338027477,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            -5.017033306547663e-05,
+            5.9592456250253494e-05
+          ],
+          "bias_monte_carlo_standard_error": 2.8000711560135235e-05,
+          "mean_target": 0.050004713237285614,
+          "method": "equal_mean",
+          "relative_signed_bias": 9.422123184776865e-05,
+          "signed_bias": 4.7110615923884325e-06,
+          "target_mse": 7.840321632102132e-05,
+          "target_variance": 7.840398029657081e-05
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.006925688486347316,
+            -0.0068034861350559014
+          ],
+          "bias_monte_carlo_standard_error": 3.117406920699362e-05,
+          "mean_target": 0.04313540831208229,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.13729174621403217,
+          "signed_bias": -0.006864587310701609,
+          "target_mse": 0.00014430384908337146,
+          "target_variance": 9.718225919641554e-05
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.006646657526948618,
+            -0.006518867633781267
+          ],
+          "bias_monte_carlo_standard_error": 3.2599462542691395e-05,
+          "mean_target": 0.04341723769903183,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.13165525160729885,
+          "signed_bias": -0.0065827625803649426,
+          "target_mse": 0.00014960420958232135,
+          "target_variance": 0.00010627250594552606
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.0005610990338027477,
+        "mean_multiplier": 1.0000941753387451,
+        "requested_pairwise_correlation": 0.0,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.2499157190322876
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.0,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.5,
+      "empirical_pairwise_correlation": 0.0005610990338027477,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            -0.0005017046160494168,
+            0.000595923254018296
+          ],
+          "bias_monte_carlo_standard_error": 0.0002800071097111512,
+          "mean_target": 0.5000470876693726,
+          "method": "equal_mean",
+          "relative_signed_bias": 9.421863796887919e-05,
+          "signed_bias": 4.7109318984439597e-05,
+          "target_mse": 0.007840321399271488,
+          "target_variance": 0.007840397767722607
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.06925689137118639,
+            -0.06803486788136183
+          ],
+          "bias_monte_carlo_standard_error": 0.00031174068617973507,
+          "mean_target": 0.4313541352748871,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.13729175925254822,
+          "signed_bias": -0.06864587962627411,
+          "target_mse": 0.014430386014282703,
+          "target_variance": 0.009718225337564945
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.06646657996073344,
+            -0.06518868095979116
+          ],
+          "bias_monte_carlo_standard_error": 0.0003259946430975174,
+          "mean_target": 0.4341723918914795,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.1316552609205246,
+          "signed_bias": -0.0658276304602623,
+          "target_mse": 0.014960420317947865,
+          "target_variance": 0.01062725018709898
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.0005610990338027477,
+        "mean_multiplier": 1.0000941753387451,
+        "requested_pairwise_correlation": 0.0,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.2499157190322876
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.0,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.9,
+      "empirical_pairwise_correlation": 0.0005610990338027477,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            -0.0009030678128326831,
+            0.0010726622794025166
+          ],
+          "bias_monte_carlo_standard_error": 0.0005040127786314285,
+          "mean_target": 0.9000847935676575,
+          "method": "equal_mean",
+          "relative_signed_bias": 9.421914809435191e-05,
+          "signed_bias": 8.479723328491673e-05,
+          "target_mse": 0.02540264092385769,
+          "target_variance": 0.025402886793017387
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.12466240294107604,
+            -0.12246276073327851
+          ],
+          "bias_monte_carlo_standard_error": 0.0005611332162748794,
+          "mean_target": 0.7764374017715454,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.13729175759686363,
+          "signed_bias": -0.12356258183717728,
+          "target_mse": 0.046754442155361176,
+          "target_variance": 0.03148704767227173
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.1196398364048529,
+            -0.11733961835093018
+          ],
+          "bias_monte_carlo_standard_error": 0.0005867903198782439,
+          "mean_target": 0.7815102934837341,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.1316552526421017,
+          "signed_bias": -0.11848972737789154,
+          "target_mse": 0.048471756279468536,
+          "target_variance": 0.03443228825926781
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.0005610990338027477,
+        "mean_multiplier": 1.0000941753387451,
+        "requested_pairwise_correlation": 0.0,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.2499157190322876
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.0,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.05,
+      "empirical_pairwise_correlation": 0.3041588366031647,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            5.886254366945805e-06,
+            0.000200039076734807
+          ],
+          "bias_monte_carlo_standard_error": 4.9528781216291124e-05,
+          "mean_target": 0.05010296776890755,
+          "method": "equal_mean",
+          "relative_signed_bias": 0.002059253311017528,
+          "signed_bias": 0.00010296266555087641,
+          "target_mse": 0.000245318136876449,
+          "target_variance": 0.00024531001690775156
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.006178143859551401,
+            -0.005980085156216173
+          ],
+          "bias_monte_carlo_standard_error": 5.052517942225204e-05,
+          "mean_target": 0.043920889496803284,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.12158229015767574,
+          "signed_bias": -0.006079114507883787,
+          "target_mse": 0.0002922324347309768,
+          "target_variance": 0.00025527935940772295
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.006052258216693568,
+            -0.005851753263816667
+          ],
+          "bias_monte_carlo_standard_error": 5.1149222672679064e-05,
+          "mean_target": 0.044047992676496506,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.11904011480510235,
+          "signed_bias": -0.005952005740255117,
+          "target_mse": 0.00029704798362217844,
+          "target_variance": 0.00026162428548559546
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.3041588366031647,
+        "mean_multiplier": 1.0020593404769897,
+        "requested_pairwise_correlation": 0.3,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.25086694955825806
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.3,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.5,
+      "empirical_pairwise_correlation": 0.3041588366031647,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            5.886158576648437e-05,
+            0.0020003897170867424
+          ],
+          "bias_monte_carlo_standard_error": 0.0004952877886021066,
+          "mean_target": 0.5010296106338501,
+          "method": "equal_mean",
+          "relative_signed_bias": 0.0020592513028532267,
+          "signed_bias": 0.0010296256514266133,
+          "target_mse": 0.024531817063689232,
+          "target_variance": 0.02453099936246872
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.06178143570918793,
+            -0.05980084886055236
+          ],
+          "bias_monte_carlo_standard_error": 0.0005052517471009113,
+          "mean_target": 0.43920886516571045,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.1215822845697403,
+          "signed_bias": -0.06079114228487015,
+          "target_mse": 0.02922324277460575,
+          "target_variance": 0.025527935475111008
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.060522579326788783,
+            -0.05851752989037812
+          ],
+          "bias_monte_carlo_standard_error": 0.0005114922031659861,
+          "mean_target": 0.44047996401786804,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.1190401092171669,
+          "signed_bias": -0.05952005460858345,
+          "target_mse": 0.029704799875617027,
+          "target_variance": 0.02616242691874504
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.3041588366031647,
+        "mean_multiplier": 1.0020593404769897,
+        "requested_pairwise_correlation": 0.3,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.25086694955825806
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.3,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.9,
+      "empirical_pairwise_correlation": 0.3041588366031647,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            0.00010595109683310248,
+            0.0036007018070962505
+          ],
+          "bias_monte_carlo_standard_error": 0.0008915180383324356,
+          "mean_target": 0.9018532633781433,
+          "method": "equal_mean",
+          "relative_signed_bias": 0.002059251613294085,
+          "signed_bias": 0.0018533264519646764,
+          "target_mse": 0.07948308438062668,
+          "target_variance": 0.07948043942451477
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.11120659031088945,
+            -0.10764153383557204
+          ],
+          "bias_monte_carlo_standard_error": 0.0009094531824789276,
+          "mean_target": 0.7905759215354919,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.1215822911924786,
+          "signed_bias": -0.10942406207323074,
+          "target_mse": 0.09468330442905426,
+          "target_variance": 0.08271050453186035
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.10894063751739838,
+            -0.1053315486426892
+          ],
+          "bias_monte_carlo_standard_error": 0.0009206859374258095,
+          "mean_target": 0.7928639054298401,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.11904010342227088,
+          "signed_bias": -0.10713609308004379,
+          "target_mse": 0.09624355286359787,
+          "target_variance": 0.08476626127958298
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.3041588366031647,
+        "mean_multiplier": 1.0020593404769897,
+        "requested_pairwise_correlation": 0.3,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.25086694955825806
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.3,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.05,
+      "empirical_pairwise_correlation": 0.7992361783981323,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            -0.00018449457985040185,
+            9.660929191083101e-05
+          ],
+          "bias_monte_carlo_standard_error": 7.171017136766145e-05,
+          "mean_target": 0.0499560609459877,
+          "method": "equal_mean",
+          "relative_signed_bias": -0.0008788528793957084,
+          "signed_bias": -4.394264396978542e-05,
+          "target_mse": 0.0005142316222190857,
+          "target_variance": 0.0005142348236404359
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.004445929910177559,
+            -0.004165937294130951
+          ],
+          "bias_monte_carlo_standard_error": 7.142668776699175e-05,
+          "mean_target": 0.04569406807422638,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.0861186720430851,
+          "signed_bias": -0.004305933602154255,
+          "target_mse": 0.0005287131643854082,
+          "target_variance": 0.0005101771675981581
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.004617181049212608,
+            -0.004336937888041344
+          ],
+          "bias_monte_carlo_standard_error": 7.149060233960783e-05,
+          "mean_target": 0.045522939413785934,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.08954118937253952,
+          "signed_bias": -0.004477059468626976,
+          "target_mse": 0.0005311295390129089,
+          "target_variance": 0.0005110906204208732
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.7992361783981323,
+        "mean_multiplier": 0.9991210699081421,
+        "requested_pairwise_correlation": 0.8,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.24952591955661774
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.8,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.5,
+      "empirical_pairwise_correlation": 0.7992361783981323,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            -0.0018449471929644493,
+            0.0009660914322895257
+          ],
+          "bias_monte_carlo_standard_error": 0.0007171016901158099,
+          "mean_target": 0.49956053495407104,
+          "method": "equal_mean",
+          "relative_signed_bias": -0.0008788557606749237,
+          "signed_bias": -0.00043942788033746183,
+          "target_mse": 0.05142316222190857,
+          "target_variance": 0.05142348259687424
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.04445930464353186,
+            -0.041659378575424136
+          ],
+          "bias_monte_carlo_standard_error": 0.0007142668541091129,
+          "mean_target": 0.456940621137619,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.086118683218956,
+          "signed_bias": -0.043059341609478,
+          "target_mse": 0.05287130922079086,
+          "target_variance": 0.05101771280169487
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.04617180301845589,
+            -0.04336937145292244
+          ],
+          "bias_monte_carlo_standard_error": 0.000714906011615676,
+          "mean_target": 0.45522940158843994,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.08954117447137833,
+          "signed_bias": -0.04477058723568916,
+          "target_mse": 0.053112953901290894,
+          "target_variance": 0.051109060645103455
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.7992361783981323,
+        "mean_multiplier": 0.9991210699081421,
+        "requested_pairwise_correlation": 0.8,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.24952591955661774
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.8,
+      "trials": 100000
+    },
+    {
+      "clean_intensity": 0.9,
+      "empirical_pairwise_correlation": 0.7992361783981323,
+      "estimators": [
+        {
+          "bias_ci95_normal_approx": [
+            -0.003320904641628054,
+            0.0017389647729990753
+          ],
+          "bias_monte_carlo_standard_error": 0.0012907830139354923,
+          "mean_target": 0.8992089629173279,
+          "method": "equal_mean",
+          "relative_signed_bias": -0.0008788554825716548,
+          "signed_bias": -0.0007909699343144894,
+          "target_mse": 0.16661103069782257,
+          "target_variance": 0.16661207377910614
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.08002673638201338,
+            -0.0749868695702495
+          ],
+          "bias_monte_carlo_standard_error": 0.0012856803091234378,
+          "mean_target": 0.8224931955337524,
+          "method": "pixel_median",
+          "relative_signed_bias": -0.08611866997347938,
+          "signed_bias": -0.07750680297613144,
+          "target_mse": 0.17130303382873535,
+          "target_variance": 0.16529737412929535
+        },
+        {
+          "bias_ci95_normal_approx": [
+            -0.08310924750214974,
+            -0.07806487101667961
+          ],
+          "bias_monte_carlo_standard_error": 0.0012868307360893204,
+          "mean_target": 0.8194129467010498,
+          "method": "reliability_weighted",
+          "relative_signed_bias": -0.0895411769549052,
+          "signed_bias": -0.08058705925941467,
+          "target_mse": 0.1720859557390213,
+          "target_variance": 0.16559334099292755
+        }
+      ],
+      "looks": 4,
+      "noise_summary": {
+        "empirical_pairwise_correlation": 0.7992361783981323,
+        "mean_multiplier": 0.9991210699081421,
+        "requested_pairwise_correlation": 0.8,
+        "theoretical_mean_multiplier": 1.0,
+        "theoretical_variance_multiplier": 0.25,
+        "variance_multiplier": 0.24952591955661774
+      },
+      "reference_count": 8,
+      "requested_pairwise_correlation": 0.8,
+      "trials": 100000
+    }
+  ],
+  "run_id": "phase_l_l3_rrns_gamma_target_bias_mc_20261216_v1",
+  "scope_zh": "单像素、固定强度、Gamma 乘性强度噪声的目标融合机制诊断；不包含场景变化、空间结构、配准误差、模型训练或真实 SAR 数据。",
+  "started_utc": "2026-12-16T07:57:13+00:00",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

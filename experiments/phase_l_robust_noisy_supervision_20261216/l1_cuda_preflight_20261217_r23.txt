@@ -1,0 +1,43 @@
+2026-12-17T05:13:53+08:00
+Thu Dec 17 05:13:53 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   59C    P0             22W /   95W |    1328MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    288MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         2MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        116MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        23MiB |
+|    0   N/A  N/A           26469      C   ...aconda3/envs/AISAR/bin/python        232MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python        518MiB |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  417G   24G  95% /
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       4.9Gi       965Mi        71Mi       9.4Gi        10Gi
+Swap:           11Gi       4.2Gi       7.8Gi
+  26468   26794  0.0  0.0 SCREEN -L -Logfile .work/r10/score.log -dmS r10score env PYTHONPATH=src /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/score_d2a_r10.py
+  26469   26794 99.2  6.6 /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/score_d2a_r10.py
+ 125148   13594  104  9.5 /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+matrix_status: {'completed_arms': ['L1-A'], 'completed_results': [{'architecture': 'Direct-HR', 'arm_id': 'L1-A', 'checkpoint_freeze': {'checkpoint': 'checkpoints/best.pt', 'checkpoint_sha256': '622c37b27b96ce6ce183cf0b709a313530a83e7a623b91395ffe7457423d0872', 'config_sha256': 'cd2ddda780d51d35f7c1d49fdb0d9e4dcf4320ba6110fc3b67dafc24d8431319', 'manifest_sha256': 'fb05a097f7079b1fd107c20b1b343a09b6b56a7f1ad6d9743e534a95668c8c0d', 'run_id': 'l1_a_s20261217', 'test_set_accessed': False, 'test_set_used': False}, 'stage': {'amp_enabled': True, 'best_selection_psnr_db': 30.433579482138157, 'best_step': 16000, 'completed_updates': 20000, 'device': 'cuda', 'elapsed_s': 13413.681152922001, 'peak_allocated_bytes': 387638784, 'peak_reserved_bytes': 446693376, 'status': 'complete', 'updates_per_second': 1.4910150145952479}, 'supervision': 'clean'}], 'status': 'running', 'test_set_accessed': False, 'test_set_used': False}
+run: l1_a_s20261217
+manifest.json }
+train_log.csv 20000,0.0014488480519503355,0.000954185345363777,0.0,13412.689936492001,single_reference,1
+selection_log.csv 20000,30.422562822699547,clean_development_hr
+run: l1_b_s20261217
+train_log.csv 100,0.02451673522591591,0.002821253554474475,0.00029998149487224903,66.52906597999754,single_reference,1
+selection_log.csv update,selection_psnr_db,selection_target_role

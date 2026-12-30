@@ -1,0 +1,53 @@
+Phase L CUDA 资源与训练快照 r35
+2026-12-17 11:06:28 CST
+
+[GPU]
+Thu Dec 17 11:06:28 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   58C    P3             21W /   40W |    2790MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    462MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         6MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        196MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        57MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1004MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        416MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        442MiB |
++-----------------------------------------------------------------------------------------+
+
+[训练进程]
+    PID    PPID     ELAPSED %CPU %MEM COMMAND
+ 125148   14166    09:39:08  105  5.2 /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335003  335001       27:09 98.7 31.6 /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335005  335004       27:09  100 24.3 /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  418G   23G  95% /
+
+[内存]
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.7Gi       207Mi       253Mi       9.4Gi       9.3Gi
+Swap:           11Gi       5.9Gi       6.1Gi
+
+[L1 矩阵]
+matrix_status=running
+l1_a_s20261217: 20000, complete
+l1_b_s20261217: 20000, complete
+l1_c_s20261217: 20000, complete
+l1_d_s20261217: 1500, training

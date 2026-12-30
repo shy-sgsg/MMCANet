@@ -1,0 +1,419 @@
+{
+  "protocol_id": "phase-l-l6-formal-v1a",
+  "title_zh": "Phase L6三配对种子正式评价与退化压力协议",
+  "version": "1.1",
+  "status": "FROZEN_BEFORE_L6_DEVELOPMENT_AND_SEALED_COHORT_ACCESS",
+  "frozen_date": "2026-12-21",
+  "research_scope_zh": "回答受控normalized synthetic intensity中含噪监督相对干净监督的任务表现，以及随机退化训练对新输入退化条件的泛化；不代表经定标真实SAR或真实地理泛化。",
+  "evidence_basis": {
+    "phase_l_auxiliary_cohort_protocol": "protocols/phase_l/phase_l_auxiliary_cohorts_v1.json",
+    "phase_l_l1_development_run": "experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/",
+    "phase_l_l2_matrix": "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/",
+    "phase_l_l3_screen_analysis": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1a/",
+    "phase_l_l4_factor_decision_sha256": "92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7",
+    "interpretation_zh": "单seedL1 development提示EDSR含噪MSE低于同架构clean控制；L2的8参考均值接近clean控制；L3 RRNS/mask未显示优于等权参考均值。正式矩阵因此保留L1单参考paired比较、L2-informed M8对照及L4随机退化候选；RRNS不进入L6正式候选。"
+  },
+  "data_roles": {
+    "training": {
+      "role": "train",
+      "group_count": 1024,
+      "source": "phase_l_data.py程序化生成的normalized intensity",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "checkpoint_selection": {
+      "role": "development_l1_formal",
+      "group_count": 256,
+      "group_id_range_half_open": [
+        1010001024,
+        1010001280
+      ],
+      "pixel_access_before_protocol_freeze": false,
+      "conditions_per_scene": [
+        {
+          "id": "nominal",
+          "looks": 4,
+          "intensity_scale": 1.0
+        },
+        {
+          "id": "looks_1",
+          "looks": 1,
+          "intensity_scale": 1.0
+        },
+        {
+          "id": "scale_0p6",
+          "looks": 4,
+          "intensity_scale": 0.6
+        },
+        {
+          "id": "looks_1_scale_0p6",
+          "looks": 1,
+          "intensity_scale": 0.6
+        }
+      ],
+      "checkpoint_selection": "对四种条件的clean-HR逐组PSNR先按父scene等权、再对四条件等权求均值；每个method/seed仅由该分数最高的配置选best checkpoint。"
+    },
+    "formal_evaluation": {
+      "role": "evaluation",
+      "group_count": 512,
+      "group_id_range_half_open": [
+        1020000000,
+        1020000512
+      ],
+      "conditions": "固定nominal input; clean HR仅用于最终评价。所有method/seed使用完全相同group IDs、input和target。",
+      "sealed_until": "所有训练完成、checkpoint/config/source/input哈希审核通过并写入不可变freeze manifest之后。"
+    },
+    "stress_evaluation": {
+      "role": "stress",
+      "group_count": 4096,
+      "group_id_range_half_open": [
+        1030000000,
+        1030004096
+      ],
+      "sealed_until": "所有训练完成、checkpoint/config/source/input哈希审核通过并写入不可变freeze manifest之后。",
+      "design": "18个仅作用于推理SAR输入的预登记stratum按固定seed 20261221随机排列并循环分配到4096个唯一scene；各stratum组数差至多1。含looks、PSF、intensity scale、输入空间相关噪声单因素及组合；input-reference/reference-reference噪声相关不会改变推理输入，故不作为stress strata。"
+    },
+    "cohort_disjointness": "development_l1_formal、evaluation及stress的group ID互斥；不得读历史project test或从其载荷/指标派生结论。"
+  },
+  "stress_strata": [
+    {
+      "id": "nominal",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "looks_1",
+      "looks": 1,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "looks_2",
+      "looks": 2,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "looks_8",
+      "looks": 8,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "psf_0p5",
+      "looks": 4,
+      "psf_sigma": 0.5,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "psf_1p0",
+      "looks": 4,
+      "psf_sigma": 1.0,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "psf_1p2",
+      "looks": 4,
+      "psf_sigma": 1.2,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "scale_0p6",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 0.6,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "scale_0p8",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 0.8,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "scale_1p2",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.2,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "scale_1p4",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.4,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "spatial_0p5",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.5,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "spatial_1p0",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 1.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "spatial_1p5",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 1.5,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "looks_1_psf_1p2",
+      "looks": 1,
+      "psf_sigma": 1.2,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "looks_1_scale_0p6",
+      "looks": 1,
+      "psf_sigma": 0.8,
+      "intensity_scale": 0.6,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "scale_0p6_spatial_1p5",
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 0.6,
+      "input_noise_spatial_sigma": 1.5,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    },
+    {
+      "id": "joint_extreme",
+      "looks": 1,
+      "psf_sigma": 1.2,
+      "intensity_scale": 0.6,
+      "input_noise_spatial_sigma": 1.5,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0
+    }
+  ],
+  "formal_methods": [
+    {
+      "id": "edsr_clean_m1",
+      "architecture": "EDSR-Joint",
+      "target": "clean HR",
+      "role": "L1 paired supervision control"
+    },
+    {
+      "id": "edsr_noisy_m1",
+      "architecture": "EDSR-Joint",
+      "target": "first fixed noisy HR reference (M=1)",
+      "role": "L1 paired supervision candidate"
+    },
+    {
+      "id": "dnsr_clean_m1",
+      "architecture": "DN→SR",
+      "target": "clean LR at denoiser and clean HR at SR stage",
+      "role": "L1 cascade control"
+    },
+    {
+      "id": "dnsr_noisy_m1",
+      "architecture": "DN→SR",
+      "target": "first fixed noisy LR reference and first fixed noisy HR reference",
+      "role": "L1 cascade paired candidate and same-supervision baseline candidate"
+    },
+    {
+      "id": "edsr_noisy_m8_fixed",
+      "architecture": "EDSR-Joint",
+      "target": "fixed equal mean of eight noisy HR references",
+      "role": "L2-informed capacity-matched baseline"
+    },
+    {
+      "id": "edsr_noisy_m8_randomized",
+      "architecture": "EDSR-Joint",
+      "target": "fixed equal mean of eight noisy HR references; randomized training looks and input scale",
+      "role": "L4 robustness candidate"
+    },
+    {
+      "id": "edsr_noisy_m8_conditioned",
+      "architecture": "EDSR-Joint with output-affine condition head",
+      "target": "fixed equal mean of eight noisy HR references; same randomized training factors and explicit input metadata",
+      "role": "auxiliary mechanism diagnostic; not a deployability claim"
+    }
+  ],
+  "training": {
+    "paired_seed_count": 3,
+    "paired_seeds": [
+      20261222,
+      20261223,
+      20261224
+    ],
+    "common_training_groups": 1024,
+    "training_group_role": "train",
+    "common_updates_per_method": 20000,
+    "dn_sr_stage_updates": [
+      10000,
+      10000
+    ],
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "learning_rate": 0.0003,
+    "scheduler": "CosineAnnealingLR over each stage's fixed update budget",
+    "architecture": {
+      "features": 32,
+      "residual_blocks": 8
+    },
+    "precision": "CUDA FP16 autocast with GradScaler init_scale=4096 and growth_interval=1000000; fail on non-finite loss, gradient or prediction",
+    "fixed_training_degradation": {
+      "looks": 4,
+      "psf_sigma": 0.8,
+      "intensity_scale": 1.0,
+      "input_noise_spatial_sigma": 0.0,
+      "input_reference_noise_correlation": 0.0,
+      "reference_noise_correlation": 0.0,
+      "registration_shift_hr_pixels": 0.0,
+      "local_change_fraction": 0.0
+    },
+    "randomized_training_degradation": {
+      "randomized_factors": {
+        "looks": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "intensity_scale": [
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.4
+        ]
+      },
+      "assignment": "balanced_joint_factor_values over all 1024 train groups with assignment seed 20261221; each seed and method uses the same frozen assignment manifest",
+      "other_factors": "保持nominal"
+    },
+    "conditioned_model_input": "仅提供looks与intensity_scale的预登记8维condition vector；参数可得性未验证，结果不作真实部署声明。",
+    "reference_target_policy": "M1使用固定首个noisy reference；M8使用八个独立Gamma intensity reference的等权固定均值。输入与参考噪声、clean HR及所有组ID在paired methods间保持一致。",
+    "randomness": "每seed跨所有method使用配对模型初始化和训练RNG规则；随机训练factor assignment不随model seed改变。",
+    "selection_rule": "对每个method与seed，在development_l1_formal四条件均衡组均值上选best；evaluation/stress不参与checkpoint选择。",
+    "checkpoint_freeze": "全部method/seed的best checkpoint、config、训练/选择数据、源码和环境哈希必须验证并冻结后，才可首次读取evaluation或stress。",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "metrics": {
+    "primary": [
+      "PSNR",
+      "SSIM"
+    ],
+    "secondary_and_guards": [
+      "RMSE",
+      "MAE",
+      "radiometric_bias",
+      "homogeneous_residual_std",
+      "edge_position_error_px",
+      "edge_amplitude_mae",
+      "edge_width_abs_error_px",
+      "edge_direction_alignment",
+      "edge_missing_fraction",
+      "spurious_edge_fraction",
+      "peak_region_mae",
+      "peak_max_abs_error",
+      "bright_integral_abs_error",
+      "bright_integral_relative_error",
+      "false_bright_fraction",
+      "parameter_count",
+      "convolution_MACs",
+      "peak_GPU_memory",
+      "inference_latency"
+    ],
+    "measurement": "使用phase_l_metrics与phase_l_evaluation冻结实现；相同固定[0,1]clean target、ROI/边缘规则和data_range；不resize、不clip、不逐图归一化；缺样本或非有限值fail closed。"
+  },
+  "statistics_and_gate": {
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261221,
+      "unit": "paired group and paired seed; report group-only, seed-only and hierarchical seed×group bootstrap"
+    },
+    "l1_noisy_vs_clean_noninferiority": {
+      "primary_pair": "edsr_noisy_m1 minus edsr_clean_m1",
+      "cohort": "nominal evaluation",
+      "pass": "PSNR point estimate and one-sided 95% paired lower confidence bound strictly greater than -0.15 dB",
+      "secondary_pair": "dnsr_noisy_m1 minus dnsr_clean_m1"
+    },
+    "l4_robust_candidate_gate": {
+      "candidate": "edsr_noisy_m8_randomized",
+      "same_supervision_baseline_selection": "在sealed evaluation之前，仅以development_l1_formal四条件mean PSNR从edsr_noisy_m1、dnsr_noisy_m1和edsr_noisy_m8_fixed中选得分最高者；选择名及输入哈希冻结到evaluation manifest。",
+      "primary_cohort": "stress（全部预登记strata，group等权）",
+      "pass": "candidate minus selected baseline PSNR点估计至少+0.05 dB，且group-only与hierarchical one-sided 95% lower bounds均大于0；同时candidate minus同架构、同M8监督的edsr_noisy_m8_fixed容量匹配机制对照点估计不小于0且hierarchical lower bound大于-0.05 dB。",
+      "guards_vs_selected_baseline": {
+        "ssim_difference_one_sided_95_lower_gt": -0.01,
+        "absolute_radiometric_bias_increase_one_sided_95_upper_le": 0.02,
+        "bright_integral_relative_error_increase_one_sided_95_upper_le": 0.1,
+        "edge_amplitude_mae_increase_one_sided_95_upper_le": 0.02
+      }
+    },
+    "reporting": "按seed、cohort、stratum、scene type逐组呈现；L6 evaluation与stress仅用于一次正式分析，不用于任何后续调参、选模或阈值更改。未过gate则如实给出负结果与适用边界。"
+  },
+  "qualitative_samples": {
+    "rule": "evaluation cohort中按group ID递增，选取每个预登记scene_type的首个样本；8类全部保留，对所有method/seed采用同一组IDs，不按模型结果挑选。",
+    "display": "固定asinh变换与共同色阶；显示裁剪仅用于图，不参与指标。",
+    "prediction_artifacts": "保存所有method/seed的固定样本预测、target、input、sample IDs与hash，以生成局部、误差、边缘剖面和亮点图。"
+  },
+  "sealed_access_flags": {
+    "development_l1_formal_accessed": false,
+    "evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/",
+  "reporting_boundary_zh": "任何结果均限于程序化normalized synthetic intensity。8-look均值、Gamma multiplicative noise和PSF仅为受控表示域设定；真实Sentinel-1 RTC结果单独作为noisy-pseudo-target探索。不得以synthetic gate替代真实SAR资格或clean-reference证据。",
+  "parent_protocol": {
+    "path": "protocols/phase_l/phase_l_l6_formal_v1.json",
+    "sha256": "aecdb3f734cc5c719b6365b87a2a518f7be653fe2946137ffbbb34c685962c04"
+  },
+  "amendment_zh": "在任何L6 development/evaluation/stress像元读取前修订stress条件。原v1把input-reference与reference-reference噪声相关作为推理压力，但模型推理不接收reference，且clean target不依赖参考噪声；这些strata不会改变推理输入。v1a保留训练矩阵、development selection、evaluation队列、统计bootstrap及全部gate，仅将stress stratum改为实际影响SAR输入的looks、PSF、强度缩放和空间相关输入噪声单因素及组合。相关噪声机制仍作为训练目标污染问题保留在L4/研究风险，不错误解释为输入压力。"
+}

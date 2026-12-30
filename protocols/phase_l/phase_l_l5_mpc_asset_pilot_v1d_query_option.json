@@ -1,0 +1,42 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1d",
+  "title_zh": "Phase L5 GDAL SAS 查询串配置补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1c_vsi_amendment.json",
+  "diagnostic_basis": {
+    "gdal_version": "3.11.0",
+    "official_documentation": "https://gdal.org/en/stable/user/virtual_file_systems.html",
+    "python_binding_observation": "当前 AISAR osgeo.gdal 未导出 VSISetPathSpecificOption；文档说明路径选项缺省会回退到 CPL 配置项。"
+  },
+  "amendment_reason_zh": "v1c 显式使用 /vsicurl/ 后仍未打开数据集。官方 GDAL 3.11 文档指出 /vsicurl/ 查询串应通过 VSICURL_QUERY_STRING 路径选项传递；当前 Python binding 没有 VSISetPathSpecificOption，因此仅在这一单资产打开/读取的临时作用域内调用 gdal.SetConfigOption 设置相同选项，并在关闭后清除。令牌不拼入路径、不写文件、不打印。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "fresh_anonymous_sas_token_in_memory_only": true,
+    "verify_http_range_206_before_gdal": true,
+    "range_probe_bytes": 65536,
+    "gdal_path_prefix": "/vsicurl/",
+    "sas_query_configuration": "VSICURL_QUERY_STRING",
+    "gdal_http_timeout_seconds": 30,
+    "gdal_http_retries": 0,
+    "curl_chunk_size_bytes": 65536,
+    "max_total_process_socket_receive_bytes": 12582912,
+    "max_no_new_receive_seconds": 90,
+    "stop_if_exceeded": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1d.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1d"
+}

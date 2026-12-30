@@ -1,0 +1,42 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1h",
+  "title_zh": "Phase L5 Azure 原生虚拟文件系统单窗口读取补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1g_binding_fix.json",
+  "diagnostic_basis": {
+    "v1g_result": "Planetary Computer 内建 URL signing 路径在 Range 预检成功后仍以 CPLE_OpenFailed 结束；TCP 接收 78,024 字节，未超过12 MiB；未保存原始错误文本。",
+    "official_documentation": "https://gdal.org/en/stable/user/virtual_file_systems.html"
+  },
+  "amendment_reason_zh": "改用 GDAL 原生 Azure Blob 虚拟文件系统 /vsiaz/：从同一公开 STAC href 中解析 account/container/blob path，将匿名集合 SAS 以 AZURE_STORAGE_SAS_TOKEN 配置在仅运行单一资产读取的子进程中，读取结束或失败后清除账户与 SAS 配置。GDAL 官方文档列出 /vsiaz/ 路径形式、AZURE_STORAGE_ACCOUNT 与 AZURE_STORAGE_SAS_TOKEN。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "credential_source": "Planetary Computer anonymous collection token endpoint",
+    "credential_persistence": "worker memory only; clear GDAL config after read",
+    "vsi_handler": "/vsiaz/",
+    "range_preflight_bytes": 65536,
+    "gdal_http_timeout_seconds": 30,
+    "gdal_http_retries": 0,
+    "gdal_curl_chunk_size_bytes": 8192,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1h.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1h"
+}

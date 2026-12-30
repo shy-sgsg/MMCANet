@@ -1,0 +1,10 @@
+命令：nvidia-smi --query-gpu=name,utilization.gpu,memory.total,memory.used,memory.free --format=csv,noheader,nounits；nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits
+时间：2026-12-16 23:25:48 CST
+
+GPU：NVIDIA GeForce RTX 3050 Laptop GPU，利用率 99%，显存总量 4096 MiB、已用 805 MiB、可用 2956 MiB。
+计算进程：
+9241, /usr/bin/nautilus, 23
+26469, /home/shy/anaconda3/envs/AISAR/bin/python, 232
+26546, /usr/bin/resources, 29
+
+判断：PID 26469 是非 Phase L Python CUDA 计算进程，仍占 232 MiB。profile guard 继续阻止并发 GPU 工作；本次没有分配模型、创建 profile run 或启动训练，也没有干预该进程。

@@ -1,0 +1,44 @@
+{
+  "protocol_id": "phase_l_l3_reference_correlation_mc_v1",
+  "status": "FROZEN_BEFORE_RUN",
+  "date": "2026-12-16",
+  "research_question": "当多参考具有可控正相关噪声时，独立校准 looks 权重是否仍优于等权，且与已知协方差的 GLS 解相差多少？",
+  "synthetic_domain": "normalized intensity representation-domain; exact Gamma marginals with a shared Gamma component; not calibrated SAR",
+  "design": {
+    "references_per_fusion": 8,
+    "true_looks": [1, 1, 2, 2, 4, 4, 8, 8],
+    "target_clean_intensity": 0.5,
+    "calibration_pixel_count": 1024,
+    "common_gamma_shapes": [0.0, 0.3, 0.8],
+    "replicates_per_condition": 3000,
+    "seed": 20261220,
+    "marginal_noise_model": "For reference i with look L_i and common shape k in [0,1), R_i = Z_common/L_i + Z_i, where Z_common ~ Gamma(k, rate=1), Z_i ~ Gamma(L_i-k, rate=L_i), and all Z_i residuals are independent. At k=0 the common term is zero. Each marginal is exactly Gamma(L_i, rate=L_i), with mean 1 and variance 1/L_i.",
+    "pairwise_reference_noise_correlation": "rho_ij = k / sqrt(L_i * L_j), including maximum correlation k for the L=1 pair.",
+    "calibration_target_independence": "Calibration pixels and target-pixel noise use independent common factors conditional on looks; reference noise is correlated within each pixel but independent across pixels.",
+    "spatial_correlation": 0.0
+  },
+  "estimators": {
+    "equal_mean": "Equal weights over all references.",
+    "independent_calibration_weight": "Estimate each L_i as calibration sample_mean_i^2 / unbiased_sample_variance_i, then normalize estimated looks.",
+    "known_looks_precision": "Normalize the true L_i values; this is an oracle reference under independent-noise assumptions.",
+    "known_covariance_gls": "Compute normalized Sigma^-1 1 from the exact covariance Sigma_ii=1/L_i and Sigma_ij=k/(L_i L_j)."
+  },
+  "primary_metrics": [
+    "Monte Carlo bias and five-standard-error check",
+    "target MSE relative to equal mean, known-looks precision, and known-covariance GLS",
+    "mean estimated normalized weights",
+    "empirical versus theoretical pairwise noise correlation"
+  ],
+  "predeclared_interpretation": {
+    "condition_useful": "Independent-calibration weights are useful in a condition only if bias checks pass and MSE is lower than the equal mean.",
+    "scope_rule": "Report all three common-shape conditions separately; do not pool them or tune k.",
+    "failure_rule": "If independent looks weights fail to beat equal weights, do not claim looks weighting resolves correlated-reference noise. Compare with known-covariance GLS to identify the remaining covariance-model gap."
+  },
+  "limitations": [
+    "The shared Gamma-component construction preserves exact Gamma marginals but is only one positive-correlation model.",
+    "References are spatially independent across calibration pixels; this is not a spatial SAR speckle model.",
+    "No scene changes, registration error, masks, network training, evaluation/test cohort, or real SAR data is used."
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}

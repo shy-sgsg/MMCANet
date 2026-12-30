@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "figure_scope": "L2/L3 development-only descriptive summaries",
+  "l2_run_count": 8,
+  "l3_method_count": 6,
+  "l3_group_count_per_checkpoint": 256,
+  "bootstrap_replicates": 2000,
+  "sources": {
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/matrix_results.json": "1ed89cd411c4a3938179cec5a044b924370e1b330d9e157a010fc48994017ff7",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/clean_m1_s20261219/selection_log.csv": "5473676dbccf30c3503f49d748f2309d2434e48628b40f59eef4c6066506dd3c",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m1_single_s20261219/selection_log.csv": "508f80930a7ac1f84a9175301e6ec47fa478b861759003d874b59286aa7ddeaf",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m2_fixed_s20261219/selection_log.csv": "ea4b95d86d9acc9712914ab809f09bc37a9cc9fc298d919710afb9e368f84b61",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m2_dynamic_s20261219/selection_log.csv": "8cf93d4511dcc1166d07fbc7d924dd655bfba9c868c24a4adde44543beedd575",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m4_fixed_s20261219/selection_log.csv": "37525d4c0e3b381b605e783f2f078030a468499f38577189ecd139d5df2a82fd",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m4_dynamic_s20261219/selection_log.csv": "3a431d9756582e84ef5f2b5c7bad210c78b18c13dd0d24341564176909fa19db",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m8_fixed_s20261219/selection_log.csv": "430a626454c87e766511b25842f9637e8f33a9d19db334f4f9a09b33a1c91cd9",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m8_dynamic_s20261219/selection_log.csv": "cd61932d96b95e545e84a70c82d6b3bc371b39dc47d12a1d1b14643f787ab8fc",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1a/metric_summary.csv": "c699ae7bb7d1facedb3525fe0213bc13dd84987d4cae91ff8e6f60eec0ea48f6",
+    "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1a/paired_bootstrap.csv": "6d7fa5c3325f969a1501211907a29c7fc78cff599dd57ccafcb0e2794b9e809f",
+    "scripts/phase_l_summary_figures.py": "cdb3251309f4df5b6c7b5d2a1186fe1a6be2142f516397d5095fe832c2df5a2d"
+  },
+  "font": {
+    "family": "WenQuanYi Zen Hei",
+    "path": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "sha256": "79c18ebe7b811951e8311bad7103ebeae8c337ed9988ea69e8a78a66cfe029b9"
+  },
+  "outputs": {
+    "l2_reference_count_development_psnr.png": "182842c55ccac8c05abfaa7d5b261310176b0e2b0dc48870a9555784fcf604b0",
+    "l2_reference_count_development_psnr.pdf": "59a2954ce5964a4c25ed3730fae7ff4a4d77ac1370d0433ee35ff3c58a765416",
+    "l2_training_cost.png": "f275867ad12bb08228f158b0e810927118f1fe07ecefc6d3de42bd9443b3a438",
+    "l2_training_cost.pdf": "e2055d99581497015193f51dbce0173bac2b972c7091c8e40867d60c40668229",
+    "l3_reference_strategy_development_psnr.png": "3e8a28ddf17b2f3d02f641131003ef4922720d4ab3b835a4e6d526b3cc024f54",
+    "l3_reference_strategy_development_psnr.pdf": "19de9d8e89359f1704d78d8edaac263e3710be96e09907343613f8d12014ff89",
+    "l3_final_paired_psnr_vs_single.png": "0e10ed10c58ac18a59596e8894a7e1dabcb508b83cd02e8dd8133750e65a6692",
+    "l3_final_paired_psnr_vs_single.pdf": "e31ae40692d52539b6f32f30d403ca4a78c4f8d359bc3f735e354edb797ff0ec"
+  },
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

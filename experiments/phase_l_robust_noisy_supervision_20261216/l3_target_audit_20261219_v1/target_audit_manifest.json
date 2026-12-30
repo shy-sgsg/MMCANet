@@ -1,0 +1,49 @@
+{
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l3_target_audit --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_target_audit_20261219_v1",
+  "ended_utc": "2026-12-18T18:14:18+00:00",
+  "environment": {
+    "device": "CPU",
+    "numpy": "2.3.4",
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128"
+  },
+  "evaluation_l4_accessed": false,
+  "group_count": 1024,
+  "input_manifest": {
+    "protocol_sha256": "e229469ddec2dc24de2ef8b6d0b12a0c542c97a4ca1e1d20fda85fef1cfbb9cf",
+    "role_manifest": {
+      "arrays_sha256": {
+        "clean_hr": "0ccecc1a26b36ede36e960c16db08a089b85d10044a1fda05d46da6db8072c84",
+        "clean_lr": "fffa44ebed36019dc402ab4ecfd23b44f59546e155c3b897306011ad7211869b",
+        "condition_vectors": "829fcfe8afe8e645c16d69e69036c8cedaf82c333cdfff0aee226e72a7e5fa85",
+        "input_lr": "6a20bf7e0489d213ed3bd24cced88ab67764a81f38f734d90da45e2988807e06",
+        "noisy_reference_hr": "48bc48a0ac2ee0f2673e8142f9689b17f427ef8426c784428b1deae9c849a3f2",
+        "noisy_reference_lr": "5cee1b2741739eaddcba3d5f3025efbea813e84b700e455373c7772d2221de3d",
+        "reference_hr_clean": "65bfa9a6168d67e5a63807e13bf63d19f4a20ba5f5274ce46c990a0a87cfbebd",
+        "reference_lr_clean": "167952c166db8e57bdcd32cc5d6a608c78435402bba6b3018ffc73bc2c11b886"
+      },
+      "group_ids_sha256": "5d7c809b0e3f9947f247b5b7b02dcaef2fb7333c38b511cf928253bff025a46e",
+      "role": "train"
+    }
+  },
+  "input_manifest_sha256": "ebcb6d622e63143aa2e3a21c87d2f4608544afdb639a83fb9bde90766545403b",
+  "l6_evaluation_accessed": false,
+  "output_rows": 6144,
+  "outputs_sha256": {
+    "target_metrics_per_group.csv": "23ab7c4fe8e2d4aa73bd07ee2eee4f39d14a4691ac5b69ceb7d28f105c9975cd",
+    "target_summary.json": "25dc6a10f02cd39f7ef2251418fe557e40099313cd34fea6d8236c5e4f82f85b"
+  },
+  "protocol_id": "phase-l-l3-rrns-model-screen-v1",
+  "protocol_sha256": "e229469ddec2dc24de2ef8b6d0b12a0c542c97a4ca1e1d20fda85fef1cfbb9cf",
+  "source_sha256": {
+    "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l3_target_audit.py": "5f64815619809f6cf0c3805f9961f57f8e313a9c27eeb68834d414b861fdfe39",
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f"
+  },
+  "started_utc": "2026-12-18T18:12:36+00:00",
+  "status": "complete",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

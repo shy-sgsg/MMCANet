@@ -1,0 +1,33 @@
+{
+  "asset_sample_written": false,
+  "band": "vv",
+  "credential_saved": false,
+  "elapsed_seconds": 33.843,
+  "ended_utc": "2026-12-18T01:48:57+00:00",
+  "evaluation_l4_accessed": false,
+  "failure_message": "Operation timed out after 30000 milliseconds with 7127040 out of 1846796220 bytes received. You may set the CPL_CURL_IGNORE_ERROR configuration option to YES to try to ignore it.",
+  "failure_type": "RuntimeError",
+  "gdal_access_mode": "direct signed HTTPS URL passed to GDAL OpenEx without explicit VSI prefix",
+  "gdal_reported_bytes_received_before_timeout": 7127040,
+  "interpretation_zh": "GDAL在30秒HTTP超时后报告已接收7,127,040/1,846,796,220字节，尚未完成RasterIO窗口或写出样本；结果提示自动HTTPS访问未有效完成随机窗口读取，但不足以单独证明驱动内部请求模式。后续v1c显式使用/vsicurl/以检验此假设。",
+  "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+  "l6_evaluation_accessed": false,
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1b",
+  "protocol_sha256": "7008c5ffe084401e60cb3d28a0672c5b62d36a23a5e8987fd614ad755c0b96c3",
+  "range_preflight_content_range": "bytes 0-65535/1846796220",
+  "range_preflight_http_status": 206,
+  "range_preflight_limit_bytes": 65536,
+  "range_probe_reference": "../l5_mpc_berlin_asset_pilot_20261218_v1/range_probe_r1.json",
+  "signed_url_saved": false,
+  "source_asset_total_bytes": 1846796220,
+  "source_code_sha256": "16428031578bc6b998f6dccab7ddf153e80322ebbf0a261b38d772ea5907a517",
+  "started_utc": "2026-12-18T01:48:24+00:00",
+  "status": "failed",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "window_shape_pixels": [
+    256,
+    256
+  ]
+}

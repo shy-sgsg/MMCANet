@@ -1,0 +1,4596 @@
+{
+  "candidate_progress": [
+    {
+      "candidate_id": "URB-01",
+      "returned_item_count": 37,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "URB-02",
+      "returned_item_count": 19,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "URB-03",
+      "returned_item_count": 9,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "URB-04",
+      "returned_item_count": 13,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "URB-05",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "URB-06",
+      "returned_item_count": 6,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "AGR-01",
+      "returned_item_count": 8,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "AGR-02",
+      "returned_item_count": 19,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "AGR-03",
+      "returned_item_count": 38,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "AGR-04",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "AGR-05",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "AGR-06",
+      "returned_item_count": 24,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "FOR-01",
+      "returned_item_count": 8,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "FOR-02",
+      "returned_item_count": 6,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "FOR-03",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "FOR-04",
+      "returned_item_count": 58,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "FOR-05",
+      "returned_item_count": 6,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "FOR-06",
+      "returned_item_count": 31,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "WAT-01",
+      "returned_item_count": 2,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "WAT-02",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "WAT-03",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "WAT-04",
+      "returned_item_count": 51,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "WAT-05",
+      "returned_item_count": 12,
+      "status": "COMPLETE"
+    },
+    {
+      "candidate_id": "WAT-06",
+      "returned_item_count": 13,
+      "status": "COMPLETE"
+    }
+  ],
+  "command": [
+    "/home/shy/anaconda3/envs/AISAR/bin/python",
+    "scripts/phase_l_l5_mpc_geography_candidate_query_v1q.py"
+  ],
+  "ended_utc": "2026-12-18T03:12:32+00:00",
+  "failure": null,
+  "network": {
+    "asset_requests": 0,
+    "cog_reads": 0,
+    "request_count": 24,
+    "response_bytes": 2060291,
+    "retry_count": 0
+  },
+  "protocol_id": "phase-l-l5-mpc-geography-candidate-screen-v1q",
+  "protocol_sha256": "bea78fe9b5e76ce89b6ff1f011bbb9010c50dc6bbf5ea0cf1fec65c00583d93d",
+  "scope_flags": {
+    "cog_asset_opened": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "sar_pixels_read": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "training_started": false
+  },
+  "selection": {
+    "decision": "METADATA_CANDIDATES_READY_FOR_INDEPENDENT_LANDCOVER_REVIEW",
+    "minimum_center_distance_km": 500.0,
+    "provisional_class_count": 4,
+    "selected_count": 12,
+    "selected_groups": [
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-06",
+            "2026-10-18",
+            "2026-10-30",
+            "2026-11-11"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "9768",
+              "bbox": [
+                -11.15768926209801,
+                38.069811576113985,
+                -7.9522441065650495,
+                39.96503883344565
+              ],
+              "datatake_id": "79685",
+              "date_utc": "2026-10-06",
+              "datetime": "2026-10-06T18:34:53.222004Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -9.342314535816872,
+                      38.27929927121717
+                    ],
+                    [
+                      -7.9522441065650495,
+                      38.462975050993215
+                    ],
+                    [
+                      -8.258638141774151,
+                      39.96503883344565
+                    ],
+                    [
+                      -11.15768926209801,
+                      39.573046434934426
+                    ],
+                    [
+                      -10.787956104310034,
+                      38.069811576113985
+                    ],
+                    [
+                      -9.342314535816872,
+                      38.27929927121717
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261006T183440_20261006T183505_009768_013745_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 45,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "9943",
+              "bbox": [
+                -11.15814906231772,
+                38.069712820965464,
+                -7.9525879180843715,
+                39.96495023978586
+              ],
+              "datatake_id": "81189",
+              "date_utc": "2026-10-18",
+              "datetime": "2026-10-18T18:34:52.985724Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -9.342771438575232,
+                      38.279207812972366
+                    ],
+                    [
+                      -7.9525879180843715,
+                      38.4629781256044
+                    ],
+                    [
+                      -8.258873278176882,
+                      39.96495023978586
+                    ],
+                    [
+                      -11.15814906231772,
+                      39.57285770801104
+                    ],
+                    [
+                      -10.788523666091821,
+                      38.069712820965464
+                    ],
+                    [
+                      -9.342771438575232,
+                      38.279207812972366
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261018T183440_20261018T183505_009943_013D25_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 45,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "10118",
+              "bbox": [
+                -11.157453776435405,
+                38.06981331003085,
+                -7.952014898914626,
+                39.96494649550953
+              ],
+              "datatake_id": "82713",
+              "date_utc": "2026-10-30",
+              "datetime": "2026-10-30T18:34:52.645953Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -9.342542775616499,
+                      38.27920848077119
+                    ],
+                    [
+                      -7.952014898914626,
+                      38.462973000692
+                    ],
+                    [
+                      -8.258287870033476,
+                      39.96494649550953
+                    ],
+                    [
+                      -11.157453776435405,
+                      39.57296071642632
+                    ],
+                    [
+                      -10.787842153109947,
+                      38.06981331003085
+                    ],
+                    [
+                      -9.342542775616499,
+                      38.27920848077119
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261030T183440_20261030T183505_010118_014319_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 45,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "10293",
+              "bbox": [
+                -11.15745098415693,
+                38.06981331003085,
+                -7.951900295098155,
+                39.96494574629956
+              ],
+              "datatake_id": "84191",
+              "date_utc": "2026-11-11",
+              "datetime": "2026-11-11T18:34:52.312567Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -9.342314112650202,
+                      38.279209148124394
+                    ],
+                    [
+                      -7.951900295098155,
+                      38.46297197537328
+                    ],
+                    [
+                      -8.25817078841794,
+                      39.96494574629956
+                    ],
+                    [
+                      -11.15745098415693,
+                      39.57287067576878
+                    ],
+                    [
+                      -10.787842153109947,
+                      38.06981331003085
+                    ],
+                    [
+                      -9.342314112650202,
+                      38.279209148124394
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261111T183439_20261111T183504_010293_0148DF_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 45,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "ascending",
+          "platform": "sentinel-1c",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 45,
+          "source_group_keys": [
+            "sentinel-1c|9768",
+            "sentinel-1c|9943",
+            "sentinel-1c|10118",
+            "sentinel-1c|10293"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "URB-01",
+        "coordinates_lon_lat": [
+          -9.1393,
+          38.7223
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [],
+        "provisional_landcover_hypothesis": "urban"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-09",
+            "2026-10-21",
+            "2026-11-02",
+            "2026-11-14"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4931",
+              "bbox": [
+                -94.15223130937919,
+                40.89569403585156,
+                -90.81742140699791,
+                42.786079220583076
+              ],
+              "datatake_id": "38062",
+              "date_utc": "2026-10-09",
+              "datetime": "2026-10-09T00:05:01.556880Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -92.34927882857525,
+                      41.09277470499148
+                    ],
+                    [
+                      -90.81742140699791,
+                      41.28537796069474
+                    ],
+                    [
+                      -91.13300099358182,
+                      42.786079220583076
+                    ],
+                    [
+                      -94.15223130937919,
+                      42.397142420721366
+                    ],
+                    [
+                      -93.76518676331406,
+                      40.89569403585156
+                    ],
+                    [
+                      -92.34927882857525,
+                      41.09277470499148
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261009T000449_20261009T000514_004931_0094AE_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 165,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5106",
+              "bbox": [
+                -94.31564649181102,
+                41.51930728132744,
+                -90.94762289059663,
+                43.5366642377695
+              ],
+              "datatake_id": "39604",
+              "date_utc": "2026-10-21",
+              "datetime": "2026-10-21T00:05:12.835791Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -91.38986660351645,
+                      41.85580628869665
+                    ],
+                    [
+                      -90.94762289059663,
+                      41.90859914905898
+                    ],
+                    [
+                      -91.29218079423623,
+                      43.5366642377695
+                    ],
+                    [
+                      -92.26267158332004,
+                      43.42260421497384
+                    ],
+                    [
+                      -92.24851295167947,
+                      43.3587606915084
+                    ],
+                    [
+                      -93.31737542583527,
+                      43.22301854904961
+                    ],
+                    [
+                      -93.30366823130484,
+                      43.16542519068382
+                    ],
+                    [
+                      -94.31564649181102,
+                      43.026928675669176
+                    ],
+                    [
+                      -93.92421450186934,
+                      41.51930728132744
+                    ],
+                    [
+                      -91.38986660351645,
+                      41.85580628869665
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261021T000459_20261021T000526_005106_009AB4_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 165,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5281",
+              "bbox": [
+                -94.31638273971048,
+                41.51930150060553,
+                -90.948469255462,
+                43.536675326052496
+              ],
+              "datatake_id": "41146",
+              "date_utc": "2026-11-02",
+              "datetime": "2026-11-02T00:05:12.644102Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -91.38986434472243,
+                      41.85589632200665
+                    ],
+                    [
+                      -90.948469255462,
+                      41.90852421744062
+                    ],
+                    [
+                      -91.29292308057829,
+                      43.536675326052496
+                    ],
+                    [
+                      -92.26341274290583,
+                      43.42260899145888
+                    ],
+                    [
+                      -92.24925222119037,
+                      43.358855591570816
+                    ],
+                    [
+                      -93.31811468114833,
+                      43.223106543100094
+                    ],
+                    [
+                      -93.30379169313416,
+                      43.16551491114896
+                    ],
+                    [
+                      -94.31638273971048,
+                      43.02692020847568
+                    ],
+                    [
+                      -93.92493350503376,
+                      41.51930150060553
+                    ],
+                    [
+                      -91.38986434472243,
+                      41.85589632200665
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261102T000459_20261102T000526_005281_00A0BA_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 165,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5456",
+              "bbox": [
+                -94.31516142644533,
+                41.51922010749691,
+                -90.94714378626833,
+                43.53683499850333
+              ],
+              "datatake_id": "42676",
+              "date_utc": "2026-11-14",
+              "datetime": "2026-11-14T00:05:12.166355Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -91.3866059983429,
+                      41.856120780558335
+                    ],
+                    [
+                      -90.94714378626833,
+                      41.908500519716156
+                    ],
+                    [
+                      -91.29155713910954,
+                      43.53683499850333
+                    ],
+                    [
+                      -92.26217419659748,
+                      43.42287113822396
+                    ],
+                    [
+                      -92.24764472552891,
+                      43.35911516228645
+                    ],
+                    [
+                      -93.31700743193166,
+                      43.22328971123284
+                    ],
+                    [
+                      -93.30256286830041,
+                      43.16578831189766
+                    ],
+                    [
+                      -94.31516142644533,
+                      43.0272043979689
+                    ],
+                    [
+                      -93.92385371927163,
+                      41.51922010749691
+                    ],
+                    [
+                      -91.3866059983429,
+                      41.856120780558335
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261114T000458_20261114T000525_005456_00A6B4_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 165,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "ascending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 165,
+          "source_group_keys": [
+            "sentinel-1d|4931",
+            "sentinel-1d|5106",
+            "sentinel-1d|5281",
+            "sentinel-1d|5456"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "AGR-01",
+        "coordinates_lon_lat": [
+          -93.5,
+          42.0
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 6850.185046799979
+          }
+        ],
+        "provisional_landcover_hypothesis": "agriculture"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-10",
+            "2026-10-22",
+            "2026-11-03",
+            "2026-11-15"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4954",
+              "bbox": [
+                -124.42709707864086,
+                47.66185763992114,
+                -120.70457842313085,
+                49.54289817834305
+              ],
+              "datatake_id": "38274",
+              "date_utc": "2026-10-10",
+              "datetime": "2026-10-10T14:20:55.030074Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -121.09791744060283,
+                      47.8079797631447
+                    ],
+                    [
+                      -120.70457842313085,
+                      49.15793825379159
+                    ],
+                    [
+                      -124.07963946619348,
+                      49.54289817834305
+                    ],
+                    [
+                      -124.42709707864086,
+                      48.045612104994895
+                    ],
+                    [
+                      -121.15338120360097,
+                      47.66185763992114
+                    ],
+                    [
+                      -121.09791744060283,
+                      47.8079797631447
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261010T142042_20261010T142107_004954_009582_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 13,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5129",
+              "bbox": [
+                -124.42629973165688,
+                47.66082731704247,
+                -120.70403024981567,
+                49.54290462410823
+              ],
+              "datatake_id": "39815",
+              "date_utc": "2026-10-22",
+              "datetime": "2026-10-22T14:20:55.022448Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -121.09725328757527,
+                      47.80787877287778
+                    ],
+                    [
+                      -120.70403024981567,
+                      49.1579273501269
+                    ],
+                    [
+                      -124.07894844913382,
+                      49.54290462410823
+                    ],
+                    [
+                      -124.42629973165688,
+                      48.04589193017473
+                    ],
+                    [
+                      -121.1452928329417,
+                      47.66082731704247
+                    ],
+                    [
+                      -121.09725328757527,
+                      47.80787877287778
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261022T142042_20261022T142107_005129_009B87_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 13,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5304",
+              "bbox": [
+                -124.42575574824588,
+                47.66081224536612,
+                -120.70361912004645,
+                49.542908489586964
+              ],
+              "datatake_id": "41349",
+              "date_utc": "2026-11-03",
+              "datetime": "2026-11-03T14:20:54.722390Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -121.09685282526623,
+                      47.80787213200839
+                    ],
+                    [
+                      -120.70361912004645,
+                      49.15791917067182
+                    ],
+                    [
+                      -124.07853383877895,
+                      49.542908489586964
+                    ],
+                    [
+                      -124.42575574824588,
+                      48.045628760964526
+                    ],
+                    [
+                      -121.14436102249068,
+                      47.66081224536612
+                    ],
+                    [
+                      -121.09685282526623,
+                      47.80787213200839
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261103T142042_20261103T142107_005304_00A185_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 13,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5479",
+              "bbox": [
+                -124.42603394738887,
+                47.66081870558217,
+                -120.70403024981567,
+                49.54290333528527
+              ],
+              "datatake_id": "42886",
+              "date_utc": "2026-11-15",
+              "datetime": "2026-11-15T14:20:54.215740Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -121.0971230859624,
+                      47.807786634195594
+                    ],
+                    [
+                      -120.70403024981567,
+                      49.1579273501269
+                    ],
+                    [
+                      -124.07908665256559,
+                      49.54290333528527
+                    ],
+                    [
+                      -124.42603394738887,
+                      48.04598520402105
+                    ],
+                    [
+                      -121.1447603697338,
+                      47.66081870558217
+                    ],
+                    [
+                      -121.0971230859624,
+                      47.807786634195594
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261115T142041_20261115T142106_005479_00A786_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 13,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 13,
+          "source_group_keys": [
+            "sentinel-1d|4954",
+            "sentinel-1d|5129",
+            "sentinel-1d|5304",
+            "sentinel-1d|5479"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "FOR-01",
+        "coordinates_lon_lat": [
+          -123.1207,
+          49.2827
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 8283.807914762938
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 2422.4227823405517
+          }
+        ],
+        "provisional_landcover_hypothesis": "forest"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-01",
+            "2026-10-13",
+            "2026-10-25",
+            "2026-11-06"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4823",
+              "bbox": [
+                36.52984892481801,
+                -1.7184738840961684,
+                39.02355078553884,
+                0.26399707231956754
+              ],
+              "datatake_id": "37100",
+              "date_utc": "2026-10-01",
+              "datetime": "2026-10-01T15:47:46.543488Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      38.0951458558109,
+                      -1.445304838160726
+                    ],
+                    [
+                      39.02355078553884,
+                      -1.2433250194459167
+                    ],
+                    [
+                      38.705008213590254,
+                      0.26399707231956754
+                    ],
+                    [
+                      36.52984892481801,
+                      -0.20387126238064637
+                    ],
+                    [
+                      36.835676296505646,
+                      -1.7184738840961684
+                    ],
+                    [
+                      38.0951458558109,
+                      -1.445304838160726
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261001T154734_20261001T154759_004823_0090EC_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 57,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "4998",
+              "bbox": [
+                36.53020804697597,
+                -1.7185647012828127,
+                39.023910340309634,
+                0.2639066089859124
+              ],
+              "datatake_id": "38668",
+              "date_utc": "2026-10-13",
+              "datetime": "2026-10-13T15:47:46.552791Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      38.095325589210354,
+                      -1.4453953714325467
+                    ],
+                    [
+                      39.023910340309634,
+                      -1.243415488894875
+                    ],
+                    [
+                      38.7053676846204,
+                      0.2639066089859124
+                    ],
+                    [
+                      36.53020804697597,
+                      -0.20396170639162486
+                    ],
+                    [
+                      36.83603556702691,
+                      -1.7185647012828127
+                    ],
+                    [
+                      38.095325589210354,
+                      -1.4453953714325467
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261013T154734_20261013T154759_004998_00970C_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 57,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5173",
+              "bbox": [
+                36.52984892481801,
+                -1.7184738840961684,
+                39.02346089784815,
+                0.26390659826325175
+              ],
+              "datatake_id": "40205",
+              "date_utc": "2026-10-25",
+              "datetime": "2026-10-25T15:47:46.661547Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      38.09478628161433,
+                      -1.445395155176894
+                    ],
+                    [
+                      39.02346089784815,
+                      -1.243415492952849
+                    ],
+                    [
+                      38.704918348498964,
+                      0.26390659826325175
+                    ],
+                    [
+                      36.52984892481801,
+                      -0.20387126238064637
+                    ],
+                    [
+                      36.835676296505646,
+                      -1.7184738840961684
+                    ],
+                    [
+                      38.09478628161433,
+                      -1.445395155176894
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261025T154734_20261025T154759_005173_009D0D_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 57,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5348",
+              "bbox": [
+                36.53011827676448,
+                -1.7184741914676558,
+                39.023730562517365,
+                0.26399707875536943
+              ],
+              "datatake_id": "41735",
+              "date_utc": "2026-11-06",
+              "datetime": "2026-11-06T15:47:46.313160Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      38.0951458558109,
+                      -1.445304838160726
+                    ],
+                    [
+                      39.023730562517365,
+                      -1.243325017825925
+                    ],
+                    [
+                      38.705277815265056,
+                      0.26399707875536943
+                    ],
+                    [
+                      36.53011827676448,
+                      -0.20387130400224715
+                    ],
+                    [
+                      36.83594582574591,
+                      -1.7184741914676558
+                    ],
+                    [
+                      38.0951458558109,
+                      -1.445304838160726
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261106T154733_20261106T154758_005348_00A307_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 57,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "ascending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 57,
+          "source_group_keys": [
+            "sentinel-1d|4823",
+            "sentinel-1d|4998",
+            "sentinel-1d|5173",
+            "sentinel-1d|5348"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "URB-02",
+        "coordinates_lon_lat": [
+          36.8219,
+          -1.2921
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 6462.975068405653
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 13312.85830779547
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 14347.266558422845
+          }
+        ],
+        "provisional_landcover_hypothesis": "urban"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-02",
+            "2026-10-14",
+            "2026-10-26",
+            "2026-11-07"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4834",
+              "bbox": [
+                -61.00150654658122,
+                -34.919305364107245,
+                -57.88268645145798,
+                -32.810701047379
+              ],
+              "datatake_id": "37199",
+              "date_utc": "2026-10-02",
+              "datetime": "2026-10-02T09:14:37.016264Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.22749013782711,
+                      -34.48565292283885
+                    ],
+                    [
+                      -57.88268645145798,
+                      -33.43093199656187
+                    ],
+                    [
+                      -60.47095026591312,
+                      -32.810701047379
+                    ],
+                    [
+                      -61.00150654658122,
+                      -34.287742009895595
+                    ],
+                    [
+                      -58.36927183731687,
+                      -34.919305364107245
+                    ],
+                    [
+                      -58.22749013782711,
+                      -34.48565292283885
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261002T091424_20261002T091449_004834_00914F_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 68,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5009",
+              "bbox": [
+                -61.00063089882041,
+                -34.91940291301887,
+                -57.8818277842392,
+                -32.81080588338756
+              ],
+              "datatake_id": "38765",
+              "date_utc": "2026-10-14",
+              "datetime": "2026-10-14T09:14:36.997657Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.226616418453375,
+                      -34.48548134778909
+                    ],
+                    [
+                      -57.8818277842392,
+                      -33.431118491386734
+                    ],
+                    [
+                      -60.47042064905815,
+                      -32.81080588338756
+                    ],
+                    [
+                      -61.00063089882041,
+                      -34.2875904408475
+                    ],
+                    [
+                      -58.368616644052366,
+                      -34.91940291301887
+                    ],
+                    [
+                      -58.226616418453375,
+                      -34.48548134778909
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261014T091424_20261014T091449_005009_00976D_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 68,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5184",
+              "bbox": [
+                -61.000652251480304,
+                -34.91949429567687,
+                -57.881936258143014,
+                -32.81108488131227
+              ],
+              "datatake_id": "40308",
+              "date_utc": "2026-10-26",
+              "datetime": "2026-10-26T09:14:37.078552Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.22673058383375,
+                      -34.485840899939845
+                    ],
+                    [
+                      -57.881936258143014,
+                      -33.43120791335982
+                    ],
+                    [
+                      -60.470111286778454,
+                      -32.81108488131227
+                    ],
+                    [
+                      -61.000652251480304,
+                      -34.28804026345407
+                    ],
+                    [
+                      -58.36850869226706,
+                      -34.91949429567687
+                    ],
+                    [
+                      -58.22673058383375,
+                      -34.485840899939845
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261026T091424_20261026T091449_005184_009D74_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 68,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5359",
+              "bbox": [
+                -61.00064798091045,
+                -34.91931029723383,
+                -57.881935345907706,
+                -32.810895923925194
+              ],
+              "datatake_id": "41838",
+              "date_utc": "2026-11-07",
+              "datetime": "2026-11-07T09:14:36.766423Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.22683814869533,
+                      -34.48574964541932
+                    ],
+                    [
+                      -57.881935345907706,
+                      -33.43111772655675
+                    ],
+                    [
+                      -60.470424152912265,
+                      -32.810895923925194
+                    ],
+                    [
+                      -61.00064798091045,
+                      -34.28795029893633
+                    ],
+                    [
+                      -58.36883404395543,
+                      -34.91931029723383
+                    ],
+                    [
+                      -58.22683814869533,
+                      -34.48574964541932
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261107T091424_20261107T091449_005359_00A36E_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 68,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 68,
+          "source_group_keys": [
+            "sentinel-1d|4834",
+            "sentinel-1d|5009",
+            "sentinel-1d|5184",
+            "sentinel-1d|5359"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "AGR-02",
+        "coordinates_lon_lat": [
+          -60.3,
+          -34.2
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 9669.295373873532
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 9124.242755780762
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 11157.907382363474
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 10580.70983324703
+          }
+        ],
+        "provisional_landcover_hypothesis": "agriculture"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-10",
+            "2026-10-22",
+            "2026-11-03",
+            "2026-11-15"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4951",
+              "bbox": [
+                -60.82418369561153,
+                -4.10206610782964,
+                -58.289765431521715,
+                -2.1088500139171034
+              ],
+              "datatake_id": "38249",
+              "date_utc": "2026-10-10",
+              "datetime": "2026-10-10T09:38:59.002519Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.546730042534605,
+                      -3.7862172630972903
+                    ],
+                    [
+                      -58.289765431521715,
+                      -2.591015611932165
+                    ],
+                    [
+                      -60.49812748413111,
+                      -2.1088500139171034
+                    ],
+                    [
+                      -60.82418369561153,
+                      -3.6152550406425354
+                    ],
+                    [
+                      -58.6145459677506,
+                      -4.10206610782964
+                    ],
+                    [
+                      -58.546730042534605,
+                      -3.7862172630972903
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261010T093846_20261010T093911_004951_009569_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 10,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5126",
+              "bbox": [
+                -60.8245419339273,
+                -4.101974581309387,
+                -58.29021501933356,
+                -2.108758899160596
+              ],
+              "datatake_id": "39790",
+              "date_utc": "2026-10-22",
+              "datetime": "2026-10-22T09:38:58.982571Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.54709048245118,
+                      -3.786397489963612
+                    ],
+                    [
+                      -58.29021501933356,
+                      -2.5909247033720013
+                    ],
+                    [
+                      -60.49848631930125,
+                      -2.108758899160596
+                    ],
+                    [
+                      -60.8245419339273,
+                      -3.6149827185566497
+                    ],
+                    [
+                      -58.61508615045864,
+                      -4.101974581309387
+                    ],
+                    [
+                      -58.54709048245118,
+                      -3.786397489963612
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261022T093846_20261022T093911_005126_009B6E_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 10,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5301",
+              "bbox": [
+                -60.82481222207361,
+                -4.101974763699465,
+                -58.29039479947334,
+                -2.1086679875483605
+              ],
+              "datatake_id": "41323",
+              "date_utc": "2026-11-03",
+              "datetime": "2026-11-03T09:38:58.696009Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.54727086304611,
+                      -3.786578039285346
+                    ],
+                    [
+                      -58.29039479947334,
+                      -2.5908340710022544
+                    ],
+                    [
+                      -60.49875539508278,
+                      -2.1086679875483605
+                    ],
+                    [
+                      -60.82481222207361,
+                      -3.6151621104017027
+                    ],
+                    [
+                      -58.6149960897529,
+                      -4.101974763699465
+                    ],
+                    [
+                      -58.54727086304611,
+                      -3.786578039285346
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261103T093846_20261103T093911_005301_00A16B_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 10,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5476",
+              "bbox": [
+                -60.824632156209255,
+                -4.101884331387245,
+                -58.29039479947334,
+                -2.108758899160596
+              ],
+              "datatake_id": "42860",
+              "date_utc": "2026-11-15",
+              "datetime": "2026-11-15T09:38:58.196427Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -58.547180833327985,
+                      -3.786578200605303
+                    ],
+                    [
+                      -58.29039479947334,
+                      -2.5908340710022544
+                    ],
+                    [
+                      -60.49848631930125,
+                      -2.108758899160596
+                    ],
+                    [
+                      -60.824632156209255,
+                      -3.6150726047568105
+                    ],
+                    [
+                      -58.614995908119376,
+                      -4.101884331387245
+                    ],
+                    [
+                      -58.547180833327985,
+                      -3.786578200605303
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261115T093845_20261115T093910_005476_00A76C_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 10,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 10,
+          "source_group_keys": [
+            "sentinel-1d|4951",
+            "sentinel-1d|5126",
+            "sentinel-1d|5301",
+            "sentinel-1d|5476"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "FOR-02",
+        "coordinates_lon_lat": [
+          -60.0217,
+          -3.119
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 6980.414649112482
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 6045.840706319021
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 8374.891784853218
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 10759.333110424135
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 3456.174514130432
+          }
+        ],
+        "provisional_landcover_hypothesis": "forest"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-11",
+            "2026-10-23",
+            "2026-11-04",
+            "2026-11-16"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4968",
+              "bbox": [
+                75.52954641171192,
+                27.75163648519509,
+                78.4085718942219,
+                29.920492950187093
+              ],
+              "datatake_id": "38397",
+              "date_utc": "2026-10-11",
+              "datetime": "2026-10-11T12:54:54.565147Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      78.24777877158813,
+                      28.25491761320205
+                    ],
+                    [
+                      78.4085718942219,
+                      28.279540463780457
+                    ],
+                    [
+                      78.0898053201198,
+                      29.920492950187093
+                    ],
+                    [
+                      75.52954641171192,
+                      29.51583718843966
+                    ],
+                    [
+                      75.92090820834771,
+                      27.75163648519509
+                    ],
+                    [
+                      76.77243487138861,
+                      27.894785490074725
+                    ],
+                    [
+                      76.75944391295455,
+                      27.958217141940533
+                    ],
+                    [
+                      77.64054214745155,
+                      28.100477620331734
+                    ],
+                    [
+                      77.62904276250187,
+                      28.158708906955706
+                    ],
+                    [
+                      78.24777877158813,
+                      28.25491761320205
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261011T125439_20261011T125509_004968_0095FD_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 27,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5143",
+              "bbox": [
+                75.52851459629778,
+                27.75128217942385,
+                78.407562614904,
+                29.920517209926977
+              ],
+              "datatake_id": "39931",
+              "date_utc": "2026-10-23",
+              "datetime": "2026-10-23T12:54:54.628103Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      78.24686272758936,
+                      28.254939399380444
+                    ],
+                    [
+                      78.407562614904,
+                      28.279836214880838
+                    ],
+                    [
+                      78.08877082461042,
+                      29.920517209926977
+                    ],
+                    [
+                      75.52851459629778,
+                      29.515841293913017
+                    ],
+                    [
+                      75.91989056157645,
+                      27.75128217942385
+                    ],
+                    [
+                      76.77151937268833,
+                      27.894707012897292
+                    ],
+                    [
+                      76.75852934366125,
+                      27.958228833936165
+                    ],
+                    [
+                      77.63952522545627,
+                      28.10049720540626
+                    ],
+                    [
+                      77.62802528125758,
+                      28.158728443718406
+                    ],
+                    [
+                      78.24686272758936,
+                      28.254939399380444
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261023T125439_20261023T125509_005143_009BFB_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 27,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5318",
+              "bbox": [
+                75.52841141474461,
+                27.75164458720721,
+                78.40746082517903,
+                29.920519635455562
+              ],
+              "datatake_id": "41463",
+              "date_utc": "2026-11-04",
+              "datetime": "2026-11-04T12:54:54.271517Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      78.24574311687184,
+                      28.254966018615427
+                    ],
+                    [
+                      78.40746082517903,
+                      28.279838756889575
+                    ],
+                    [
+                      78.08866737499002,
+                      29.920519635455562
+                    ],
+                    [
+                      75.52841141474461,
+                      29.515841704019998
+                    ],
+                    [
+                      75.91969067334533,
+                      27.75164458720721
+                    ],
+                    [
+                      76.77142369188007,
+                      27.89506924264528
+                    ],
+                    [
+                      76.75843503793476,
+                      27.958681286851395
+                    ],
+                    [
+                      77.63943457397318,
+                      28.10095004096313
+                    ],
+                    [
+                      77.62792794087589,
+                      28.158910748109847
+                    ],
+                    [
+                      78.24574311687184,
+                      28.254966018615427
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261104T125439_20261104T125508_005318_00A1F7_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 27,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5493",
+              "bbox": [
+                75.52841141474461,
+                27.75164458720721,
+                78.40746082517903,
+                29.920522060903167
+              ],
+              "datatake_id": "42997",
+              "date_utc": "2026-11-16",
+              "datetime": "2026-11-16T12:54:53.736046Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      78.24513241947452,
+                      28.254980534342344
+                    ],
+                    [
+                      78.40746082517903,
+                      28.279838756889575
+                    ],
+                    [
+                      78.08856392535702,
+                      29.920522060903167
+                    ],
+                    [
+                      75.52841141474461,
+                      29.515841704019998
+                    ],
+                    [
+                      75.91969067334533,
+                      27.75164458720721
+                    ],
+                    [
+                      76.77132213279317,
+                      27.89507054819542
+                    ],
+                    [
+                      76.75843357529767,
+                      27.958591056018005
+                    ],
+                    [
+                      77.63943236579827,
+                      28.10085986547315
+                    ],
+                    [
+                      77.6279301447905,
+                      28.159000923672895
+                    ],
+                    [
+                      78.24513241947452,
+                      28.254980534342344
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261116T125439_20261116T125508_005493_00A7F5_rtc",
+              "orbit_state": "ascending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 27,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "ascending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 27,
+          "source_group_keys": [
+            "sentinel-1d|4968",
+            "sentinel-1d|5143",
+            "sentinel-1d|5318",
+            "sentinel-1d|5493"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "URB-03",
+        "coordinates_lon_lat": [
+          77.209,
+          28.6139
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 7775.659932886378
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 12105.483506901079
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 11121.817930581981
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 5434.792941819982
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 15964.180755052636
+          },
+          {
+            "candidate_id": "FOR-02",
+            "distance_km": 14681.254079444467
+          }
+        ],
+        "provisional_landcover_hypothesis": "urban"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-01",
+            "2026-10-13",
+            "2026-10-25",
+            "2026-11-06"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "9686",
+              "bbox": [
+                29.332286919453413,
+                45.286621571331544,
+                32.92617551510688,
+                47.17404796393506
+              ],
+              "datatake_id": "79002",
+              "date_utc": "2026-10-01",
+              "datetime": "2026-10-01T04:04:12.756635Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      32.58317971813545,
+                      45.56038840101803
+                    ],
+                    [
+                      32.92617551510688,
+                      46.78522465027884
+                    ],
+                    [
+                      29.665858847285683,
+                      47.17404796393506
+                    ],
+                    [
+                      29.332286919453413,
+                      45.67563975340709
+                    ],
+                    [
+                      32.50581058911009,
+                      45.286621571331544
+                    ],
+                    [
+                      32.58317971813545,
+                      45.56038840101803
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261001T040400_20261001T040425_009686_01349A_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 138,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "9861",
+              "bbox": [
+                29.33203652892827,
+                45.28662101953144,
+                32.92604450459736,
+                47.174040286998675
+              ],
+              "datatake_id": "80519",
+              "date_utc": "2026-10-13",
+              "datetime": "2026-10-13T04:04:12.726246Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      32.582924122695324,
+                      45.56029745766385
+                    ],
+                    [
+                      32.92604450459736,
+                      46.78522456569923
+                    ],
+                    [
+                      29.66559536706184,
+                      47.174040286998675
+                    ],
+                    [
+                      29.33203652892827,
+                      45.67554169091415
+                    ],
+                    [
+                      32.505683077578745,
+                      45.28662101953144
+                    ],
+                    [
+                      32.582924122695324,
+                      45.56029745766385
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261013T040400_20261013T040425_009861_013A87_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 138,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "10036",
+              "bbox": [
+                29.334599198568185,
+                45.28663367491989,
+                32.92853358528436,
+                47.174042537680194
+              ],
+              "datatake_id": "82037",
+              "date_utc": "2026-10-25",
+              "datetime": "2026-10-25T04:04:12.093907Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      32.585737702508055,
+                      45.56102777908758
+                    ],
+                    [
+                      32.92853358528436,
+                      46.785316138028826
+                    ],
+                    [
+                      29.668762760966843,
+                      47.174042537680194
+                    ],
+                    [
+                      29.334599198568185,
+                      45.675624050737085
+                    ],
+                    [
+                      32.50861584373102,
+                      45.28663367491989
+                    ],
+                    [
+                      32.585737702508055,
+                      45.56102777908758
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261025T040359_20261025T040424_010036_014075_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 138,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "10211",
+              "bbox": [
+                29.332164662146226,
+                45.286711582711135,
+                32.92643753612768,
+                47.17413395788857
+              ],
+              "datatake_id": "83515",
+              "date_utc": "2026-11-06",
+              "datetime": "2026-11-06T04:04:12.340070Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      32.58342999317733,
+                      45.561199407890925
+                    ],
+                    [
+                      32.92643753612768,
+                      46.78522481898818
+                    ],
+                    [
+                      29.665721477991326,
+                      47.17413395788857
+                    ],
+                    [
+                      29.332164662146226,
+                      45.67554581026781
+                    ],
+                    [
+                      32.50580980752036,
+                      45.286711582711135
+                    ],
+                    [
+                      32.58342999317733,
+                      45.561199407890925
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1C_IW_GRDH_1SDV_20261106T040359_20261106T040424_010211_01463B_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1c",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 138,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1c",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 138,
+          "source_group_keys": [
+            "sentinel-1c|9686",
+            "sentinel-1c|9861",
+            "sentinel-1c|10036",
+            "sentinel-1c|10211"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "AGR-03",
+        "coordinates_lon_lat": [
+          32.0,
+          46.5
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 3434.118611248775
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 8800.605335774453
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 9097.051720417172
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 5335.1643866476625
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 12843.439765200708
+          },
+          {
+            "candidate_id": "FOR-02",
+            "distance_km": 10413.763593475547
+          },
+          {
+            "candidate_id": "URB-03",
+            "distance_km": 4377.237491790729
+          }
+        ],
+        "provisional_landcover_hypothesis": "agriculture"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-08",
+            "2026-10-20",
+            "2026-11-01",
+            "2026-11-13"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4919",
+              "bbox": [
+                9.765603032577022,
+                -1.0997499546454845,
+                12.28817944726883,
+                0.8843962566187988
+              ],
+              "datatake_id": "37952",
+              "date_utc": "2026-10-08",
+              "datetime": "2026-10-08T04:58:23.257446Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      12.027339231299512,
+                      -0.8273884860049268
+                    ],
+                    [
+                      12.28817944726883,
+                      0.4118736702621896
+                    ],
+                    [
+                      10.082472099449197,
+                      0.8843962566187988
+                    ],
+                    [
+                      9.765603032577022,
+                      -0.6228965541455522
+                    ],
+                    [
+                      11.96892163759465,
+                      -1.0997499546454845
+                    ],
+                    [
+                      12.027339231299512,
+                      -0.8273884860049268
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261008T045810_20261008T045835_004919_009440_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 153,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5094",
+              "bbox": [
+                9.7655131548499,
+                -1.0996597839542406,
+                12.288089763494362,
+                0.884486739667359
+              ],
+              "datatake_id": "39492",
+              "date_utc": "2026-10-20",
+              "datetime": "2026-10-20T04:58:23.105094Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      12.027249412248684,
+                      -0.8272982091567844
+                    ],
+                    [
+                      12.288089763494362,
+                      0.4119640307109299
+                    ],
+                    [
+                      10.082382263691997,
+                      0.884486739667359
+                    ],
+                    [
+                      9.7655131548499,
+                      -0.6228061023869182
+                    ],
+                    [
+                      11.968742023306994,
+                      -1.0996597839542406
+                    ],
+                    [
+                      12.027249412248684,
+                      -0.8272982091567844
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261020T045810_20261020T045835_005094_009A44_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 153,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5269",
+              "bbox": [
+                9.76542327712584,
+                -1.0996597839542406,
+                12.288000042652374,
+                0.8845772754791223
+              ],
+              "datatake_id": "41040",
+              "date_utc": "2026-11-01",
+              "datetime": "2026-11-01T04:58:22.853091Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      12.027159661729097,
+                      -0.827298278143315
+                    ],
+                    [
+                      12.288000042652374,
+                      0.411964068021677
+                    ],
+                    [
+                      10.082112703980112,
+                      0.8845772754791223
+                    ],
+                    [
+                      9.76542327712584,
+                      -0.6227156506228935
+                    ],
+                    [
+                      11.968742023306994,
+                      -1.0996597839542406
+                    ],
+                    [
+                      12.027159661729097,
+                      -0.827298278143315
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261101T045810_20261101T045835_005269_00A050_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 153,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5444",
+              "bbox": [
+                9.765423303226177,
+                -1.0997499546454845,
+                12.288089726435976,
+                0.8843962829988952
+              ],
+              "datatake_id": "42579",
+              "date_utc": "2026-11-13",
+              "datetime": "2026-11-13T04:58:22.477358Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      12.027159798805942,
+                      -0.8274789698468291
+                    ],
+                    [
+                      12.288089726435976,
+                      0.41187370756576935
+                    ],
+                    [
+                      10.082382237485081,
+                      0.8843962829988952
+                    ],
+                    [
+                      9.765423303226177,
+                      -0.6228965804271193
+                    ],
+                    [
+                      11.96892163759465,
+                      -1.0997499546454845
+                    ],
+                    [
+                      12.027159798805942,
+                      -0.8274789698468291
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261113T045809_20261113T045834_005444_00A653_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 153,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 153,
+          "source_group_keys": [
+            "sentinel-1d|4919",
+            "sentinel-1d|5094",
+            "sentinel-1d|5269",
+            "sentinel-1d|5444"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "FOR-03",
+        "coordinates_lon_lat": [
+          11.2,
+          0.5
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 4728.65152905927
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 11178.326065664749
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 12975.1357000928
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 2855.8043840136074
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 8348.187873016725
+          },
+          {
+            "candidate_id": "FOR-02",
+            "distance_km": 7925.987770081033
+          },
+          {
+            "candidate_id": "URB-03",
+            "distance_km": 7653.804300581487
+          },
+          {
+            "candidate_id": "AGR-03",
+            "distance_km": 5501.23193886446
+          }
+        ],
+        "provisional_landcover_hypothesis": "forest"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-10",
+            "2026-10-22",
+            "2026-11-03",
+            "2026-11-15"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4959",
+              "bbox": [
+                104.40380936117053,
+                8.989347239320605,
+                106.95530736767299,
+                10.946773121117774
+              ],
+              "datatake_id": "38318",
+              "date_utc": "2026-10-10",
+              "datetime": "2026-10-10T22:45:19.121753Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      106.6895128696484,
+                      9.207039527912613
+                    ],
+                    [
+                      106.95530736767299,
+                      10.501801403399277
+                    ],
+                    [
+                      104.70388193180007,
+                      10.946773121117774
+                    ],
+                    [
+                      104.40380936117053,
+                      9.438473384283927
+                    ],
+                    [
+                      106.64470364689993,
+                      8.989347239320605
+                    ],
+                    [
+                      106.6895128696484,
+                      9.207039527912613
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261010T224506_20261010T224531_004959_0095AE_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 18,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5134",
+              "bbox": [
+                104.40362671949752,
+                8.989440086244068,
+                106.95512469813323,
+                10.946863116129713
+              ],
+              "datatake_id": "39856",
+              "date_utc": "2026-10-22",
+              "datetime": "2026-10-22T22:45:19.140857Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      106.68933174292329,
+                      9.207221201875955
+                    ],
+                    [
+                      106.95512469813323,
+                      10.501802528265602
+                    ],
+                    [
+                      104.70342423820128,
+                      10.946863116129713
+                    ],
+                    [
+                      104.40362671949752,
+                      9.438744406888068
+                    ],
+                    [
+                      106.64415841558908,
+                      8.989440086244068
+                    ],
+                    [
+                      106.68933174292329,
+                      9.207221201875955
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261022T224506_20261022T224531_005134_009BB0_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 18,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5309",
+              "bbox": [
+                104.4037179626395,
+                8.989438869610593,
+                106.9551252664213,
+                10.946863560279997
+              ],
+              "datatake_id": "41393",
+              "date_utc": "2026-11-03",
+              "datetime": "2026-11-03T22:45:18.821125Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      106.68942230630894,
+                      9.207130364901738
+                    ],
+                    [
+                      106.9551252664213,
+                      10.501892918240186
+                    ],
+                    [
+                      104.70388184197746,
+                      10.946863560279997
+                    ],
+                    [
+                      104.4037179626395,
+                      9.438654117488843
+                    ],
+                    [
+                      106.64443123526621,
+                      8.989438869610593
+                    ],
+                    [
+                      106.68942230630894,
+                      9.207130364901738
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261103T224506_20261103T224531_005309_00A1B1_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 18,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5484",
+              "bbox": [
+                104.40362703047022,
+                8.98952928307743,
+                106.9552160329057,
+                10.946863471504804
+              ],
+              "datatake_id": "42927",
+              "date_utc": "2026-11-15",
+              "datetime": "2026-11-15T22:45:18.308736Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      106.68942187689163,
+                      9.207039954590515
+                    ],
+                    [
+                      106.9552160329057,
+                      10.501801965845553
+                    ],
+                    [
+                      104.70379032122064,
+                      10.946863471504804
+                    ],
+                    [
+                      104.40362703047022,
+                      9.438563519338217
+                    ],
+                    [
+                      106.64443164320787,
+                      8.98952928307743
+                    ],
+                    [
+                      106.68942187689163,
+                      9.207039954590515
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261115T224505_20261115T224530_005484_00A7AF_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 18,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 18,
+          "source_group_keys": [
+            "sentinel-1d|4959",
+            "sentinel-1d|5134",
+            "sentinel-1d|5309",
+            "sentinel-1d|5484"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "WAT-03",
+        "coordinates_lon_lat": [
+          105.8,
+          10.0
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 11390.380752867813
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 13906.819504451987
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 11885.538556223115
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 7734.436643191437
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 16974.644540363628
+          },
+          {
+            "candidate_id": "FOR-02",
+            "distance_km": 18272.905368278505
+          },
+          {
+            "candidate_id": "URB-03",
+            "distance_km": 3627.1322721949973
+          },
+          {
+            "candidate_id": "AGR-03",
+            "distance_km": 7965.3400337452995
+          },
+          {
+            "candidate_id": "FOR-03",
+            "distance_km": 10501.564257362203
+          }
+        ],
+        "provisional_landcover_hypothesis": "water_or_coastal"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-01",
+            "2026-10-13",
+            "2026-10-25",
+            "2026-11-06"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4819",
+              "bbox": [
+                -47.456872976969535,
+                -24.82372169975527,
+                -44.58464669037444,
+                -22.62615525216009
+              ],
+              "datatake_id": "37055",
+              "date_utc": "2026-10-01",
+              "datetime": "2026-10-01T08:30:37.316470Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -44.877048461881024,
+                      -24.16030316191809
+                    ],
+                    [
+                      -44.58464669037444,
+                      -23.067839207425564
+                    ],
+                    [
+                      -45.405317910040026,
+                      -22.878255886181076
+                    ],
+                    [
+                      -45.42296339080934,
+                      -22.94108224526707
+                    ],
+                    [
+                      -46.25793575490168,
+                      -22.743283400985458
+                    ],
+                    [
+                      -46.27171793621827,
+                      -22.80143156566402
+                    ],
+                    [
+                      -46.995061219776595,
+                      -22.62615525216009
+                    ],
+                    [
+                      -47.456872976969535,
+                      -24.25362794404354
+                    ],
+                    [
+                      -45.05368458480023,
+                      -24.82372169975527
+                    ],
+                    [
+                      -44.877048461881024,
+                      -24.16030316191809
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261001T083022_20261001T083051_004819_0090BF_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 53,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "4994",
+              "bbox": [
+                -47.456484497127605,
+                -24.823812154353863,
+                -44.58425646858623,
+                -22.626162510710376
+              ],
+              "datatake_id": "38628",
+              "date_utc": "2026-10-13",
+              "datetime": "2026-10-13T08:30:37.363934Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -44.87655643647081,
+                      -24.16012212291872
+                    ],
+                    [
+                      -44.58425646858623,
+                      -23.06774784930077
+                    ],
+                    [
+                      -45.40483046553224,
+                      -22.878257127650805
+                    ],
+                    [
+                      -45.42247572273784,
+                      -22.941083544170866
+                    ],
+                    [
+                      -46.25744889601029,
+                      -22.743287233819615
+                    ],
+                    [
+                      -46.2712308736418,
+                      -22.801435449843176
+                    ],
+                    [
+                      -46.99447769947168,
+                      -22.626162510710376
+                    ],
+                    [
+                      -47.456484497127605,
+                      -24.253905014795258
+                    ],
+                    [
+                      -45.05328879253532,
+                      -24.823812154353863
+                    ],
+                    [
+                      -44.87655643647081,
+                      -24.16012212291872
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261013T083022_20261013T083052_004994_0096E4_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 53,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5169",
+              "bbox": [
+                -47.456878181085564,
+                -24.823812012772375,
+                -44.58454906553519,
+                -22.626157671912434
+              ],
+              "datatake_id": "40159",
+              "date_utc": "2026-10-25",
+              "datetime": "2026-10-25T08:30:37.475718Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -44.876950108604824,
+                      -24.16021276177628
+                    ],
+                    [
+                      -44.58454906553519,
+                      -23.067838950812032
+                    ],
+                    [
+                      -45.405317910040026,
+                      -22.878255886181076
+                    ],
+                    [
+                      -45.42296339080934,
+                      -22.94108224526707
+                    ],
+                    [
+                      -46.25793575490168,
+                      -22.743283400985458
+                    ],
+                    [
+                      -46.27171793621827,
+                      -22.80143156566402
+                    ],
+                    [
+                      -46.9948667130348,
+                      -22.626157671912434
+                    ],
+                    [
+                      -47.456878181085564,
+                      -24.253898653455064
+                    ],
+                    [
+                      -45.053684623727065,
+                      -24.823812012772375
+                    ],
+                    [
+                      -44.876950108604824,
+                      -24.16021276177628
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261025T083022_20261025T083052_005169_009CDF_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 53,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5344",
+              "bbox": [
+                -47.45687644637171,
+                -24.823721664196338,
+                -44.584744869682794,
+                -22.62615646206571
+              ],
+              "datatake_id": "41690",
+              "date_utc": "2026-11-06",
+              "datetime": "2026-11-06T08:30:37.129206Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      -44.877048634800055,
+                      -24.160122520354193
+                    ],
+                    [
+                      -44.584744869682794,
+                      -23.06765880134885
+                    ],
+                    [
+                      -45.40531764191821,
+                      -22.878165552594684
+                    ],
+                    [
+                      -45.422963110158875,
+                      -22.940991912596754
+                    ],
+                    [
+                      -46.257934928285984,
+                      -22.74319308547669
+                    ],
+                    [
+                      -46.27171793621827,
+                      -22.80143156566402
+                    ],
+                    [
+                      -46.99496396640901,
+                      -22.62615646206571
+                    ],
+                    [
+                      -47.45687644637171,
+                      -24.25380841698574
+                    ],
+                    [
+                      -45.05378354252594,
+                      -24.823721664196338
+                    ],
+                    [
+                      -44.877048634800055,
+                      -24.160122520354193
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261106T083022_20261106T083051_005344_00A2DA_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 53,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 12,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 53,
+          "source_group_keys": [
+            "sentinel-1d|4819",
+            "sentinel-1d|4994",
+            "sentinel-1d|5169",
+            "sentinel-1d|5344"
+          ],
+          "span_days": 36
+        },
+        "candidate_id": "URB-04",
+        "coordinates_lon_lat": [
+          -46.6333,
+          -23.5505
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 7949.045700983184
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 8735.032917645103
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 11051.41314762571
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 9283.08036708188
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 1778.0256963542079
+          },
+          {
+            "candidate_id": "FOR-02",
+            "distance_km": 2689.4687256848706
+          },
+          {
+            "candidate_id": "URB-03",
+            "distance_km": 14428.242164912459
+          },
+          {
+            "candidate_id": "AGR-03",
+            "distance_km": 11066.589244565008
+          },
+          {
+            "candidate_id": "FOR-03",
+            "distance_km": 6784.894092406609
+          },
+          {
+            "candidate_id": "WAT-03",
+            "distance_km": 16726.04335560331
+          }
+        ],
+        "provisional_landcover_hypothesis": "urban"
+      },
+      {
+        "bundle": {
+          "dates_utc": [
+            "2026-10-01",
+            "2026-10-25",
+            "2026-11-06",
+            "2026-11-18"
+          ],
+          "instrument_mode": "IW",
+          "items": [
+            {
+              "absolute_orbit": "4817",
+              "bbox": [
+                21.84704124964614,
+                63.26417508572969,
+                27.605816524281547,
+                65.18791462620507
+              ],
+              "datatake_id": "37036",
+              "date_utc": "2026-10-01",
+              "datetime": "2026-10-01T04:48:46.402807Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      27.00565531926591,
+                      63.65696721015499
+                    ],
+                    [
+                      27.605816524281547,
+                      64.74030037847798
+                    ],
+                    [
+                      22.39594710211877,
+                      65.18791462620507
+                    ],
+                    [
+                      21.84704124964614,
+                      63.70026348509792
+                    ],
+                    [
+                      26.793900588064137,
+                      63.26417508572969
+                    ],
+                    [
+                      27.00565531926591,
+                      63.65696721015499
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261001T044833_20261001T044858_004817_0090AC_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 51,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5167",
+              "bbox": [
+                21.845162883976773,
+                63.26435255841986,
+                27.603928430628944,
+                65.18801502737048
+              ],
+              "datatake_id": "40141",
+              "date_utc": "2026-10-25",
+              "datetime": "2026-10-25T04:48:46.568716Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      27.00383755020244,
+                      63.657057014632855
+                    ],
+                    [
+                      27.603928430628944,
+                      64.74039781486456
+                    ],
+                    [
+                      22.393361517914737,
+                      65.18801502737048
+                    ],
+                    [
+                      21.845162883976773,
+                      63.70055596322829
+                    ],
+                    [
+                      26.792504727498255,
+                      63.26435255841986
+                    ],
+                    [
+                      27.00383755020244,
+                      63.657057014632855
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261025T044834_20261025T044859_005167_009CCD_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 51,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5342",
+              "bbox": [
+                21.84674205238676,
+                63.26426598570068,
+                27.60623855508173,
+                65.18815024331856
+              ],
+              "datatake_id": "41671",
+              "date_utc": "2026-11-06",
+              "datetime": "2026-11-06T04:48:46.216765Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      27.005655354997227,
+                      63.65714669918487
+                    ],
+                    [
+                      27.60623855508173,
+                      64.74038838787736
+                    ],
+                    [
+                      22.39483605608887,
+                      65.18815024331856
+                    ],
+                    [
+                      21.84674205238676,
+                      63.700792545767115
+                    ],
+                    [
+                      26.794696848816205,
+                      63.26426598570068
+                    ],
+                    [
+                      27.005655354997227,
+                      63.65714669918487
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261106T044833_20261106T044858_005342_00A2C7_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 51,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            },
+            {
+              "absolute_orbit": "5517",
+              "bbox": [
+                21.84944257341384,
+                63.264090198040606,
+                27.609172652599664,
+                65.18797998501695
+              ],
+              "datatake_id": "43222",
+              "date_utc": "2026-11-18",
+              "datetime": "2026-11-18T04:48:45.659503Z",
+              "geometry": {
+                "coordinates": [
+                  [
+                    [
+                      27.008685036862317,
+                      63.65723629272783
+                    ],
+                    [
+                      27.609172652599664,
+                      64.74010715978548
+                    ],
+                    [
+                      22.39807582067279,
+                      65.18797998501695
+                    ],
+                    [
+                      21.84944257341384,
+                      63.700439558537425
+                    ],
+                    [
+                      26.79728803583532,
+                      63.264090198040606
+                    ],
+                    [
+                      27.008685036862317,
+                      63.65723629272783
+                    ]
+                  ]
+                ],
+                "type": "Polygon"
+              },
+              "instrument_mode": "IW",
+              "item_id": "S1D_IW_GRDH_1SDV_20261118T044833_20261118T044858_005517_00A8D6_rtc",
+              "orbit_state": "descending",
+              "platform": "sentinel-1d",
+              "polarizations": [
+                "VH",
+                "VV"
+              ],
+              "processing_level": null,
+              "product_type": null,
+              "relative_orbit": 51,
+              "vh_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              },
+              "vv_asset_metadata": {
+                "raster_bands": [
+                  {
+                    "data_type": "float32",
+                    "nodata": -32768,
+                    "spatial_resolution": 10
+                  }
+                ],
+                "type": "image/tiff; application=geotiff; profile=cloud-optimized"
+              }
+            }
+          ],
+          "max_gap_days": 24,
+          "orbit_state": "descending",
+          "platform": "sentinel-1d",
+          "polarizations": [
+            "VH",
+            "VV"
+          ],
+          "relative_orbit": 51,
+          "source_group_keys": [
+            "sentinel-1d|4817",
+            "sentinel-1d|5167",
+            "sentinel-1d|5342",
+            "sentinel-1d|5517"
+          ],
+          "span_days": 48
+        },
+        "candidate_id": "FOR-04",
+        "coordinates_lon_lat": [
+          25.0,
+          64.0
+        ],
+        "metadata_qualification": "CANDIDATE_ONLY_PENDING_INDEPENDENT_LANDCOVER_AND_PIXELS",
+        "minimum_distance_checks": [
+          {
+            "candidate_id": "URB-01",
+            "distance_km": 3591.004255475905
+          },
+          {
+            "candidate_id": "AGR-01",
+            "distance_km": 7062.544553262901
+          },
+          {
+            "candidate_id": "FOR-01",
+            "distance_km": 7116.267389425577
+          },
+          {
+            "candidate_id": "URB-02",
+            "distance_km": 7325.2009925866005
+          },
+          {
+            "candidate_id": "AGR-02",
+            "distance_km": 13164.517475948756
+          },
+          {
+            "candidate_id": "FOR-02",
+            "distance_km": 10077.120551672167
+          },
+          {
+            "candidate_id": "URB-03",
+            "distance_km": 5361.9739196319715
+          },
+          {
+            "candidate_id": "AGR-03",
+            "distance_km": 1993.0162918844703
+          },
+          {
+            "candidate_id": "FOR-03",
+            "distance_km": 7150.654531882874
+          },
+          {
+            "candidate_id": "WAT-03",
+            "distance_km": 8561.070385346351
+          },
+          {
+            "candidate_id": "URB-04",
+            "distance_km": 11502.464972736772
+          }
+        ],
+        "provisional_landcover_hypothesis": "forest"
+      }
+    ],
+    "target_count": 12
+  },
+  "source_code": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l5_mpc_geography_candidate_query_v1q.py",
+  "source_code_sha256": "cf64e96c4c05865e9057a930b45bd1ae3362d36795f9d62ef76fbe3ca6da3951",
+  "started_utc": "2026-12-18T03:11:39+00:00",
+  "status": "complete"
+}

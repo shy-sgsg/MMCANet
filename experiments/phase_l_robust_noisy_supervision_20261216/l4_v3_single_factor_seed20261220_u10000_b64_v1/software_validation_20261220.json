@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-20",
+  "environment": {
+    "cuda_visible_devices": "",
+    "device": "CPU",
+    "pytest": "8.3.4",
+    "python": "/home/shy/anaconda3/envs/AISAR/bin/python"
+  },
+  "failed_collection_attempts": [
+    {
+      "cause": "pytest selected parent repository root /home/shy/AIR/SAR+AI/project/JDSR and its pytest.ini pythonpath=., so nested worktree imports resolved against the parent scripts package, which has no scripts.phase_l_data.",
+      "error": "ModuleNotFoundError: No module named scripts.phase_l_data",
+      "exit_code": 2,
+      "resolution": "Set PYTHONPATH to the phase_l worktree and use -c /dev/null --rootdir=/home/shy/AIR/SAR+AI/project/JDSR/phase_l.",
+      "tests_collected": 0
+    }
+  ],
+  "note": "Combination evaluation-gate behavior was exercised only against temporary synthetic fixture groups created by the test; no protected real cohort was read.",
+  "passed_suites": [
+    {
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=/home/shy/AIR/SAR+AI/project/JDSR/phase_l python -m pytest -c /dev/null --rootdir=/home/shy/AIR/SAR+AI/project/JDSR/phase_l -q tests/test_phase_l_l4_analysis_v3.py tests/test_phase_l_l4_combination_v3.py",
+      "elapsed_s": 17.29,
+      "files": [
+        "tests/test_phase_l_l4_analysis_v3.py",
+        "tests/test_phase_l_l4_combination_v3.py"
+      ],
+      "passed": 6
+    },
+    {
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=/home/shy/AIR/SAR+AI/project/JDSR/phase_l python -m pytest -c /dev/null --rootdir=/home/shy/AIR/SAR+AI/project/JDSR/phase_l -q tests/test_phase_l_l4_screen_v3.py",
+      "elapsed_s": 13.81,
+      "files": [
+        "tests/test_phase_l_l4_screen_v3.py"
+      ],
+      "passed": 6
+    }
+  ],
+  "real_evaluation_l4_accessed": false,
+  "real_l6_evaluation_accessed": false,
+  "real_test_set_accessed": false,
+  "real_test_set_used": false,
+  "status": "PASS",
+  "stress_accessed": false,
+  "total_passed": 12
+}

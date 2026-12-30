@@ -1,0 +1,68 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-asset-pilot-v1",
+  "title_zh": "Phase L5 Planetary Computer Sentinel-1 RTC 小样本资产获取与资格核查",
+  "status": "FROZEN_BEFORE_ASSET_READ",
+  "purpose_zh": "先用一个固定城市候选点验证公开 STAC 元数据、匿名资产授权和线性 SAR 栅格读取；该试点不代表 L5 多地理组目标已完成，也不用于训练或模型选择。",
+  "source": {
+    "catalog": "https://planetarycomputer.microsoft.com/api/stac/v1",
+    "collection_id": "sentinel-1-rtc",
+    "license": "CC-BY-4.0",
+    "product_basis": "Sentinel-1 GRD Level-1 derived radiometrically terrain-corrected gamma-naught backscatter",
+    "measurements": ["vv", "vh"],
+    "expected_pixel_type": "float32",
+    "expected_nodata": -32768,
+    "nominal_pixel_spacing_m": 10,
+    "nominal_ground_resolution_m": [20, 22],
+    "required_mode": "IW"
+  },
+  "anonymous_access": {
+    "metadata_query_allowed": true,
+    "official_sas_endpoint": "https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-rtc",
+    "credential_material_may_be_saved": false,
+    "signed_urls_may_be_logged": false,
+    "cost_boundary_zh": "僅讀取資料集託管方提供的少量 COG 窗口；若匿名 SAS 失敗、資產缺失或需額外帳戶/費用授權，立即停止資產讀取並記錄狀態。"
+  },
+  "pilot_site": {
+    "site_id": "L5-PILOT-URBAN-BERLIN-01",
+    "label_zh": "柏林城市候選區；此標籤僅為候選地點描述，尚未用獨立土地覆蓋產品核驗",
+    "center_lon_lat": [13.41, 52.525],
+    "search_bbox_lon_lat": [13.405, 52.52, 13.415, 52.53],
+    "search_datetime_utc": "2026-11-01T00:00:00Z/2026-12-18T23:59:59Z",
+    "relative_orbit": 44,
+    "orbit_state": "ascending",
+    "platform": "sentinel-1c",
+    "polarizations": ["VV", "VH"],
+    "acquisition_ids": [
+      "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+      "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc",
+      "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc",
+      "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc"
+    ],
+    "selection_rule_zh": "仅保留与预查询候选一致的四个 S1C、IW、升轨、relative orbit 44、VV/VH acquisition；逐项从实时 STAC 属性复核，任何 ID 或关键属性不匹配即失败。"
+  },
+  "asset_read": {
+    "window_shape_pixels": [256, 256],
+    "center_at_site_coordinate": true,
+    "bands": ["vv", "vh"],
+    "preserve_nodata_mask": true,
+    "source_values_must_remain_float32": true,
+    "no_scaling_or_display_stretch": true,
+    "write_signed_urls_or_tokens": false,
+    "outputs": ["asset_sample.npz", "asset_sample_manifest.json"]
+  },
+  "qualification_checks": [
+    "核对四景产品 ID、时间、平台、relative orbit、升降轨、IW 模式及 VV/VH 极化",
+    "读取并记录 COG 的 CRS、transform、pixel spacing、dtype、nodata 与有效像素比例",
+    "校验读取数组有限性、空间尺寸、非负线性 gamma-naught 表示及来源哈希",
+    "记录各景同坐标窗口的网格差异；不将单点试验称为多时相配准通过或 clean reference"
+  ],
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "expansion_gate_zh": "仅在本次匿名 COG 窗口读取成功且产品/值域核查可复现后，另行冻结包含城市、农业、森林、水域各三组的 12 地理组候选清单及 4 时相筛选协议；本协议不授权训练。"
+}

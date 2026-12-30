@@ -1,0 +1,9 @@
+{
+  "reason_zh": "使用 WenQuanYi Zen Hei 后中文可绘制，但 y-hat、下标 m 和数学负号缺字警告；PDF 公式字符不完整。",
+  "run_id": "method_figures_20261216_v4",
+  "status": "INVALID_FIGURE_ARTIFACT",
+  "superseded_by": "method_figures_20261216_v6",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "used_as_current_figure": false
+}

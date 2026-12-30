@@ -1,0 +1,48 @@
+{
+  "title_zh": "Phase L6正式评价、压力与定性图件",
+  "created_utc": "2026-12-29T23:35:18+00:00",
+  "source_hashes": {
+    "analysis_report.json": "27743bf0f4b7acb38b0752606a6193eee3a4855efcbbcdf132daa2e650f75225",
+    "evaluation_summary.json": "171c328fbaaafd13581c69e15b7c02adfe64c5d73cb425be6f105b1b78c2fa56",
+    "per_group_metrics.csv": "723742707ab0579a490730206195536f5f3f328e7b3b771e88f8932f57e790e9",
+    "baseline_per_group_metrics.csv": "154155aba0bda697f23998e472b715ab6282fc062d020096ccfc7e8f15f50f5f",
+    "runtime_and_cost.csv": "284a90d9a67e2bd591467b68216280be35f72dcd8b58af50d0549cf14a93b0a8",
+    "qualitative_manifest.json": "0d2bc80b74dae2fddd7769f3bcef985fd6c92ffb14ea6d9843eeafc7dc23e1de",
+    "qualitative_predictions.npz": "ceec125a7c0f89567bfa2f7f4d6ef951716fbf39b4d4c0c866abe9a1852855d0"
+  },
+  "generator_sha256": "54c32646d002fe833a9de0a1f67ab29214158de3192bf0ff61d11a3883f6b9b7",
+  "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "selected_stress_baseline": "edsr_noisy_m8_fixed",
+  "qualitative_seed": 20261222,
+  "qualitative_group_ids": [
+    1020000001,
+    1020000004,
+    1020000002,
+    1020000007,
+    1020000005,
+    1020000006,
+    1020000003,
+    1020000000
+  ],
+  "error_map_common_vmax_99th_percentile": 0.1756555438041687,
+  "interpretation_zh": "均值和曲线图均为描述性展示；正式推断与gate以冻结analysis_report.json为准。定性示例按预登记scene type与group ID规则，剖面位置由固定目标图按规则选出。",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "outputs": {
+    "l6_metric_comparison.png": "68bdf523f5f0c11fd42617d364acd980392ea192ab4ebe571e2eb627f2980070",
+    "l6_metric_comparison.pdf": "a056d50649dbc13bb7739d80d6776304e7d576ca6d410150ac2a3512e40b0377",
+    "l6_stress_strata_psnr.png": "242c0c96283b01d837a72cdc758463ada1342df968717530908eb4a8b54d63d8",
+    "l6_stress_strata_psnr.pdf": "47cc6c935d721caa58303aad0fb6040e61f456e5585aa608023dc93601a49a83",
+    "l6_quality_cost.png": "e356b5bc2b58468ac1b01dcfe8563bb1fab5267dd2524bf0dbcece000be5ac0f",
+    "l6_quality_cost.pdf": "f6ca6d0f7f7dcfc0c28613c637577e5df13d64e33f901921b0658011139d9946",
+    "l6_training_convergence.png": "fda53d887a2fb9357c4bbb99a380c3a498646a58bad65c34c0757dd21024a2e2",
+    "l6_training_convergence.pdf": "578c8030c8dcb513e8b90706f06e50f88e08735c146d101c517306eccdb5af33",
+    "l6_qualitative_examples.png": "1d5b1cea739509823d1ddd554368e3aaccba2b60ef952473c24927fbf1187d1d",
+    "l6_qualitative_examples.pdf": "b427027aeeb62c21356b5d490a5b7406e1ef70ec3ef0dbcf71727b8e73be142f",
+    "l6_qualitative_error_maps.png": "23be53919397f9625a65d6195888bd34259bb64f86705b170ef7f0f0b8152a79",
+    "l6_qualitative_error_maps.pdf": "c222e930a6e2d17d216eb14bb6be1215bc8be5400cf0c314036034d473c29954",
+    "l6_edge_peak_profiles.png": "1ec367e6115f959ce954f99053b7c6f9f505f06d661bd31fab96f7c655505f31",
+    "l6_edge_peak_profiles.pdf": "e4e91e64f415adb7ebfed8c5a2ef866ef12ac116ffbccf0dde080cd2cb778109"
+  }
+}

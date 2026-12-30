@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-16",
+  "design": {
+    "calibration_pixel_counts": [
+      16,
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "calibration_target_independence": "Calibration pixels and fused target pixel are generated from independent draws conditional on the same homogeneous x and per-reference L_i.",
+    "clean_intensity_values": [
+      0.05,
+      0.5,
+      0.9
+    ],
+    "noise_model": "For each look L_i and clean intensity x, independent samples R_i ~ Gamma(shape=L_i, rate=L_i/x).",
+    "reference_correlation": 0.0,
+    "references_per_fusion": 8,
+    "replicates_per_condition": 5000,
+    "seed": 20261218,
+    "spatial_correlation": 0.0,
+    "true_looks": [
+      1,
+      1,
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ]
+  },
+  "estimator": {
+    "calibration_look_estimate": "Lhat_i = sample_mean_i^2 / sample_variance_i, with unbiased sample variance (ddof=1).",
+    "comparators": [
+      "equal-weight mean over 8 noisy references",
+      "oracle weighted mean using the known true L_i"
+    ],
+    "fusion_weight": "Normalize nonnegative Lhat_i to sum to one for the target pixel; no clipping, shrinkage, or tuning."
+  },
+  "hypothesis": "在参考噪声相互独立、校准像元与待融合像元独立且真实强度同质时，按校准块估计的 looks 加权不引入可检出的均值偏差；校准像元数增加时，其目标 MSE 向已知 looks oracle 靠近，并在最大校准块条件下优于等权均值。",
+  "limitations": [
+    "Homogeneous independent pixels omit spatial correlation, registration error, scene changes, and nonstationary SAR structure.",
+    "Gamma noise is a controlled synthetic representation-domain model and does not establish calibrated SAR validity.",
+    "No network training, model selection, evaluation cohort, test payload, or real SAR data is used."
+  ],
+  "predeclared_interpretation": {
+    "bias_check": "For each condition, report whether absolute Monte Carlo bias is within 5 Monte Carlo standard errors.",
+    "failure_rule": "If bias checks fail or the largest-block MSE condition fails, do not claim this calibration-weight estimator solves reference reliability; retain it as a negative or limited mechanism result.",
+    "useful_at_largest_calibration_block": "A practical improvement is observed only if the estimated-weight MSE ratio to equal weights is below 1 for all three clean intensities at 4096 calibration pixels."
+  },
+  "primary_metrics": [
+    "Monte Carlo bias and standard error of the fused target",
+    "Monte Carlo mean squared error",
+    "estimated-weight to equal-weight MSE ratio",
+    "estimated-weight to oracle MSE ratio"
+  ],
+  "protocol_id": "phase_l_l3_independent_look_estimation_mc_v1",
+  "research_question": "从独立同质校准像元估计各含噪参考的 looks 后，逆变异数加权是否比等权融合更接近已知 looks oracle 的目标 MSE？",
+  "status": "FROZEN_BEFORE_RUN",
+  "synthetic_domain": "normalized intensity representation-domain; independent Gamma multiplicative noise; not calibrated SAR",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

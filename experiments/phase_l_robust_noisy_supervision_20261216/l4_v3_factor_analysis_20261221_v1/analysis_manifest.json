@@ -1,0 +1,26 @@
+{
+  "evaluation_l4_accessed": false,
+  "input_hashes": {
+    "dataset_manifest_sha256": "f0bb1438d133073ca626a1437f9e714b489b75e9a128c479ca97f8bc06f8f8a8",
+    "font_sha256": "79c18ebe7b811951e8311bad7103ebeae8c337ed9988ea69e8a78a66cfe029b9",
+    "matrix_results_sha256": "bf9ade5665289bb02190ffed568b7df4e41bda52da4405f907d5401ee47cd11f",
+    "matrix_status_sha256": "a6b0993fb9d623fb2b7bddd7d813595963875698af9b59867de4ab046acdb53c",
+    "per_group_metrics_sha256": "cc32a7c6c3e160f7e3fda01155997cd61a5eccb574474311f8d9875e0fe69dd5",
+    "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+    "reference_target_diagnostics_sha256": "0deb87319fd3b7c0295d1bbe4de291dc77b6a6111aa7463410afc19b2af8f6aa"
+  },
+  "l6_evaluation_accessed": false,
+  "outputs": {
+    "factor_response_summary.csv": "6dbec2d642b214eb3eb7f50f2d5581bc0d58553358ca78e79febeb1ebd512aeb",
+    "l4_factor_decision.json": "92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7",
+    "l4_input_degradation_response.pdf": "569c223b6bf8b2777355109ad3d5add27a4740e4e16d497a912f1bed409fb145",
+    "l4_input_degradation_response.png": "0005d37d7564867a219a416f846a2cbe995c3485236226f8a0bba259be7985fb",
+    "l4_reference_target_contamination.pdf": "25e3b77b377e2089c3de553a2b3833467fa9255a23fd3e1317e1af3137dc6302",
+    "l4_reference_target_contamination.png": "63096fee9868c758c1d607b704419e9b8d175e83057cbc7618fd6ed1035b323f",
+    "reference_target_summary.csv": "60ba7291b5ea53794c1251f9c73a9713769890d3b0f60473690f1c155e9ae445"
+  },
+  "status": "complete",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

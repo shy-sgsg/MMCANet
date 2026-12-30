@@ -1,0 +1,39 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1j",
+  "title_zh": "Phase L5 Azure VFS 清洗后错误摘要补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1i_vsiaz_error_capture.json",
+  "diagnostic_basis": {
+    "v1i_result": "网络上限监控正常；/vsiaz/ 返回错误号4，但 CPLErrorHandler 未收到回调消息。AISAR 本地无文件调用证明 gdal.GetLastErrorMsg() 可取得绑定错误消息。",
+    "privacy_boundary": "只允许将完全去除 URL、SAS 参数和长令牌的短错误摘要落盘。"
+  },
+  "amendment_reason_zh": "保持 v1i 的数据、/vsiaz/访问方式与字节/空闲/总时限不变。GDAL 打开失败时只读取 gdal.GetLastErrorMsg()，在内存中去除所有 HTTP(S) URL、SAS key/value 与长令牌后，最多保留240字符；清洗后仍含疑似凭证片段则改记固定文本。原始消息不打印、不写盘。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "vsi_handler": "/vsiaz/",
+    "range_preflight_bytes": 65536,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "raw_gdal_error_text_persisted": false,
+    "sanitized_error_excerpt_max_chars": 240,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1j.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1j"
+}

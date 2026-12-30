@@ -1,0 +1,10 @@
+命令：nvidia-smi
+时间：2026-12-17 00:29:42 CST
+状态：只读快照；未启动、停止或干预 GPU 任务。
+
+设备：NVIDIA GeForce RTX 3050 Laptop GPU，4,096 MiB 总显存。
+nvidia-smi：GPU 利用率 99%，显存 809/4,096 MiB，温度 59 C，功耗 22 W。
+外部计算：PID 26469，Python `scripts/score_d2a_r10.py`，显存 232 MiB。
+其余记录进程均为 GNOME/UI（gnome-shell、Xwayland、Firefox、nautilus、resources）。
+
+决定：外部计算仍活跃；Phase L 不直接并发运行。已启动 fail-closed 等待器，会在 PID 26469 不再匹配后调用 profile；profile 仍会再次拒绝任何其他未知 CUDA 计算进程。profile 只测 batch 8/16/32/64，不自动启动训练。该快照不是 Phase L 运行结果。

@@ -1,0 +1,59 @@
+{
+  "elapsed_after_resume_s": 16361.221262348,
+  "stage_elapsed_s": {
+    "vh_dn_sr_stage1": 1319.9758047909709,
+    "vh_dn_sr_stage2": 2132.740275480959,
+    "vh_edsr_m1": 1601.6542998270015,
+    "vh_edsr_m3_equal": 1601.8465543189668,
+    "vh_edsr_rrns": 1601.7550137609942,
+    "vv_dn_sr_stage1": 1312.2282664729864,
+    "vv_dn_sr_stage2": 1976.1813481230056,
+    "vv_edsr_m1": 1602.6394824929885,
+    "vv_edsr_m3_equal": 1601.5204501349945,
+    "vv_edsr_rrns": 1601.683146627969
+  },
+  "stage_peak_memory_bytes": {
+    "vh_dn_sr_stage1": {
+      "allocated": 385017344,
+      "reserved": 618659840
+    },
+    "vh_dn_sr_stage2": {
+      "allocated": 497678848,
+      "reserved": 618659840
+    },
+    "vh_edsr_m1": {
+      "allocated": 498352640,
+      "reserved": 618659840
+    },
+    "vh_edsr_m3_equal": {
+      "allocated": 489347072,
+      "reserved": 618659840
+    },
+    "vh_edsr_rrns": {
+      "allocated": 491709440,
+      "reserved": 618659840
+    },
+    "vv_dn_sr_stage1": {
+      "allocated": 385017344,
+      "reserved": 614465536
+    },
+    "vv_dn_sr_stage2": {
+      "allocated": 497678848,
+      "reserved": 616562688
+    },
+    "vv_edsr_m1": {
+      "allocated": 486984704,
+      "reserved": 606076928
+    },
+    "vv_edsr_m3_equal": {
+      "allocated": 489347072,
+      "reserved": 610271232
+    },
+    "vv_edsr_rrns": {
+      "allocated": 491709440,
+      "reserved": 610271232
+    }
+  },
+  "status": "complete",
+  "training_elapsed_s": 16353.549190916994
+}

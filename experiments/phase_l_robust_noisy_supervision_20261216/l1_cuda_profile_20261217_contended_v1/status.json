@@ -1,0 +1,10 @@
+{
+  "batch_size": 8,
+  "completed_trials": 1,
+  "exception": "EDSR-Joint profile gradient 非有限",
+  "exception_type": "FloatingPointError",
+  "failed_trial": "EDSR-Joint",
+  "status": "failed",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

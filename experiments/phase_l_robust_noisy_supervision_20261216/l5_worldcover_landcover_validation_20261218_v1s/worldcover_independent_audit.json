@@ -1,0 +1,160 @@
+{
+  "audit_id": "phase-l-l5-worldcover-independent-audit-v1s",
+  "carried_forward_count": 1,
+  "classification_summary_sha256": "54ebfd7b2b4c0198336ecd456a64e6d6fcd58883736951cfffd75b797409a1b8",
+  "created_utc": "2026-12-18T03:44:49+00:00",
+  "diversity_gate": "PASS",
+  "ended_utc": "2026-12-18T03:44:49+00:00",
+  "new_pixel_read_count": 11,
+  "protocol": "protocols/phase_l/phase_l_l5_worldcover_site_classification_v1s.json",
+  "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+  "qualifying_broad_classes": [
+    "urban",
+    "agriculture",
+    "forest",
+    "water"
+  ],
+  "recovery_metrics_computed": false,
+  "sample_count": 12,
+  "sar_pixels_read": false,
+  "site_manifest_sha256": "78e558294f6e81393de9365823fc092c1e90e15a6e02468813d66ebf1737a9af",
+  "sites": [
+    {
+      "candidate_id": "URB-01",
+      "new_worldcover_pixels_read": false,
+      "qualifying_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_sha256": "5cb07685a79cab22cfe6599ac906d030db2419e0a050c9a08baf80788b738ee4",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "AGR-01",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "agriculture"
+      ],
+      "sample_sha256": "043a9685b458f945a09fd0b29050b9bd84d6d9314e7af914393d15b636afbd6f",
+      "status": "PASS",
+      "tile_count": 2,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "FOR-01",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_sha256": "4ff679d99a918de85b6fd94231801629c6142884599255acf116411d570b99da",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "URB-02",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_sha256": "44dccedb1d54ea51c79e07649fe9bd21179dc6abc29513aa8c809e83b03ea125",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "AGR-02",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "agriculture"
+      ],
+      "sample_sha256": "3e39e1df4496903cc9beb00bdf5c93059e7f570da8af397a39d2207a89fa0cd9",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "FOR-02",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_sha256": "60eea3f843f2e6a1106d16da24791c9197a09a128fe399e9c778ad0eb133b12d",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "URB-03",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "urban",
+        "forest"
+      ],
+      "sample_sha256": "19492efcb7e58b89032f0b83cb1fc546c3a3234a96aa89cefd9f1cbd74992c40",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "AGR-03",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "water"
+      ],
+      "sample_sha256": "1e7ea05d00022149968b7cd41d9e8de17c451d7215037a0dcd7de1b2db79a237",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "FOR-03",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "forest"
+      ],
+      "sample_sha256": "963e5bb570fb8e0e4a1db609bd34c14ab2f90e8c50ab5ea2bad7db5c71857b15",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "WAT-03",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "urban",
+        "forest"
+      ],
+      "sample_sha256": "8cd460b56ca83ddc506296866c5db614562152846b5c388944aaa9ad6c694a4d",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "URB-04",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_sha256": "b4dbcd1eec874ff51e6cb418062e2973ec6f74526734ecb7124251c374a6d6e3",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    },
+    {
+      "candidate_id": "FOR-04",
+      "new_worldcover_pixels_read": true,
+      "qualifying_classes_ge_threshold": [
+        "forest"
+      ],
+      "sample_sha256": "49b7c6470784a870f16b85f761c2ff17b309fb3b2ec6146a0aaf1e643852655b",
+      "status": "PASS",
+      "tile_count": 1,
+      "valid_fraction": 1.0
+    }
+  ],
+  "status": "PASS_WORLDCOVER_SAMPLES_AND_DIVERSITY_GATE",
+  "test_set_accessed": false,
+  "total_new_site_tcp_bytes_received_high_water_sum": 2551043
+}

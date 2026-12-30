@@ -1,0 +1,133 @@
+Phase L CUDA 资源与训练快照 r63
+2026-12-17 20:56:24 CST
+
+[GPU]
+Thu Dec 17 20:56:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   65C    P0             22W /   40W |    2670MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    160MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         6MiB |
+|    0   N/A  N/A            4934    C+G   ...exec/xdg-desktop-portal-gnome          5MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        215MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        45MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       30MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1008MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        434MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        462MiB |
+|    0   N/A  N/A          352237      G   /usr/bin/clash-verge                      1MiB |
+|    0   N/A  N/A          625570    C+G   /usr/bin/papers                          22MiB |
++-----------------------------------------------------------------------------------------+
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+[内存]
+total        used        free      shared  buff/cache   available
+Mem:            14Gi       6.7Gi       332Mi       138Mi       8.2Gi       8.3Gi
+Swap:           11Gi       8.2Gi       3.8Gi
+
+[相关训练进程]
+125148   14166    19:29:05  104  1.9 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335003  335001    10:17:06 99.5 29.5 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335005  335004    10:17:06 99.8 27.1 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+
+[matrix_status]
+{
+  "read_error": "[Errno 2] No such file or directory: '/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/matrix_status.json'"
+}
+
+[E_stage1_runtime]
+{
+  "amp_enabled": true,
+  "best_selection_psnr_db": 32.44651259481907,
+  "best_step": 9500,
+  "completed_updates": 10000,
+  "device": "cuda",
+  "elapsed_s": 11634.397281982005,
+  "peak_allocated_bytes": 489845248,
+  "peak_reserved_bytes": 962592768,
+  "status": "complete",
+  "updates_per_second": 0.8595202448077677
+}
+
+[E_stage1_checkpoint_freeze]
+{
+  "checkpoint": "checkpoints/best.pt",
+  "checkpoint_sha256": "d76b60dbaa20ebe0c4ca1671f97214135b3f54bc942b74b4c7391e8ffb02e409",
+  "config_sha256": "923273855e4158923f9308fba141e0bb9e6202f188aaa6825a751fca37e25c55",
+  "manifest_sha256": "62801195c446490749e07d933b4633e69103563a8aa788ca3cafc496a74406ad",
+  "run_id": "stage1_denoiser",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[E_stage1_manifest]
+{
+  "run_id": "stage1_denoiser",
+  "completed_updates": 10000,
+  "checkpoint_sha256": {
+    "best.pt": "d76b60dbaa20ebe0c4ca1671f97214135b3f54bc942b74b4c7391e8ffb02e409",
+    "last.pt": "0895ea49e8c374123fbe3283ea88818409351183c433c1b36025ad5de93b310b",
+    "resume_state.pt": "3e53a65562e350e01ff9c5b85dd95a656f3fa474b5184f424b06eab88d267a7f"
+  },
+  "config_sha256": "923273855e4158923f9308fba141e0bb9e6202f188aaa6825a751fca37e25c55",
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 32.44651259481907,
+    "best_step": 9500,
+    "completed_updates": 10000,
+    "device": "cuda",
+    "elapsed_s": 11634.397281982005,
+    "peak_allocated_bytes": 489845248,
+    "peak_reserved_bytes": 962592768,
+    "status": "complete",
+    "updates_per_second": 0.8595202448077677
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[E_stage2_config]
+{
+  "batch_size": 64,
+  "seed": 20261218,
+  "updates": 10000,
+  "training_target_role": "clean_hr_reference_after_frozen_denoiser",
+  "selection_target_role": "clean_development_hr",
+  "target_strategy": "single_reference",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[E_stage1_train_last]
+{"update": "10000", "loss": "0.0008537524263374507", "gradient_norm": "0.0020690139502104843", "learning_rate": "0.0", "elapsed_s": "11632.74381722101", "target_strategy": "single_reference", "reference_count": "1"}
+
+[E_stage1_selection_last]
+{"update": "10000", "selection_psnr_db": "32.43886340409517", "selection_target_role": "clean_development_lr"}
+
+[E_stage2_train_last]
+{"update": "1", "loss": "0.1131032407283783", "gradient_norm": "2.1659118570758333", "learning_rate": "0.0002999999925977967", "elapsed_s": "2.396892372998991", "target_strategy": "single_reference", "reference_count": "1"}
+
+[E_stage2_selection_last]
+{"read_error": "list index out of range"}
+
+[E stage1 checkpoints]
+best.pt: bytes=643121, mtime=2026-12-17 20:45:36 CST
+last.pt: bytes=643121, mtime=2026-12-17 20:54:53 CST
+resume_state.pt: bytes=2609403, mtime=2026-12-17 20:54:53 CST

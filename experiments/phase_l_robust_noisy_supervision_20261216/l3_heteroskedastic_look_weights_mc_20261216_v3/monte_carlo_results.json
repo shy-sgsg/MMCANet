@@ -1,0 +1,205 @@
+{
+  "estimators": {
+    "equal_mean": [
+      {
+        "bias": 2.7431182254580855e-05,
+        "bias_mc_standard_error": 3.823733771189896e-05,
+        "clean_intensity": 0.05,
+        "five_se_bias_check": true,
+        "mse": 0.00014620868990514567,
+        "relative_mse_vs_equal_mean": 1.0,
+        "theoretical_variance": 0.00014648437500000002,
+        "variance": 0.00014620939952938108
+      },
+      {
+        "bias": 0.0002743118225458918,
+        "bias_mc_standard_error": 0.00038237337711898955,
+        "clean_intensity": 0.5,
+        "five_se_bias_check": true,
+        "mse": 0.014620868990514563,
+        "relative_mse_vs_equal_mean": 1.0,
+        "theoretical_variance": 0.0146484375,
+        "variance": 0.014620939952938105
+      },
+      {
+        "bias": 0.0004937612805825387,
+        "bias_mc_standard_error": 0.0006882720788141813,
+        "clean_intensity": 0.9,
+        "five_se_bias_check": true,
+        "mse": 0.04737161552926719,
+        "relative_mse_vs_equal_mean": 1.0,
+        "theoretical_variance": 0.0474609375,
+        "variance": 0.04737184544751947
+      }
+    ],
+    "known_looks_precision": [
+      {
+        "bias": -1.3884947033547534e-05,
+        "bias_mc_standard_error": 2.882716512614042e-05,
+        "clean_intensity": 0.05,
+        "five_se_bias_check": true,
+        "mse": 8.309990670728156e-05,
+        "relative_mse_vs_equal_mean": 0.5683650319361554,
+        "theoretical_variance": 8.333333333333334e-05,
+        "variance": 8.310054492097666e-05
+      },
+      {
+        "bias": -0.00013884947033548922,
+        "bias_mc_standard_error": 0.0002882716512614042,
+        "clean_intensity": 0.5,
+        "five_se_bias_check": true,
+        "mse": 0.008309990670728157,
+        "relative_mse_vs_equal_mean": 0.5683650319361556,
+        "theoretical_variance": 0.008333333333333333,
+        "variance": 0.008310054492097665
+      },
+      {
+        "bias": -0.000249929046603814,
+        "bias_mc_standard_error": 0.0005188889722705276,
+        "clean_intensity": 0.9,
+        "five_se_bias_check": true,
+        "mse": 0.026924369773159228,
+        "relative_mse_vs_equal_mean": 0.5683650319361555,
+        "theoretical_variance": 0.027000000000000003,
+        "variance": 0.02692457655439644
+      }
+    ],
+    "sample_mad_rrns": [
+      {
+        "bias": -0.008568136233281808,
+        "bias_mc_standard_error": 3.558596272397117e-05,
+        "clean_intensity": 0.05,
+        "five_se_bias_check": false,
+        "mse": 0.00020004776645052023,
+        "relative_mse_vs_equal_mean": 1.3682344502252444,
+        "variance": 0.0001266360742991866
+      },
+      {
+        "bias": -0.08568136239430962,
+        "bias_mc_standard_error": 0.0003558596276287656,
+        "clean_intensity": 0.5,
+        "five_se_bias_check": false,
+        "mse": 0.020004776683278807,
+        "relative_mse_vs_equal_mean": 1.3682344528397805,
+        "variance": 0.012663607457608375
+      },
+      {
+        "bias": -0.1542264520782396,
+        "bias_mc_standard_error": 0.000640547330006017,
+        "clean_intensity": 0.9,
+        "five_se_bias_check": false,
+        "mse": 0.06481547641754327,
+        "relative_mse_vs_equal_mean": 1.3682344520739196,
+        "variance": 0.04103008819778372
+      }
+    ],
+    "sample_median": [
+      {
+        "bias": -0.004815574650027431,
+        "bias_mc_standard_error": 3.452428381911395e-05,
+        "clean_intensity": 0.05,
+        "five_se_bias_check": false,
+        "mse": 0.000142381184606087,
+        "relative_mse_vs_equal_mean": 0.9738216291963097,
+        "variance": 0.00011919261732227337
+      },
+      {
+        "bias": -0.04815574650027438,
+        "bias_mc_standard_error": 0.00034524283819113954,
+        "clean_intensity": 0.5,
+        "five_se_bias_check": false,
+        "mse": 0.014238118460608698,
+        "relative_mse_vs_equal_mean": 0.9738216291963099,
+        "variance": 0.011919261732227338
+      },
+      {
+        "bias": -0.08668034370049382,
+        "bias_mc_standard_error": 0.0006214371087440511,
+        "clean_intensity": 0.9,
+        "five_se_bias_check": false,
+        "mse": 0.04613150381237219,
+        "relative_mse_vs_equal_mean": 0.9738216291963099,
+        "variance": 0.03861840801241657
+      }
+    ]
+  },
+  "five_se_bias_checks_passed": 6,
+  "five_se_bias_checks_total": 6,
+  "gamma_multiplier_moments": [
+    {
+      "look": 1,
+      "mean": 0.9999348075605248,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 1.0,
+      "variance": 1.0001066037674018
+    },
+    {
+      "look": 1,
+      "mean": 1.000952161633964,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 1.0,
+      "variance": 0.9917697698820869
+    },
+    {
+      "look": 2,
+      "mean": 1.00177930817821,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 0.5,
+      "variance": 0.505019744324433
+    },
+    {
+      "look": 2,
+      "mean": 1.0045687501746547,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 0.5,
+      "variance": 0.5019392587371819
+    },
+    {
+      "look": 4,
+      "mean": 0.99808032481506,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 0.25,
+      "variance": 0.25013225527480737
+    },
+    {
+      "look": 4,
+      "mean": 1.0017061119417876,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 0.25,
+      "variance": 0.2510963383417683
+    },
+    {
+      "look": 8,
+      "mean": 1.0004178795360195,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 0.125,
+      "variance": 0.12489616760500778
+    },
+    {
+      "look": 8,
+      "mean": 0.9969496453205136,
+      "theoretical_mean": 1.0,
+      "theoretical_variance": 0.125,
+      "variance": 0.12350568507857707
+    }
+  ],
+  "interpretation_zh": "已知每参考 looks 的精度权重在该独立异方差 Gamma 标量模型中保持无偏并降低目标方差；这是以已知生成参数为前提的 oracle 机制诊断，不证明 looks 可由真实 SAR 元数据准确获知，也不代表网络恢复收益。",
+  "looks_vector": [
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    8,
+    8
+  ],
+  "protocol_id": "phase_l_l3_heteroskedastic_look_weights_mc_v1",
+  "protocol_sha256": "a027e2aa4c8975ce9a3384074b9d39fba4fc7b6cf9039cd44c6238fcdb58817a",
+  "run_id": "phase_l_l3_heteroskedastic_look_weights_mc_20261216_v3",
+  "seed": 20261217,
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "trials_per_intensity": 100000
+}

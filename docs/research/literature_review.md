@@ -928,3 +928,17 @@ SAR2SAR 的多时相路线要求 co-registration 与时间变化补偿；MERLIN 
 ## 2026-12-09 Phase J-R 文献状态同步
 
 本阶段以既有项目代码、冻结协议和已授权 development 数据为主，没有增加可核验的新论文或改变相关工作判断。JR1–JR6 的结果是项目内部模拟/开发观察，不作为 prior art 或新颖性证据；`related_work_matrix.csv` 因无新文献记录而保持不变。JR5 使用的官方 DE Africa Sentinel-1 RTC 产品说明链接见[真实数据扩展报告](PHASE_JR_REAL_DATA_EXTENSION.md)。
+
+## 2026-12-18 Phase L5 官方数据产品核验
+
+本轮使用Planetary Computer的`sentinel-1-rtc` STAC集合，不增加方法学或新颖性文献。官方集合元数据将其描述为由Sentinel-1 Level-1 GRD派生、强度校准后进行辐射地形校正的gamma-naught backscatter；资产为float32、10m标称空间posting、NoData −32768，并标示CC-BY-4.0。项目读取器保持源值，未作dB/log变换、插值或拉伸。[Planetary Computer Sentinel-1 RTC STAC](https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc)、[数据页](https://planetarycomputer.microsoft.com/dataset/group/sentinel-1)。
+
+WorldCover Map 2021官方数据访问页用于核对辅助标签来源与许可；它只用于广义地类多样性描述，不能当作2026年采集的同期真值。[ESA WorldCover数据访问](https://esa-worldcover.org/en/data-access)。
+
+## 2026-12-18 Phase L5训练尺度与screen协议同步
+
+v1y校准和v1z真实RTC模型screen是项目内协议/数据处理工作，本轮没有新增或复核算法论文，不改变相关工作判断；`related_work_matrix.csv`因此不添加实验行或论文记录。数据来源、p99.9线性尺度和其限制见上文及[Phase L研究报告](PHASE_L_RESEARCH_REPORT.md)。
+
+## 2026-12-30 07:56 CST Phase L L6最终结果同步
+
+L6正式训练与评价结果是项目内实验，不新增外部文献或新颖性判断。核心negative gate、结构/辐射护栏及`REFINE`裁决见[Phase L报告第323节](PHASE_L_RESEARCH_REPORT.md)；`related_work_matrix.csv`无新文献行，保持不变。

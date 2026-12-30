@@ -1,0 +1,250 @@
+{
+  "protocol_id": "phase-l-l4-single-factor-and-combination-v3",
+  "status": "FROZEN_BEFORE_L4_V3_SCREEN",
+  "research_scope_zh": "归一化合成强度表示域中的退化泛化与参考噪声监督鲁棒性；不代表真实SAR资格或物理域结论。",
+  "cohort_registry": "protocols/phase_l/phase_l_auxiliary_cohorts_v1.json",
+  "cohorts": {
+    "training": {
+      "role": "train",
+      "start_inclusive": 1000000000,
+      "stop_exclusive": 1000001024
+    },
+    "development_selection_and_factor_screen": {
+      "role": "development_l4",
+      "start_inclusive": 1010000768,
+      "stop_exclusive": 1010001024
+    },
+    "independent_l4_evaluation": {
+      "role": "evaluation_l4",
+      "start_inclusive": 1020000512,
+      "stop_exclusive": 1020001024
+    },
+    "l6_evaluation_sealed": {
+      "role": "evaluation",
+      "start_inclusive": 1020000000,
+      "stop_exclusive": 1020000512
+    },
+    "stress_sealed": {
+      "role": "stress",
+      "start_inclusive": 1030000000,
+      "stop_exclusive": 1030004096
+    }
+  },
+  "model": {
+    "architecture": "EDSR-Joint",
+    "features": 32,
+    "blocks": 8
+  },
+  "screen_training": {
+    "seed": 20261220,
+    "updates_per_arm": 10000,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "optimizer": "Phase L shared Adam implementation with cosine schedule; source hash recorded per run",
+    "selection_rule": "最高clean development nominal-input mean per-image PSNR；每臂使用相同256个development_l4 group IDs和clean_hr target。",
+    "screen_arms": "一个共享fixed-degradation anchor；对每个单因素训练random、conditioned、RRNS三臂。输入退化因素按level变化训练分布；参考监督因素按level混合训练分布。总计1+8*3个训练run。",
+    "reference_bank_count": 8,
+    "ordinary_target": "同一8参考bank的固定等权HR均值，目标在训练前确定；四类模式共享参考数量和目标噪声来源。",
+    "rrns_target": "同一8参考bank按当前reliability_reference_weights加权，并应用当前estimate_reference_change_mask；所有参数按既有实现记录。该方法是待检验候选，不假定无偏。",
+    "paired_controls": [
+      "所有模式使用同一train父场景ID、同一初始化seed和共同update预算。",
+      "random、conditioned与RRNS在同一因素下使用同一随机退化分配、SAR input和8-reference bank；区别仅为条件向量或目标构造。",
+      "fixed anchor仅使用名义退化；所有开发因素响应均在checkpoint冻结后测量。",
+      "开发单因素panel逐因素对同一256个group IDs生成所有factor levels，按group配对比较。"
+    ],
+    "factor_side_policy": {
+      "input_factors": [
+        "looks",
+        "psf_sigma",
+        "intensity_scale",
+        "input_noise_spatial_sigma"
+      ],
+      "reference_supervision_factors": [
+        "input_reference_noise_correlation",
+        "reference_noise_correlation",
+        "shift_px",
+        "local_change_fraction"
+      ],
+      "input_factor_evaluation_zh": "固定anchor和每因素random/conditioned/RRNS模型均在同一development_l4场景上逐level生成SAR input；逐level与nominal input同组配对评价。",
+      "reference_factor_evaluation_zh": "参考端因素只改变训练监督，不改变推理input/clean target；每因素的三种训练模型只在同一nominal development_l4 input上评价一次。各level单独报告equal-reference-mean与RRNS target相对clean HR的group级bias、RMSE、variance和mask fraction。"
+    }
+  },
+  "factor_levels": {
+    "looks": {
+      "levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "scope": "仅SAR input Gamma乘性噪声；参考噪声looks固定为4。"
+    },
+    "psf_sigma": {
+      "levels": [
+        0.5,
+        0.8,
+        1.0,
+        1.2
+      ],
+      "scope": "仅SAR input的高斯PSF后面积下采样；HR参考保持不变。"
+    },
+    "intensity_scale": {
+      "levels": [
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.4
+      ],
+      "scope": "仅乘到含噪SAR input；clean HR和参考场景保持不变，不做截断。"
+    },
+    "input_noise_spatial_sigma": {
+      "levels": [
+        0.0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "scope": "仅平滑SAR input的Gamma潜在噪声场；输入—参考及参考间噪声相关固定为0。"
+    },
+    "input_reference_noise_correlation": {
+      "levels": [
+        0.0,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "scope": "改变input—reference噪声相关；参考间相关固定为0.36，满足rho_input_reference^2<=rho_reference_pair。"
+    },
+    "reference_noise_correlation": {
+      "levels": [
+        0.0,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "scope": "改变参考之间噪声相关；input—reference相关固定为0。"
+    },
+    "shift_px": {
+      "levels": [
+        0.0,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "scope": "仅HR监督参考场景平移，SAR input与clean HR target不变。"
+    },
+    "local_change_fraction": {
+      "levels": [
+        0.0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "scope": "仅HR监督参考的既定中央区域强度变化；SAR input与clean HR target不变。"
+    }
+  },
+  "nominal_conditions": {
+    "looks": 4,
+    "reference_looks": 4,
+    "psf_sigma": 0.8,
+    "intensity_scale": 1.0,
+    "input_noise_spatial_sigma": 0.0,
+    "input_reference_noise_correlation": 0.0,
+    "reference_noise_correlation": 0.0,
+    "shift_px": 0.0,
+    "local_change_fraction": 0.0
+  },
+  "conditioned_model_information": {
+    "available_dimensions": [
+      "looks",
+      "psf_sigma",
+      "intensity_scale",
+      "input_noise_spatial_sigma"
+    ],
+    "unavailable_dimensions_set_to_zero": [
+      "input_reference_noise_correlation",
+      "reference_noise_correlation",
+      "shift_px",
+      "local_change_fraction"
+    ],
+    "availability_assumption_zh": "conditioned模型仅接收假定可由传感器采集/校准元数据提供的输入端参数；本协议不把这些参数称为从单幅SAR影像估计所得，真实可得性待L5验证。"
+  },
+  "factor_selection_rule": {
+    "input_factor_estimand": "D_input(f)=nominal fixed-anchor PSNR minus worst-level fixed-anchor PSNR, paired by development_l4 group.",
+    "reference_factor_estimand": "D_target(f)=nominal fixed-anchor PSNR minus random_f model PSNR on the same nominal development_l4 input/clean target; this estimates the effect of training on the full reference-corruption level mixture.",
+    "qualifying_thresholds": {
+      "worst_level_or_target_training_psnr_drop_db": 0.5,
+      "ssim_drop": 0.01,
+      "absolute_radiometric_bias_increase": 0.02,
+      "bright_integral_relative_error_increase": 0.1,
+      "edge_amplitude_mae_increase": 0.02
+    },
+    "rule_zh": "输入退化因素以固定anchor跨level同组响应计算；参考监督因素以该因素random训练模型相对fixed anchor在nominal input上的差异计算。任一预登记PSNR/SSIM/辐射/亮结构门槛达到者进入候选，按对应PSNR drop降序选最多两个。若没有因素达到门槛，则仍选PSNR drop最大的一个作为探索性stress，并标记未过筛选门槛。并列按factor_levels声明顺序。",
+    "input_factor_level": "选择fixed-anchor同组PSNR最低level；并列选择较大的数值level。",
+    "reference_factor_level": "选择equal-reference-mean target相对clean HR的group-mean RMSE最高level；并列先选absolute mean bias更高者，再选较大的数值level。"
+  },
+  "combination_confirmation": {
+    "training_budget_updates_per_arm": 20000,
+    "arms": [
+      "fixed",
+      "random",
+      "conditioned",
+      "rrns"
+    ],
+    "selection_data": "仅development_l4名义退化clean HR；因素与组合条件由development单因素panel按上述规则确定。",
+    "evaluation_rule": "全部组合checkpoint、配置与factor/level选择完成并freeze后，对evaluation_l4每个group各运行一次nominal input与所选input-side combined stress input；若所选因素只有reference-supervision侧，则第二次条件仍为nominal input。四臂、两条件同组配对。clean HR target固定；reference corruption只用于训练。不得按evaluation结果改模型、阈值或因素。",
+    "evaluation_reuse": "evaluation_l4仅用于本协议这一轮冻结的组合确认，不进入L6或模型选择。",
+    "training_design_zh": "固定模式使用全名义input与reference；random/conditioned/RRNS使用选定因素的联合退化分布，input端和参考端因子分别构造。RRNS在相同8-reference bank上加权并mask。"
+  },
+  "analysis": {
+    "primary": [
+      "PSNR",
+      "SSIM"
+    ],
+    "guardrails": [
+      "RMSE",
+      "MAE",
+      "radiometric_bias",
+      "homogeneous_residual_std",
+      "edge_position_error_px",
+      "edge_amplitude_mae",
+      "edge_width_abs_error_px",
+      "edge_direction_alignment",
+      "edge_missing_fraction",
+      "spurious_edge_fraction",
+      "peak_region_mae",
+      "peak_max_abs_error",
+      "bright_integral_abs_error",
+      "bright_integral_relative_error",
+      "false_bright_fraction"
+    ],
+    "aggregation": "先逐group报告；因素条件差以相同group配对，汇总均值和bootstrap区间。开发屏幕不构成正式L6 gate。",
+    "domain_note_zh": "Gamma噪声仅是归一化强度表示域的受控乘性退化，不称作经定标真实SAR speckle。",
+    "reference_target_diagnostics": [
+      "equal_8_reference_mean_bias_vs_clean_hr",
+      "equal_8_reference_mean_rmse_vs_clean_hr",
+      "between_reference_variance",
+      "rrns_target_bias_vs_clean_hr",
+      "rrns_target_rmse_vs_clean_hr",
+      "rrns_masked_fraction"
+    ],
+    "bootstrap": {
+      "unit": "对同一development group ID成对有放回抽样；summary CI为percentile区间。",
+      "replicates": 2000,
+      "seed": 20261221,
+      "interval": "95% two-sided percentile interval",
+      "note_zh": "开发screen描述性区间；不替代L6预登记seed/group正式推断。"
+    },
+    "implementation": "scripts/phase_l_l4_analysis_v3.py；拒绝重复行、group集合不一致、hash不符或sealed-role flags非false。"
+  },
+  "isolation": {
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "decision_boundary_zh": "input退化响应曲线和参考监督污染诊断分别报告；development screen只用于选择因素与组合。只有冻结组合confirmation可读取evaluation_l4。所有L4结论均不能替代L6的三配对seed独立评价或真实SAR资格。",
+  "supersedes": "phase-l-l4-single-factor-and-combination-v2",
+  "supersession_reason_zh": "v2把仅影响训练监督的参考端因素也按factor level评价推理输出，造成重复且不具解释力的响应曲线；v3区分input退化响应与训练目标污染效应，并在任何L4模型运行前冻结。v2没有模型运行。"
+}

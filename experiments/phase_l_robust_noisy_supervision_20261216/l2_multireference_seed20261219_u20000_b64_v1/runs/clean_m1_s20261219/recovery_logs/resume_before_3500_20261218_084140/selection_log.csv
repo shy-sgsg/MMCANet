@@ -1,0 +1,8 @@
+update,selection_psnr_db,selection_target_role
+500,28.353404574096203,clean_development_l2_hr
+1000,29.11180781573057,clean_development_l2_hr
+1500,29.343579657375813,clean_development_l2_hr
+2000,29.80570327490568,clean_development_l2_hr
+2500,29.940389059484005,clean_development_l2_hr
+3000,29.914238668978214,clean_development_l2_hr
+3500,30.15946901589632,clean_development_l2_hr

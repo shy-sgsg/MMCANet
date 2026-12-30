@@ -1,0 +1,154 @@
+Phase L CUDA 资源与训练快照 r52
+2026-12-17 16:55:46 CST
+
+[GPU]
+Thu Dec 17 16:55:46 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   61C    P0             22W /   95W |    3323MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    557MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         6MiB |
+|    0   N/A  N/A            4934    C+G   ...exec/xdg-desktop-portal-gnome          5MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        204MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        62MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       30MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1004MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        434MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        444MiB |
+|    0   N/A  N/A          352237      G   /usr/bin/clash-verge                      1MiB |
+|    0   N/A  N/A          373035    C+G   /usr/bin/loupe                           24MiB |
+|    0   N/A  N/A          443415    C+G   /usr/bin/papers                          45MiB |
+|    0   N/A  N/A          454964    C+G   /usr/bin/papers                          45MiB |
+|    0   N/A  N/A          471704    C+G   /usr/bin/papers                          45MiB |
++-----------------------------------------------------------------------------------------+
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+[内存]
+total        used        free      shared  buff/cache   available
+Mem:            14Gi       6.2Gi       475Mi       289Mi       8.6Gi       8.8Gi
+Swap:           11Gi       8.4Gi       3.6Gi
+
+[相关训练进程]
+125148   14166    15:28:27  104  4.3 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335003  335001    06:16:28 99.7 36.9 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335005  335004    06:16:28  100 34.0 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+
+[L1 矩阵状态]
+{
+  "completed_arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C"
+  ],
+  "completed_results": [
+    {
+      "architecture": "Direct-HR",
+      "arm_id": "L1-A",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "622c37b27b96ce6ce183cf0b709a313530a83e7a623b91395ffe7457423d0872",
+        "config_sha256": "cd2ddda780d51d35f7c1d49fdb0d9e4dcf4320ba6110fc3b67dafc24d8431319",
+        "manifest_sha256": "fb05a097f7079b1fd107c20b1b343a09b6b56a7f1ad6d9743e534a95668c8c0d",
+        "run_id": "l1_a_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.433579482138157,
+        "best_step": 16000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 13413.681152922001,
+        "peak_allocated_bytes": 387638784,
+        "peak_reserved_bytes": 446693376,
+        "status": "complete",
+        "updates_per_second": 1.4910150145952479
+      },
+      "supervision": "clean"
+    },
+    {
+      "architecture": "Direct-HR",
+      "arm_id": "L1-B",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "ffe12089d100b8cf766cb29a3e9ff7d2c3f94fab98719f922f59333e9e900ce7",
+        "config_sha256": "9326ac702e871ab7531b613dc1058117018b709b13b9dba54e0f82440510ac84",
+        "manifest_sha256": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+        "run_id": "l1_b_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.125366777181625,
+        "best_step": 16000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 12768.489573868002,
+        "peak_allocated_bytes": 388923904,
+        "peak_reserved_bytes": 448790528,
+        "status": "complete",
+        "updates_per_second": 1.5663559800316562
+      },
+      "supervision": "noisy"
+    },
+    {
+      "architecture": "EDSR-Joint",
+      "arm_id": "L1-C",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "a02572eedbf5d2c79441df2b8cce639181c5cdb99a6c09b67ac813a65d97dded",
+        "config_sha256": "8d304dcce752b881bea1a58a2d78a4dff6a8d4e779a14b0332ea6a6ba16464cc",
+        "manifest_sha256": "dc1c9ecb2cffaff20dadb8089798042e8187cf03da2fd9cc3ec3330814a04eb8",
+        "run_id": "l1_c_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.753940857946873,
+        "best_step": 11000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 6596.456402824995,
+        "peak_allocated_bytes": 488270336,
+        "peak_reserved_bytes": 956301312,
+        "status": "complete",
+        "updates_per_second": 3.0319309002686365
+      },
+      "supervision": "clean"
+    }
+  ],
+  "status": "running",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[train_log_last]
+{"update": "18000", "loss": "0.023730136454105377", "gradient_norm": "0.004468461150444834", "learning_rate": "7.3415225557270165e-06", "elapsed_s": "22790.239031354", "target_strategy": "single_reference", "reference_count": "1"}
+
+[selection_last]
+{"update": "18000", "selection_psnr_db": "29.14880672097206", "selection_target_role": "clean_development_hr"}
+
+[D checkpoints]
+best.pt: bytes=792043, mtime=2026-12-17 12:24:04 CST
+last.pt: bytes=791979, mtime=2026-12-17 16:55:04 CST
+resume_state.pt: bytes=3204855, mtime=2026-12-17 16:55:04 CST

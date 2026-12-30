@@ -1,0 +1,71 @@
+{
+  "audit_id": "l2_m2_dynamic_integrity_audit_20261218_v1",
+  "audited_at_local": "2026-12-18 18:22:23 CST",
+  "run_id": "m2_dynamic_s20261219",
+  "protocol": "Phase L multi-reference candidate v1",
+  "role": "development_l2",
+  "scope": "静态完整性与哈希闭包审计；不是科学晋级审查",
+  "completed_updates": 20000,
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.566704533994198,
+    "best_step": 7500,
+    "completed_updates": 20000,
+    "device": "cuda",
+    "elapsed_s": 6694.473662946984,
+    "peak_allocated_bytes": 491709952,
+    "peak_reserved_bytes": 880803840,
+    "status": "complete",
+    "updates_per_second": 2.987538827839046
+  },
+  "metrics": {
+    "best_clean_development_selection_psnr_db": 30.566704533994198,
+    "best_step": 7500,
+    "final_selection_psnr_db": 30.506834529340267,
+    "final_step": 20000,
+    "best_to_best_delta_vs_clean_control_db": -0.10807310044765472,
+    "best_to_best_delta_vs_m1_single_db": 0.60807054489851,
+    "best_to_best_delta_vs_m2_fixed_db": 0.2991243973374367
+  },
+  "log_rows": {
+    "train": 201,
+    "selection": 40
+  },
+  "hashes": {
+    "config_sha256": "fb7b7568563b9e7b181f74fe874e429703c533fabf36a0e2b5a3e9027d9b5168",
+    "manifest_sha256": "e54c001a9dfbd604731fa3c1a5864abf74d22e917f21b144c947abe31d7f74b0",
+    "checkpoint_freeze_sha256": "12b09a28874e6234ce1dc157d5443e6bcb5974778908b99ddb6fbdf550fe249b",
+    "best_checkpoint_sha256": "5b8996401a5b2bd9fda58c2bdf13fed09133a8dab19668ff220a38dd6129585c",
+    "last_checkpoint_sha256": "b35d7c2823c94a53a5d1a82c2d911af8cf6560d5ebee001ffd894b58983a2e5e",
+    "resume_state_sha256": "792d57cc39390cf4bdc596e336e55d000d524aadb18e687ab220c8637305ee1c",
+    "train_log_sha256": "23b2c43e257862bec7cfcac9702a23dafdf7f499f9fca5a9c12c1fe08af33389",
+    "selection_log_sha256": "8cf93d4511dcc1166d07fbc7d924dd655bfba9c868c24a4adde44543beedd575"
+  },
+  "checks": {
+    "run_complete": true,
+    "config_manifest_freeze_hash_closure": true,
+    "best_last_resume_checkpoint_hashes": true,
+    "source_hashes": true,
+    "train_log_201_unique_monotonic_finite": true,
+    "selection_log_40_unique_monotonic_finite": true,
+    "test_flags_false": true,
+    "evaluation_stress_test_matrix_flags_false": true
+  },
+  "all_checks_pass": true,
+  "matrix_after_run": {
+    "completed_runs": [
+      "clean_m1_s20261219",
+      "m1_single_s20261219",
+      "m2_fixed_s20261219",
+      "m2_dynamic_s20261219"
+    ],
+    "current_run": "m4_fixed_s20261219",
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "status": "running",
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "interpretation_boundary": "单seed、clean-development_l2 checkpoint选择观察；当前L2矩阵尚有M=4/M=8固定/动态臂未完成，不作参考数效果或阶段晋级结论。test/evaluation/stress未访问。"
+}

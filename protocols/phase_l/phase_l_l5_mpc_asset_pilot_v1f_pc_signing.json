@@ -1,0 +1,49 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1f",
+  "title_zh": "Phase L5 Planetary Computer 官方签名路径单窗口读取补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1e_ctypes.json",
+  "diagnostic_basis": {
+    "gdal_version": "3.11.0",
+    "official_documentation": "https://gdal.org/en/stable/user/virtual_file_systems.html",
+    "previous_attempt": "v1e 的 64 KiB HTTP Range 返回 206，但 /vsicurl/ 加 VSISetPathSpecificOption(VSICURL_QUERY_STRING) 仍未打开 COG；该运行没有保存 GDAL 原始错误文本。"
+  },
+  "amendment_reason_zh": "改用 GDAL 官方内建 Planetary Computer URL signing：/vsicurl?pc_url_signing=yes&pc_collection=sentinel-1-rtc&url=<URL编码的无查询串资产URL>。GDAL自行向该集合的官方匿名签名接口获取短时 SAS，不将令牌写入路径或文件。保留原固定站点、场景、VV极化和256×256窗口；将 GDAL 错误限制为错误类别/编号及可识别 HTTP 状态码。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "anonymous_sas_token_in_memory_only": true,
+    "direct_http_range_preflight_bytes": 65536,
+    "direct_http_range_preflight_requires_status": 206,
+    "gdal_signing_mode": "pc_url_signing=yes",
+    "gdal_collection_option": "pc_collection=sentinel-1-rtc",
+    "gdal_http_timeout_seconds": 30,
+    "gdal_http_retries": 0,
+    "gdal_curl_chunk_size_bytes": 65536,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor": "父进程每50毫秒调用ss -H -O -t -i -p -n，按工作进程PID累加各TCP连接bytes_received高水位；无可用计数时失败关闭。达到字节/空闲/总时限即SIGTERM并记录。"
+  },
+  "qualification": [
+    "核验固定 STAC item、平台、相对轨道、轨道方向、IW 模式和 VV/VH 极化",
+    "核验 GDAL COG 元数据、CRS、仿射变换、块大小、float32 与 nodata",
+    "仅读取并保存原始 256×256 VV float32 窗口及有效像元 mask",
+    "记录有效像元比例与数值范围；不解释为 clean reference 或配准成功"
+  ],
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1f.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1f"
+}

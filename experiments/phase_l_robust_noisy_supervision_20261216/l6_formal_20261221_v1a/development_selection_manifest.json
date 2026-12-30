@@ -1,0 +1,5144 @@
+{
+  "array_sha256": {
+    "clean_hr": "a998431df23ee999be6b0c5ce79023f76cc460d36aedc7e4eca98c38bfbcf15a",
+    "clean_lr": "6f382ba8b9a1f3df12823a5fe21f5a93653cc23a4e2970df86cb72c3398a54a6",
+    "condition_vectors": "2b3a9ba231dcadc989cc80cdbe7ff87b1b976248751fa6b5ffa45bd21e78a183",
+    "group_ids": "652c1a36977ab43a159ad8dda0612f33f02f289a7c28c6d2a2cfef46c79457f0",
+    "input_lr": "4ab4221b7dea2ce61c8832dbf26b2a026288ca1936ce3a0e9b17f164de132f6b"
+  },
+  "condition_ids": [
+    "nominal",
+    "looks_1",
+    "scale_0p6",
+    "looks_1_scale_0p6"
+  ],
+  "conditions_per_group": [
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1
+    }
+  ],
+  "evaluation_accessed": false,
+  "group_count": 256,
+  "role": "development_l1_formal",
+  "row_count": 1024,
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,60 @@
+Phase L CUDA 资源与训练快照 r41
+2026-12-17 12:57:08 CST
+
+[GPU]
+Thu Dec 17 12:57:08 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   61C    P0             21W /   40W |    2784MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    351MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                        38MiB |
+|    0   N/A  N/A            4934    C+G   ...exec/xdg-desktop-portal-gnome          5MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox         55MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        62MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1004MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        418MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        444MiB |
+|    0   N/A  N/A          352237      G   /usr/bin/clash-verge                      1MiB |
+|    0   N/A  N/A          373035    C+G   /usr/bin/loupe                           24MiB |
++-----------------------------------------------------------------------------------------+
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  418G   23G  95% /
+
+[内存]
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.3Gi       358Mi       191Mi       9.8Gi       9.7Gi
+Swap:           11Gi       7.2Gi       4.8Gi
+
+[相关训练进程]
+ 125148   14166    11:29:49  105  4.4 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335001    4071    02:17:50  0.0  0.0 Ss   SCREEN -L -Logfile .work/r10/N1-m8.log -dmS r10N1 env PYTHONPATH=src /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335003  335001    02:17:50 99.4 46.1 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335004    4071    02:17:50  0.0  0.0 Ss   SCREEN -L -Logfile .work/r10/N2-m8.log -dmS r10N2 env PYTHONPATH=src /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+ 335005  335004    02:17:50  100 38.7 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+
+[L1 矩阵]
+status=running
+completed_arms=['L1-A', 'L1-B', 'L1-C']
+test_set_accessed=False
+test_set_used=False
+train_log_last={'update': '7000', 'loss': '0.01915520429611206', 'gradient_norm': '0.004486852475083671', 'learning_rate': '0.00021809857496093266', 'elapsed_s': '8463.093400917998', 'target_strategy': 'single_reference', 'reference_count': '1'}
+selection_last={'update': '7000', 'selection_psnr_db': '29.879361137747765', 'selection_target_role': 'clean_development_hr'}
+durable_checkpoint_bytes=791979
+durable_checkpoint_mtime=2026-12-17 12:56:16

@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_l5_mpc_window_probe_v1i --worker --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1i

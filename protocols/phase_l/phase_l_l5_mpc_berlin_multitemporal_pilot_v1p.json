@@ -1,0 +1,59 @@
+{
+  "protocol_id": "phase-l-l5-mpc-berlin-multitemporal-pilot-v1p",
+  "title_zh": "Phase L5 柏林 Sentinel-1 RTC 四时相双极化试点",
+  "status": "FROZEN_BEFORE_REMAINING_ASSET_READS",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1.json",
+  "qualification_evidence": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1o/vv_window_manifest.json",
+  "site": {
+    "site_id": "L5-PILOT-URBAN-BERLIN-01",
+    "label_zh": "柏林城市候选区；土地覆盖类型尚未经独立产品核验",
+    "center_lon_lat": [13.41, 52.525],
+    "window_shape_pixels": [256, 256],
+    "crs_for_each_scene": "读取 RTC 自带 CRS，不预设或重投影"
+  },
+  "source": {
+    "collection_id": "sentinel-1-rtc",
+    "license": "CC-BY-4.0",
+    "product": "Sentinel-1 GRD Level-1 derived radiometrically terrain-corrected gamma-naught backscatter",
+    "bands": ["vv", "vh"],
+    "expected_dtype": "float32",
+    "expected_nodata": -32768,
+    "nominal_pixel_spacing_m": 10
+  },
+  "assets": [
+    {"item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc", "band": "vv", "status": "ALREADY_READ", "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1o/vv_window_manifest.json"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc", "band": "vh", "status": "READ_IN_THIS_PROTOCOL"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc", "band": "vv", "status": "READ_IN_THIS_PROTOCOL"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc", "band": "vh", "status": "READ_IN_THIS_PROTOCOL"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc", "band": "vv", "status": "READ_IN_THIS_PROTOCOL"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc", "band": "vh", "status": "READ_IN_THIS_PROTOCOL"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc", "band": "vv", "status": "READ_IN_THIS_PROTOCOL"},
+    {"item_id": "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc", "band": "vh", "status": "READ_IN_THIS_PROTOCOL"}
+  ],
+  "qualification_rules": [
+    "逐项复核 item ID、platform=sentinel-1c、relative orbit=44、ascending、IW、VV/VH 极化和采集时间",
+    "资产 Range 预检必须精确返回206与请求范围；每项单独启用受监控读取子进程",
+    "保存 float32 原值与nodata mask，不拉伸、不缩放、不把NoData转零",
+    "有效像元必须有限且非负；逐项记录CRS、仿射变换、像素间距、dtype、nodata、有效比例和分位数",
+    "四景同坐标窗口的网格变换差异须报告；不能据此宣称完整多时相配准或clean reference"
+  ],
+  "network_budget": {
+    "max_tcp_bytes_per_asset_worker": 12582912,
+    "max_additional_tcp_bytes_for_seven_assets": 88080384,
+    "per_asset_idle_timeout_seconds": 90,
+    "per_asset_http_timeout_seconds": 30,
+    "per_asset_total_wall_seconds": 180,
+    "automatic_retry": false,
+    "on_budget_or_qualification_failure_zh": "立即停止当前读取，不启动后续资产；保留本次失败清单和此前已成功样本。"
+  },
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p",
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "expansion_gate_zh": "四时相×双极化站点试点完成并核对值域/网格后，再冻结至少12个互不重叠地理组的场景级候选清单；站点扩展前先执行STAC元数据和坐标分离筛选，不下载完整影像。"
+}

@@ -1,0 +1,234 @@
+{
+  "ended_utc": "2026-12-18T03:40:55+00:00",
+  "interpretation": "WorldCover 2021 labels only characterize the 2021 product window; they are not ground truth for 2026 and do not establish 2026 land-cover stability.",
+  "network": {
+    "method": "v1r-imported ss helper, worker PID-scoped TCP bytes_received high-water sum",
+    "retry_count": 0,
+    "total_new_site_limit_bytes": 138412032,
+    "total_new_site_tcp_bytes_received_high_water_sum": 2551043
+  },
+  "new_pixel_read_site_count": 11,
+  "no_clean_sar_reference_or_recovery_metrics": true,
+  "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+  "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+  "provisional_candidate_names_are_not_ground_truth": true,
+  "qualifying_classes_among_urban_agriculture_forest_water": [
+    "urban",
+    "agriculture",
+    "forest",
+    "water"
+  ],
+  "required_class_count": 3,
+  "scope_flags": {
+    "carried_forward_worldcover_sample": true,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "new_worldcover_pixels_read": true,
+    "sar_cog_opened": false,
+    "sar_pixels_read": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "training_started": false
+  },
+  "site_count": 12,
+  "site_manifest_sha256": "78e558294f6e81393de9365823fc092c1e90e15a6e02468813d66ebf1737a9af",
+  "sites": [
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.00016154273310111565,
+        "forest": 0.11305972032914331,
+        "other_or_mixed": 0.035963450956635876,
+        "urban": 0.8507950931394821,
+        "water": 2.0192841637639457e-05,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "URB-01",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_origin": "v1r_carried_forward",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.9130211959464686,
+        "forest": 0.013121760655991336,
+        "other_or_mixed": 0.034733503519764834,
+        "urban": 0.03691885201516206,
+        "water": 0.0022046878626131353,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "AGR-01",
+      "qualifying_broad_classes_ge_threshold": [
+        "agriculture"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 0.1469195915331034,
+        "other_or_mixed": 0.03851355920741192,
+        "urban": 0.5843392845066613,
+        "water": 0.230219111381619,
+        "wetland_mangrove": 8.45337120443633e-06
+      },
+      "candidate_id": "FOR-01",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.015824955035389412,
+        "forest": 0.15606278224189019,
+        "other_or_mixed": 0.09965969229972957,
+        "urban": 0.7256964662344888,
+        "water": 0.0027561041885019993,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "URB-02",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.9565652866928015,
+        "forest": 0.03297721104553483,
+        "other_or_mixed": 0.009262051436694955,
+        "urban": 0.0011954508249687676,
+        "water": 0.0,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "AGR-02",
+      "qualifying_broad_classes_ge_threshold": [
+        "agriculture"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 0.12040620211412098,
+        "other_or_mixed": 0.02850427239435888,
+        "urban": 0.8434667428512064,
+        "water": 0.0003895800327247228,
+        "wetland_mangrove": 0.007233202607589019
+      },
+      "candidate_id": "FOR-02",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.0028923370083027084,
+        "forest": 0.5027562270314414,
+        "other_or_mixed": 0.0379746835443038,
+        "urban": 0.456229299941019,
+        "water": 0.00014745247493307926,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "URB-03",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban",
+        "forest"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 0.00017896130856508822,
+        "other_or_mixed": 0.00035792261713017644,
+        "urban": 0.0004742474676974838,
+        "water": 0.9286660224059559,
+        "wetland_mangrove": 0.07032284620065142
+      },
+      "candidate_id": "AGR-03",
+      "qualifying_broad_classes_ge_threshold": [
+        "water"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 1.0,
+        "other_or_mixed": 0.0,
+        "urban": 0.0,
+        "water": 0.0,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "FOR-03",
+      "qualifying_broad_classes_ge_threshold": [
+        "forest"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.10902341956222256,
+        "forest": 0.40894943619572427,
+        "other_or_mixed": 0.055487524873718046,
+        "urban": 0.40165314556865145,
+        "water": 0.02488647379968366,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "WAT-03",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban",
+        "forest"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 4.7644004002096336e-05,
+        "forest": 0.06985802086807376,
+        "other_or_mixed": 0.010219638858449663,
+        "urban": 0.9193387012244509,
+        "water": 0.0005359950450235838,
+        "wetland_mangrove": 0.0
+      },
+      "candidate_id": "URB-04",
+      "qualifying_broad_classes_ge_threshold": [
+        "urban"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    },
+    {
+      "broad_class_fractions": {
+        "agriculture": 0.19897796048875185,
+        "forest": 0.7139088729016787,
+        "other_or_mixed": 0.08670206691789425,
+        "urban": 0.0,
+        "water": 0.0,
+        "wetland_mangrove": 0.00041109969167523125
+      },
+      "candidate_id": "FOR-04",
+      "qualifying_broad_classes_ge_threshold": [
+        "forest"
+      ],
+      "sample_origin": "v1s_new_read",
+      "valid_fraction": 1.0
+    }
+  ],
+  "status": "complete",
+  "threshold_fraction_per_site": 0.4,
+  "worldcover_2021_broad_class_diversity_gate": "PASS"
+}

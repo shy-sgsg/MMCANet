@@ -1,0 +1,31 @@
+Phase L CUDA快照 r88
+2026-12-18T06:32:48+08:00
+
+[GPU]
+NVIDIA GeForce RTX 3050 Laptop GPU, 99 %, 1195 MiB, 4096 MiB, 55
+
+[CUDA计算进程显存]
+9241, 45 MiB
+26546, 30 MiB
+335005, 484 MiB
+4934, 5 MiB
+625570, 22 MiB
+
+[磁盘]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+[内存]
+total        used        free      shared  buff/cache   available
+Mem:            14Gi       4.5Gi       2.1Gi        51Mi       8.7Gi        10Gi
+Swap:           11Gi       6.1Gi       5.9Gi
+
+[Phase L进程]
+PID     ELAPSED %CPU %MEM STAT
+
+[其他CUDA进程]
+PID     ELAPSED %CPU %MEM STAT
+ 335005    19:53:30  100 41.5 Rsl+
+
+[matrix]
+{"status": "complete", "completed_arms": ["L1-A", "L1-B", "L1-C", "L1-D", "L1-E", "L1-F"], "test_set_accessed": false, "test_set_used": false}

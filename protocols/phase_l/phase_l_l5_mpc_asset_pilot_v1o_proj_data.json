@@ -1,0 +1,41 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1o",
+  "title_zh": "Phase L5 AISAR PROJ 数据目录设置补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1n_metadata_retry.json",
+  "diagnostic_basis": {
+    "v1n_result": "流程到坐标转换时报 PROJ proj_create_from_database 打开数据库失败；AISAR 前缀下 share/proj/proj.db 存在，而 PROJ_DATA 与 PROJ_LIB 环境变量未设置。",
+    "official_documentation": "https://proj.org/en/stable/faq.html"
+  },
+  "amendment_reason_zh": "在读取 worker 导入 osgeo 之前，若 PROJ_DATA 与 PROJ_LIB 均未设置且 AISAR 当前 Python 前缀下 share/proj/proj.db 存在，则仅对该 worker 设置 PROJ_DATA=<sys.prefix>/share/proj。此设置只存在于单次读取进程，不修改 shell、系统或训练环境。其他数据、窗口、签名URL、.tiff白名单及传输限制不变。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0",
+    "observed_asset_extension": ".tiff"
+  },
+  "io_contract": {
+    "gdal_allowed_extensions": ".tiff",
+    "proj_data_scope": "single worker process only",
+    "range_preflight_bytes": 65536,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "signed_url_persisted": false,
+    "raw_gdal_error_text_persisted": false,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1o.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1o"
+}

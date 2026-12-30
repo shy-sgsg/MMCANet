@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-20T04:22:23Z",
+  "run_id": "rrns_reference_noise_correlation_s20261220",
+  "checks": {
+    "complete_status": true,
+    "identity_budget": true,
+    "mode_factor_and_roles": true,
+    "sealed_flags_false": true,
+    "matrix_arm_complete": true,
+    "config_manifest_freeze_hash": true,
+    "manifest_freeze_hash": true,
+    "checkpoint_hashes": true,
+    "source_hashes": true,
+    "input_fingerprint_closure": true,
+    "train_log": true,
+    "selection_log_numeric_and_sequence": true,
+    "runtime_best_matches_selection": true
+  },
+  "train_log": {
+    "rows": 101,
+    "first_update": 1,
+    "last_update": 10000,
+    "all_numeric_finite": true
+  },
+  "selection_log": {
+    "rows": 20,
+    "first_update": 500,
+    "last_update": 10000,
+    "best_update": 6000,
+    "best_psnr_db": 27.722425036132336,
+    "all_numeric_finite": true
+  },
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 27.722425036132336,
+    "best_step": 6000,
+    "completed_updates": 10000,
+    "device": "cuda",
+    "elapsed_s": 3307.012654274993,
+    "peak_allocated_bytes": 522427392,
+    "peak_reserved_bytes": 910163968,
+    "status": "complete",
+    "updates_per_second": 3.023877149993045
+  },
+  "checkpoint_sha256_actual": {
+    "best.pt": "0b1cb2300382b12dd4243233aacf68ddbd10caab3d72f939c2c6c8823c0caab4",
+    "last.pt": "2ec25beb11ca20dae70ab7aab17c87b46b18511272371a27298a531554f2ed5d",
+    "resume_state.pt": "b9455a023c1bbb166246d8c7a03fae15f93bbc8cc7df4e1a13b3820baaf46b3d"
+  },
+  "config_sha256_actual": "495075878281704bea6cb6d1228ffd25d94211e311710d531d8fc90b221a30ee",
+  "manifest_sha256_actual": "ab5fbf597bb9617f90d271fc0ba535e87001e6c62d8a8b0be07b3c60d60c73d4",
+  "source_file_count": 12,
+  "source_hashes_all_match": true,
+  "input_fingerprint_sha256_actual": "572faefb6a384c93fab58cfd09fbc0b3c51a1946cf165fadabf73c6d2a8ef59d",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

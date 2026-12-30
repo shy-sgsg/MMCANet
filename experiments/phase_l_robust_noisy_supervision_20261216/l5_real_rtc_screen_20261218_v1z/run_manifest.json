@@ -1,0 +1,771 @@
+{
+  "config_sha256": "11d3a29230fbd837e66a99fbf9644a298d2793c18b0da55f0c6a889e1cc29ed8",
+  "created_utc": "2026-12-21T10:04:26+00:00",
+  "development_pixel_read_started": true,
+  "development_pixels_read": true,
+  "ended_utc": "2026-12-21T14:37:06+00:00",
+  "evaluation_directory": "evaluation/attempt_01",
+  "evaluation_manifest_sha256": "9261e3c4c218519db65bdb2ead1ddc0b7227f45b44c34f5a042370c68bb3220a",
+  "evaluation_metrics_are_clean_reference_recovery": false,
+  "final_checkpoint_hashes": {
+    "vh_dn_sr_stage1": "1a14c7bec97c3d31e03190e03874ecb5f974bee629d2d571ffc21ecaf2924289",
+    "vh_dn_sr_stage2": "473718f5c4bbf7c996703b135cd47e32bbbddc52f6786de7779f190d30cb49c8",
+    "vh_edsr_m1": "0de361a8eb260f0876b5a9982562b679e2824a56f4ea9fadfd2bc0e54e1055cc",
+    "vh_edsr_m3_equal": "a781bf9b50db0ef88c8b6e3da55a2844d7035758bf663a0142c982ea4d8790e2",
+    "vh_edsr_rrns": "c1436c604b089a5d79cc641cb9555c9a252405a6b9b2d3b85d7069aed8d75b48",
+    "vv_dn_sr_stage1": "96f1b745b80e184b1c3660d9cf9aa7311bb18cf582f80d2eb035a66e17927cce",
+    "vv_dn_sr_stage2": "910a51c487abd7a6ba27210942e033bc95ac5b3af511413051b7899447783fbc",
+    "vv_edsr_m1": "ce6990c05a1df87a487eceae8f50273a282ea340e4528fe64c5b3d9fc6226b44",
+    "vv_edsr_m3_equal": "3d2efd46ef7e32bab8cefc3f994958f97d2a140092ef9fa5935f0711d873d7fc",
+    "vv_edsr_rrns": "4291fbf375be2d9ff7ee16a7906de186d9e7f30bebfb777648a57307e35613b4"
+  },
+  "input_sha256": {
+    "acquisition_manifest": "5b6109a48b795e3a8e88175c8866c77e0a1212c4bc0d34cc89185734766c7449",
+    "acquisition_protocol": "0940b9c3f60ad0c5d39398e238f6be2b1963d62c9e536c88daa68c2e8ff4efb4",
+    "independent_asset_audit": "8fb5a2758ca4b19631dded70e9ac9562be986dff5feeb922d0e9c293b911c484",
+    "role_manifest": "3daa26a4d38b67f8fc535985cc8e39d6d1fe03b6e79826b665d55034bc85c6b4",
+    "role_protocol": "4f45016923c01ab87079fcc3c9c66b6fe42ac7bef8a82d0dcfabc2b313e8fa3b",
+    "scale_calibration_manifest": "b7aaa17f1f221f844d9232c23710ba426279d9817df5e92403b3dc9b07e9ddc0",
+    "scale_protocol": "5812fa7ef31ee9267b96a5ea9bb5919216786fcc461c1fb113a8b3d2cd9b927e"
+  },
+  "l2_matrix_status_sha256": "06f8e32367229e42873f5688ddbdeb4efcad725fcbe1d2c8d535cbf17bd40b7f",
+  "model_checkpoints_frozen": true,
+  "protocol_path": "protocols/phase_l/phase_l_l5_real_rtc_screen_v1z.json",
+  "protocol_sha256": "ecf928e6716ede4d13462addb6a97d875819e51b44db3b305a52881e699bd75a",
+  "run_id": "phase_l_l5_real_rtc_screen_20261218_v1z",
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "model_evaluation_started": true,
+    "project_test_accessed": false,
+    "stress_accessed": false,
+    "training_started": true
+  },
+  "source_sha256": {
+    "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l5_real_rtc_screen_v1z.py": "64af1ced622b382b0eed12d67f697e196875432a388d6c81c598e797ea6c7fbd",
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_l_l5_real_data_roles_v1x.py": "a4bfbb24cb0374e092477e7809e64ee10c78325472be5548e195d7b66548db47",
+    "scripts/phase_l_l5_train_scale_calibration_v1y.py": "03de070b8b59d0b9616cec27d96302416c28210f3a5ed17df76609b87045bbee",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "stages": {
+    "vh_dn_sr_stage1": {
+      "band": "vh",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_000500.pt",
+          "sha256": "3f59701011a20b5b4ab821ddadf7ad43f1cbaa81ab8d14af7825a77bedbce102",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_001000.pt",
+          "sha256": "3885596d5f1c3693f77314abd79ac3b2c46333c5ddadf4043139125d9f2fe37e",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_001500.pt",
+          "sha256": "1a487caed804ac427a6a2a689c031d732755dfa18fce8d969cf07d8eb7270874",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_002000.pt",
+          "sha256": "cfec60a775bf0cf295e32f36a3a92c20d627a748941e1b9a856e20ad31ee736a",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_002500.pt",
+          "sha256": "6618b4e0674fcd4c66ce65e215ec55c8e79335411af17b5efe7e6f86c2c2df74",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_003000.pt",
+          "sha256": "97c7ca99a12c00ff1f29ffd904190bf662f6b3d38f50c5fe4a689db2383c6a9a",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_003500.pt",
+          "sha256": "c642a704e34f881cf910202d706d9f8b8cfcc056d1d7491c74cc3528f52baf34",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_004000.pt",
+          "sha256": "49652fcec58fff9f0f4214d6f9404960e8a508408a02bb39a7e0f6d9fd602d10",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_004500.pt",
+          "sha256": "11775c71f41a256643a47c5bda19a1a8ddec38043afe8fa989d8da00c69aa661",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage1/step_005000.pt",
+          "sha256": "1a14c7bec97c3d31e03190e03874ecb5f974bee629d2d571ffc21ecaf2924289",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1319.9758047909709,
+      "ended_utc": "2026-12-21T14:01:25+00:00",
+      "final_checkpoint": "checkpoints/vh_dn_sr_stage1/step_005000.pt",
+      "final_checkpoint_sha256": "1a14c7bec97c3d31e03190e03874ecb5f974bee629d2d571ffc21ecaf2924289",
+      "last_checkpoint": "checkpoints/vh_dn_sr_stage1/step_005000.pt",
+      "last_checkpoint_sha256": "1a14c7bec97c3d31e03190e03874ecb5f974bee629d2d571ffc21ecaf2924289",
+      "method_id": "dn_sr_m1",
+      "peak_memory_allocated_bytes": 385017344,
+      "peak_memory_reserved_bytes": 618659840,
+      "seed": 20261221,
+      "stage_kind": "dn_stage1",
+      "started_utc": "2026-12-21T13:39:25+00:00",
+      "status": "complete",
+      "target_kind": "m1"
+    },
+    "vh_dn_sr_stage2": {
+      "band": "vh",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_000500.pt",
+          "sha256": "a5a8f2cd0e6b5500305001f5dcfda276d94d886fb411e119f0a3b53ee765d743",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_001000.pt",
+          "sha256": "2c84b067cb7a739980dad09a6ed1243a0be103b1c3b16c512ae8ce68aef25955",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_001500.pt",
+          "sha256": "055d3407d6678ba3859e7ff77a8a48fceb954707e3baf079c18f7a54d5ea9bf0",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_002000.pt",
+          "sha256": "cdc51d84104b42deff7ab158b0f8e04b52f618a7360c9862666600618ae7e24e",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_002500.pt",
+          "sha256": "1a059a7c9df9d44fd045cb4231f1955aa101006ef7dd07734d3ab790a2435736",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_003000.pt",
+          "sha256": "4da0cef909574dbe2692e2b6701c1e557d48b9b2cdaab4b112077b552b5a8b8b",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_003500.pt",
+          "sha256": "d2bdd29c925ef89fcdbd13e17ad21a8ccbb1ac3e51ebdc39e57f6d4d12b78d99",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_004000.pt",
+          "sha256": "6cc69a8a7aa839d557f8485cab9db2655402319f9e952cc117c232c32f8cea82",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_004500.pt",
+          "sha256": "b692ad95b864b8cd6127d753c09fe585f7d2efefa2f5697d4fd2ea487976559f",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vh_dn_sr_stage2/step_005000.pt",
+          "sha256": "473718f5c4bbf7c996703b135cd47e32bbbddc52f6786de7779f190d30cb49c8",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 2132.740275480959,
+      "ended_utc": "2026-12-21T14:36:58+00:00",
+      "final_checkpoint": "checkpoints/vh_dn_sr_stage2/step_005000.pt",
+      "final_checkpoint_sha256": "473718f5c4bbf7c996703b135cd47e32bbbddc52f6786de7779f190d30cb49c8",
+      "last_checkpoint": "checkpoints/vh_dn_sr_stage2/step_005000.pt",
+      "last_checkpoint_sha256": "473718f5c4bbf7c996703b135cd47e32bbbddc52f6786de7779f190d30cb49c8",
+      "method_id": "dn_sr_m1",
+      "peak_memory_allocated_bytes": 497678848,
+      "peak_memory_reserved_bytes": 618659840,
+      "seed": 20261221,
+      "stage_kind": "dn_stage2",
+      "started_utc": "2026-12-21T14:01:25+00:00",
+      "status": "complete",
+      "target_kind": "m1"
+    },
+    "vh_edsr_m1": {
+      "band": "vh",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vh_edsr_m1/step_000500.pt",
+          "sha256": "019c5e98bbe45b6856b1c27036ea0e059d585da2ddfc28c0f59ec77e3704b01c",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_001000.pt",
+          "sha256": "fc0953a3aa1d8d16cda0e5aad6750142672babf53559a1dbffbef238601ba773",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_001500.pt",
+          "sha256": "89a1dbc6a221f2a3f123632c1ff7269420aafb7833181fbb4a7911ffc750f790",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_002000.pt",
+          "sha256": "d8334dfb41ff760e93d50c1312925edbe613ecadbc372487684cf8cd61df32eb",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_002500.pt",
+          "sha256": "5d45a6d5ed26c219474567f58e75cd775bf3fef9638ccb70c1cc75ece9d0a7f5",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_003000.pt",
+          "sha256": "bc4e1098734952f85b68c0e5036884d86c7273b5a7b60bbf13251ad54747e5ab",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_003500.pt",
+          "sha256": "bdf1cf3e6b172488974698e834800a87957c45507a2581ac71246ce7c2f6fe26",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_004000.pt",
+          "sha256": "16d880b7e01246dad1626dc6a4c78d00a0beeb45c04cf9ace1a755e422eb7398",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_004500.pt",
+          "sha256": "3d5f0b84319d30d0ae90a2c8876b3a400896ff9787688ffa20f2d7231b3531d6",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m1/step_005000.pt",
+          "sha256": "0de361a8eb260f0876b5a9982562b679e2824a56f4ea9fadfd2bc0e54e1055cc",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1601.6542998270015,
+      "ended_utc": "2026-12-21T12:46:02+00:00",
+      "final_checkpoint": "checkpoints/vh_edsr_m1/step_005000.pt",
+      "final_checkpoint_sha256": "0de361a8eb260f0876b5a9982562b679e2824a56f4ea9fadfd2bc0e54e1055cc",
+      "last_checkpoint": "checkpoints/vh_edsr_m1/step_005000.pt",
+      "last_checkpoint_sha256": "0de361a8eb260f0876b5a9982562b679e2824a56f4ea9fadfd2bc0e54e1055cc",
+      "method_id": "edsr_m1",
+      "peak_memory_allocated_bytes": 498352640,
+      "peak_memory_reserved_bytes": 618659840,
+      "seed": 20261221,
+      "stage_kind": "edsr",
+      "started_utc": "2026-12-21T12:19:20+00:00",
+      "status": "complete",
+      "target_kind": "m1"
+    },
+    "vh_edsr_m3_equal": {
+      "band": "vh",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_000500.pt",
+          "sha256": "eff070eb8bd69a8bed4f3eb56c94a0b1e2ea2c87cc15b161eae7fdd17bce5701",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_001000.pt",
+          "sha256": "410b485d0e6ec9cec4a3ac941c874e149c75252f2039b0edfbcd6d8284c5b2f3",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_001500.pt",
+          "sha256": "e3a5b6e0c4a8ca06d26871850b9a33886fd2103dea631209c1d87540fb0af69a",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_002000.pt",
+          "sha256": "b4b378c3a9fb2ce369a56390e31d720c3adcd7822eec7c1ce7d2b5768d18ff77",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_002500.pt",
+          "sha256": "70ec765f6470ddf53b3859e3dfedb08ffbcd5edd66e0b8d406b4e06bff8e2f07",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_003000.pt",
+          "sha256": "27dc9af3e9c7b5217d6c8ff2821c20419aba088e8cedf9c7bd23651cadb4852a",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_003500.pt",
+          "sha256": "dcbd57cca42fddccf85bae5c566078bb085d3c93b42c224a399e4191a6992127",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_004000.pt",
+          "sha256": "b5be439df3dbd9f6a10d799d9feeddc0eec6431d65eed53d3191c07af110f691",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_004500.pt",
+          "sha256": "1b5bc443993e8a63499e42b4f66ad59b2c2ea8bd743941ddaaf2a8860b2a1f2b",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vh_edsr_m3_equal/step_005000.pt",
+          "sha256": "a781bf9b50db0ef88c8b6e3da55a2844d7035758bf663a0142c982ea4d8790e2",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1601.8465543189668,
+      "ended_utc": "2026-12-21T13:12:43+00:00",
+      "final_checkpoint": "checkpoints/vh_edsr_m3_equal/step_005000.pt",
+      "final_checkpoint_sha256": "a781bf9b50db0ef88c8b6e3da55a2844d7035758bf663a0142c982ea4d8790e2",
+      "last_checkpoint": "checkpoints/vh_edsr_m3_equal/step_005000.pt",
+      "last_checkpoint_sha256": "a781bf9b50db0ef88c8b6e3da55a2844d7035758bf663a0142c982ea4d8790e2",
+      "method_id": "edsr_m3_equal",
+      "peak_memory_allocated_bytes": 489347072,
+      "peak_memory_reserved_bytes": 618659840,
+      "seed": 20261221,
+      "stage_kind": "edsr",
+      "started_utc": "2026-12-21T12:46:02+00:00",
+      "status": "complete",
+      "target_kind": "m3"
+    },
+    "vh_edsr_rrns": {
+      "band": "vh",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_000500.pt",
+          "sha256": "7bdf666aef0e05f7cb74a1cc2630804e755bbbe03cf8ba2bdb54b95ff6c18467",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_001000.pt",
+          "sha256": "4c7fe05a419fc9eeb03e5924f53fb302675b860fea8d4e567f0e7ab40a0c4352",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_001500.pt",
+          "sha256": "0a7239b4371ca51255a32f6ef8fd12e7b2c2396339b97eee92fc7b9f3e2ab39b",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_002000.pt",
+          "sha256": "a6872be46e6ac115f471a64ebd549de631cd0b505a4ef2c3c820afb74025ab9c",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_002500.pt",
+          "sha256": "69da7f0fdaabc648cf6970fa72b9776fa8fa22e977a49d1f081d85a66cf480c4",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_003000.pt",
+          "sha256": "d5bf678cee00a890ab76ab4ee8d2498ba78fafd68e93fd9c9da061209f671685",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_003500.pt",
+          "sha256": "8da09050a3cc6d71725e2c38d63b758842837e27931f0a35086f8b8eb29afaa2",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_004000.pt",
+          "sha256": "da2b09811f56fc60003493254a3d1a86872273288629483f224b954d4015bbae",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_004500.pt",
+          "sha256": "4b9cc2cebb084ca2952add6284c116cd733d90feff58122e66453a6eec304378",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vh_edsr_rrns/step_005000.pt",
+          "sha256": "c1436c604b089a5d79cc641cb9555c9a252405a6b9b2d3b85d7069aed8d75b48",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1601.7550137609942,
+      "ended_utc": "2026-12-21T13:39:25+00:00",
+      "final_checkpoint": "checkpoints/vh_edsr_rrns/step_005000.pt",
+      "final_checkpoint_sha256": "c1436c604b089a5d79cc641cb9555c9a252405a6b9b2d3b85d7069aed8d75b48",
+      "last_checkpoint": "checkpoints/vh_edsr_rrns/step_005000.pt",
+      "last_checkpoint_sha256": "c1436c604b089a5d79cc641cb9555c9a252405a6b9b2d3b85d7069aed8d75b48",
+      "method_id": "edsr_rrns",
+      "peak_memory_allocated_bytes": 491709440,
+      "peak_memory_reserved_bytes": 618659840,
+      "seed": 20261221,
+      "stage_kind": "edsr",
+      "started_utc": "2026-12-21T13:12:43+00:00",
+      "status": "complete",
+      "target_kind": "rrns"
+    },
+    "vv_dn_sr_stage1": {
+      "band": "vv",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_000500.pt",
+          "sha256": "0a5bbf023ee32c458c7aaa54bbe25ae79f8bbd3ed967bc9ecd12ad3cd5cb67a7",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_001000.pt",
+          "sha256": "255f0c86c1cca67dd39c8b779757eab100844e08099d8d5d9eb62ade2ffe1f85",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_001500.pt",
+          "sha256": "9d7d3bc21076a69dd6cdb4778991040a35b4ed8e17116b5b37fd9e4fd0eb3d37",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_002000.pt",
+          "sha256": "a3eae6d9e61700624dd3a333b5167b40495c3e3c2631c6197fb6ea002d32a2cf",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_002500.pt",
+          "sha256": "946561933697adb0315edc2929f05a92d39c9679a86a1215e3da865680cf633a",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_003000.pt",
+          "sha256": "70e570d3b599a65edab14e3fbd1cf96bc5d6f18887bdc6cfaa0c2ac35eebcff3",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_003500.pt",
+          "sha256": "269999b17363852b0eb0a0537ecb56d49d8b321f8e1bfd5cfdc5c2248161cf37",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_004000.pt",
+          "sha256": "8798d3545af42c3f02a2ae8f8d765fbc79a9fd8451077e97ca2d91a8186508d4",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_004500.pt",
+          "sha256": "0a6c7fce726208e9da3fd58b49cc2f8fa104d8627cd712a4020f946df34baaa8",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage1/step_005000.pt",
+          "sha256": "96f1b745b80e184b1c3660d9cf9aa7311bb18cf582f80d2eb035a66e17927cce",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1312.2282664729864,
+      "ended_utc": "2026-12-21T11:46:24+00:00",
+      "final_checkpoint": "checkpoints/vv_dn_sr_stage1/step_005000.pt",
+      "final_checkpoint_sha256": "96f1b745b80e184b1c3660d9cf9aa7311bb18cf582f80d2eb035a66e17927cce",
+      "last_checkpoint": "checkpoints/vv_dn_sr_stage1/step_005000.pt",
+      "last_checkpoint_sha256": "96f1b745b80e184b1c3660d9cf9aa7311bb18cf582f80d2eb035a66e17927cce",
+      "method_id": "dn_sr_m1",
+      "peak_memory_allocated_bytes": 385017344,
+      "peak_memory_reserved_bytes": 614465536,
+      "seed": 20261221,
+      "stage_kind": "dn_stage1",
+      "started_utc": "2026-12-21T11:24:31+00:00",
+      "status": "complete",
+      "target_kind": "m1"
+    },
+    "vv_dn_sr_stage2": {
+      "band": "vv",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_000500.pt",
+          "sha256": "f671b7f26f8b07f44a5d2baa5e826a213accca28db76517403c85ec2412a6f73",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_001000.pt",
+          "sha256": "83cd413769cc7c456c4052990508fd5e413569dbf93739a81628f50c3958ac4d",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_001500.pt",
+          "sha256": "cbdafb79a5bd693e26715fd995c8095f8dabe2daa44ed7d35b365e768368bdc8",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_002000.pt",
+          "sha256": "e3c4e9ce0570130579c4c6d5a93c33974cc45a06dec220f386693ab435099420",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_002500.pt",
+          "sha256": "004765170367308536c1a9c15d3845b03ebb475009a703db737aa8a914a5b058",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_003000.pt",
+          "sha256": "96c94c626647dbebae38f93caf589479eb0acf87e6614281485f5da3e6f5074b",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_003500.pt",
+          "sha256": "567de94476c4bf28fd708b665a175d3992f2aa5c54bc640f79bc5a72c306382b",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_004000.pt",
+          "sha256": "ee1be9349379b206c26c9dba49471476479f8658bf042f50748811fc135a19a0",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_004500.pt",
+          "sha256": "0050123c25968fc2afb46ffe44c8f9b74681d70980163df1618def858689975e",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vv_dn_sr_stage2/step_005000.pt",
+          "sha256": "910a51c487abd7a6ba27210942e033bc95ac5b3af511413051b7899447783fbc",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1976.1813481230056,
+      "ended_utc": "2026-12-21T12:19:20+00:00",
+      "final_checkpoint": "checkpoints/vv_dn_sr_stage2/step_005000.pt",
+      "final_checkpoint_sha256": "910a51c487abd7a6ba27210942e033bc95ac5b3af511413051b7899447783fbc",
+      "last_checkpoint": "checkpoints/vv_dn_sr_stage2/step_005000.pt",
+      "last_checkpoint_sha256": "910a51c487abd7a6ba27210942e033bc95ac5b3af511413051b7899447783fbc",
+      "method_id": "dn_sr_m1",
+      "peak_memory_allocated_bytes": 497678848,
+      "peak_memory_reserved_bytes": 616562688,
+      "seed": 20261221,
+      "stage_kind": "dn_stage2",
+      "started_utc": "2026-12-21T11:46:24+00:00",
+      "status": "complete",
+      "target_kind": "m1"
+    },
+    "vv_edsr_m1": {
+      "band": "vv",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vv_edsr_m1/step_000500.pt",
+          "sha256": "96c331dff6572350292a7d3ecff2099889f5ea27e15b2fca66146c4a3f6f00a6",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_001000.pt",
+          "sha256": "f6b5b19995ac62299b7b0c353379262230c8ce062fdf3cab1c29c74c61e31b7e",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_001500.pt",
+          "sha256": "f88cc5cf46f9005494b91bd5a15971a99d917cb5d1cb799b21e85d9f68c13326",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_002000.pt",
+          "sha256": "e2443bb440a605d8543d0d862aa4a4c5929c7e14bf2d853101c9a946bb81dbf1",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_002500.pt",
+          "sha256": "3efac549fb86beb2aff6bb5e57375e7f25ace41f347eb410587ef2dc0b3c609f",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_003000.pt",
+          "sha256": "f373ed00a1073214109b6a8e6058f449b124cda8135fe7d6d957b432b3356836",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_003500.pt",
+          "sha256": "423a0ab9325de0009432b24654176d23f186f8e57da3b5ce9db4415d32cf275c",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_004000.pt",
+          "sha256": "5b331d7fd0e01cb0951674f15d1d4045fa88bd2fd6b8589ee396197f0b623fcf",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_004500.pt",
+          "sha256": "f76576731ae7b41bf7fa6d8ee39dda4ede46cf988ea9575a1f929b1854e5678d",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m1/step_005000.pt",
+          "sha256": "ce6990c05a1df87a487eceae8f50273a282ea340e4528fe64c5b3d9fc6226b44",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1602.6394824929885,
+      "ended_utc": "2026-12-21T10:31:09+00:00",
+      "final_checkpoint": "checkpoints/vv_edsr_m1/step_005000.pt",
+      "final_checkpoint_sha256": "ce6990c05a1df87a487eceae8f50273a282ea340e4528fe64c5b3d9fc6226b44",
+      "last_checkpoint": "checkpoints/vv_edsr_m1/step_005000.pt",
+      "last_checkpoint_sha256": "ce6990c05a1df87a487eceae8f50273a282ea340e4528fe64c5b3d9fc6226b44",
+      "method_id": "edsr_m1",
+      "peak_memory_allocated_bytes": 486984704,
+      "peak_memory_reserved_bytes": 606076928,
+      "seed": 20261221,
+      "stage_kind": "edsr",
+      "started_utc": "2026-12-21T10:04:27+00:00",
+      "status": "complete",
+      "target_kind": "m1"
+    },
+    "vv_edsr_m3_equal": {
+      "band": "vv",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_000500.pt",
+          "sha256": "2315fcf8cdea7188fd12482df2eac7166fb74b3222148571c37aea033211cb92",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_001000.pt",
+          "sha256": "c105fe32696f367481e8aba3661ed09b4c7d136c03459489bdc7779dde2a7f06",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_001500.pt",
+          "sha256": "13b5e2937809ec2d434ade9f3c81091e9007586a4b4059b8cbe43fc1ce7af3dc",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_002000.pt",
+          "sha256": "ca94ba449e1635fc51d040d4c56124814855941ab2399b166e456763a1646d76",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_002500.pt",
+          "sha256": "37f38470e40611a8dc5a2df65d90a1ae6473b6df4c63a1a101d1fc17ae1ded34",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_003000.pt",
+          "sha256": "db8d897ae9e7fc9f02a0e99d9ef98dbfaf2a955795dfa4274d5461111dab040a",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_003500.pt",
+          "sha256": "b0a2cd1665681a7a12bbf1bc922b97824cfbae7e20256285b2642bd33482fb19",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_004000.pt",
+          "sha256": "0488992f80ec118a03f05db52106a634ed73b6260d27d046e65ca284f842e070",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_004500.pt",
+          "sha256": "014056c248dec0394370f075406c656fa36cfb034e2c2a5dd29e7bc8bb1af737",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vv_edsr_m3_equal/step_005000.pt",
+          "sha256": "3d2efd46ef7e32bab8cefc3f994958f97d2a140092ef9fa5935f0711d873d7fc",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1601.5204501349945,
+      "ended_utc": "2026-12-21T10:57:51+00:00",
+      "final_checkpoint": "checkpoints/vv_edsr_m3_equal/step_005000.pt",
+      "final_checkpoint_sha256": "3d2efd46ef7e32bab8cefc3f994958f97d2a140092ef9fa5935f0711d873d7fc",
+      "last_checkpoint": "checkpoints/vv_edsr_m3_equal/step_005000.pt",
+      "last_checkpoint_sha256": "3d2efd46ef7e32bab8cefc3f994958f97d2a140092ef9fa5935f0711d873d7fc",
+      "method_id": "edsr_m3_equal",
+      "peak_memory_allocated_bytes": 489347072,
+      "peak_memory_reserved_bytes": 610271232,
+      "seed": 20261221,
+      "stage_kind": "edsr",
+      "started_utc": "2026-12-21T10:31:09+00:00",
+      "status": "complete",
+      "target_kind": "m3"
+    },
+    "vv_edsr_rrns": {
+      "band": "vv",
+      "checkpoints": [
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_000500.pt",
+          "sha256": "bcefbd27c77726ac16234ca257d69c1c12f5ea077d14e5d57bc119810be3c44d",
+          "update": 500
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_001000.pt",
+          "sha256": "829c6d2fcd82ae543fde8aebb88c982342060a1894a807521b28a10a66618781",
+          "update": 1000
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_001500.pt",
+          "sha256": "b4d9fac1fc76e78e70591f95d1632a07b06912030dff2647c6111f01bf4da3e9",
+          "update": 1500
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_002000.pt",
+          "sha256": "64432ab608750700a7afeb46c9da61824c61a75e8b4371a7627f9f902ec52e10",
+          "update": 2000
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_002500.pt",
+          "sha256": "83ddc11eaf2abe950ec8928a830f78e8723f79ded7f2b212d3a7674f3188e3c3",
+          "update": 2500
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_003000.pt",
+          "sha256": "4a0a90087f2e9442d3c3d06b5033f2f8ebd94f81824719b5c329236ae2a675c5",
+          "update": 3000
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_003500.pt",
+          "sha256": "590463333ad837f6b0a6cd1c42d770e3fc8ed17a0143e3e7d8d16aa414227de4",
+          "update": 3500
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_004000.pt",
+          "sha256": "3698c00d7dc530d0af04584874b3cbe5c5b081d564c391f7ea0db3d2532f024e",
+          "update": 4000
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_004500.pt",
+          "sha256": "59966c7c9ecc1483b589372199ffda774240ec934734f2649f47bb9d64cfca13",
+          "update": 4500
+        },
+        {
+          "path": "checkpoints/vv_edsr_rrns/step_005000.pt",
+          "sha256": "4291fbf375be2d9ff7ee16a7906de186d9e7f30bebfb777648a57307e35613b4",
+          "update": 5000
+        }
+      ],
+      "completed_updates": 5000,
+      "elapsed_before_resume_s": 0.0,
+      "elapsed_s": 1601.683146627969,
+      "ended_utc": "2026-12-21T11:24:31+00:00",
+      "final_checkpoint": "checkpoints/vv_edsr_rrns/step_005000.pt",
+      "final_checkpoint_sha256": "4291fbf375be2d9ff7ee16a7906de186d9e7f30bebfb777648a57307e35613b4",
+      "last_checkpoint": "checkpoints/vv_edsr_rrns/step_005000.pt",
+      "last_checkpoint_sha256": "4291fbf375be2d9ff7ee16a7906de186d9e7f30bebfb777648a57307e35613b4",
+      "method_id": "edsr_rrns",
+      "peak_memory_allocated_bytes": 491709440,
+      "peak_memory_reserved_bytes": 610271232,
+      "seed": 20261221,
+      "stage_kind": "edsr",
+      "started_utc": "2026-12-21T10:57:51+00:00",
+      "status": "complete",
+      "target_kind": "rrns"
+    }
+  },
+  "status": "complete",
+  "total_elapsed_after_resume_s": 16361.221262348,
+  "train_role_pixel_read_started": true,
+  "training_elapsed_s": 16353.549190916994,
+  "updated_utc": "2026-12-21T14:36:58+00:00"
+}

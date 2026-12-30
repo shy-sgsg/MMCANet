@@ -1,0 +1,72 @@
+{
+  "protocol_id": "phase-l-l5-temporal-stability-exploratory-v1u",
+  "title_zh": "Phase L5 Sentinel-1 RTC 多时相稳定性与局部变化探索分析",
+  "created_date": "2026-12-18",
+  "status": "FROZEN_BEFORE_TEMPORAL_ANALYSIS_NOT_FORMAL_GATE",
+  "purpose": "对v1t已冻结获取的12个地理组、4时相、VV/VH窗口进行透明的探索性稳定性和空间局部异质性描述。该方案在读取跨时相统计前冻结，但属于采集后探索分析；不用于模型训练、选择、正式阶段晋级或clean-reference主张。",
+  "inputs": {
+    "acquisition_protocol": "protocols/phase_l/phase_l_l5_mpc_sentinel1_12group_window_read_v1t.json",
+    "acquisition_protocol_sha256": "0940b9c3f60ad0c5d39398e238f6be2b1963d62c9e536c88daa68c2e8ff4efb4",
+    "acquisition_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_window_manifest.json",
+    "independent_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_independent_audit.json",
+    "qualification_summary": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_qualification_summary.json",
+    "require_all_96_asset_hashes_to_match_independent_audit": true,
+    "pixel_values": "provider float32 RTC values read unchanged; no dB/log conversion, clipping, resampling, interpolation, or per-scene scaling"
+  },
+  "scope": {
+    "groups": ["URB-01", "AGR-01", "FOR-01", "URB-02", "AGR-02", "FOR-02", "URB-03", "AGR-03", "FOR-03", "WAT-03", "URB-04", "FOR-04"],
+    "dates_per_group": 4,
+    "polarizations": ["vv", "vh"],
+    "window_shape_pixels": [256, 256],
+    "alignment_tolerance_m": 0.01,
+    "unaligned_groups": "report per-window distribution and within-window heterogeneity only; do not compute pixelwise temporal correlations, differences, or stability",
+    "worldcover_2021": "ancillary group description only; never treated as 2026 pixel-level ground truth"
+  },
+  "estimands": {
+    "per_acquisition": [
+      "valid pixel count and fraction",
+      "raw RTC mean, median, standard deviation, and p05/p95",
+      "90 m neighborhood local coefficient of variation distribution; only fully valid 9x9 windows; median/p90/p95"
+    ],
+    "aligned_group_per_polarization": [
+      "six date-pair spatial Pearson correlations over pairwise common valid pixels",
+      "date-pair signed mean difference, median absolute difference, p95 absolute difference, and RMSE in source RTC value units",
+      "per-pixel four-date temporal CV and normalized range distributions over the intersection mask; median/p90/p95"
+    ],
+    "local_variation_definition": "For each acquisition, compute the coefficient of variation within each fully valid 9x9 neighborhood (nominally 90 m × 90 m at 10 m posting). This mixes speckle, edges, texture, and geophysical heterogeneity and is not a speckle-only metric.",
+    "temporal_cv_definition": "Population standard deviation across the four date samples divided by their arithmetic mean for pixels with positive four-date mean. This combines measurement variability, registration residuals, and real scene change; it is not a noise estimator.",
+    "correlation_definition": "Ordinary Pearson correlation across spatial pixels in the exact frozen window, calculated only for assets whose audited CRS, pixel spacing, shape and window affine agree within 0.01 m. No resampling or mask filling."
+  },
+  "masking_and_numeric_rules": {
+    "valid": "existing v1t valid_mask; all inputs must be finite and nonnegative",
+    "pairwise": "intersection of the two dates' valid masks",
+    "four_date": "intersection of all four dates' valid masks for each polarization",
+    "neighborhood": "only 9x9 windows with all 81 pixels valid",
+    "zero_mean_epsilon": 1e-12,
+    "minimum_pairwise_pixels": 1000,
+    "if_minimum_not_met": "write the metric as undefined with an explicit reason; never lower the threshold after seeing results",
+    "constant_or_nonfinite_correlation": "write undefined with an explicit reason"
+  },
+  "outputs": {
+    "directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_exploratory_20261218_v1u",
+    "files": ["analysis_manifest.json", "per_acquisition_statistics.csv", "pairwise_temporal_statistics.csv", "four_date_stability_statistics.csv", "temporal_correlation_by_group.png", "local_heterogeneity_by_group.png"],
+    "refuse_overwrite": true
+  },
+  "prohibited": [
+    "model training or checkpoint selection",
+    "test, evaluation_l4, l6_evaluation, or stress access",
+    "resampling, grid repair, interpolation, or mask imputation",
+    "claim that correlation is noise correlation or that four-date variation is speckle alone",
+    "claim that no clean reference means recovery accuracy is measured",
+    "treating provisional candidate IDs or WorldCover 2021 classes as ground-truth labels",
+    "formal phase promotion or gate modification"
+  ],
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "license": "CC-BY-4.0; retain source attribution to Microsoft Planetary Computer and Copernicus Sentinel-1 when redistributing derived figures/tables."
+}

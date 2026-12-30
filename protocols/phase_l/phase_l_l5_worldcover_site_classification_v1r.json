@@ -1,0 +1,93 @@
+{
+  "protocol_id": "phase-l-l5-worldcover-site-classification-v1r",
+  "title_zh": "Phase L5 WorldCover 2021 候选站点地表类型核验",
+  "status": "FROZEN_BEFORE_WORLDCOVER_PIXEL_READS",
+  "created_date": "2026-12-18",
+  "candidate_protocol": "protocols/phase_l/phase_l_l5_mpc_geography_candidate_screen_v1q.json",
+  "candidate_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_independent_audit.json",
+  "source": {
+    "product": "ESA WorldCover 10 m 2021 v200 Map layer",
+    "official_data_access": "https://esa-worldcover.org/en/data-access",
+    "official_dataset_doi": "https://doi.org/10.5281/zenodo.7254221",
+    "license": "CC-BY-4.0",
+    "bucket_base_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+    "tile_grid": "3 by 3 degree COG tiles; tile ID is southwest corner derived by floor(latitude/3)*3 and floor(longitude/3)*3",
+    "asset_name_template": "ESA_WorldCover_10m_2021_v200_{tile_id}_Map.tif",
+    "dataset_year": 2021,
+    "nominal_resolution_m": 10,
+    "crs": "EPSG:4326",
+    "data_type": "uint8",
+    "landcover_classes": {
+      "10": "tree_cover",
+      "20": "shrubland",
+      "30": "grassland",
+      "40": "cropland",
+      "50": "built_up",
+      "60": "bare_sparse_vegetation",
+      "70": "snow_ice",
+      "80": "permanent_water",
+      "90": "herbaceous_wetland",
+      "95": "mangroves",
+      "100": "moss_lichen"
+    }
+  },
+  "sites": [
+    {"candidate_id": "URB-01", "longitude": -9.1393, "latitude": 38.7223, "tile_id": "N36W012"},
+    {"candidate_id": "AGR-01", "longitude": -93.5000, "latitude": 42.0000, "tile_id": "N42W096"},
+    {"candidate_id": "FOR-01", "longitude": -123.1207, "latitude": 49.2827, "tile_id": "N48W126"},
+    {"candidate_id": "URB-02", "longitude": 36.8219, "latitude": -1.2921, "tile_id": "S03E036"},
+    {"candidate_id": "AGR-02", "longitude": -60.3000, "latitude": -34.2000, "tile_id": "S36W063"},
+    {"candidate_id": "FOR-02", "longitude": -60.0217, "latitude": -3.1190, "tile_id": "S06W063"},
+    {"candidate_id": "URB-03", "longitude": 77.2090, "latitude": 28.6139, "tile_id": "N27E075"},
+    {"candidate_id": "AGR-03", "longitude": 32.0000, "latitude": 46.5000, "tile_id": "N45E030"},
+    {"candidate_id": "FOR-03", "longitude": 11.2000, "latitude": 0.5000, "tile_id": "N00E009"},
+    {"candidate_id": "WAT-03", "longitude": 105.8000, "latitude": 10.0000, "tile_id": "N09E105"},
+    {"candidate_id": "URB-04", "longitude": -46.6333, "latitude": -23.5505, "tile_id": "S24W048"},
+    {"candidate_id": "FOR-04", "longitude": 25.0000, "latitude": 64.0000, "tile_id": "N63E024"}
+  ],
+  "window_and_summary_rules": {
+    "physical_window_meters": [2560, 2560],
+    "window_center": "candidate coordinate",
+    "wgs84_extent_formula": {
+      "latitude_half_degrees": "1.28 / 110.574",
+      "longitude_half_degrees": "1.28 / (111.320 * cos(latitude_degrees))"
+    },
+    "window_read": "read the full WorldCover Map pixels intersecting the frozen 2.56 km square extent; do not resample or change class IDs",
+    "valid_values": [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100],
+    "unknown_or_nodata": "record separately; do not map to another class",
+    "per_site_broad_class_threshold_fraction": 0.40,
+    "broad_class_mapping": {
+      "urban": [50],
+      "agriculture": [40],
+      "forest": [10],
+      "water": [80],
+      "wetland_mangrove": [90, 95],
+      "other_or_mixed": [20, 30, 60, 70, 100]
+    },
+    "minimum_valid_fraction_per_window": 0.90,
+    "diversity_gate": "for a broad class to count, at least one site window must have >=40 percent of valid pixels in that class; the gate passes only if at least 3 of urban/agriculture/forest/water count, otherwise record FAIL and do not claim the proposed 4-type diversity",
+    "interpretation": "WorldCover 2021 labels only characterize the 2021 product window; they are not ground truth for 2026 and do not establish 2026 land-cover stability."
+  },
+  "read_limits": {
+    "per_tile_http_range_preflight_bytes": 65536,
+    "per_tile_tcp_bytes_received_max": 12582912,
+    "all_12_tiles_tcp_bytes_received_max": 150994944,
+    "http_timeout_seconds": 30,
+    "worker_wall_timeout_seconds": 180,
+    "worker_idle_timeout_seconds": 90,
+    "automatic_retry": false,
+    "on_any_read_or_quality_failure_zh": "停止后续tile；保留已完成的小窗口及失败清单，不重试。"
+  },
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r",
+  "planned_outputs": ["{candidate_id}.npz (one compact array per site)", "worldcover_site_manifest.json", "worldcover_classification_summary.json"],
+  "scope_flags": {
+    "worldcover_pixels_read": false,
+    "sar_cog_opened": false,
+    "sar_pixels_read": false,
+    "training_started": false,
+    "test_set_accessed": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  }
+}

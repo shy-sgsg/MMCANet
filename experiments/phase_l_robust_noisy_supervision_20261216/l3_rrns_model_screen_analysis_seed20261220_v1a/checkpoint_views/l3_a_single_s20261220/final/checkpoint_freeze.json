@@ -1,0 +1,11 @@
+{
+  "analysis_checkpoint_variant": "final",
+  "checkpoint": "checkpoints/last.pt",
+  "checkpoint_sha256": "c28f651b5e3fdf9daf507326a1712cf60c487a537e14c180a515575a32268be7",
+  "config_sha256": "fe6abb9b96ee6443e883a64f2765521a17e1a790daf4ea935bb5883ccd38935f",
+  "manifest_sha256": "7b90727a5448fcaac166ed1f5caabfa754c142c42f0a32786a2ed7ff0d9ced98",
+  "original_run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_a_single_s20261220",
+  "run_id": "l3_a_single_s20261220",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

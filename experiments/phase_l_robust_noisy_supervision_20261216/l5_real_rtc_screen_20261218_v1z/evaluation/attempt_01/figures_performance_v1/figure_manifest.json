@@ -1,0 +1,30 @@
+{
+  "title_zh": "Phase L5真实RTC探索组RMSE比较图",
+  "created_utc": "2026-12-21T15:00:56+00:00",
+  "source_csv": "experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/evaluation/attempt_01/development_group_summary.csv",
+  "source_csv_sha256": "b316c2535faccff11c1105626fa4565bbd9562711210402ec31f1f0f2f440154",
+  "evaluation_manifest_sha256": "9261e3c4c218519db65bdb2ead1ddc0b7227f45b44c34f5a042370c68bb3220a",
+  "generator_sha256": "73d086666ecbc39927ba004496b49b224262a7362d70c944d7960746409ade21",
+  "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "group_ids": [
+    "AGR-03",
+    "FOR-03",
+    "FOR-04",
+    "URB-04"
+  ],
+  "method_ids": [
+    "bicubic",
+    "lee_bicubic",
+    "edsr_m1",
+    "edsr_m3_equal",
+    "edsr_rrns",
+    "dn_sr_m1"
+  ],
+  "aggregation_zh": "每组RMSE作一个点；黑色菱形为四组等权均值。未计算或显示置信区间。",
+  "claim_boundary_zh": "四个曾访问探索组与M3含噪伪目标的一致性描述，不代表clean SAR恢复或独立泛化。",
+  "outputs": {
+    "l5_group_rmse_comparison.png": "435449ce8887fc87e7462f1176686ed6165e8c47cae584d860473a918f6ad95c",
+    "l5_group_rmse_comparison.pdf": "97081502a4fd41d134f24b1a8259124de400ec350e7408a2040acb4f784586c4"
+  }
+}

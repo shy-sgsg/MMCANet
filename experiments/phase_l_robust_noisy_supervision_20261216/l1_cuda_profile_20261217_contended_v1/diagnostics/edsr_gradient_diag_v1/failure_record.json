@@ -1,0 +1,10 @@
+{
+  "status": "DIAGNOSTIC_OUTPUT_FAILED",
+  "exception_type": "ValueError",
+  "exception": "Out of range float values are not JSON compliant: inf",
+  "measurement_recovered": false,
+  "affected_run": "edsr_gradient_diag_v1",
+  "original_profile_failure_preserved": "../status.json",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

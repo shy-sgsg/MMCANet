@@ -1,0 +1,214 @@
+{
+  "title_zh": "Phase L5 v1z训练与探索评价独立完整性核验",
+  "status": "passed",
+  "created_utc": "2026-12-21T14:53:14+00:00",
+  "run_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z",
+  "audit_script_sha256": "01fdaa868ac9719f01637d2472ccf3e83ba323acd0ffe3340e02d5a2fc550f67",
+  "training_stage_count": 10,
+  "checkpoint_count": 100,
+  "evaluation_row_counts": {
+    "development_per_anchor_metrics.csv": 192,
+    "development_group_summary.csv": 48,
+    "development_method_summary.csv": 12
+  },
+  "checks": [
+    {
+      "check": "run_completed_and_checkpoints_frozen",
+      "passed": true,
+      "detail": {
+        "status": "complete",
+        "model_checkpoints_frozen": true
+      }
+    },
+    {
+      "check": "protocol_hash",
+      "passed": true,
+      "detail": {
+        "expected": "ecf928e6716ede4d13462addb6a97d875819e51b44db3b305a52881e699bd75a",
+        "actual": "ecf928e6716ede4d13462addb6a97d875819e51b44db3b305a52881e699bd75a"
+      }
+    },
+    {
+      "check": "frozen_config_hash",
+      "passed": true,
+      "detail": {
+        "expected": "11d3a29230fbd837e66a99fbf9644a298d2793c18b0da55f0c6a889e1cc29ed8",
+        "actual": "11d3a29230fbd837e66a99fbf9644a298d2793c18b0da55f0c6a889e1cc29ed8"
+      }
+    },
+    {
+      "check": "source_hashes",
+      "passed": true,
+      "detail": {
+        "count": 8,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "frozen_input_and_l2_hashes",
+      "passed": true,
+      "detail": {
+        "input_count": 7,
+        "input_mismatches": [],
+        "l2_expected": "06f8e32367229e42873f5688ddbdeb4efcad725fcbe1d2c8d535cbf17bd40b7f",
+        "l2_actual": "06f8e32367229e42873f5688ddbdeb4efcad725fcbe1d2c8d535cbf17bd40b7f"
+      }
+    },
+    {
+      "check": "ten_training_stages",
+      "passed": true,
+      "detail": {
+        "vh_dn_sr_stage1": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1319.9758047909709,
+          "peak_allocated_bytes": 385017344,
+          "finite_training_diagnostics": true
+        },
+        "vh_dn_sr_stage2": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 2132.740275480959,
+          "peak_allocated_bytes": 497678848,
+          "finite_training_diagnostics": true
+        },
+        "vh_edsr_m1": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1601.6542998270015,
+          "peak_allocated_bytes": 498352640,
+          "finite_training_diagnostics": true
+        },
+        "vh_edsr_m3_equal": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1601.8465543189668,
+          "peak_allocated_bytes": 489347072,
+          "finite_training_diagnostics": true
+        },
+        "vh_edsr_rrns": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1601.7550137609942,
+          "peak_allocated_bytes": 491709440,
+          "finite_training_diagnostics": true
+        },
+        "vv_dn_sr_stage1": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1312.2282664729864,
+          "peak_allocated_bytes": 385017344,
+          "finite_training_diagnostics": true
+        },
+        "vv_dn_sr_stage2": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1976.1813481230056,
+          "peak_allocated_bytes": 497678848,
+          "finite_training_diagnostics": true
+        },
+        "vv_edsr_m1": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1602.6394824929885,
+          "peak_allocated_bytes": 486984704,
+          "finite_training_diagnostics": true
+        },
+        "vv_edsr_m3_equal": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1601.5204501349945,
+          "peak_allocated_bytes": 489347072,
+          "finite_training_diagnostics": true
+        },
+        "vv_edsr_rrns": {
+          "passed": true,
+          "updates": 51,
+          "final_update": 5000,
+          "checkpoint_count": 10,
+          "elapsed_s": 1601.683146627969,
+          "peak_allocated_bytes": 491709440,
+          "finite_training_diagnostics": true
+        }
+      }
+    },
+    {
+      "check": "evaluation_manifest_hash_and_status",
+      "passed": true,
+      "detail": {
+        "expected": "9261e3c4c218519db65bdb2ead1ddc0b7227f45b44c34f5a042370c68bb3220a",
+        "actual": "9261e3c4c218519db65bdb2ead1ddc0b7227f45b44c34f5a042370c68bb3220a",
+        "status": "complete_exploratory_noisy_target_consistency"
+      }
+    },
+    {
+      "check": "evaluation_csv_hashes_counts_and_finite_values",
+      "passed": true,
+      "detail": {
+        "development_per_anchor_metrics.csv": {
+          "passed": true,
+          "rows": 192,
+          "expected_rows": 192,
+          "finite": true,
+          "unique_anchor_method_rows": true
+        },
+        "development_group_summary.csv": {
+          "passed": true,
+          "rows": 48,
+          "expected_rows": 48,
+          "finite": true
+        },
+        "development_method_summary.csv": {
+          "passed": true,
+          "rows": 12,
+          "expected_rows": 12,
+          "finite": true
+        }
+      }
+    },
+    {
+      "check": "original_qualitative_figure_hashes",
+      "passed": true,
+      "detail": {
+        "count": 8,
+        "hashes_match": true
+      }
+    },
+    {
+      "check": "scope_and_claim_boundaries",
+      "passed": true,
+      "detail": {
+        "run_project_test_accessed": false,
+        "run_l6_evaluation_accessed": false,
+        "run_stress_accessed": false,
+        "evaluation_scope_flags": {
+          "evaluation_l4_accessed": false,
+          "l6_evaluation_accessed": false,
+          "project_test_accessed": false,
+          "stress_accessed": false
+        },
+        "untouched_confirmation_or_test": false,
+        "clean_reference_claim": false
+      }
+    }
+  ],
+  "interpretation_zh": "此核验只验证既有哈希、日志、冻结checkpoint及探索性noisy-pseudo-target结果的完整性；不构成clean SAR恢复、独立泛化或阶段晋级证据。"
+}

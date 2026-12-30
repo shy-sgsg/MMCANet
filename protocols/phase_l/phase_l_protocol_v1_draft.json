@@ -1,0 +1,486 @@
+{
+  "title": "MMCANet Phase L 鲁棒含噪监督与高性能 SAR 联合恢复",
+  "protocol_version": "v1-draft",
+  "status": "DRAFT_NOT_FROZEN",
+  "created_utc_date": "2026-12-16",
+  "base_commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+  "branch": "codex/phase-l-robust-noisy-supervision",
+  "scope": "仅在新 Phase L synthetic cohort 开展探索；不改 Phase K 历史结果、冻结协议、统计门槛或裁决",
+  "data_boundary": {
+    "data_source": "程序化生成的 normalized synthetic intensity，不是经定标真实 SAR 产品",
+    "hr_shape": [
+      128,
+      128
+    ],
+    "lr_shape": [
+      64,
+      64
+    ],
+    "scale_factor": 2,
+    "roles": {
+      "train": {
+        "group_count": 1024,
+        "id_range_half_open": [
+          1000000000,
+          1000001024
+        ]
+      },
+      "development": {
+        "group_count": 256,
+        "id_range_half_open": [
+          1010000000,
+          1010000256
+        ]
+      },
+      "evaluation": {
+        "group_count": 512,
+        "id_range_half_open": [
+          1020000000,
+          1020000512
+        ],
+        "purpose": "reserved for later L6 formal evaluation; distinct from L4 independent evaluation"
+      },
+      "stress_namespace": {
+        "group_count": 4096,
+        "id_range_half_open": [
+          1030000000,
+          1030004096
+        ],
+        "purpose": "reserved for later L6 stress evaluation; distinct from L4 and L6 evaluation"
+      },
+      "l4_development": {
+        "group_count": 256,
+        "id_range_half_open": [
+          1015000000,
+          1015000256
+        ],
+        "purpose": "L4 one-factor development; distinct from L1 development"
+      },
+      "l4_evaluation": {
+        "group_count": 512,
+        "id_range_half_open": [
+          1025000000,
+          1025000512
+        ],
+        "purpose": "one-time L4 independent evaluation after all four predeclared mode checkpoints are frozen; not used for mode selection"
+      }
+    },
+    "scene_types": [
+      "uniform_background",
+      "continuous_texture",
+      "multilevel_steps",
+      "thin_lines",
+      "geometric_shapes",
+      "sparse_bright_points",
+      "texture_bright_mixture",
+      "multiscale_nonstationary"
+    ],
+    "degradation": {
+      "psf": "normalized Gaussian convolution with reflect boundary, then 2x2 area average",
+      "default_looks": 4,
+      "looks_levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "intensity_multiplier": "Gamma(shape=L, scale=1/L), mean 1 and variance 1/L",
+      "target_clipping": false,
+      "input_noise_spatial_sigma_lr_pixels": [
+        0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "input_reference_noise_correlation": "separate latent-Gaussian parameter; requested and empirical values recorded",
+      "reference_reference_noise_correlation": "separate latent-Gaussian parameter; covariance constraint rho_rr >= rho_ir^2 is validated",
+      "registration_shift_hr_pixels": [
+        0,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "local_radiometric_change_fraction": [
+        0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "local_change_region": "fixed central 32x64 HR area; reference-specific sign",
+      "paired_noise": "group-keyed deterministic fields; identical parent scene and input-noise seed across paired reference-count conditions"
+    },
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "l0": {
+    "phase_k_read_only_audit": "PASS",
+    "historical_numeric_results_and_gates_changed": false,
+    "screen_writer_duplicate_protection": "implemented and unit tested",
+    "edge_metric_contract": "reference decides applicability; edge-free references yield NOT_APPLICABLE; vanished predicted edges receive fixed maximum penalties; no failed sample filtering",
+    "virtual_pipeline": "CPU training, checkpoint freeze, strict load, inference, per-group writing, paired statistics and plot"
+  },
+  "l1": {
+    "matrix": [
+      {
+        "id": "L1-A",
+        "architecture": "Direct-HR",
+        "training_target": "clean HR target"
+      },
+      {
+        "id": "L1-B",
+        "architecture": "Direct-HR",
+        "training_target": "independent noisy HR reference"
+      },
+      {
+        "id": "L1-C",
+        "architecture": "EDSR-Joint",
+        "training_target": "clean HR target"
+      },
+      {
+        "id": "L1-D",
+        "architecture": "EDSR-Joint",
+        "training_target": "independent noisy HR reference"
+      },
+      {
+        "id": "L1-E",
+        "architecture": "DN to SR",
+        "training_target": "stage 1 clean LR; stage 2 clean HR"
+      },
+      {
+        "id": "L1-F",
+        "architecture": "DN to SR",
+        "training_target": "stage 1 independent noisy LR reference; stage 2 independent noisy HR reference"
+      }
+    ],
+    "selection": "mean per-image PSNR on clean development target; evaluation role remains unopened until checkpoint freeze",
+    "common_updates_per_arm": 20000,
+    "development_seed": 20261217,
+    "formal_reference_updates": 20000,
+    "cascade_budget": "same total updates as single-stage methods; split evenly between stages and put odd remainder in stage 2",
+    "batch_size": 64,
+    "batch_selection_rule": "largest profiled batch for which all four production stage models complete without CUDA OOM; one common batch is used by all six arms",
+    "initial_development_screen": {
+      "status": "FROZEN",
+      "seed": 20261217,
+      "updates_per_arm": 20000,
+      "batch_size": 64,
+      "learning_rate": 0.0003,
+      "features": 32,
+      "blocks": 8,
+      "device": "cuda:0",
+      "amp_enabled": true,
+      "selection_every_updates": 500,
+      "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1",
+      "evaluation_role_opened": false,
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "amp_scaler": {
+      "enabled_for_cuda": true,
+      "init_scale": 4096,
+      "growth_interval": 1000000,
+      "rationale": "Same-seed EDSR-Joint diagnostic overflowed conv_last.bias on step 1 at PyTorch default scale 65536; fixed scale 4096 produced finite gradients and loss for 10/10 diagnostic steps. Growth interval exceeds the maximum 30000-update matrix budget; any nonfinite loss or gradient still fails the run.",
+      "status": "diagnostic_supported; applied to profile and L1 training"
+    },
+    "cuda_profile": {
+      "entrypoint": "scripts/phase_l_cuda_profile.py",
+      "batch_sizes": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "models": [
+        "Direct-HR",
+        "EDSR-Joint",
+        "DN→SR stage 1",
+        "DN→SR stage 2"
+      ],
+      "optimizer_and_precision": "Adam, CUDA FP16 autocast, GradScaler init_scale=4096, growth_interval=1000000",
+      "warmup_steps": 2,
+      "measured_steps": 8,
+      "measurement": "training forward/backward/optimizer steps; CPU batch selection and host-to-device copy included; degradation generation and checkpoint evaluation excluded",
+      "concurrency_guard": "default fail closed on foreign CUDA compute processes; a run may explicitly allow a PID only when its live command line contains scripts/score_d2a_r10.py, recording the full command and nvidia-smi row. Any other foreign process still blocks. Throughput under contention is reported as contended and is not treated as idle-device performance.",
+      "status": "COMPLETE_CONTENDED; 16/16 trials pass at all four batches; maximum shared batch is 64",
+      "results_path": "experiments/phase_l_robust_noisy_supervision_20261216/l1_cuda_profile_20261217_contended_amp4096_v1/results.json",
+      "results_sha256": "a637356d06b516c057983d302d4602ce8ee605dcd4906b54724403fbae71232e",
+      "resource_snapshot": "experiments/phase_l_robust_noisy_supervision_20261216/l1_cuda_preflight_20261217_r15.txt"
+    },
+    "resource_authorization": {
+      "gpu_training_authorized": true,
+      "hard_gpu_hour_cap": false,
+      "authorization_source": "用户已授权继续 Phase L GPU 工作，并明确不设 6 GPU 小时硬上限；依据预登记 updates、收敛扩展规则和设备失败条件执行"
+    },
+    "convergence_rule": "validate every 500 updates; fit OLS slope over the final 25% of clean-development validation points. If any arm slope exceeds 0.02 dB per 1000 updates at 20000 or 25000 updates, rerun the entire paired matrix from its matched seed initialization at the next common budget (25000 or 30000); select checkpoints only from clean development and do not extend one arm alone",
+    "extension_policy": {
+      "budgets_per_arm": [
+        20000,
+        25000,
+        30000
+      ],
+      "trigger": "any arm exceeds the predeclared convergence slope threshold at a common budget below 30000",
+      "execution": "rerun every paired arm from the same seed, initialization and dataset manifest into a new unique output directory at the next common update budget",
+      "resume_scope": "--resume is only for interruption recovery with an identical budget/config/source; never use it to convert a completed or partial shorter-budget matrix into a longer-budget run",
+      "preserve_prior_budget_runs": true
+    },
+    "failure_rule": "nonfinite loss/gradient/output or CUDA OOM marks that run failed; preserve logs and failure state",
+    "initial_screen_time_reference_hours": null,
+    "initial_screen_time_is_hard_cap": false,
+    "formal_expansion_requires_separate_budget": false
+  },
+  "l2": {
+    "reference_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "policies": [
+      "single reference",
+      "fixed first-M mean",
+      "dynamic random-M mean"
+    ],
+    "paired_controls": [
+      "same groups",
+      "same input noise",
+      "same initialization per seed",
+      "same update count",
+      "same clean development selection"
+    ],
+    "gradient_variance": "fixed model and input batch; resample reference subsets and report mean/max coordinate variance and gradient norm dispersion",
+    "theory": "Var(mean)=sigma^2*(1+(M-1)*rho)/M for equal variance/equicorrelation; target bias sum(b_i)/M is separate and is not removed by averaging",
+    "theory_monte_carlo_check": {
+      "distribution": "equal-variance Gaussian additive noise generated by a shared common factor plus independent private factors; this is an algebra/code check, not the Gamma intensity degradation or a SAR performance experiment",
+      "single_reference_noise_variance": 0.25,
+      "reference_counts": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "pairwise_correlations": [
+        0.0,
+        0.3,
+        0.8
+      ],
+      "trials_per_condition": 100000,
+      "seed": 81,
+      "estimator": "unbiased sample variance across trial-wise reference means",
+      "numerical_check": "absolute Monte Carlo minus theoretical variance must be at most 5*theoretical_variance*sqrt(2/(trials-1)); this is a code/algebra check only, not a scientific promotion gate",
+      "reported_outputs": [
+        "theoretical variance",
+        "Monte Carlo variance",
+        "relative error",
+        "estimated Monte Carlo standard error"
+      ]
+    }
+  },
+  "l3": {
+    "matrix": [
+      "single noisy reference MSE",
+      "eight-reference equal mean",
+      "pixel-median robust fusion",
+      "cross-reference reliability weighted fusion",
+      "reliability weighting plus estimated local-change loss mask",
+      "oracle variance/stability weights for mechanism diagnosis only"
+    ],
+    "reliability_candidate": "per-pixel exponential weight from absolute deviation to cross-reference median scaled by median absolute deviation",
+    "change_candidate": "per-image robust threshold on maximum relative reference deviation; dilation and valid-pixel mask are recorded",
+    "oracle": "known clean reference scenes, known clean target and Gamma variance; diagnostic only",
+    "target_bias_monte_carlo_check": {
+      "distribution": "Gamma multiplicative intensity noise built from one shared Gamma component plus independent private Gamma components; each reference marginal is Gamma(shape=L, rate=L), with exact pairwise correlation rho",
+      "looks": 4,
+      "reference_count": 8,
+      "clean_intensity_levels": [
+        0.05,
+        0.5,
+        0.9
+      ],
+      "reference_correlations": [
+        0.0,
+        0.3,
+        0.8
+      ],
+      "trials_per_condition": 100000,
+      "seed": 20261216,
+      "estimators": [
+        "equal mean",
+        "pixel median",
+        "current reliability_reference_weights with temperature=1.0 and epsilon=1e-4"
+      ],
+      "metrics": [
+        "signed bias",
+        "bias Monte Carlo standard error",
+        "variance",
+        "mean squared error",
+        "empirical reference correlation"
+      ],
+      "interpretation": "mechanism diagnostic only; no model training or promotion gate; no scene change, registration error, spatial structure, or real SAR claim"
+    },
+    "change_mask_monte_carlo_check": {
+      "design": "single-factor local radiometric change with independent per-pixel Gamma multipliers; fixed looks=4, references=8, reference-reference correlation=0, no registration shift",
+      "scene": "256 Monte Carlo replications of a 64x64 normalized scalar scene with a horizontal bright line and a separated bright point; a 16x16 central homogeneous region is changed in exactly one reference",
+      "change_fractions": [
+        0.0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "noise_seed": 20261216,
+      "estimator": "current estimate_reference_change_mask with robust_z=4.0, dilation_size=3, epsilon=0.02; no threshold tuning",
+      "metrics": [
+        "group-macro false positive rate",
+        "group-macro true positive rate",
+        "group-macro false negative rate",
+        "precision",
+        "95% normal interval across Monte Carlo replications"
+      ],
+      "interpretation": "isolated change-mask mechanism diagnostic only; not a scene-level calibration, model experiment, or real SAR claim"
+    },
+    "decision_boundary": "weights are candidates, not presumed unbiased; measure radiometric bias, bright structures and edge retention"
+  },
+  "l4": {
+    "one_factor_development_conditions": {
+      "psf_sigma": [
+        0.5,
+        0.8,
+        1.0,
+        1.2
+      ],
+      "intensity_scale": [
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.4
+      ],
+      "input_noise_spatial_sigma_lr_pixels": [
+        0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "input_reference_noise_correlation": [
+        0,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "reference_reference_noise_correlation": [
+        0,
+        0.1,
+        0.3,
+        0.6
+      ],
+      "registration_shift_hr_pixels": [
+        0,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "local_radiometric_change_fraction": [
+        0,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "input_looks": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "reference_looks": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "separate_axes": [
+      "input spatial noise correlation",
+      "input-reference noise correlation",
+      "reference-reference noise correlation"
+    ],
+    "candidate_training_modes": [
+      "fixed degradation",
+      "random degradation",
+      "degradation-conditioned output-affine candidate",
+      "RRNS robust supervision"
+    ],
+    "do_not": [
+      "run the full factorial",
+      "confound target contamination with inference input degradation",
+      "use evaluation results to select a model"
+    ],
+    "axis_isolation": {
+      "input_looks": "vary input Gamma looks while reference looks stay at 4",
+      "reference_looks": "vary noisy HR-reference Gamma looks while input looks stay at 4",
+      "input_reference_noise_correlation": "vary only input/reference noise dependence; keep marginal noise and inference input construction fixed",
+      "reference_reference_noise_correlation": "vary reference-reference dependence only",
+      "registration_shift_hr_pixels": "reference-only geometry perturbation",
+      "local_radiometric_change_fraction": "reference-only local intensity perturbation",
+      "input_noise_spatial_sigma_lr_pixels": "input-only spatial noise correlation",
+      "psf_sigma": "input degradation; HR target scene is unchanged",
+      "intensity_scale": "scene radiometric scale, applied consistently to clean target and SAR input"
+    },
+    "conditioner_contract": {
+      "inference_available_features": [
+        "input_looks",
+        "psf_sigma",
+        "intensity_scale",
+        "input_noise_spatial_sigma"
+      ],
+      "excluded_target_only_features": [
+        "reference_looks",
+        "input_reference_noise_correlation",
+        "reference_reference_noise_correlation",
+        "registration_shift_hr_pixels",
+        "local_radiometric_change_fraction"
+      ],
+      "interpretation": "条件输出仿射仅测试已知输入退化参数可用时的候选；若真实推理无这些参数，不能宣称为可部署条件模型"
+    }
+  },
+  "l5": {
+    "anonymous_access_attempt": "completed; evidence in experiments/phase_l_robust_noisy_supervision_20261216/l5_cdse_anonymous_probe.json",
+    "metadata_and_nodes": "reachable without credentials",
+    "product_download": "anonymous 1-byte Range returned HTTP 401; no response body or product bytes read",
+    "next_step": "resume product access only when a Copernicus Data Space token is available; metadata alone does not qualify product radiometry or groups"
+  },
+  "l6": {
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "RMSE",
+      "MAE",
+      "homogeneous-region residual standard deviation",
+      "edge position/amplitude/width/direction/missing fraction",
+      "thin-line structure",
+      "bright peak error",
+      "bright-region integral error",
+      "false bright fraction",
+      "radiometric bias",
+      "parameters",
+      "convolution MACs when fully covered",
+      "peak memory",
+      "inference latency"
+    ],
+    "formal_seed_count": 3,
+    "noisy_vs_clean_gate": "one-sided 95% paired lower confidence bound greater than -0.15 dB",
+    "candidate_joint_gain_gate": "point estimate at least +0.05 dB and one-sided 95% paired lower bound above zero against the strongest eligible same-supervision baseline; structure/radiometry guards and capacity-matched mechanism control required",
+    "evaluation_policy": "new evaluation and stress roles, complete group-paired coverage; no historical test image or metric access"
+  },
+  "l4_implementation": {
+    "runner": "scripts/phase_l_robustness_runner.py",
+    "design": "当前CPU微型screen复用L1 development且looks同时扰动输入与参考；现有8维condition_vectors还包含目标专属相关/错位/变化信息，不能用于inference-available conditioning。正式L4运行前须使用独立l4_development/l4_evaluation命名空间，分开input_looks/reference_looks，条件分支仅使用预登记推理可用的输入退化参数，在四种模式checkpoint全部冻结后对预登记四臂作一次独立评价；该评价不用于再选模，L6 evaluation/stress另用独立组",
+    "status": "cpu_micro_screen_passed; independent_cohort_factor_isolation_and_conditioner_leakage_rework_required",
+    "candidate_is_validated": false
+  },
+  "current_execution_status": {
+    "l1_l2_l4_code_and_cpu_virtual_runs": "implemented; four-mode L4 micro screen and full Phase L unit suite passed on CPU",
+    "cuda_throughput_profile": "complete under recorded contention; 16/16 trial profiles pass at batch 8/16/32/64 using GradScaler scale 4096; batch64 selected as largest passing common batch",
+    "gpu_training": "运行中；L1初始六臂development screen冻结为每臂20,000 updates、seed 20261217、batch64。臂映射：A Direct-HR/clean，B Direct-HR/noisy，C EDSR-Joint/clean，D EDSR-Joint/noisy。截至2026-12-17 11:52:42 CST，A/B/C均完成20,000 updates；C best/final clean-development Selection PSNR为30.7539409/30.7109032 dB（best step 11000），elapsed 6596.456秒，peak reserved 956301312 bytes，吞吐3.03193 updates/s，checkpoint SHA256 a02572eedbf5d2c79441df2b8cce639181c5cdb99a6c09b67ac813a65d97dded。D已完成并保存4000步checkpoint，train_log.csv与selection_log.csv均到step4000，clean-development Selection PSNR为29.9700583 dB；E/F待执行。RTX 3050总显存占用2622/4096 MiB，L1 PID125148占1004 MiB，另有两个外部CUDA训练进程PID335003/335005各占418/442 MiB，未干预；NVMe余量23 GiB、RAM available约9.4 GiB。test_set_accessed=false、test_set_used=false，evaluation/stress未访问；详见experiments/phase_l_robust_noisy_supervision_20261216/l1_cuda_preflight_20261217_r37.txt。",
+    "protocol_freeze": "L1 initial development screen frozen; other Phase L conditions remain draft",
+    "formal_evaluation": "not run"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "asset_sample_written": false,
+  "attempt_id": "l5-mpc-berlin-asset-read-r1",
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_l5_mpc_asset_pilot --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_asset_pilot_20261218_v1",
+  "credential_or_signed_url_saved": false,
+  "ended_utc": "2026-12-18T01:37:18+00:00",
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "operator_stop_basis": "v1只规定256×256像素窗口，没有预登记网络字节上限。观察到连接接收55,256,885字节仍未生成样本后，由操作者主动停止；后续v1a补充才预先冻结12 MiB传输上限。",
+  "process_pid": 938795,
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-asset-pilot-v1",
+  "protocol_sha256": "7dac691e23c4f0f644f10fa521a8119bb39778d63dc81f5a822cd3a0431c79b0",
+  "script_sha256": "6a991a5058d4c33372de7d4097ebac2f7f4a32f6ddb3bbedb9012dd8a46b76ff",
+  "socket_observation": {
+    "bytes_received_on_process_socket": 55256885,
+    "bytes_sent_on_process_socket": 1867,
+    "interpretation": "本进程与本地代理之间的TCP计数；ss -ti显示last receive约0.2秒前，因此当时仍有接收活动。v1协议没有预先登记网络字节硬上限；累计流量超过256×256样本的预期后，操作者停止。无法仅凭TCP计数区分各HTTP请求的字节。",
+    "last_received_packet_age_ms_at_stop_observation": 207,
+    "last_sent_packet_age_ms_at_stop_observation": 238529,
+    "local_proxy_peer": "127.0.0.1:7897"
+  },
+  "ss_interpretation_correction": "此前将lastsnd与lastrcv字段差值误写为接收空闲时长；ss -ti实际表示last receive age约207 ms，故当时仍有接收活动。",
+  "status": "STOPPED_TRANSFER_STALL",
+  "stress_accessed": false,
+  "termination": "SIGTERM; command session exit code 143",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_started": false
+}

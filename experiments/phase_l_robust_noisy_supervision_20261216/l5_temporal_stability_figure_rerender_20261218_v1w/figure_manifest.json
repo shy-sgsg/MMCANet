@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-18T04:29:17+00:00",
+  "figures": {
+    "local_heterogeneity_by_group.png": "77a61dfbc7796082065fa33bc5714d32d6b8184c023d57834a2d3752ea36e07c",
+    "temporal_correlation_by_group.png": "77a2aa06bdd55f02dc918057ea9ba824511ec3f318d07134e565b38a36f1e2ff"
+  },
+  "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "four_date_stability_statistics_sha256": "45594da59fbb8727281d1b86ae06144e4451cb0fab2b826c33561e2736339f22",
+  "git_head": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+  "metric_values_recomputed_or_changed": false,
+  "pairwise_temporal_statistics_sha256": "6e4a2752c257063dd8e89ec36cf5d1b008e655676bedd7b78676a1974edb5f2a",
+  "per_acquisition_statistics_sha256": "3fec34b587b7d60efbf270a385cd63ada19908d43d9391f077de70e302428745",
+  "protocol_sha256": "6cf7489e9107c1c5602ddecaeb9bab8652418a26f621043d8861ff611684acdf",
+  "source_code_sha256": "3057101e50a728efa8a8c9f7d4e0856bbb4e63f7dfeaedcc65b4d8032aecd317",
+  "status": "COMPLETE_FORMAT_ONLY_FIGURE_RERENDER",
+  "test_set_accessed": false,
+  "training_started": false,
+  "v1u_analysis_manifest_sha256": "f698dab02ae781e5f9a8f06a888d0b8927375559090270398bb0930203a20a8a"
+}

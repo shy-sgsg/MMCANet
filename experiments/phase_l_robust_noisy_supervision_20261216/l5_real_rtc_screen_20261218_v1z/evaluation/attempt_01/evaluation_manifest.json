@@ -1,0 +1,189 @@
+{
+  "anchor_count": 32,
+  "created_utc": "2026-12-21T14:37:06+00:00",
+  "development_asset_count": 32,
+  "development_assets": [
+    {
+      "asset_id": "AGR-03__20261001__VV",
+      "sample_sha256": "7e2974fd4b6ffbeae1e42584a3cdea67583f592c25a42ba53a60bdc7c60f8c25"
+    },
+    {
+      "asset_id": "AGR-03__20261013__VV",
+      "sample_sha256": "8a83ea044e523f640314065e36281d55c55bb28e5a0c0488f7f7c83208cfddbf"
+    },
+    {
+      "asset_id": "AGR-03__20261025__VV",
+      "sample_sha256": "4c789a4a7098266c4213f0cd0954abaa948b66640c2742c14ef96c497100e01e"
+    },
+    {
+      "asset_id": "AGR-03__20261106__VV",
+      "sample_sha256": "ac21cea393ad94ab3f1836b51e22fc76d5ab8138d1815031a15bc881d2f55935"
+    },
+    {
+      "asset_id": "FOR-03__20261008__VV",
+      "sample_sha256": "2eb35a65e6d3ea9ae150dc6cdd3cb3ff40f8c1361fe18971f519031ea7d42e56"
+    },
+    {
+      "asset_id": "FOR-03__20261020__VV",
+      "sample_sha256": "07e94cf5129f634b0d2e1fd070ceb15859c3c0ebe8d0b35e05b9ae8565ac00d1"
+    },
+    {
+      "asset_id": "FOR-03__20261101__VV",
+      "sample_sha256": "dcfb074d1ea32e851c4baaa2f6c9118d39f24011b593b44072bbb36e3c29b831"
+    },
+    {
+      "asset_id": "FOR-03__20261113__VV",
+      "sample_sha256": "cd97d15e3bc322a7faf40580f6b108ab994cc9af3b4a59cd6f062952efeed666"
+    },
+    {
+      "asset_id": "FOR-04__20261001__VV",
+      "sample_sha256": "4de52faf7a5bf2a156b59b8234dffa4fc100dd822615a30a0e7947cac4ca4069"
+    },
+    {
+      "asset_id": "FOR-04__20261025__VV",
+      "sample_sha256": "df2beba9a32e88ee06edbfc85b2422b9b61b4f238afac4d5ed9c2142051f740e"
+    },
+    {
+      "asset_id": "FOR-04__20261106__VV",
+      "sample_sha256": "76384b8c763e2fe8b1286a504b7fcaffaf29a60313a8629cb945d45b687b8f95"
+    },
+    {
+      "asset_id": "FOR-04__20261118__VV",
+      "sample_sha256": "4f068539f49185991a2b7b50c2dd9982d271414cd2c5c2444635acc36f0def09"
+    },
+    {
+      "asset_id": "URB-04__20261001__VV",
+      "sample_sha256": "9aef5ca4a733a0078ac89fd1961e2aef2ffa03982f6b61bf45f5c564dce38971"
+    },
+    {
+      "asset_id": "URB-04__20261013__VV",
+      "sample_sha256": "899326a6415cc6bea24c16b665ddca6fa9148cf7247d17a210b38aa7eff84f1d"
+    },
+    {
+      "asset_id": "URB-04__20261025__VV",
+      "sample_sha256": "e7dc966b2db2a3ed93428a6ac08928202feecbf4b2df648562c821e5469c36c2"
+    },
+    {
+      "asset_id": "URB-04__20261106__VV",
+      "sample_sha256": "ff32519740a09431097599fa23c640a7a0f430bbe23e943710557c6d7e36bd98"
+    },
+    {
+      "asset_id": "AGR-03__20261001__VH",
+      "sample_sha256": "737e22b9bc7cb41f1fa9fee8a23d82f34d5387878d913e74a7c2d2f2359f0719"
+    },
+    {
+      "asset_id": "AGR-03__20261013__VH",
+      "sample_sha256": "6c40ba5937d05e6a6340aca882ec27a7dbd155dae4282939ffeaf1935e87a7cf"
+    },
+    {
+      "asset_id": "AGR-03__20261025__VH",
+      "sample_sha256": "30bf557a5e58dcc725dca595bd3e49d6e1234390c22e40fe88bcebd4cc63b43e"
+    },
+    {
+      "asset_id": "AGR-03__20261106__VH",
+      "sample_sha256": "19aa62056e097a75349272c3fcdd7a90b94f52fd3f7a9ebf3e4d6b74e0c023d8"
+    },
+    {
+      "asset_id": "FOR-03__20261008__VH",
+      "sample_sha256": "f8e13076aa55113c3eabcc42ac03211012775d2eadb668df8aac9ff561115303"
+    },
+    {
+      "asset_id": "FOR-03__20261020__VH",
+      "sample_sha256": "9218b60bb8222ba6e5445739c9be791a363e8bda503e7817fb74665ea4f56614"
+    },
+    {
+      "asset_id": "FOR-03__20261101__VH",
+      "sample_sha256": "9af72cefa2749f780a8c84edee9e7ffc21157da3eccb473864140bf52047abbb"
+    },
+    {
+      "asset_id": "FOR-03__20261113__VH",
+      "sample_sha256": "6a7cb425af0611400d7f87fd1cd62c21d4a33b259d94a68656e1f6af415bce9f"
+    },
+    {
+      "asset_id": "FOR-04__20261001__VH",
+      "sample_sha256": "60d433ad6b878b7b52b104067e040191bceb3bbe7ed361d0e429767d892433e9"
+    },
+    {
+      "asset_id": "FOR-04__20261025__VH",
+      "sample_sha256": "6c00d56db7b1a6b4f5f81629612ff26a5047794e2c20db33b26356e669c75d9e"
+    },
+    {
+      "asset_id": "FOR-04__20261106__VH",
+      "sample_sha256": "bd526e8e5971ece8588a3f32e54ba94be6e952e0fb13c31665193adcfc039097"
+    },
+    {
+      "asset_id": "FOR-04__20261118__VH",
+      "sample_sha256": "86ca8087567ced533e66fb02f79979a91769b0a30ceb66a72f9b0e16dd183205"
+    },
+    {
+      "asset_id": "URB-04__20261001__VH",
+      "sample_sha256": "2299ab759bbbfd41707355ab4ae1d48b4eb0f4108e6cf59b6c0aeda06b309a24"
+    },
+    {
+      "asset_id": "URB-04__20261013__VH",
+      "sample_sha256": "88c8954bb6adef43566da780500c8512351fe5fa81f3e67ac37c78ea904704a0"
+    },
+    {
+      "asset_id": "URB-04__20261025__VH",
+      "sample_sha256": "c318467193f1aebd2880ec9862742bc4ba03ebe1e1127316cc50b17d4108776d"
+    },
+    {
+      "asset_id": "URB-04__20261106__VH",
+      "sample_sha256": "881ba0eb9eff719b22e43b1a72cba86d35c84a47d4b4bae082bd2c136d34b808"
+    }
+  ],
+  "figures": [
+    {
+      "path": "figures/AGR-03_VH_2026-10-01.png",
+      "sha256": "fdf7da18f5ed4b8cde9014cd38817f3ac0c64b1c70a42c50b2ee7de080128942"
+    },
+    {
+      "path": "figures/FOR-03_VH_2026-10-08.png",
+      "sha256": "25bff42287158f772911672727e9db7309fe434cdbbe607c815ee126cebb6d45"
+    },
+    {
+      "path": "figures/FOR-04_VH_2026-10-01.png",
+      "sha256": "e4c3f4c63ba6aa392321a2c81c44039c94a77235942c3ca34e422aa6d30bac0b"
+    },
+    {
+      "path": "figures/URB-04_VH_2026-10-01.png",
+      "sha256": "b3a1d3145efdf7de0882f03c7dcca6bbdc064d93021209fbd71e8845dba39c74"
+    },
+    {
+      "path": "figures/AGR-03_VV_2026-10-01.png",
+      "sha256": "a5e19b3d8c3e891c01061481dd3d7980624f47ef614e25f19a46d26f8a62d0a0"
+    },
+    {
+      "path": "figures/FOR-03_VV_2026-10-08.png",
+      "sha256": "d530c373cf2ce3528c4af393f3a81984f2391e90f90072c84c8948985ad5d1a0"
+    },
+    {
+      "path": "figures/FOR-04_VV_2026-10-01.png",
+      "sha256": "ca18287b57fb41c65226021acfe98b76d2f83cc63596138aa18c4b95cf87aa60"
+    },
+    {
+      "path": "figures/URB-04_VV_2026-10-01.png",
+      "sha256": "56c70f0e2a560e0c31a82771eb441ff63364e60c0124885fb2e1a83e04c8d646"
+    }
+  ],
+  "group_summary_sha256": "b316c2535faccff11c1105626fa4565bbd9562711210402ec31f1f0f2f440154",
+  "method_ids": [
+    "bicubic",
+    "lee_bicubic",
+    "edsr_m1",
+    "edsr_m3_equal",
+    "edsr_rrns",
+    "dn_sr_m1"
+  ],
+  "method_summary_sha256": "01a9a284ced1ff8b6875af7b1b9f29c9fa96c7560973abb253c5640d43b40683",
+  "metrics_are_clean_reference_recovery": false,
+  "per_anchor_metrics_sha256": "5b776ed33281ed978aca060ce9686dbdadf854a33c777199260472e49361a4aa",
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "project_test_accessed": false,
+    "stress_accessed": false
+  },
+  "status": "complete_exploratory_noisy_target_consistency",
+  "untouched_confirmation_or_test": false
+}

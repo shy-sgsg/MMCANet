@@ -1,0 +1,239 @@
+{
+  "candidate_audit_sha256": "0e28afdaf3481cdd064ec6ac39258f2405246e82c565b391f941cd9f9c91a43e",
+  "candidate_metadata_sha256": "7113b15dce356de69f8657602c7e36e1aed8b8affd367f526f973df05c23a9b1",
+  "candidate_protocol_sha256": "bea78fe9b5e76ce89b6ff1f011bbb9010c50dc6bbf5ea0cf1fec65c00583d93d",
+  "current_site": null,
+  "ended_utc": "2026-12-18T03:28:10+00:00",
+  "failure": {
+    "candidate_id": "AGR-01",
+    "failure_message": "冻结的 2.56 km WorldCover 窗口超出 COG 栅格范围",
+    "failure_type": "ValueError"
+  },
+  "network": {
+    "method": "worker PID-scoped ss TCP bytes_received high-water sum",
+    "retry_count": 0,
+    "total_limit_bytes": 150994944,
+    "total_tcp_bytes_received_high_water_sum": 329531
+  },
+  "protocol_id": "phase-l-l5-worldcover-site-classification-v1r",
+  "protocol_sha256": "630944c9549ba3d852e6aafa011693be2d0a0a6493ae657a2048737f8d9ce0d4",
+  "query_manifest_sha256": "47d83f199c732ac3a9b1181c7d6b56b31d041214cd2724cf5a6c32fb4463ba27",
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "sar_cog_opened": false,
+    "sar_pixels_read": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "training_started": false,
+    "worldcover_pixels_read": true
+  },
+  "sites": [
+    {
+      "candidate_id": "URB-01",
+      "credential_saved": false,
+      "elapsed_seconds": 4.7,
+      "ended_utc": "2026-12-18T03:28:05+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 51,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 230945,
+        "worker_exit_code": 0
+      },
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1r",
+      "protocol_sha256": "630944c9549ba3d852e6aafa011693be2d0a0a6493ae657a2048737f8d9ce0d4",
+      "range_body_bytes_read": 65536,
+      "range_body_sha256": "980a122f58a970b8245d220d7c8ec05dc50f69beb52439caac35c14c48b2c4a3",
+      "range_content_range": "bytes 0-65535/5877422",
+      "range_http_status": 206,
+      "raster": {
+        "block_size_pixels": [
+          1024,
+          1024
+        ],
+        "crs": "EPSG:4326",
+        "dtype": "uint8",
+        "geo_transform": [
+          -12.0,
+          8.333333333333333e-05,
+          0.0,
+          39.0,
+          0.0,
+          -8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "pixel_spacing_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "raster_size_pixels": [
+          36000,
+          36000
+        ],
+        "source_crs_wkt_sha256": "098594a383d0f72a096520659a44ddcbbce385a1e0f5e311fe957293fe8da999"
+      },
+      "sample": {
+        "path": "URB-01.npz",
+        "sha256": "5cb07685a79cab22cfe6599ac906d030db2419e0a050c9a08baf80788b738ee4",
+        "size_bytes": 7028
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "signed_url_saved": false,
+      "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W012_Map.tif",
+      "started_utc": "2026-12-18T03:28:00+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "tile_id": "N36W012",
+      "window": {
+        "bbox_lon_lat": [
+          -9.154037983408623,
+          38.710724041818146,
+          -9.124562016591378,
+          38.73387595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 16,
+            "forest": 11198,
+            "other_or_mixed": 3562,
+            "urban": 84267,
+            "water": 2,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.00016154273310111565,
+            "forest": 0.11305972032914331,
+            "other_or_mixed": 0.035963450956635876,
+            "urban": 0.8507950931394821,
+            "water": 2.0192841637639457e-05,
+            "wetland_mangrove": 0.0
+          },
+          "qualifying_broad_classes_ge_threshold": [
+            "urban"
+          ],
+          "unknown_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 11198,
+            "100": 0,
+            "20": 30,
+            "30": 3088,
+            "40": 16,
+            "50": 84267,
+            "60": 444,
+            "70": 0,
+            "80": 2,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.11305972032914331,
+            "100": 0.0,
+            "20": 0.00030289262456459186,
+            "30": 0.03117774748851532,
+            "40": 0.00016154273310111565,
+            "50": 0.8507950931394821,
+            "60": 0.00448281084355596,
+            "70": 0.0,
+            "80": 2.0192841637639457e-05,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 99045
+        },
+        "nodata_pixel_count": 0,
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "pixel_window_xywh": [
+          34151,
+          3193,
+          355,
+          279
+        ],
+        "shape_pixels": [
+          279,
+          355
+        ],
+        "unknown_value_pixel_count": 0,
+        "valid_fraction": 1.0
+      },
+      "worldcover_pixels_read": true
+    },
+    {
+      "candidate_id": "AGR-01",
+      "credential_saved": false,
+      "elapsed_seconds": 3.893,
+      "ended_utc": "2026-12-18T03:28:09+00:00",
+      "evaluation_l4_accessed": false,
+      "failure_message": "冻结的 2.56 km WorldCover 窗口超出 COG 栅格范围",
+      "failure_stage": "raster_metadata",
+      "failure_type": "ValueError",
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 42,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 98586,
+        "worker_exit_code": 1
+      },
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1r",
+      "protocol_sha256": "630944c9549ba3d852e6aafa011693be2d0a0a6493ae657a2048737f8d9ce0d4",
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "signed_url_saved": false,
+      "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W096_Map.tif",
+      "started_utc": "2026-12-18T03:28:05+00:00",
+      "status": "failed",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "tile_id": "N42W096",
+      "worldcover_pixels_read": false
+    }
+  ],
+  "source": {
+    "asset_name_template": "ESA_WorldCover_10m_2021_v200_{tile_id}_Map.tif",
+    "bucket_base_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+    "crs": "EPSG:4326",
+    "data_type": "uint8",
+    "dataset_year": 2021,
+    "landcover_classes": {
+      "10": "tree_cover",
+      "100": "moss_lichen",
+      "20": "shrubland",
+      "30": "grassland",
+      "40": "cropland",
+      "50": "built_up",
+      "60": "bare_sparse_vegetation",
+      "70": "snow_ice",
+      "80": "permanent_water",
+      "90": "herbaceous_wetland",
+      "95": "mangroves"
+    },
+    "license": "CC-BY-4.0",
+    "nominal_resolution_m": 10,
+    "official_data_access": "https://esa-worldcover.org/en/data-access",
+    "official_dataset_doi": "https://doi.org/10.5281/zenodo.7254221",
+    "product": "ESA WorldCover 10 m 2021 v200 Map layer",
+    "tile_grid": "3 by 3 degree COG tiles; tile ID is southwest corner derived by floor(latitude/3)*3 and floor(longitude/3)*3"
+  },
+  "source_code_sha256": "6006989338c5a9ade108155d110595fc9c1bbe70db8ff32c6f8eca36b711c79e",
+  "started_utc": "2026-12-18T03:28:00+00:00",
+  "status": "failed",
+  "updated_utc": "2026-12-18T03:28:10+00:00"
+}

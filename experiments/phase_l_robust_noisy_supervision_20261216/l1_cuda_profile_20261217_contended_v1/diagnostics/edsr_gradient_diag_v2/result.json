@@ -1,0 +1,31 @@
+{
+  "trial": "EDSR-Joint",
+  "trial_seed": 20262888,
+  "batch_size": 8,
+  "features": 32,
+  "blocks": 8,
+  "learning_rate": 0.0003,
+  "amp": "CUDA FP16 autocast + GradScaler default initialization",
+  "input_bank_sha256": "94fdfac4a67e2dbcbc55b7b7ca5caf38120e96c88c516710ce9b83a18a64554e",
+  "target_bank_sha256": "80697b073b1fb20993e464d4de6faa9ebefbec3d8591d6863260c816e953825b",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "status": "nonfinite_parameter_gradients",
+  "steps": [
+    {
+      "step": 1,
+      "loss": 0.45665839314460754,
+      "loss_is_finite": true,
+      "grad_scaler_scale_before_step": 65536.0,
+      "nonfinite_gradient_parameters": [
+        "network.network.conv_last.bias"
+      ],
+      "max_abs_gradient": null,
+      "max_abs_gradient_is_finite": false,
+      "gradient_l2_from_float32_square_sum": null,
+      "gradient_l2_from_float64_square_sum": null,
+      "float32_square_sum_finite": false,
+      "float64_square_sum_finite": false
+    }
+  ]
+}

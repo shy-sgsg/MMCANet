@@ -1,0 +1,77 @@
+{
+  "all_checks_pass": true,
+  "audit_id": "l2_m8_fixed_integrity_audit_20261219_v1",
+  "audited_at_local": "2026-12-19 00:01:18 CST",
+  "checks": {
+    "all_checks_pass": true,
+    "best_last_resume_checkpoint_hashes": true,
+    "config_manifest_freeze_hash_closure": true,
+    "evaluation_stress_test_matrix_flags_false": true,
+    "input_fingerprint_hash": true,
+    "manifest_metrics_match_logs": true,
+    "run_complete": true,
+    "selection_log_40_unique_monotonic_finite": true,
+    "selection_role_is_development": true,
+    "source_hashes": true,
+    "test_flags_false": true,
+    "train_log_201_unique_monotonic_finite": true
+  },
+  "completed_updates": 20000,
+  "hashes": {
+    "best_checkpoint_sha256": "4e82a5b164aa63b339b362f647850cc466cfdc1bf746500efc0e2ffff847bfdb",
+    "checkpoint_freeze_sha256": "b7d19812eb3952b3d4821240efa4546dc30db64856158ee6cc7087eb0cd8afe6",
+    "config_sha256": "36689d58b246816e61a7358fd12a2822e0e5d87f26b176fbe8a8f9855819afa0",
+    "input_fingerprint_sha256": "2368672eb2d76fb70f822add22f77a4c93a21e49e3e45c2f13d0fdad95da3df6",
+    "last_checkpoint_sha256": "e6d1a4e83b89935a15f1affe343e20ddc697692c4cfb5773c10fa8f86c6aa869",
+    "manifest_sha256": "06e86c3e1460252dc259840c6f3b5c7e50978c84435739b92bdf415729bd0bc5",
+    "resume_state_sha256": "a7507fee23a9e5019106eaefaa101f0fe905bc4d573524e6698fa5b2ef71ab0d",
+    "selection_log_sha256": "430a626454c87e766511b25842f9637e8f33a9d19db334f4f9a09b33a1c91cd9",
+    "train_log_sha256": "7841d743b6b9c10f6d8c44f7881223157a0fa1bbf2dc884cefa8edd6564480d9"
+  },
+  "interpretation_boundary": "单seed、development_l2 checkpoint选择观察；best Selection相对clean控制best -0.1092128 dB。仅支持当前run描述，不作普遍效应、独立泛化或阶段晋级结论。test/evaluation/stress未访问。",
+  "log_rows": {
+    "selection": 40,
+    "train": 201
+  },
+  "matrix_after_run": {
+    "completed_runs": [
+      "clean_m1_s20261219",
+      "m1_single_s20261219",
+      "m2_fixed_s20261219",
+      "m2_dynamic_s20261219",
+      "m4_fixed_s20261219",
+      "m4_dynamic_s20261219",
+      "m8_fixed_s20261219"
+    ],
+    "current_run": "m8_dynamic_s20261219",
+    "evaluation_l4_accessed": null,
+    "l6_evaluation_accessed": null,
+    "status": "running",
+    "stress_accessed": null,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "metrics": {
+    "best_minus_clean_control_db": -0.10921280831098557,
+    "best_selection_psnr_db": 30.565564826130867,
+    "best_step": 7500,
+    "clean_control_best_selection_psnr_db": 30.674777634441853,
+    "final_selection_psnr_db": 30.47436611354351
+  },
+  "protocol": "Phase L multi-reference candidate v1",
+  "role": "development_l2",
+  "run_id": "m8_fixed_s20261219",
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.565564826130867,
+    "best_step": 7500,
+    "completed_updates": 20000,
+    "device": "cuda",
+    "elapsed_s": 6871.843514145003,
+    "peak_allocated_bytes": 493284864,
+    "peak_reserved_bytes": 882900992,
+    "status": "complete",
+    "updates_per_second": 2.9104271595870888
+  },
+  "scope": "独立静态完整性、日志与哈希闭包审计；不是科学晋级审查"
+}

@@ -1,0 +1,51 @@
+{
+  "protocol_id": "phase-l-l5-real-data-group-roles-v1x",
+  "title_zh": "Phase L5真实RTC探索训练/开发地理组角色登记",
+  "created_date": "2026-12-18",
+  "status": "FROZEN_BEFORE_L5_MODEL_TRAINING",
+  "purpose": "为后续受控真实RTC探索试验冻结按地理组隔离的探索训练和开发角色，绑定已审计的96个资产hash。所有12组已为数据资格/时序描述读取像元；本角色登记不构成未触碰测试集、confirmation或独立泛化队列。",
+  "evidence_inputs": {
+    "v1t_acquisition_protocol": "protocols/phase_l/phase_l_l5_mpc_sentinel1_12group_window_read_v1t.json",
+    "v1t_acquisition_protocol_sha256": "0940b9c3f60ad0c5d39398e238f6be2b1963d62c9e536c88daa68c2e8ff4efb4",
+    "v1t_acquisition_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_window_manifest.json",
+    "v1t_acquisition_manifest_sha256": "5b6109a48b795e3a8e88175c8866c77e0a1212c4bc0d34cc89185734766c7449",
+    "v1t_independent_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_independent_audit.json",
+    "v1t_independent_audit_sha256": "8fb5a2758ca4b19631dded70e9ac9562be986dff5feeb922d0e9c293b911c484",
+    "v1q_candidate_metadata_sha256": "7113b15dce356de69f8657602c7e36e1aed8b8affd367f526f973df05c23a9b1",
+    "v1q_candidate_audit_sha256": "0e28afdaf3481cdd064ec6ac39258f2405246e82c565b391f941cd9f9c91a43e"
+  },
+  "group_roles": {
+    "exploratory_train": ["URB-01", "URB-02", "URB-03", "AGR-01", "AGR-02", "FOR-01", "FOR-02", "WAT-03"],
+    "exploratory_development": ["URB-04", "AGR-03", "FOR-03", "FOR-04"],
+    "selection_rule": "固定candidate_id登记；角色不按RTC像元值、Pearson相关、CV或后续模型结果调整。",
+    "group_isolation": "每个地理组只属于一个角色；每组内部4日期、VV/VH资产随组整体分配。",
+    "sample_count": {
+      "exploratory_train_assets": 64,
+      "exploratory_development_assets": 32,
+      "asset_unit": "one date × one polarization RTC window; this is metadata count, not independent scene count"
+    }
+  },
+  "data_access_boundary": {
+    "all_12_groups_already_pixel_accessed_for_qualification": true,
+    "roles_are_not_untouched": true,
+    "test_group_defined": false,
+    "confirmation_group_defined": false,
+    "forbidden_roles": ["project_test", "evaluation_l4", "l6_evaluation", "stress"],
+    "no_pixel_values_read_by_role_registration_script": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "model_evaluation_started": false,
+    "test_set_accessed": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "outputs": {
+    "directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_real_data_group_roles_20261218_v1x",
+    "file": "group_role_manifest.json",
+    "contains_asset_hashes_not_pixel_arrays": true,
+    "refuse_overwrite": true
+  },
+  "interpretation_limit": "后续模型输出仅支撑12组已访问样本上的探索性组隔离观察；无clean SAR reference，不作clean恢复质量或独立泛化主张。"
+}

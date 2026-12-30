@@ -1,0 +1,88 @@
+{
+  "run_id": "l3_b_equal_s20261220",
+  "method_id": "L3-B-equal",
+  "status": "PASS",
+  "checks": {
+    "complete": true,
+    "identity": true,
+    "common_budget": true,
+    "method_target_role": true,
+    "test_flags_false": true,
+    "config_hash_closure": true,
+    "manifest_freeze_closure": true,
+    "checkpoint_hash_closure": true,
+    "source_hash_closure": true,
+    "input_fingerprint_closure": true,
+    "train_log": true,
+    "selection_log": true
+  },
+  "train_log": {
+    "path": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_b_equal_s20261220/train_log.csv",
+    "rows": 101,
+    "expected_rows": 101,
+    "step_coverage": true,
+    "strictly_increasing_steps": true,
+    "all_numeric_fields_finite": true,
+    "first_step": 1,
+    "last_step": 5000,
+    "sha256": "7a351d66d58251bf3cd2e62b646909bf9f05d4be6be337114dcec08accfc8402",
+    "pass": true
+  },
+  "selection_log": {
+    "path": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_b_equal_s20261220/selection_log.csv",
+    "rows": 10,
+    "expected_rows": 10,
+    "step_coverage": true,
+    "strictly_increasing_steps": true,
+    "all_numeric_fields_finite": true,
+    "first_step": 500,
+    "last_step": 5000,
+    "sha256": "07c3662959811c4fd734e6dee2bd74a348b482e1106f3f62d2bc72a6d6aa51a1",
+    "pass": true
+  },
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.332680515944958,
+    "best_step": 5000,
+    "completed_updates": 5000,
+    "device": "cuda",
+    "elapsed_s": 1690.1580851809995,
+    "peak_allocated_bytes": 488560128,
+    "peak_reserved_bytes": 876609536,
+    "status": "complete",
+    "updates_per_second": 2.95830315746148
+  },
+  "config_sha256": "14c0ef734faacbd90fd345e3b112907d7aad45820cadf6532e11fd06627313d2",
+  "manifest_sha256": "ce8bb9488b6cc8d03663be05e92a0ff316b939f82ea5d01d8cc4bfb0ec465aa0",
+  "input_fingerprint_sha256": "9589a85a72a8700defa16a4b9a89b3bec32a8604bfc0e33cdcace70c51d49103",
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "efb0d487b18077add7180079e91a8d70b88690feb043696e3b979a60c3bdf701",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "checkpoint_sha256": {
+    "best.pt": "3d6a77cd8a637f6aa2e245f934eebaccbf76a8ca618f3c8009cc6b7514faf49f",
+    "last.pt": "c9f429c88f61052749a897565b85d154003029a449aad37da3188885f3876269",
+    "resume_state.pt": "a0c21aead05995abd0024a966682760ea658d7f98c478d65f45d8864bd96e343"
+  },
+  "best_checkpoint": {
+    "checkpoint": "checkpoints/best.pt",
+    "checkpoint_sha256": "3d6a77cd8a637f6aa2e245f934eebaccbf76a8ca618f3c8009cc6b7514faf49f",
+    "config_sha256": "14c0ef734faacbd90fd345e3b112907d7aad45820cadf6532e11fd06627313d2",
+    "manifest_sha256": "ce8bb9488b6cc8d03663be05e92a0ff316b939f82ea5d01d8cc4bfb0ec465aa0",
+    "run_id": "l3_b_equal_s20261220",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

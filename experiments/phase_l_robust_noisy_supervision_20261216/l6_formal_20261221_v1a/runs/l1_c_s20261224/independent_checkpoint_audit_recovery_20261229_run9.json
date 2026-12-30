@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "run_id": "l1_c_s20261224",
+  "audited_at_local": "2026-12-29 10:06:52 CST",
+  "completed_updates": 20000,
+  "stage_count": 1,
+  "stage_audits": [
+    {
+      "stage": "l1_c_s20261224",
+      "checkpoint_sha256": "96502825983630329f83ea50c069531b77ba5f022b215c2e40d8ae21ebe0056d",
+      "config_sha256": "816b97e2621725415951b103ea33cd7f13cc5d986fb3b49d115597f541296c6f",
+      "manifest_sha256": "c75224456546047f109b63daf9639eb7fa0e8a9a71d21b50953e16dfba0e0e2e",
+      "source_closure": {
+        "outer_source_count": 12,
+        "stage_source_count": 12,
+        "common_source_count": 8,
+        "stage_only_source_paths": [
+          "scripts/phase_k_training.py",
+          "scripts/phase_l_multireference_runner.py",
+          "scripts/phase_l_robustness_runner.py",
+          "scripts/phase_l_screen_writer.py"
+        ],
+        "outer_only_source_paths": [
+          "scripts/phase_l_evaluation.py",
+          "scripts/phase_l_l4_combination_v3.py",
+          "scripts/phase_l_l4_screen_v3.py",
+          "scripts/phase_l_l6_formal_v1.py"
+        ]
+      },
+      "completed_updates": 20000,
+      "train_log_rows": 201,
+      "seed": 20261224,
+      "best_selection_psnr_db": 21.946924282237887
+    }
+  ],
+  "run_manifest_sha256": "c75224456546047f109b63daf9639eb7fa0e8a9a71d21b50953e16dfba0e0e2e",
+  "train_log_sha256": "c965a2218430a3e1f75ce29f6bbaa2595c55ba88d4bb0fa6ef3084075451d09a",
+  "training_config_sha256": "5bfced9a4af9b6f35b3a2ab03462dfc729e0b1e65594fe300128bb7f7a1a3f00",
+  "training_manifest_sha256_at_audit": "4144b44edbf32b9681ff66f5440d6628e81dc6d783665dc445478c7d470fad3d",
+  "matrix_completed_run_count_at_audit": 15,
+  "sealed_flags": {
+    "evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+  "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+  "scripts/phase_l_cuda_profile.py": "4186f3d2f7766a6a06b0a10bd6fae571749d8a0426905b78b045fc26a16bc8a0",
+  "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+  "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+  "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+}

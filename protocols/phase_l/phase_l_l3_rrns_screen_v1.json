@@ -1,0 +1,135 @@
+{
+  "protocol_id": "phase-l-l3-rrns-model-screen-v1",
+  "title_zh": "Phase L3 参考可靠性感知含噪监督模型筛选",
+  "status": "FROZEN_BEFORE_L3_MODEL_RUNS",
+  "research_question_zh": "在同一SAR输入、八参考库和EDSR-Joint骨干下，稳健统计或参考可靠性加权监督是否改善clean-development恢复表现；可靠性加权及变化掩码是否仍引入目标偏差？",
+  "dependencies": {
+    "l2_protocol": "protocols/phase_l/phase_l_l2_reference_screen_v1.json",
+    "cohort_registry": "protocols/phase_l/phase_l_auxiliary_cohorts_v1.json",
+    "start_condition": "L2八臂矩阵完成并经过结果与梯度方差审阅；L3仅为开发screen，不自动晋级L4或L6。"
+  },
+  "data": {
+    "representation": "controlled synthetic normalized intensity",
+    "training_role": "train",
+    "training_group_id_interval": [1000000000, 1000001024],
+    "development_role": "development_l3",
+    "development_group_id_interval": [1010000512, 1010000768],
+    "training_reference_bank_size": 8,
+    "base_degradation": {
+      "input_looks": 4,
+      "reference_looks": 4,
+      "psf_sigma": 0.8,
+      "input_reference_noise_correlation": 0.0,
+      "reference_pair_noise_correlation": 0.0,
+      "reference_scene_change_fraction": 0.0,
+      "reference_shift_hr_pixels": 0.0
+    },
+    "shared_across_arms": [
+      "train and development_l3 group IDs",
+      "SAR input LR arrays",
+      "eight-reference noisy bank",
+      "model initialization seed",
+      "update count and optimizer settings"
+    ]
+  },
+  "model_and_training": {
+    "architecture": "EDSR-Joint",
+    "features": 32,
+    "blocks": 8,
+    "seed": 20261220,
+    "updates_per_arm": 5000,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "optimizer": "Phase L training default Adam",
+    "loss": "MSE",
+    "precision": "AMP enabled using the Phase L training implementation",
+    "runtime_estimate": {
+      "observed_l2_updates_per_second": 1.17,
+      "estimated_six_arm_training_hours": 7.12,
+      "is_hard_time_limit": false,
+      "basis_zh": "L2 step3500至step4200的累计elapsed差597.41秒/700步；只作排程估算，共享GPU吞吐可能变化。"
+    },
+    "selection": {
+      "target": "clean HR from development_l3",
+      "metric": "mean per-image PSNR",
+      "direction": "higher is better",
+      "every_updates": 500,
+      "checkpoint_policy": "retain the best development_l3 checkpoint and final checkpoint; do not inspect evaluation, stress, or test roles"
+    },
+    "screen_budget_note_zh": "五千步为所有六臂的共同探索预算，不表示已收敛；依据L2实测单步耗时确定初筛长度。若曲线仍未稳定，只能在后续新版本协议中预先登记共同扩展规则。"
+  },
+  "arms": [
+    {
+      "id": "L3-A-single",
+      "references": 1,
+      "target": "第一张独立含噪HR参考",
+      "implementation": "single_reference",
+      "role": "single_independent_noisy_reference"
+    },
+    {
+      "id": "L3-B-equal",
+      "references": 8,
+      "target": "八张含噪HR参考的逐像素算术均值",
+      "implementation": "eight_reference_equal_mean",
+      "role": "eight_reference_equal_mean"
+    },
+    {
+      "id": "L3-C-median",
+      "references": 8,
+      "target": "八张含噪HR参考的逐像素torch.nanmedian；偶数样本按实现取低侧中位次序值",
+      "implementation": "eight_reference_pixel_median",
+      "role": "eight_reference_pixel_median"
+    },
+    {
+      "id": "L3-D-rrns",
+      "references": 8,
+      "target": "按跨参考偏差生成的逐像素可靠性加权目标",
+      "implementation": "eight_reference_reliability_weighted",
+      "weight_rule": "temperature=1.0; epsilon=1e-4; exp(-absolute deviation from cross-reference median / max(temperature × cross-reference MAD, epsilon)); normalize over references",
+      "role": "eight_reference_reliability_weighted"
+    },
+    {
+      "id": "L3-E-rrns-mask",
+      "references": 8,
+      "target": "与L3-D相同的加权目标，并在估计变化像素上屏蔽训练loss",
+      "implementation": "reliability_weighted_masked_changed_pixels",
+      "mask_rule": "maximum relative deviation from the per-pixel cross-reference median; per-image threshold=median+4×1.4826×MAD; epsilon=0.02; 3×3 dilation",
+      "report_mask_fraction": true,
+      "role": "reliability_weighted_masked_changed_pixels"
+    },
+    {
+      "id": "L3-F-oracle",
+      "references": 8,
+      "target": "已知干净参考场景与looks下的逆方差oracle加权目标；仅用于机制上限诊断",
+      "implementation": "oracle_reliability_diagnostic_only",
+      "oracle_rule": "looks=4; weight proportional to looks/(reference_clean_intensity^2+1e-6); use only references whose clean scene matches clean target within 1e-6 and mask loss only where none match",
+      "oracle_interpretation_zh": "权重使用已知clean参考估计各观测的条件方差，但target数值仍来自含噪观测；等方差参考下不应期待它自动消除噪声。",
+      "inference_claim": false,
+      "role": "oracle_reliability_diagnostic_only"
+    }
+  ],
+  "analysis": {
+    "primary_screen": "per-arm best and final clean-development_l3 PSNR with full selection curves",
+    "paired_reporting": "paired per-group differences versus L3-B equal mean and L3-A single reference; report mean, median and a 2000-replicate group bootstrap 95% percentile interval",
+    "target_diagnostics": [
+      "per-arm target mean bias against the synthetic clean HR",
+      "target variance and target MSE against the synthetic clean HR",
+      "L3-E valid-loss mask fraction",
+      "best-checkpoint and final-checkpoint metrics separately"
+    ],
+    "interpretation_zh": "单seed、单development的模型筛选只用于判断后续候选；不支持独立泛化或投稿结论。L3-F是oracle诊断，不是推理可用方法；其权重不会去除参考观测本身的噪声。任何Selection提升都不能单独证明目标无偏、真实SAR适用性或鲁棒性。",
+    "promotion": "NOT_AUTOMATIC; any multi-seed or independent evaluation requires a new frozen protocol"
+  },
+  "implementation": {
+    "matrix_runner": "scripts/phase_l_multireference_runner.py",
+    "target_audit": "scripts/phase_l_l3_target_audit.py",
+    "frozen_model_evaluator": "scripts/phase_l_evaluation.py"
+  },
+  "sealed_roles": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  }
+}

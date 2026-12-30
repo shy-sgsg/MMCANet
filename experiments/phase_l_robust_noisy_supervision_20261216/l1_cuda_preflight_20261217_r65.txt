@@ -1,0 +1,375 @@
+Phase L CUDA 资源与训练快照 r65
+2026-12-17 21:27:22 CST
+
+
+[GPU]
+Thu Dec 17 21:27:22 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   61C    P0             23W /   95W |    2987MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    555MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         7MiB |
+|    0   N/A  N/A            4934    C+G   ...exec/xdg-desktop-portal-gnome          5MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        194MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        45MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       30MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1008MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        434MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        462MiB |
+|    0   N/A  N/A          352237      G   /usr/bin/clash-verge                      1MiB |
+|    0   N/A  N/A          625570    C+G   /usr/bin/papers                          22MiB |
++-----------------------------------------------------------------------------------------+
+
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+
+[内存]
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       6.5Gi       379Mi       234Mi       8.5Gi       8.5Gi
+Swap:           11Gi       8.1Gi       3.9Gi
+
+
+[训练进程]
+ 125148   14166    20:00:03  104  1.7 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335001    4071    10:48:04  0.0  0.0 Ss   SCREEN -L -Logfile .work/r10/N1-m8.log -dmS r10N1 env PYTHONPATH=src /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335003  335001    10:48:04 99.5 34.4 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335004    4071    10:48:04  0.0  0.0 Ss   SCREEN -L -Logfile .work/r10/N2-m8.log -dmS r10N2 env PYTHONPATH=src /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+ 335005  335004    10:48:04 99.8 30.4 Ssl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+ 646805   14166       00:00  6.2  0.0 Ss   /bin/bash -lc python - <<'PY' from pathlib import Path import subprocess, datetime root=Path('/home/shy/AIR/SAR+AI/project/JDSR/phase_l') base=root/'experiments/phase_l_robust_noisy_supervision_20261216' run=root/'experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1' out=base/'l1_cuda_preflight_20261217_r65.txt' cmds=[('GPU',['nvidia-smi']),('文件系统',['df','-h','/']),('内存',['free','-h']),('训练进程',['ps','-eo','pid,ppid,etime,%cpu,%mem,stat,args'])] parts=[f'Phase L CUDA 资源与训练快照 r65\n{datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")}\n'] for title,cmd in cmds:     p=subprocess.run(cmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)     s=p.stdout     if title=='训练进程':         s='\n'.join(line for line in s.splitlines() if any(x in line for x in ['phase_l_runner','train_d2a_r10_norm.py N1','train_d2a_r10_norm.py N2']))     parts.append(f'[{title}]\n{s}') status=run/'matrix_status.json' if status.exists():     import json     d=json.loads(status.read_text())     fields={k:d.get(k) for k in ['status','completed_arms','test_set_accessed','test_set_used']}     parts.append('[matrix_status]\n'+json.dumps(fields,ensure_ascii=False,indent=2)) for label,path in [('E_stage2_config',run/'runs/l1_e_s20261217/stage2_super_resolution/config.json'),('E_stage2_manifest',run/'runs/l1_e_s20261217/stage2_super_resolution/manifest.json')]:     if path.exists():         import json         d=json.loads(path.read_text())         parts.append(f'[{label}]\n'+json.dumps(d,ensure_ascii=False,indent=2)) for label,name in [('E_stage2_train_last','train_log.csv'),('E_stage2_selection_last','validation_metrics.csv')]:     p=run/'runs/l1_e_s20261217/stage2_super_resolution'/name     if p.exists():         parts.append(f'[{label}]\n'+'\n'.join(p.read_text().splitlines()[-3:])) for p in sorted((run/'runs/l1_e_s20261217/stage2_super_resolution/checkpoints').glob('*.pt')):     st=p.stat()     parts.append(f'{p.name}: bytes={st.st_size}, mtime={datetime.datetime.fromtimestamp(st.st_mtime).astimezone()}') text='\n\n'.join(parts)+'\n' out.write_text(text) print(f'wrote {out.relative_to(root)} ({len(text)} bytes)') print('\n'.join(parts[:5])) print(parts[-4:]) PY
+
+[matrix_status]
+{
+  "status": "running",
+  "completed_arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C",
+    "L1-D"
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[E_stage2_config]
+{
+  "allow_negative_inputs": true,
+  "amp_enabled": true,
+  "amp_scaler_growth_interval": 1000000,
+  "amp_scaler_init_scale": 4096.0,
+  "batch_size": 64,
+  "checkpoint_every": 500,
+  "condition_dim": null,
+  "device": "cuda",
+  "input_fingerprint_sha256": "a84a1891c79090d7535aa15157f5d62ba94ca057bf7090b35b2dff9981deda0c",
+  "learning_rate": 0.0003,
+  "log_every": 100,
+  "loss": "MSE",
+  "model_signature": {
+    "class": "experiments.phase_g_sar_jdsr_20261201.task_a_models_baseline.ScaleCheckedModel",
+    "parameters_total": 194817,
+    "parameters_trainable": 194817,
+    "state_shapes": {
+      "network.body.0.conv1.bias": [
+        32
+      ],
+      "network.body.0.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.0.conv2.bias": [
+        32
+      ],
+      "network.body.0.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.1.conv1.bias": [
+        32
+      ],
+      "network.body.1.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.1.conv2.bias": [
+        32
+      ],
+      "network.body.1.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.2.conv1.bias": [
+        32
+      ],
+      "network.body.2.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.2.conv2.bias": [
+        32
+      ],
+      "network.body.2.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.3.conv1.bias": [
+        32
+      ],
+      "network.body.3.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.3.conv2.bias": [
+        32
+      ],
+      "network.body.3.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.4.conv1.bias": [
+        32
+      ],
+      "network.body.4.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.4.conv2.bias": [
+        32
+      ],
+      "network.body.4.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.5.conv1.bias": [
+        32
+      ],
+      "network.body.5.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.5.conv2.bias": [
+        32
+      ],
+      "network.body.5.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.6.conv1.bias": [
+        32
+      ],
+      "network.body.6.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.6.conv2.bias": [
+        32
+      ],
+      "network.body.6.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.7.conv1.bias": [
+        32
+      ],
+      "network.body.7.conv1.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.body.7.conv2.bias": [
+        32
+      ],
+      "network.body.7.conv2.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.conv_after_body.bias": [
+        32
+      ],
+      "network.conv_after_body.weight": [
+        32,
+        32,
+        3,
+        3
+      ],
+      "network.conv_first.bias": [
+        32
+      ],
+      "network.conv_first.weight": [
+        32,
+        1,
+        3,
+        3
+      ],
+      "network.conv_last.bias": [
+        1
+      ],
+      "network.conv_last.weight": [
+        1,
+        32,
+        3,
+        3
+      ],
+      "network.upsample.0.bias": [
+        128
+      ],
+      "network.upsample.0.weight": [
+        128,
+        32,
+        3,
+        3
+      ]
+    }
+  },
+  "reference_count": 1,
+  "scale_factor": 2,
+  "seed": 20261218,
+  "selection_condition_vectors_sha256": null,
+  "selection_every": 500,
+  "selection_rule": "mean per-image PSNR on clean development reference",
+  "selection_target_role": "clean_development_hr",
+  "target_strategy": "single_reference",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_condition_vectors_sha256": null,
+  "training_pixel_mask_sha256": null,
+  "training_target_role": "clean_hr_reference_after_frozen_denoiser",
+  "updates": 10000
+}
+
+[E_stage2_manifest]
+{
+  "checkpoint_sha256": {
+    "best.pt": "ca1ae1eb87028d60742d45741b053ee6c2657ab4da25a7652325a471b9dd9b0c",
+    "last.pt": "769d58c337f9d5ae2d988e6858d839e58a4d2674eb8cd9de589e4e77679d9b01",
+    "resume_state.pt": "3468ba75aa59a5eba1778547c13b60a1044d13a0bc4dbaa20c7b399e04d6b4d0"
+  },
+  "completed_updates": 1000,
+  "config_sha256": "ffd4d058c92b9f0bbf98d54d1eb289289be2d4553d18bf9f11c835a6e51c36f4",
+  "configured_updates": 10000,
+  "environment": {
+    "cuda_available": true,
+    "cuda_build": "12.8",
+    "cudnn": 91002,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "deterministic_algorithms": false,
+    "device": "cuda",
+    "float32_matmul_precision": "highest",
+    "git_commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "git_dirty": true,
+    "git_dirty_entries": 272,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "numpy": "2.3.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128"
+  },
+  "input_fingerprint": {
+    "clean_development_target_sha256": "479b741010a436c04f3cd0e54b60299264cdeca636ec54e6bf933d6a1497b149",
+    "dataset_roles": {
+      "development": 256,
+      "train": 1024
+    },
+    "denoiser_best_checkpoint_sha256": "d76b60dbaa20ebe0c4ca1671f97214135b3f54bc942b74b4c7391e8ffb02e409",
+    "development_condition_vectors_sha256": "d5f125ad1f3e46e7356f810154f485c4dc4d87d4cf6e92a374c49ade56a4cf09",
+    "development_denoised_lr_sha256": "ef0b9241995c07e904021f411750c220dbbd246c2a9f47dd62d6f7251aa30332",
+    "development_group_ids_sha256": "7202813d68ae2dba4f051b9895791ae11b8255c0d7904106f945ddd70099a0f4",
+    "development_input_sha256": "36720d257ea4b861793d012b51205d7875603d8502b051c29570c2f5a31a9341",
+    "selection_condition_vectors_sha256": null,
+    "stage": "HR super-resolution",
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "train_condition_vectors_sha256": null,
+    "train_group_ids_sha256": "5d7c809b0e3f9947f247b5b7b02dcaef2fb7333c38b511cf928253bff025a46e",
+    "train_input_sha256": "6a20bf7e0489d213ed3bd24cced88ab67764a81f38f734d90da45e2988807e06",
+    "training_denoised_lr_sha256": "269a1d2127ddf6824ee4f9ccce4d83d0f604368f41409d17704ee68850f29436",
+    "training_pixel_mask_sha256": null,
+    "training_target_sha256": "0ccecc1a26b36ede36e960c16db08a089b85d10044a1fda05d46da6db8072c84"
+  },
+  "input_fingerprint_sha256": "a84a1891c79090d7535aa15157f5d62ba94ca057bf7090b35b2dff9981deda0c",
+  "run_id": "stage2_super_resolution",
+  "runtime": {
+    "elapsed_s": 1612.5485972229944,
+    "updates_per_second": 0.620136349206543
+  },
+  "seed": 20261218,
+  "selection_target_role": "clean_development_hr",
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "8f3d796e0060c9f4d51b7449f01c5baa8d3658f41acc40903684be7305bad276",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "cce6807b1ca974f520939e5b3bf1664c7659a0fe5437998e32c1d5367ed7e005",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "status": "training",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_target_role": "clean_hr_reference_after_frozen_denoiser"
+}
+
+[E_stage2_train_last]
+1000,0.0015075427945703268,0.0037750209459007154,0.00029265847744427384,1610.5917986179993,single_reference,1
+1100,0.001546549377962947,0.0025236457083450473,0.00029113211534313445,1742.6368497430085,single_reference,1
+1200,0.0014260425232350826,0.017374449052270136,0.0002894664728832382,1872.748479190006,single_reference,1
+
+best.pt: bytes=791723, mtime=2026-12-17 21:21:54.679543+08:00
+
+last.pt: bytes=791659, mtime=2026-12-17 21:21:54.714542+08:00
+
+resume_state.pt: bytes=3204215, mtime=2026-12-17 21:21:54.700542+08:00

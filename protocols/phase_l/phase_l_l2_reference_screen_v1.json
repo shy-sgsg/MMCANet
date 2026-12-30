@@ -1,0 +1,76 @@
+{
+  "protocol_id": "phase-l-l2-reference-screen-v1",
+  "status": "frozen",
+  "question_zh": "在匹配 EDSR-Joint 骨干和同一 SAR 输入下，增加独立含噪 HR 参考并采用固定或动态均值，能否缩小单参考 noisy-MSE 与 clean-MSE 的 development 差距？",
+  "cohort_registry": "protocols/phase_l/phase_l_auxiliary_cohorts_v1.json",
+  "architecture": {
+    "name": "EDSR-Joint",
+    "features": 32,
+    "blocks": 8
+  },
+  "seed": 20261219,
+  "updates_per_arm": 20000,
+  "batch_size": 64,
+  "learning_rate": 0.0003,
+  "optimizer": "训练入口默认 Adam 配置，参数与实现源码一并哈希记录",
+  "training_groups": {
+    "role": "train",
+    "start_inclusive": 1000000000,
+    "stop_exclusive": 1000001024,
+    "same_parent_groups_for_all_arms": true
+  },
+  "development_groups": {
+    "role": "development_l2",
+    "start_inclusive": 1010000256,
+    "stop_exclusive": 1010000512,
+    "selection_target": "clean HR in the development_l2 cohort"
+  },
+  "degradation": {
+    "looks": 4,
+    "psf_sigma": 0.8,
+    "input_reference_noise_correlation": 0.0,
+    "reference_pair_noise_correlation": 0.0,
+    "reference_scene_change": 0.0,
+    "reference_shift_hr_pixels": 0.0,
+    "domain": "controlled synthetic normalized intensity representation"
+  },
+  "arms": [
+    {"id": "clean_m1", "target": "clean HR reference", "references": 1, "strategy": "single_reference"},
+    {"id": "noisy_m1", "target": "one independent noisy HR reference", "references": 1, "strategy": "single_reference"},
+    {"id": "noisy_m2_fixed", "target": "fixed mean of first two references", "references": 2, "strategy": "fixed_reference_mean"},
+    {"id": "noisy_m2_dynamic", "target": "new random two-reference mean per update", "references": 2, "strategy": "dynamic_reference_mean"},
+    {"id": "noisy_m4_fixed", "target": "fixed mean of first four references", "references": 4, "strategy": "fixed_reference_mean"},
+    {"id": "noisy_m4_dynamic", "target": "new random four-reference mean per update", "references": 4, "strategy": "dynamic_reference_mean"},
+    {"id": "noisy_m8_fixed", "target": "fixed mean of all eight references", "references": 8, "strategy": "fixed_reference_mean"},
+    {"id": "noisy_m8_dynamic", "target": "new random eight-reference mean per update", "references": 8, "strategy": "dynamic_reference_mean"}
+  ],
+  "paired_controls": {
+    "same_train_group_ids": true,
+    "same_input_lr_hash_across_arms": true,
+    "same_reference_bank_hash_across_noisy_arms": true,
+    "same_initialization_seed": true,
+    "same_update_count": true,
+    "checkpoint_selection": "highest clean-development PSNR on the frozen development_l2 cohort"
+  },
+  "primary_reported_quantities": [
+    "per-arm best and final clean-development PSNR",
+    "per-arm selection curve and convergence slope",
+    "training loss and gradient-norm trajectory",
+    "paired deltas to noisy M=1 and clean control",
+    "target-induced empirical gradient variance on the same fixed train minibatch"
+  ],
+  "gradient_variance_diagnostic": {
+    "batch_size": 32,
+    "reference_draws_per_arm": 64,
+    "precision": "FP32",
+    "fixed_input_group_ids": "first 32 frozen L2 train groups",
+    "draw_rule": "uniform sampling without replacement from each parent scene's fixed bank of eight independent references",
+    "reported_statistic": "sample trace of the parameter-gradient covariance for MSE loss",
+    "scope_note_zh": "该量隔离参考抽样导致的梯度差异，不等同于训练期间由 minibatch、参数变化和优化器共同形成的总梯度方差。"
+  },
+  "interpretation_zh": "单 seed development screen，仅决定 L3 候选和后续实验设计；不作为独立泛化、L2 晋级或投稿证据。",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_set_accessed": false,
+  "stress_set_accessed": false
+}

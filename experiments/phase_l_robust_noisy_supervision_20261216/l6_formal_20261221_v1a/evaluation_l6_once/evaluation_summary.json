@@ -1,0 +1,18 @@
+{
+  "baseline_per_group_metrics_sha256": "154155aba0bda697f23998e472b715ab6282fc062d020096ccfc7e8f15f50f5f",
+  "development_baseline_selection_sha256": "8d0fe7c5f618937825ba68a2b6c6f282331b92dc1e4e9753f26dff022c41623e",
+  "evaluation_group_count": 512,
+  "method_count": 7,
+  "paired_seed_count": 3,
+  "per_group_metrics_sha256": "723742707ab0579a490730206195536f5f3f328e7b3b771e88f8932f57e790e9",
+  "protocol_sha256": "fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18",
+  "qualitative_manifest_sha256": "0d2bc80b74dae2fddd7769f3bcef985fd6c92ffb14ea6d9843eeafc7dc23e1de",
+  "runtime_and_cost_sha256": "284a90d9a67e2bd591467b68216280be35f72dcd8b58af50d0549cf14a93b0a8",
+  "sealed_input_manifest_sha256": "85ed9b0c3ba3744f342d842792ca301bec10dd2496689feefc561d04dfe22947",
+  "selected_same_supervision_stress_baseline": "edsr_noisy_m8_fixed",
+  "status": "evaluation_complete",
+  "stress_group_count": 4096,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_manifest_sha256": "646dd55306c7ce154b459631b0309800666179fbf05e97d49733ae53764b7d07"
+}

@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_method_figures --output-dir experiments/phase_l_robust_noisy_supervision_20261216/method_figures_20261216_v3

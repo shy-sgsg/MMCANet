@@ -1,0 +1,1 @@
+/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l3_analysis.py --matrix-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1 --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1a --device cuda --batch-size 64

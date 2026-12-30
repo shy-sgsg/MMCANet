@@ -1,0 +1,9 @@
+{
+  "reason_zh": "Matplotlib 未找到 Noto Sans CJK SC，回退到 DejaVu Sans；生成日志出现大量 CJK glyph missing 警告，PDF 字符不完整。",
+  "run_id": "method_figures_20261216_v3",
+  "status": "INVALID_FIGURE_ARTIFACT",
+  "superseded_by": "method_figures_20261216_v6",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "used_as_current_figure": false
+}

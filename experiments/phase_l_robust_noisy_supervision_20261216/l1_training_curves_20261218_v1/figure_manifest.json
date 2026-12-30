@@ -1,0 +1,76 @@
+{
+  "arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C",
+    "L1-D",
+    "L1-E",
+    "L1-F"
+  ],
+  "figure_set_id": "phase-l-l1-training-curves-v1",
+  "font": {
+    "family": "WenQuanYi Zen Hei",
+    "path": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "sha256": "79c18ebe7b811951e8311bad7103ebeae8c337ed9988ea69e8a78a66cfe029b9"
+  },
+  "generator_sha256": "b9e8a8602e99aafbced758f0d37f0d3cd2b6e1a9977c98fae9b87a30504e9fb9",
+  "inputs_sha256": {
+    "matrix_config.json": "7a09c182679be90640211e3399549ac8e2918f729db4a278e17fe1e676829fec",
+    "matrix_results.json": "27310761678db87ec8acda34fb73e88b5d6cb6c5cec502e95335a637e3024d01",
+    "matrix_status.json": "66a2e0143eaba62238403b5120689d717a3aef17d0dc24d05b26733c5c0b952e",
+    "runs/l1_a_s20261217/checkpoint_freeze.json": "dfd06deb29ff3460b5b5ace11230ac1b4d7aec4bf447436814b4b5c571e174f2",
+    "runs/l1_a_s20261217/manifest.json": "fb05a097f7079b1fd107c20b1b343a09b6b56a7f1ad6d9743e534a95668c8c0d",
+    "runs/l1_a_s20261217/runtime.json": "912a05b1e95bd2b671b06ca18cee02f499ce1c0288db852c699d6d6599ac44e9",
+    "runs/l1_a_s20261217/selection_log.csv": "1c7dab967f99ec8beb85139b4d79a2e8895d0d8570bf75cd23a1ad0dbd762a83",
+    "runs/l1_b_s20261217/checkpoint_freeze.json": "0e1cc497c36ee477a94adfdc4c22cf2ecd3e7959f50cacaa9bd86f5993d968ae",
+    "runs/l1_b_s20261217/manifest.json": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+    "runs/l1_b_s20261217/runtime.json": "6e5e2f405437ee2931ad484221bc66029715ddee6015e0c13c63ece6372fd5d0",
+    "runs/l1_b_s20261217/selection_log.csv": "a2fb5d05ae3cb7c531910a5a8e24e88bd810530b0ac2fc0cb79c6965986dd9cd",
+    "runs/l1_c_s20261217/checkpoint_freeze.json": "1e91204d5f40136e4560b3797fbcfe1f97e34cfea7e111ebe49c448938bdc34a",
+    "runs/l1_c_s20261217/manifest.json": "dc1c9ecb2cffaff20dadb8089798042e8187cf03da2fd9cc3ec3330814a04eb8",
+    "runs/l1_c_s20261217/runtime.json": "45438bd6fda2c0ef1df80c49cb8a0a596a3b33fdd284c58469795c0f469684f1",
+    "runs/l1_c_s20261217/selection_log.csv": "8febc2db7b0a5714844143d3ecc61728ac0a19c41321b6c95e2a51cec4e6d1d8",
+    "runs/l1_d_s20261217/checkpoint_freeze.json": "5fc87fca7aec12356ae9cc2ff4710d06c99206c848f70119d945955c7ab4a45d",
+    "runs/l1_d_s20261217/manifest.json": "1f7b632224225b962c8b4acf2921f65e565c3006946c20c5936822e01f96a6bc",
+    "runs/l1_d_s20261217/runtime.json": "630532bc0a926fa8124ab804cb0ca8505315ef6809c65f22f55137eda45e9198",
+    "runs/l1_d_s20261217/selection_log.csv": "cd87a02ed3c241d66cb4841d5c9323e50e454a05c88b4f6d0c6f697a4934985f",
+    "runs/l1_e_s20261217/stage1_denoiser/checkpoint_freeze.json": "a81c82b74c498a8b8d4eb83b2693944b2ffca5cf6fcf6ce180e40c7d2e7dbca3",
+    "runs/l1_e_s20261217/stage1_denoiser/manifest.json": "62801195c446490749e07d933b4633e69103563a8aa788ca3cafc496a74406ad",
+    "runs/l1_e_s20261217/stage1_denoiser/runtime.json": "051f92b8809c71a0bea51da1e8770e675c995c45517c65adb5a55c790af5cbf5",
+    "runs/l1_e_s20261217/stage1_denoiser/selection_log.csv": "797cbe2f0dd19ffe5eef72492d950f56b65bd083530c0dc8727515fc40aa8596",
+    "runs/l1_e_s20261217/stage2_super_resolution/checkpoint_freeze.json": "e23bf389199a1efa8503e85199478e95c00348c4992363fecb05d4d6a0247d08",
+    "runs/l1_e_s20261217/stage2_super_resolution/manifest.json": "90b133907c0a3f4cfe862be8b7526efa2023298c22858d594776cf92a6b7bbea",
+    "runs/l1_e_s20261217/stage2_super_resolution/runtime.json": "89ff7e7b27af5962be9b970a2d57ad5905467ad7396d2dc6907a481318dfec43",
+    "runs/l1_e_s20261217/stage2_super_resolution/selection_log.csv": "f32479f28a5cf2e72f3693f0caccba840d5e49edbbc8d3ceaea349eb1c514645",
+    "runs/l1_f_s20261217/stage1_denoiser/checkpoint_freeze.json": "fecd8bb20eba2eda72132ada86ab896bb6613272f4213373fbd6b5ed213ce182",
+    "runs/l1_f_s20261217/stage1_denoiser/manifest.json": "ea3d457ddee79fa81a4da815f593c345abb92662c0e132b942936c83fd797088",
+    "runs/l1_f_s20261217/stage1_denoiser/runtime.json": "50161a7438b5773aa7e1374ee13fc35adfd1a2c2f54ffe9eeffae79461d763f5",
+    "runs/l1_f_s20261217/stage1_denoiser/selection_log.csv": "552ad4579bfe2a3f3ff4638e1b7ea4a060cd00009fbd0fc7bc86b7053238a036",
+    "runs/l1_f_s20261217/stage2_super_resolution/checkpoint_freeze.json": "9c2d07873e6be76020bf8847a0cf82e4b0f2175cb4fe479cd053e0ce68a1aea1",
+    "runs/l1_f_s20261217/stage2_super_resolution/manifest.json": "72b1979b4440ee58f007d0a83c4a414d85fc69ec079e6afa1d81b358b272d2ff",
+    "runs/l1_f_s20261217/stage2_super_resolution/runtime.json": "4e9352a2479aac3c9ce935c7d7e8c6e395d57c812445e5479474eb40f6e2d382",
+    "runs/l1_f_s20261217/stage2_super_resolution/selection_log.csv": "2b5f61787457bfe13e6c53871e15efa112abd38f5a9ec58935ea38ded4f87788"
+  },
+  "matrix_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1",
+  "notes_zh": [
+    "曲线只使用 clean-development HR 上的 checkpoint Selection PSNR。",
+    "DN→SR 展示第2阶段曲线，并按第1阶段的更新数偏移累计步数。",
+    "图件不是 evaluation/test 泛化证据，也不单独构成方法优胜或晋级结论。"
+  ],
+  "outputs": {
+    "l1_clean_development_selection_psnr.pdf": {
+      "bytes": 24988,
+      "sha256": "e806205332d08bb08c3099630b68a54165214c4676f68bc39e4b2a1eb57d58f0"
+    },
+    "l1_clean_development_selection_psnr.png": {
+      "bytes": 263798,
+      "sha256": "3ae82c4d6ebae28c691ca67363f027b10f36d132f232020dd16014ce0bef43c0"
+    },
+    "l1_selection_summary.csv": {
+      "bytes": 1081,
+      "sha256": "abf0758c1968fe99bac3d7663601ade9e1322144bea9df1744693bee7664c2b6"
+    }
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

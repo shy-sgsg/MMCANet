@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-18T23:23:24.340702+00:00",
+  "run_id": "random_looks_s20261220",
+  "checks": {
+    "complete_status": true,
+    "identity_budget": true,
+    "mode_factor_and_roles": true,
+    "sealed_flags_false": true,
+    "matrix_arm_complete": true,
+    "config_manifest_freeze_hash": true,
+    "manifest_freeze_hash": true,
+    "checkpoint_hashes": true,
+    "source_hashes": true,
+    "input_fingerprint_closure": true,
+    "train_log": true,
+    "selection_log_numeric_and_sequence": true,
+    "runtime_best_matches_selection": true
+  },
+  "train_log": {
+    "rows": 101,
+    "expected_rows": 101,
+    "steps_match": true,
+    "numeric_fields": [
+      "update",
+      "loss",
+      "gradient_norm",
+      "learning_rate",
+      "elapsed_s",
+      "reference_count"
+    ],
+    "finite": true,
+    "first_step": 1,
+    "last_step": 10000,
+    "sha256": "5147be97ff5ee7ae4d55b1f23ec75c4810fae1095af6409d9c94f3e7d57cf782",
+    "pass": true
+  },
+  "selection_log": {
+    "rows": 20,
+    "expected_rows": 20,
+    "steps_match": true,
+    "numeric_fields": [
+      "update",
+      "selection_psnr_db"
+    ],
+    "finite": true,
+    "first_step": 500,
+    "last_step": 10000,
+    "sha256": "59e93dae95b4886f17d50f41fbecf425d713479ffcc034b5206d44325d88d5a5",
+    "pass": true
+  },
+  "checkpoint_sha256": {
+    "best.pt": "d6bb49f4031e6bcba466f935ccbe125dfa50880bc1de8bb37ba07e03eeb25356",
+    "last.pt": "63bcaeace5feef4d6f6fb22feed210e0ba05cb4b50762cc2874b301fb3495c57",
+    "resume_state.pt": "539e9e21ddaa1e5357caa519334a437214de64b9ddd2fb64d2538a526dfe8702"
+  },
+  "config_sha256": "ffea0773e525bc7fcb3d1115eb970be9456e557a49a5785e0f32d9a48272149f",
+  "manifest_sha256": "4e452754f8b0d01850b6fb90f8cab0c4c24affa3f8d6bd0e554d34e46c86f588",
+  "source_file_count": 12,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

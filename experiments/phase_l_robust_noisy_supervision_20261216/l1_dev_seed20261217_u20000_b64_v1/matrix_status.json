@@ -1,0 +1,13 @@
+{
+  "completed_arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C",
+    "L1-D",
+    "L1-E",
+    "L1-F"
+  ],
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

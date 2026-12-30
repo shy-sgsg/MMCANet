@@ -1,0 +1,299 @@
+{
+  "checkpoint_sha256": {
+    "conditioned": "b8812b85e6a7baad44b6b19f9bc493f56d623d8e613e14519b91f44bf33ac7e8",
+    "fixed": "df82cce50536d17e58db8e4d1bf5745106b83eb32ff9ecb168c296aec86aac02",
+    "random": "501067556084eee5ef331b940f2cd45ea965fd2fb31fc61db6d710a15dbdd3a9",
+    "rrns": "4c5cd54688756bcf78e262bd720c6f9a212e0a3cf693837ae2e8c7a3d5276e91"
+  },
+  "combination_amendment_sha256": "95bcf464ab221b279681d291127f66be8991e3657a141002f9acb2089c6e3041",
+  "combination_runner_sha256": "2f5e7ad23b47d3d4c59edef824c7559a87305448695e03ed875293b41d17d315",
+  "evaluation_inputs_manifest_sha256": "3fd956cc0b7689a8808fc086d169eb9010c0fe8f30f0dd57e548f7990f766a39",
+  "factor_decision_sha256": "92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7",
+  "group_count": 512,
+  "l6_evaluation_accessed": false,
+  "per_group_metrics_sha256": "cdf8d989d741c29ad8b6a0936403d7dfc3b2393cbadb2398c29c660c526233ad",
+  "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+  "selected_factors": [
+    {
+      "factor": "looks",
+      "level": 1,
+      "qualifies_for_combination": true,
+      "side": "input"
+    },
+    {
+      "factor": "intensity_scale",
+      "level": 0.6,
+      "qualifies_for_combination": true,
+      "side": "input"
+    }
+  ],
+  "status": "evaluation_complete",
+  "stress_accessed": false,
+  "summary": {
+    "nominal": {
+      "group_count": 512,
+      "method_means": {
+        "conditioned": {
+          "mae": 0.025221177388757825,
+          "psnr_db": 29.746462331218623,
+          "radiometric_bias": -0.0028469743505124814,
+          "rmse": 0.038038475653646084,
+          "ssim": 0.8302744529530404
+        },
+        "fixed": {
+          "mae": 0.022609686348013518,
+          "psnr_db": 30.637261024705996,
+          "radiometric_bias": -0.0016549514077682506,
+          "rmse": 0.035699062311685625,
+          "ssim": 0.8531200372617442
+        },
+        "random": {
+          "mae": 0.04033152540904071,
+          "psnr_db": 26.14400600459566,
+          "radiometric_bias": 0.0014522107918022728,
+          "rmse": 0.052900060968074814,
+          "ssim": 0.7863496237957814
+        },
+        "rrns": {
+          "mae": 0.04793913136099617,
+          "psnr_db": 25.43338757879153,
+          "radiometric_bias": -0.023769608853866666,
+          "rmse": 0.06075408621609019,
+          "ssim": 0.7886237420018827
+        }
+      },
+      "paired_deltas_vs_fixed": {
+        "conditioned": {
+          "mae": {
+            "ci95_high": 0.0028049701683872806,
+            "ci95_low": 0.002431592432707542,
+            "mean_delta_vs_fixed": 0.0026114910407443086,
+            "paired_group_count": 512
+          },
+          "psnr_db": {
+            "ci95_high": -0.7700539295919914,
+            "ci95_low": -1.02325142124647,
+            "mean_delta_vs_fixed": -0.8907986934873737,
+            "paired_group_count": 512
+          },
+          "radiometric_bias": {
+            "ci95_high": -0.0008168134702255587,
+            "ci95_low": -0.0015751054356742539,
+            "mean_delta_vs_fixed": -0.0011920229427442308,
+            "paired_group_count": 512
+          },
+          "rmse": {
+            "ci95_high": 0.0025454158683759654,
+            "ci95_low": 0.0021486034668190515,
+            "mean_delta_vs_fixed": 0.0023394133419604502,
+            "paired_group_count": 512
+          },
+          "ssim": {
+            "ci95_high": -0.020387571143711078,
+            "ci95_low": -0.02574535757413297,
+            "mean_delta_vs_fixed": -0.02284558430870381,
+            "paired_group_count": 512
+          }
+        },
+        "random": {
+          "mae": {
+            "ci95_high": 0.018903688439736777,
+            "ci95_low": 0.016565270159302096,
+            "mean_delta_vs_fixed": 0.0177218390610272,
+            "paired_group_count": 512
+          },
+          "psnr_db": {
+            "ci95_high": -4.1418056407195145,
+            "ci95_low": -4.87420619893676,
+            "mean_delta_vs_fixed": -4.493255020110337,
+            "paired_group_count": 512
+          },
+          "radiometric_bias": {
+            "ci95_high": 0.005295676167645284,
+            "ci95_low": 0.0007829464255197261,
+            "mean_delta_vs_fixed": 0.0031071621995705234,
+            "paired_group_count": 512
+          },
+          "rmse": {
+            "ci95_high": 0.01826381868347789,
+            "ci95_low": 0.01614420739093516,
+            "mean_delta_vs_fixed": 0.017200998656389185,
+            "paired_group_count": 512
+          },
+          "ssim": {
+            "ci95_high": -0.06468894388965933,
+            "ci95_low": -0.06883112515017856,
+            "mean_delta_vs_fixed": -0.06677041346596277,
+            "paired_group_count": 512
+          }
+        },
+        "rrns": {
+          "mae": {
+            "ci95_high": 0.027585077481581524,
+            "ci95_low": 0.023200429259106245,
+            "mean_delta_vs_fixed": 0.02532944501298266,
+            "paired_group_count": 512
+          },
+          "psnr_db": {
+            "ci95_high": -4.857877520162697,
+            "ci95_low": -5.573979578211981,
+            "mean_delta_vs_fixed": -5.203873445914465,
+            "paired_group_count": 512
+          },
+          "radiometric_bias": {
+            "ci95_high": -0.01883440986328223,
+            "ci95_low": -0.025536544003129345,
+            "mean_delta_vs_fixed": -0.022114657446098418,
+            "paired_group_count": 512
+          },
+          "rmse": {
+            "ci95_high": 0.02728389308731962,
+            "ci95_low": 0.023001293679870412,
+            "mean_delta_vs_fixed": 0.025055023904404564,
+            "paired_group_count": 512
+          },
+          "ssim": {
+            "ci95_high": -0.06049460093616861,
+            "ci95_low": -0.06894417074731872,
+            "mean_delta_vs_fixed": -0.06449629525986147,
+            "paired_group_count": 512
+          }
+        }
+      }
+    },
+    "selected_combined_input": {
+      "group_count": 512,
+      "method_means": {
+        "conditioned": {
+          "mae": 0.038936764836058346,
+          "psnr_db": 26.368543186799737,
+          "radiometric_bias": -0.00483350203711838,
+          "rmse": 0.05487870697874133,
+          "ssim": 0.7340331862575782
+        },
+        "fixed": {
+          "mae": 0.1202277308466698,
+          "psnr_db": 17.2208185050308,
+          "radiometric_bias": -0.10916964202329402,
+          "rmse": 0.14650941448319862,
+          "ssim": 0.24119596919965625
+        },
+        "random": {
+          "mae": 0.07554124032868965,
+          "psnr_db": 21.921384065681913,
+          "radiometric_bias": -0.06320213429821706,
+          "rmse": 0.0926522152152764,
+          "ssim": 0.6599990181934858
+        },
+        "rrns": {
+          "mae": 0.08708704997096753,
+          "psnr_db": 21.05739793052732,
+          "radiometric_bias": -0.07702777368299116,
+          "rmse": 0.1028141635021668,
+          "ssim": 0.678151904216139
+        }
+      },
+      "paired_deltas_vs_fixed": {
+        "conditioned": {
+          "mae": {
+            "ci95_high": -0.07782496235366282,
+            "ci95_low": -0.08507540384471998,
+            "mean_delta_vs_fixed": -0.08129096601061145,
+            "paired_group_count": 512
+          },
+          "psnr_db": {
+            "ci95_high": 9.48890382591162,
+            "ci95_low": 8.802063082887376,
+            "mean_delta_vs_fixed": 9.147724681768933,
+            "paired_group_count": 512
+          },
+          "radiometric_bias": {
+            "ci95_high": 0.10769077467353684,
+            "ci95_low": 0.10108584029114404,
+            "mean_delta_vs_fixed": 0.10433613998617564,
+            "paired_group_count": 512
+          },
+          "rmse": {
+            "ci95_high": -0.0875515993674392,
+            "ci95_low": -0.09577996459858827,
+            "mean_delta_vs_fixed": -0.09163070750445729,
+            "paired_group_count": 512
+          },
+          "ssim": {
+            "ci95_high": 0.5165649687619307,
+            "ci95_low": 0.4689468833407027,
+            "mean_delta_vs_fixed": 0.49283721705792194,
+            "paired_group_count": 512
+          }
+        },
+        "random": {
+          "mae": {
+            "ci95_high": -0.0434397748531336,
+            "ci95_low": -0.045960720315295925,
+            "mean_delta_vs_fixed": -0.044686490517980154,
+            "paired_group_count": 512
+          },
+          "psnr_db": {
+            "ci95_high": 4.903310826482461,
+            "ci95_low": 4.517132226492093,
+            "mean_delta_vs_fixed": 4.700565560651112,
+            "paired_group_count": 512
+          },
+          "radiometric_bias": {
+            "ci95_high": 0.0469936698791278,
+            "ci95_low": 0.0449896148593385,
+            "mean_delta_vs_fixed": 0.04596750772507696,
+            "paired_group_count": 512
+          },
+          "rmse": {
+            "ci95_high": -0.05244467812402847,
+            "ci95_low": -0.05516814542907794,
+            "mean_delta_vs_fixed": -0.05385719926792221,
+            "paired_group_count": 512
+          },
+          "ssim": {
+            "ci95_high": 0.4392961903642538,
+            "ci95_low": 0.3984414545834956,
+            "mean_delta_vs_fixed": 0.4188030489938297,
+            "paired_group_count": 512
+          }
+        },
+        "rrns": {
+          "mae": {
+            "ci95_high": -0.03183396354509713,
+            "ci95_low": -0.03439153365327394,
+            "mean_delta_vs_fixed": -0.033140680875702266,
+            "paired_group_count": 512
+          },
+          "psnr_db": {
+            "ci95_high": 4.028022962700229,
+            "ci95_low": 3.6448610247866076,
+            "mean_delta_vs_fixed": 3.8365794254965175,
+            "paired_group_count": 512
+          },
+          "radiometric_bias": {
+            "ci95_high": 0.033424778287349376,
+            "ci95_low": 0.030792576324676926,
+            "mean_delta_vs_fixed": 0.03214186834030286,
+            "paired_group_count": 512
+          },
+          "rmse": {
+            "ci95_high": -0.04240564710550812,
+            "ci95_low": -0.04502705062669844,
+            "mean_delta_vs_fixed": -0.043695250981031816,
+            "paired_group_count": 512
+          },
+          "ssim": {
+            "ci95_high": 0.4593804494076247,
+            "ci95_low": 0.4144306139830632,
+            "mean_delta_vs_fixed": 0.43695593501648283,
+            "paired_group_count": 512
+          }
+        }
+      }
+    }
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_manifest_sha256": "e98ab20d60e5325306b47117eaf3af4c46cc8243fb5db8826f5219371e97f76a"
+}

@@ -1,0 +1,83 @@
+Phase L CUDA 资源与训练快照 r66
+2026-12-17 21:44:05 CST
+
+
+[GPU]
+Thu Dec 17 21:44:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   60C    P0             23W /   95W |    2942MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    505MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         6MiB |
+|    0   N/A  N/A            4934    C+G   ...exec/xdg-desktop-portal-gnome          5MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        210MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        45MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       30MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1008MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        434MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        462MiB |
+|    0   N/A  N/A          352237      G   /usr/bin/clash-verge                      1MiB |
+|    0   N/A  N/A          625570    C+G   /usr/bin/papers                          22MiB |
++-----------------------------------------------------------------------------------------+
+
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+
+[内存]
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.9Gi       727Mi       211Mi       8.5Gi       9.0Gi
+Swap:           11Gi       7.9Gi       4.1Gi
+
+
+[训练进程]
+    PID    PPID     ELAPSED %CPU %MEM STAT COMMAND
+ 125148   14166    20:16:45  104  1.7 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335003  335001    11:04:46 99.5 36.8 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335005  335004    11:04:46 99.8 32.0 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+
+
+[matrix_status]
+{
+  "status": "running",
+  "completed_arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C",
+    "L1-D"
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[E_stage2_train_last]
+1800,0.0016906114760786295,0.002933924748830799,0.00027664918882530203,2655.792512455999,single_reference,1
+1900,0.0012752076145261526,0.007193757035106059,0.00027406208614118397,2786.8184605809947,single_reference,1
+2000,0.0013945557875558734,0.00528047406969272,0.00027135254915624206,2916.9872720819985,single_reference,1
+
+[E_stage2_selection_last]
+1000,30.397474698722363,clean_development_hr
+1500,30.372039437294006,clean_development_hr
+2000,30.437879465520382,clean_development_hr
+
+best.pt: bytes=791723, mtime=2026-12-17 21:43:41.119917+08:00
+
+last.pt: bytes=791659, mtime=2026-12-17 21:43:41.150916+08:00
+
+resume_state.pt: bytes=3204215, mtime=2026-12-17 21:43:41.140917+08:00

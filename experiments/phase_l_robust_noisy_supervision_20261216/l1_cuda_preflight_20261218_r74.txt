@@ -1,0 +1,97 @@
+Phase L CUDA 资源与训练快照 r74
+2026-12-18 00:38:29 CST
+
+
+[GPU]
+Fri Dec 18 00:38:29 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   59C    P0             21W /   95W |    2649MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    310MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         6MiB |
+|    0   N/A  N/A            4934    C+G   ...exec/xdg-desktop-portal-gnome          5MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox         71MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        45MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       30MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1008MiB |
+|    0   N/A  N/A          335003      C   ...aconda3/envs/AISAR/bin/python        458MiB |
+|    0   N/A  N/A          335005      C   ...aconda3/envs/AISAR/bin/python        462MiB |
+|    0   N/A  N/A          352237      G   /usr/bin/clash-verge                      1MiB |
+|    0   N/A  N/A          625570    C+G   /usr/bin/papers                          22MiB |
++-----------------------------------------------------------------------------------------+
+
+
+[文件系统]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+
+[内存]
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.6Gi       459Mi       112Mi       9.3Gi       9.3Gi
+Swap:           11Gi       8.1Gi       3.9Gi
+
+
+[训练进程]
+    PID    PPID     ELAPSED %CPU %MEM STAT COMMAND
+ 125148   14166    23:11:10  104  2.6 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+ 335003  335001    13:59:11 99.6 50.4 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N1
+ 335005  335004    13:59:11 99.9 47.8 Rsl+ /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/train_d2a_r10_norm.py N2
+
+
+[matrix_status]
+{
+  "status": "running",
+  "completed_arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C",
+    "L1-D",
+    "L1-E"
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+
+[runs/l1_e_s20261217/stage2_super_resolution]
+
+train_log.csv
+9700,0.001752887386828661,0.001441799916937594,6.657053095379972e-07,12956.986019639007,single_reference,1
+9800,0.0014820435317233205,0.004245407387730516,2.959907357592646e-07,13087.652966342997,single_reference,1
+9900,0.0012830771738663316,0.002404556235382332,7.401594514025961e-08,13218.334618032008,single_reference,1
+10000,0.0015620386693626642,0.003311144111723517,0.0,13348.745798866003,single_reference,1
+
+selection_log.csv
+8500,30.665451392531395,clean_development_hr
+9000,30.66647097468376,clean_development_hr
+9500,30.67136161774397,clean_development_hr
+10000,30.684282071888447,clean_development_hr
+
+best.pt: bytes=791723, sha256=5b16f17d966d5b2ad0c5e0905b596f2ef432a71fd4ad9e163e7316322b62a363
+
+last.pt: bytes=791659, sha256=a9e83010a28393efb7fda2ef3f751fb9b077fbff489657ef2540dc3261958ddf
+
+resume_state.pt: bytes=3204215, sha256=d1c163b286684b9fd98e9a769f1f0734d13090a78aef35955074fe489a97f109
+
+[runs/l1_f_s20261217/stage1_denoiser]
+
+train_log.csv
+update,loss,gradient_norm,learning_rate,elapsed_s,target_strategy,reference_count
+1,0.10896918177604675,3.3971267447014286,0.0002999999925977967,1.0915782999945804,single_reference,1
+
+selection_log.csv
+update,selection_psnr_db,selection_target_role

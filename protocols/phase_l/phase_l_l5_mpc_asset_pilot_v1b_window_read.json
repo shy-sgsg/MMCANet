@@ -1,0 +1,44 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1b",
+  "title_zh": "Phase L5 单景 VV 远程窗口读取",
+  "status": "FROZEN_BEFORE_WINDOW_READ",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1.json",
+  "io_amendment": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1a_amendment.json",
+  "range_probe_evidence": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_asset_pilot_20261218_v1/range_probe_r1.json",
+  "unchanged_scientific_scope_zh": "仅读取原冻结协议指定的 Berlin 中心 256×256 窗口、指定四景之一的 VV 极化。当前只执行首景单资产以检验实际 GDAL 窗口读取；不改变站点、采集筛选、像素窗口或研究问题。",
+  "asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "license": "CC-BY-4.0",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525]
+  },
+  "access": {
+    "anonymous_sas_only": true,
+    "token_or_signed_url_saved": false,
+    "range_preflight_bytes": 65536,
+    "range_preflight_requires_http_status": 206,
+    "gdal_http_timeout_seconds": 30,
+    "gdal_http_retries": 0,
+    "gdal_curl_chunk_size_bytes": 65536,
+    "max_total_process_socket_receive_bytes": 12582912,
+    "max_no_new_receive_seconds": 90,
+    "enforcement_zh": "由独立只读连接计数监控该读取进程；超过任一传输界限即发送 SIGTERM，并在运行清单记录实测。单景通过后才另行冻结其余七资产读取。"
+  },
+  "qualification": [
+    "验证 STAC item 身份、平台、相对轨道、轨道方向、模式与极化",
+    "验证有限的 HTTP Range 响应和 COG 的 CRS、仿射变换、dtype、nodata 与 block size",
+    "保存不做拉伸/缩放的原值 float32 VV 窗口和有效像元 mask",
+    "报告有效值范围，不将这一个窗口解释为 clean reference 或多时相配准成功"
+  ],
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1a.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1b",
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  }
+}

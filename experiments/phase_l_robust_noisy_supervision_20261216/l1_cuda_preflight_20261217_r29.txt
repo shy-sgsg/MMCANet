@@ -1,0 +1,243 @@
+# L1 CUDA 训练资源快照 r29
+
+记录 L1-C 5k 检查点；仅含 train/development 数据与资源状态，未访问 evaluation/stress。
+
+## 本地时间
+
+```text
+2026-12-17 09:14:01 CST
+```
+
+## GPU
+
+```text
+Thu Dec 17 09:14:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   60C    P0             23W /   95W |    1571MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    288MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         2MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        112MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        23MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python       1002MiB |
++-----------------------------------------------------------------------------------------+
+```
+
+## 磁盘
+
+```text
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  418G   23G  95% /
+```
+
+## 内存
+
+```text
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       3.8Gi       2.0Gi        41Mi       9.5Gi        11Gi
+Swap:           11Gi       3.4Gi       8.6Gi
+```
+
+## 训练进程
+
+```text
+    PID     ELAPSED %CPU %MEM STAT COMMAND
+ 125148    07:46:42  105  8.8 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+```
+
+## 矩阵状态
+
+```text
+{
+  "completed_arms": [
+    "L1-A",
+    "L1-B"
+  ],
+  "completed_results": [
+    {
+      "architecture": "Direct-HR",
+      "arm_id": "L1-A",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "622c37b27b96ce6ce183cf0b709a313530a83e7a623b91395ffe7457423d0872",
+        "config_sha256": "cd2ddda780d51d35f7c1d49fdb0d9e4dcf4320ba6110fc3b67dafc24d8431319",
+        "manifest_sha256": "fb05a097f7079b1fd107c20b1b343a09b6b56a7f1ad6d9743e534a95668c8c0d",
+        "run_id": "l1_a_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.433579482138157,
+        "best_step": 16000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 13413.681152922001,
+        "peak_allocated_bytes": 387638784,
+        "peak_reserved_bytes": 446693376,
+        "status": "complete",
+        "updates_per_second": 1.4910150145952479
+      },
+      "supervision": "clean"
+    },
+    {
+      "architecture": "Direct-HR",
+      "arm_id": "L1-B",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "ffe12089d100b8cf766cb29a3e9ff7d2c3f94fab98719f922f59333e9e900ce7",
+        "config_sha256": "9326ac702e871ab7531b613dc1058117018b709b13b9dba54e0f82440510ac84",
+        "manifest_sha256": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+        "run_id": "l1_b_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.125366777181625,
+        "best_step": 16000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 12768.489573868002,
+        "peak_allocated_bytes": 388923904,
+        "peak_reserved_bytes": 448790528,
+        "status": "complete",
+        "updates_per_second": 1.5663559800316562
+      },
+      "supervision": "noisy"
+    }
+  ],
+  "status": "running",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+```
+
+## L1-C manifest
+
+```text
+{
+  "checkpoint_sha256": {
+    "best.pt": "188833c6f3e40c884cc9d96f8f5fec994d9a162b47340eb0dbeccec2c04a0310",
+    "last.pt": "551198ee07a761020d7314db67291acf1264d71b7086aba9aa48d1e9e4723df7",
+    "resume_state.pt": "e76cc6f37802c9294fae08bc0e5f6699eb7aaacd6538d4f55505749070184f09"
+  },
+  "completed_updates": 5000,
+  "config_sha256": "8d304dcce752b881bea1a58a2d78a4dff6a8d4e779a14b0332ea6a6ba16464cc",
+  "configured_updates": 20000,
+  "environment": {
+    "cuda_available": true,
+    "cuda_build": "12.8",
+    "cudnn": 91002,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "deterministic_algorithms": false,
+    "device": "cuda",
+    "float32_matmul_precision": "highest",
+    "git_commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "git_dirty": true,
+    "git_dirty_entries": 214,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "numpy": "2.3.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128"
+  },
+  "input_fingerprint": {
+    "clean_development_target_sha256": "479b741010a436c04f3cd0e54b60299264cdeca636ec54e6bf933d6a1497b149",
+    "dataset_roles": {
+      "development": 256,
+      "train": 1024
+    },
+    "development_condition_vectors_sha256": "d5f125ad1f3e46e7356f810154f485c4dc4d87d4cf6e92a374c49ade56a4cf09",
+    "development_group_ids_sha256": "7202813d68ae2dba4f051b9895791ae11b8255c0d7904106f945ddd70099a0f4",
+    "development_input_sha256": "36720d257ea4b861793d012b51205d7875603d8502b051c29570c2f5a31a9341",
+    "selection_condition_vectors_sha256": null,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "train_condition_vectors_sha256": null,
+    "train_group_ids_sha256": "5d7c809b0e3f9947f247b5b7b02dcaef2fb7333c38b511cf928253bff025a46e",
+    "train_input_sha256": "6a20bf7e0489d213ed3bd24cced88ab67764a81f38f734d90da45e2988807e06",
+    "training_pixel_mask_sha256": null,
+    "training_target_sha256": "0ccecc1a26b36ede36e960c16db08a089b85d10044a1fda05d46da6db8072c84"
+  },
+  "input_fingerprint_sha256": "3f47454f08366d7108e05c699bd148261e0a7c4c0d6110bdb928568fffc1e1d1",
+  "run_id": "l1_c_s20261217",
+  "runtime": {
+    "elapsed_s": 1648.5508400789986,
+    "updates_per_second": 3.032966820580674
+  },
+  "seed": 20261217,
+  "selection_target_role": "clean_development_hr",
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "8f3d796e0060c9f4d51b7449f01c5baa8d3658f41acc40903684be7305bad276",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "cce6807b1ca974f520939e5b3bf1664c7659a0fe5437998e32c1d5367ed7e005",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "status": "training",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_target_role": "clean_hr_target"
+}
+```
+
+## L1-C训练日志末尾
+
+```text
+4800,0.0012885770993307233,0.007764976740425055,0.0002593452941132124,1582.3150625559938,single_reference,1
+4900,0.0018443295266479254,0.005831730693492752,0.0002577189446644789,1615.2207621769994,single_reference,1
+5000,0.001624349388293922,0.014116900201291535,0.0002560660171779826,1647.9701778819945,single_reference,1
+5100,0.0015209992416203022,0.007498389750096283,0.0002543869194888479,1681.3251875569986,single_reference,1
+5200,0.001530494075268507,0.003751130584559447,0.00025268206588930384,1714.1139231619964,single_reference,1
+```
+
+## L1-C选择日志末尾
+
+```text
+2000,29.517552189528942,clean_development_hr
+2500,29.968850433826447,clean_development_hr
+3000,30.09032141417265,clean_development_hr
+3500,30.015836134552956,clean_development_hr
+4000,30.33969459682703,clean_development_hr
+4500,30.17623719573021,clean_development_hr
+5000,30.41135348379612,clean_development_hr
+```
+
+## L1-B冻结记录
+
+```text
+{
+  "checkpoint": "checkpoints/best.pt",
+  "checkpoint_sha256": "ffe12089d100b8cf766cb29a3e9ff7d2c3f94fab98719f922f59333e9e900ce7",
+  "config_sha256": "9326ac702e871ab7531b613dc1058117018b709b13b9dba54e0f82440510ac84",
+  "manifest_sha256": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+  "run_id": "l1_b_s20261217",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+```

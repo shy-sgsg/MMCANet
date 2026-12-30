@@ -1,0 +1,1808 @@
+{
+  "audit_status": "PASS",
+  "checkpoint_freeze_sha256": "0057e7952a2236697abfdf7f4fb4cf425a604cfc429f3a3c3c7334882d7b9bf2",
+  "checkpoint_run_count": 26,
+  "checks": [
+    {
+      "sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+      "状态": "PASS",
+      "项目": "Phase K v5 冻结协议"
+    },
+    {
+      "sha256": "0057e7952a2236697abfdf7f4fb4cf425a604cfc429f3a3c3c7334882d7b9bf2",
+      "条目": 26,
+      "状态": "PASS",
+      "项目": "Phase K checkpoint freeze"
+    },
+    {
+      "Screen 访问次数": 1,
+      "状态": "PASS",
+      "项目": "Phase K Screen/test 访问标记"
+    },
+    {
+      "sha256": "e5b798a0f4c192b92f164943423a9a0755a48953c7f498baf40ad2a10a5356a4",
+      "状态": "PASS",
+      "项目": "Screen 捕获 manifest（不读取 NPZ）"
+    },
+    {
+      "sha256": "c0ddf80d082e99099ff8786d3be1c1057cb6a9d570f74cb4d38d9f1c35258d95",
+      "状态": "PASS",
+      "解压字节": 35057800,
+      "项目": "恢复 Screen CSV 解压 SHA256"
+    },
+    {
+      "sha256": "869fe16a018cc0ef6ca3cbb84ee10ffcd88d6389e8b22d84e3bff9ed4f388a06",
+      "状态": "PASS",
+      "项目": "Screen writer 原始失败 CSV gzip"
+    },
+    {
+      "sha256": "d139d203592fe9e54ebbdf3622380b677e9815011308c9cf8b8b8cbec789b1ae",
+      "状态": "PASS",
+      "项目": "训练日志 ZIP"
+    },
+    {
+      "成员数": 82,
+      "状态": "PASS",
+      "项目": "训练日志 ZIP 全部成员"
+    },
+    {
+      "sha256": "e38ce886c8df6d766f0f443d9ac80e1e899c8eb054add6ed8c95b7a530dff206",
+      "状态": "PASS",
+      "项目": "K-A0/2026121101 best.pt"
+    },
+    {
+      "sha256": "4a6fae6b90315c661351c2b7b99108a9f32ec0c1da98937aa1e4b9a1b4ebddd9",
+      "状态": "PASS",
+      "项目": "K-A0/2026121101 manifest.json"
+    },
+    {
+      "sha256": "42ed47880b02b37f37fedc08393c64a687bce622b8e56838a73e7dd00bbc69c5",
+      "状态": "PASS",
+      "项目": "K-A0/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A0/2026121101 environment.json"
+    },
+    {
+      "sha256": "50b8887631ff2a3cce5640b55ecf9240ab2fd9b7622b748a36ad790ecec26de6",
+      "状态": "PASS",
+      "项目": "K-A0/2026121102 best.pt"
+    },
+    {
+      "sha256": "02be6f5f5714cf0644d54ea81a6629cf004211a6d27e3e51d52826723b9d58c3",
+      "状态": "PASS",
+      "项目": "K-A0/2026121102 manifest.json"
+    },
+    {
+      "sha256": "1970de2ce83b59af663c26b1b75ed104632ee452f0f3b1764e12f3e80b745b5a",
+      "状态": "PASS",
+      "项目": "K-A0/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A0/2026121102 environment.json"
+    },
+    {
+      "sha256": "8955cd65b1206a282548d1f41e14b8ac4179dc48ec2b5ff169b1f9ecf9b2af59",
+      "状态": "PASS",
+      "项目": "K-A0/2026121103 best.pt"
+    },
+    {
+      "sha256": "7d4fa1c8b78b87d69e5148ae0f51a0c2641e1eee69fae70a7f22f7499fd8b681",
+      "状态": "PASS",
+      "项目": "K-A0/2026121103 manifest.json"
+    },
+    {
+      "sha256": "cf3b8c9a39d510c0ccd52975fb33ce3f4bc0f8224cf014479c27db2cb103f22b",
+      "状态": "PASS",
+      "项目": "K-A0/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A0/2026121103 environment.json"
+    },
+    {
+      "sha256": "3d492877d8a9c18eab60772fd3b6be7d4ca4056acff72cd86f02ffd0ab12f6f6",
+      "状态": "PASS",
+      "项目": "K-A1/2026121101 best.pt"
+    },
+    {
+      "sha256": "b01f1f2f002483c5feb9b9a4f9f2511f565a71e7ede4396785d7fe23617928ff",
+      "状态": "PASS",
+      "项目": "K-A1/2026121101 manifest.json"
+    },
+    {
+      "sha256": "01c902b5ef9cc0bd6f8ae366ed731d1b0edd4069eb82ef25ea42f40e1d3d76e3",
+      "状态": "PASS",
+      "项目": "K-A1/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A1/2026121101 environment.json"
+    },
+    {
+      "sha256": "a2943c9705c3d7ba70b9891bec67b4cfec890c3d772790a8c6da1e383c9c9412",
+      "状态": "PASS",
+      "项目": "K-A1/2026121102 best.pt"
+    },
+    {
+      "sha256": "8ef8e7702c97256260962fd5b2495856653c00226715f39ebbaaa5985c928537",
+      "状态": "PASS",
+      "项目": "K-A1/2026121102 manifest.json"
+    },
+    {
+      "sha256": "96bcd9cc40353a4191bdf85efd34168cb1185ecc5cb70da6f9f2b33890fd3d40",
+      "状态": "PASS",
+      "项目": "K-A1/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A1/2026121102 environment.json"
+    },
+    {
+      "sha256": "1773958b60add3e8ff65e572d58ce817c34ca79c476f8c277a59835a6fc41d49",
+      "状态": "PASS",
+      "项目": "K-A1/2026121103 best.pt"
+    },
+    {
+      "sha256": "6bb51f1c1167a1f2b915fa1da4049e1c1c9ab9ba81d619dcb5df4dd0fb5045ea",
+      "状态": "PASS",
+      "项目": "K-A1/2026121103 manifest.json"
+    },
+    {
+      "sha256": "0184be34c5edf20ac348a1b5b96f51e2e98df861699647e622eff73c87d7f416",
+      "状态": "PASS",
+      "项目": "K-A1/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A1/2026121103 environment.json"
+    },
+    {
+      "sha256": "f7251c7f41084d7bf113902db234a8d84884103d7e8e8a21c336a5297ee4e194",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121101 best.pt"
+    },
+    {
+      "sha256": "ec49d7b92b9896d7b892e937584f9744766507250ef49709a5a8da6450770396",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121101 manifest.json"
+    },
+    {
+      "sha256": "0b50fb2cc4a0049368457d568b52fbc7c857ff609c804f6d4c57003cfa8301f5",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121101 environment.json"
+    },
+    {
+      "sha256": "7236ff3669d885275a00f6139d409c05ff08d3076401d1f7145c2893c7542821",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121102 best.pt"
+    },
+    {
+      "sha256": "b74ade8d2241fffa738adb88ba440f43d64882732e9aa7c9591392f4a6c2afea",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121102 manifest.json"
+    },
+    {
+      "sha256": "055115976e5e081e92ca410cd0d0b0de1a3dde9e8e9f3cd807794881de1f1bb1",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121102 environment.json"
+    },
+    {
+      "sha256": "a7b45c80c8d15a885eb59f6e3d70466c5a76063f5533120548474fde6acd0c59",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121103 best.pt"
+    },
+    {
+      "sha256": "b5afe143750c278ad7701c347d82aa597c3aa8ca845295bd3eccec5377d4dcc2",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121103 manifest.json"
+    },
+    {
+      "sha256": "3862933f2f5c768b9b4beb72961413e66eba5ef2989c758a98ab39333679eb9e",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A3-C2/2026121103 environment.json"
+    },
+    {
+      "sha256": "af95e5578577f6eeb6923159e4d32c2a166f720f19ef8d40c44ada3b6fa2dadd",
+      "状态": "PASS",
+      "项目": "K-A4/2026121101 best.pt"
+    },
+    {
+      "sha256": "77eddafe2224bdd9cac2c052cd1b9f964b4caa0184549f923334562971ee5f57",
+      "状态": "PASS",
+      "项目": "K-A4/2026121101 manifest.json"
+    },
+    {
+      "sha256": "bd9619763322acdb5756becbc2ef4190c183e79699cf8965a5a722aa1ceb3d5a",
+      "状态": "PASS",
+      "项目": "K-A4/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A4/2026121101 environment.json"
+    },
+    {
+      "sha256": "0f194abc0dee86853470522d040223573a9987e42dad6e48bfef3a0a225103e8",
+      "状态": "PASS",
+      "项目": "K-A4/2026121102 best.pt"
+    },
+    {
+      "sha256": "0513fd5973f8fbff46b66e13bda482a05077b8c00b275ecd3b223631b6251086",
+      "状态": "PASS",
+      "项目": "K-A4/2026121102 manifest.json"
+    },
+    {
+      "sha256": "c97ca0cedc533b2bf84f99245abdfc3027c9625fa12cb7df4396df13759a15a2",
+      "状态": "PASS",
+      "项目": "K-A4/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A4/2026121102 environment.json"
+    },
+    {
+      "sha256": "39c7a6390af49b011a77df3ea898f789296f66f3406f2ca50260d43d0e8dd9e0",
+      "状态": "PASS",
+      "项目": "K-A4/2026121103 best.pt"
+    },
+    {
+      "sha256": "924a456c897269079b3798b72a77e5d3322be7412752bfeacae981fee4e9d69f",
+      "状态": "PASS",
+      "项目": "K-A4/2026121103 manifest.json"
+    },
+    {
+      "sha256": "83656f2d16273931e1ce79aaad0d2b2c14a8e447171a32753a546bb053b8de71",
+      "状态": "PASS",
+      "项目": "K-A4/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A4/2026121103 environment.json"
+    },
+    {
+      "sha256": "9fa4e35ac02e53ec359ba01ff085937cf55881f2914a5335895db48db09f6d8d",
+      "状态": "PASS",
+      "项目": "K-A5/2026121101 best.pt"
+    },
+    {
+      "sha256": "6ae91139db43b87dfad34689e68a725f7c5513769da0907e08bd8ffabdede534",
+      "状态": "PASS",
+      "项目": "K-A5/2026121101 manifest.json"
+    },
+    {
+      "sha256": "5fd1e7f99c19e828dbcb45267b63d4d442e62a1c00259a5b14670b1a8b4f201a",
+      "状态": "PASS",
+      "项目": "K-A5/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A5/2026121101 environment.json"
+    },
+    {
+      "sha256": "76dd231a75ad197805c5f7c6a3d1ea2958478e57a3f524bf2d9700c81171041f",
+      "状态": "PASS",
+      "项目": "K-A5/2026121102 best.pt"
+    },
+    {
+      "sha256": "82785cc8c2b0b0b63ddcb6c452eccc1d5bcfc9ba1d73dfd47a90ee6da740e067",
+      "状态": "PASS",
+      "项目": "K-A5/2026121102 manifest.json"
+    },
+    {
+      "sha256": "1b028dd7dc0b67c040163a7f42abce18444faeb5d5d3b87670e35d4bd1f5f404",
+      "状态": "PASS",
+      "项目": "K-A5/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A5/2026121102 environment.json"
+    },
+    {
+      "sha256": "a22506dd1b9f23e09c477561df2798ca5c2723dfe0e1549ed522ebe7e57faee2",
+      "状态": "PASS",
+      "项目": "K-A5/2026121103 best.pt"
+    },
+    {
+      "sha256": "fd746188a38174d5f84080d92b0ed49cfa9fbbbd51b5bb66b009ae2743e9f70a",
+      "状态": "PASS",
+      "项目": "K-A5/2026121103 manifest.json"
+    },
+    {
+      "sha256": "27bc70df568e2876c6eada25a16c4346002e921cff112877d3225e5f3ef56079",
+      "状态": "PASS",
+      "项目": "K-A5/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-A5/2026121103 environment.json"
+    },
+    {
+      "sha256": "d311bfe716cbea26f5c705ff4d8ac1498fa039dedb10954aeb9f62724e32dc22",
+      "状态": "PASS",
+      "项目": "K-B1/2026121101 best.pt"
+    },
+    {
+      "sha256": "dbaa2b68133332822f4ce573ef126cbef17c7aa7e07f5fdcbf2e217e98ce4b9d",
+      "状态": "PASS",
+      "项目": "K-B1/2026121101 manifest.json"
+    },
+    {
+      "sha256": "3ce23f7c28ac7e0a04341574f27446fe542a3a70d71754fb014bb154a276de38",
+      "状态": "PASS",
+      "项目": "K-B1/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B1/2026121101 environment.json"
+    },
+    {
+      "sha256": "43cddb7e20df9eeb01d21343b363c4031226152f54a961720bd96125911fab3e",
+      "状态": "PASS",
+      "项目": "K-B1/2026121102 best.pt"
+    },
+    {
+      "sha256": "af1a5622db2d9e59ddb547e8b6504863e7195cb933665a2e5a24108bb217816e",
+      "状态": "PASS",
+      "项目": "K-B1/2026121102 manifest.json"
+    },
+    {
+      "sha256": "a48ea7d07ebac8ee01deef4723da38e53eebc6a53e2609f48c961dc064448db8",
+      "状态": "PASS",
+      "项目": "K-B1/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B1/2026121102 environment.json"
+    },
+    {
+      "sha256": "34f1d323afcd03159560a8aaad9042efc4a371967ceca9c3159f40f74e7cf75f",
+      "状态": "PASS",
+      "项目": "K-B1/2026121103 best.pt"
+    },
+    {
+      "sha256": "e19b75dade36b6f57d89f580a4aecbf44ab5440ee25c3122c7e083d2c0345968",
+      "状态": "PASS",
+      "项目": "K-B1/2026121103 manifest.json"
+    },
+    {
+      "sha256": "45c32e1868c46b62945f5a619fa26627c5f1e1ef516b2e31b77c21278ae98081",
+      "状态": "PASS",
+      "项目": "K-B1/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B1/2026121103 environment.json"
+    },
+    {
+      "sha256": "67d76d89212640f2c6c20d99edfeb0c18bbe58ccca3041f90acc1097d096754e",
+      "状态": "PASS",
+      "项目": "K-B2/2026121001 best.pt"
+    },
+    {
+      "sha256": "4768929b29252448551dc2096033ff732dc34bd80dcd6782151a0483e3631b89",
+      "状态": "PASS",
+      "项目": "K-B2/2026121001 manifest.json"
+    },
+    {
+      "sha256": "7d9440b81c40aa6289b8a1d703ac6c4561afd4c9f4598c405238bdf97a9b09a7",
+      "状态": "PASS",
+      "项目": "K-B2/2026121001 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B2/2026121001 environment.json"
+    },
+    {
+      "sha256": "8b31f2a1de38076000cc37ec500683f22c567e2901c863ae0221dc62d53e8b45",
+      "状态": "PASS",
+      "项目": "K-B3@local_10pct/2026121001 best.pt"
+    },
+    {
+      "sha256": "a946731984302f363c50faca282ea770dab530e7c00bf9c78d25a6d53aff331c",
+      "状态": "PASS",
+      "项目": "K-B3@local_10pct/2026121001 manifest.json"
+    },
+    {
+      "sha256": "e70eb5534678764294db7eb50254323727dc5cb80e5e1b3cec5be3a29bc72cfe",
+      "状态": "PASS",
+      "项目": "K-B3@local_10pct/2026121001 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B3@local_10pct/2026121001 environment.json"
+    },
+    {
+      "sha256": "d4af4a460ab8d9504de8a7099383f93ccb0fd39a282f99c7819e251561bd95ec",
+      "状态": "PASS",
+      "项目": "K-B3@rho_0p3/2026121001 best.pt"
+    },
+    {
+      "sha256": "69e55d854f1e6e8cf0846f9234faa238cdf7758da2693f7ae5a2f7713c47fd3a",
+      "状态": "PASS",
+      "项目": "K-B3@rho_0p3/2026121001 manifest.json"
+    },
+    {
+      "sha256": "ac546e280cbf18b928d3ec9b525d1bda767bbd31490ff151e901b27ac715e7a1",
+      "状态": "PASS",
+      "项目": "K-B3@rho_0p3/2026121001 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B3@rho_0p3/2026121001 environment.json"
+    },
+    {
+      "sha256": "fd19d282453c6896c2dcb9dc1db986a2d3304772ba4652d666d870b3029afe22",
+      "状态": "PASS",
+      "项目": "K-B3@shift_0p5/2026121001 best.pt"
+    },
+    {
+      "sha256": "76de623187ba2cc2f28d2c2697b2ebbba5eb2eb138fff3350eb6be33d301246c",
+      "状态": "PASS",
+      "项目": "K-B3@shift_0p5/2026121001 manifest.json"
+    },
+    {
+      "sha256": "42ca1ae6003a49a1722df846d0c31f38ecfa531a8446b677845d6fad324cbb39",
+      "状态": "PASS",
+      "项目": "K-B3@shift_0p5/2026121001 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B3@shift_0p5/2026121001 environment.json"
+    },
+    {
+      "sha256": "29744c9e26f61386be89d8c0b54abe42c49e325238620ecf6db21b18db847c76",
+      "状态": "PASS",
+      "项目": "K-B3/2026121101 best.pt"
+    },
+    {
+      "sha256": "f81c8b6016daca291da54c2c7ac440c19dc8e526d667a3cc7220026ae5258e20",
+      "状态": "PASS",
+      "项目": "K-B3/2026121101 manifest.json"
+    },
+    {
+      "sha256": "a698b15b2764dda8a1847efab9b16407c5a530a7f613218db8be0fa65bd9206e",
+      "状态": "PASS",
+      "项目": "K-B3/2026121101 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B3/2026121101 environment.json"
+    },
+    {
+      "sha256": "95ff8cbff2d3728dbe2c0d56b27bf3be3948e802eb01374b6b2da356b0ded89b",
+      "状态": "PASS",
+      "项目": "K-B3/2026121102 best.pt"
+    },
+    {
+      "sha256": "130b1a53ac9902449e8661902f6de89df2196f8bdb31dd9c407825a8d2435c1e",
+      "状态": "PASS",
+      "项目": "K-B3/2026121102 manifest.json"
+    },
+    {
+      "sha256": "7d1f9ea176b31347f1e73069a5dfda34b3e1006ee99df8e0facce9a4b8c99451",
+      "状态": "PASS",
+      "项目": "K-B3/2026121102 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B3/2026121102 environment.json"
+    },
+    {
+      "sha256": "22fd6e2a0f3d00d8b45094e7e9e827a29999976dd3885da2dc09340701984506",
+      "状态": "PASS",
+      "项目": "K-B3/2026121103 best.pt"
+    },
+    {
+      "sha256": "a3aa4798e049bf9ead1a56d3b646a0f96313128d72463a2617666b4808ef571c",
+      "状态": "PASS",
+      "项目": "K-B3/2026121103 manifest.json"
+    },
+    {
+      "sha256": "fbfb824c3e8af7b013ddff364eda5cf9ad0cf3333eee7a13f41a1aeb604b0721",
+      "状态": "PASS",
+      "项目": "K-B3/2026121103 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B3/2026121103 environment.json"
+    },
+    {
+      "sha256": "d7a825a9e078920381207facde5b1ad575e981652a181f7c76db294828143bfb",
+      "状态": "PASS",
+      "项目": "K-B5/2026121001 best.pt"
+    },
+    {
+      "sha256": "bd9dc9831ca8d2b9c3972d12dec6ad3fa417d2867f72330bfb4f9eac8c0c6660",
+      "状态": "PASS",
+      "项目": "K-B5/2026121001 manifest.json"
+    },
+    {
+      "sha256": "0f768c107b96e3b31e9c0e60fea78eb122b12cdb0c853762c68486e4e5578007",
+      "状态": "PASS",
+      "项目": "K-B5/2026121001 config.json"
+    },
+    {
+      "sha256": "58d5914e7f5c200a1ff0160256493237172a927b2fd8488a23e4d763e0f5236f",
+      "状态": "PASS",
+      "项目": "K-B5/2026121001 environment.json"
+    },
+    {
+      "run 数": 26,
+      "状态": "PASS",
+      "项目": "冻结 checkpoint 与日志/manifest 绑定"
+    },
+    {
+      "sha256": "fe9b8a270b74e0f17b965cc41bd6e9a1843ee09d111e018c6614b0ffe5b6ee67",
+      "状态": "PASS",
+      "项目": "Phase K 最终训练闭合摘要"
+    },
+    {
+      "sha256": "ec035f41537de70d96c821e49aaecc358271844f7022408df4f4899bfb06192d",
+      "状态": "PASS",
+      "项目": "Phase K 训练源码闭合记录"
+    },
+    {
+      "sha256": "bd9dc9831ca8d2b9c3972d12dec6ad3fa417d2867f72330bfb4f9eac8c0c6660",
+      "状态": "PASS",
+      "项目": "k_b5_s2026121001 闭合 manifest"
+    },
+    {
+      "sha256": "d7a825a9e078920381207facde5b1ad575e981652a181f7c76db294828143bfb",
+      "状态": "PASS",
+      "项目": "k_b5_s2026121001 best.pt"
+    },
+    {
+      "sha256": "d5af25ceeb6ec59cbc0781c708791905a00494deb791c182a44c34fa061bf6ca",
+      "状态": "PASS",
+      "项目": "k_b5_s2026121001 last.pt"
+    },
+    {
+      "sha256": "39f1c5a1142a49b52e5d998a342b9d9793c9ab9257b91d2002aceffdc79a6217",
+      "状态": "PASS",
+      "项目": "k_b5_s2026121001 resume_state.pt"
+    },
+    {
+      "sha256": "69e55d854f1e6e8cf0846f9234faa238cdf7758da2693f7ae5a2f7713c47fd3a",
+      "状态": "PASS",
+      "项目": "k_b3_rho_0p3_s2026121001 闭合 manifest"
+    },
+    {
+      "sha256": "d4af4a460ab8d9504de8a7099383f93ccb0fd39a282f99c7819e251561bd95ec",
+      "状态": "PASS",
+      "项目": "k_b3_rho_0p3_s2026121001 best.pt"
+    },
+    {
+      "sha256": "a20330aa486e873c313dbc32b18acf8096fbad3dda722dd969b627c292ca66cb",
+      "状态": "PASS",
+      "项目": "k_b3_rho_0p3_s2026121001 last.pt"
+    },
+    {
+      "sha256": "3dc7ded81839a31941942f38ded56994a24fc98ae12e02dd1be34b623a7dc863",
+      "状态": "PASS",
+      "项目": "k_b3_rho_0p3_s2026121001 resume_state.pt"
+    },
+    {
+      "sha256": "a946731984302f363c50faca282ea770dab530e7c00bf9c78d25a6d53aff331c",
+      "状态": "PASS",
+      "项目": "k_b3_local_10pct_s2026121001 闭合 manifest"
+    },
+    {
+      "sha256": "8b31f2a1de38076000cc37ec500683f22c567e2901c863ae0221dc62d53e8b45",
+      "状态": "PASS",
+      "项目": "k_b3_local_10pct_s2026121001 best.pt"
+    },
+    {
+      "sha256": "e7ad1714753027726fb6e63506f17d1589d762b889a4a3b12507a9afd8a6f05e",
+      "状态": "PASS",
+      "项目": "k_b3_local_10pct_s2026121001 last.pt"
+    },
+    {
+      "sha256": "6ab73a19c98b3f2bfbd8cb6d3f620171e9fa2545b6195bfad4de27017942e671",
+      "状态": "PASS",
+      "项目": "k_b3_local_10pct_s2026121001 resume_state.pt"
+    },
+    {
+      "sha256": "76de623187ba2cc2f28d2c2697b2ebbba5eb2eb138fff3350eb6be33d301246c",
+      "状态": "PASS",
+      "项目": "k_b3_shift_0p5_s2026121001 闭合 manifest"
+    },
+    {
+      "sha256": "fd19d282453c6896c2dcb9dc1db986a2d3304772ba4652d666d870b3029afe22",
+      "状态": "PASS",
+      "项目": "k_b3_shift_0p5_s2026121001 best.pt"
+    },
+    {
+      "sha256": "7965aa5c3a43593bd0fc8b728cfdd8c6294e662f9267699f3a3827ba92e6ed35",
+      "状态": "PASS",
+      "项目": "k_b3_shift_0p5_s2026121001 last.pt"
+    },
+    {
+      "sha256": "2dd8450079102170c42b84a194100dd7ce6a516e7b7acb9d4772e459313c4d47",
+      "状态": "PASS",
+      "项目": "k_b3_shift_0p5_s2026121001 resume_state.pt"
+    },
+    {
+      "状态": "PASS",
+      "行数": 39936,
+      "项目": "逐组 CSV 身份键与冻结覆盖"
+    },
+    {
+      "sha256": "8cf3986ede3d92fc636b2e1e79bfe4fd6ac8a2e56a53837e203ad19f00fba6ae",
+      "状态": "PASS",
+      "项目": "seed 摘要 CSV"
+    },
+    {
+      "状态": "PASS",
+      "行数": 78,
+      "项目": "seed 摘要按逐组 CSV 独立重算"
+    },
+    {
+      "原始行": 658944,
+      "唯一行": 39936,
+      "状态": "PASS",
+      "移除完全重复行": 619008,
+      "项目": "原始 Screen CSV 精确去重恢复"
+    },
+    {
+      "复算值": -0.017085265584198896,
+      "状态": "PASS",
+      "项目": "Route B screen_a 非劣.point_estimate"
+    },
+    {
+      "复算值": -0.04650439959636591,
+      "状态": "PASS",
+      "项目": "Route B screen_a 非劣.lower"
+    },
+    {
+      "复算值": 0.012630737280984669,
+      "状态": "PASS",
+      "项目": "Route B screen_a 非劣.upper"
+    },
+    {
+      "复算值": 9.999000099990002e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_a 非劣.p_one_sided_improvement"
+    },
+    {
+      "复算值": 6.437842027180497e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 非劣.point_estimate"
+    },
+    {
+      "复算值": -0.007697919889680043,
+      "状态": "PASS",
+      "项目": "Route B screen_b 非劣.lower"
+    },
+    {
+      "复算值": 0.0075427877278791975,
+      "状态": "PASS",
+      "项目": "Route B screen_b 非劣.upper"
+    },
+    {
+      "复算值": 9.999000099990002e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 非劣.p_one_sided_improvement"
+    },
+    {
+      "复算值": -0.06042648520637337,
+      "状态": "PASS",
+      "项目": "Route B screen_c 非劣.point_estimate"
+    },
+    {
+      "复算值": -0.1616771959010159,
+      "状态": "PASS",
+      "项目": "Route B screen_c 非劣.lower"
+    },
+    {
+      "复算值": 0.03864390500985157,
+      "状态": "PASS",
+      "项目": "Route B screen_c 非劣.upper"
+    },
+    {
+      "复算值": 0.0912908709129087,
+      "状态": "PASS",
+      "项目": "Route B screen_c 非劣.p_one_sided_improvement"
+    },
+    {
+      "复算值": -0.017085265584198896,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.psnr_noninferiority.point_estimate"
+    },
+    {
+      "复算值": -0.059662774783933246,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.psnr_noninferiority.lower"
+    },
+    {
+      "复算值": 0.031356275693448725,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.psnr_noninferiority.upper"
+    },
+    {
+      "复算值": -0.000998411948529836,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.ssim_noninferiority.point_estimate"
+    },
+    {
+      "复算值": -0.0019508957867984556,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.ssim_noninferiority.lower"
+    },
+    {
+      "复算值": 0.0003349213063159248,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.ssim_noninferiority.upper"
+    },
+    {
+      "复算值": 0.00215721960309892,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.rmse_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.0035092614494387545,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.rmse_relative_increase.lower"
+    },
+    {
+      "复算值": 0.007159654352342936,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.rmse_relative_increase.upper"
+    },
+    {
+      "复算值": 0.002900516964308822,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.mae_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.004144253197848318,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.mae_relative_increase.lower"
+    },
+    {
+      "复算值": 0.007704340681247902,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.mae_relative_increase.upper"
+    },
+    {
+      "复算值": 3.398459279727314e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.absolute_mean_bias_increase.point_estimate"
+    },
+    {
+      "复算值": -2.2208017247590808e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.absolute_mean_bias_increase.lower"
+    },
+    {
+      "复算值": 9.624801643715003e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.absolute_mean_bias_increase.upper"
+    },
+    {
+      "复算值": 0.007945896413652375,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.flat_residual_variance_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.006667277949461334,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.flat_residual_variance_relative_increase.lower"
+    },
+    {
+      "复算值": 0.023128972936655317,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.flat_residual_variance_relative_increase.upper"
+    },
+    {
+      "复算值": 0.0015197807896257718,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.flat_output_enl_relative_decrease.point_estimate"
+    },
+    {
+      "复算值": -0.010646887058221113,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.flat_output_enl_relative_decrease.lower"
+    },
+    {
+      "复算值": 0.011177282980140535,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.flat_output_enl_relative_decrease.upper"
+    },
+    {
+      "复算值": 0.0017683633242533356,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.edge_amplitude_error_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.004034893344513892,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.edge_amplitude_error_relative_increase.lower"
+    },
+    {
+      "复算值": 0.010075368369295937,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.edge_amplitude_error_relative_increase.upper"
+    },
+    {
+      "复算值": 0.0055957760055420774,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_pixel_mae_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.004812699451197536,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_pixel_mae_relative_increase.lower"
+    },
+    {
+      "复算值": 0.01808235486875456,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_pixel_mae_relative_increase.upper"
+    },
+    {
+      "复算值": 0.005695457233614097,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_peak_error_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.00419484046921368,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_peak_error_relative_increase.lower"
+    },
+    {
+      "复算值": 0.016625437990944965,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_peak_error_relative_increase.upper"
+    },
+    {
+      "复算值": -0.0007751086820110814,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_integral_abs_error_increase.point_estimate"
+    },
+    {
+      "复算值": -0.0020934924150786136,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_integral_abs_error_increase.lower"
+    },
+    {
+      "复算值": 0.000647403359610722,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.bright_integral_abs_error_increase.upper"
+    },
+    {
+      "复算值": 0.00010845342683929304,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.false_bright_rate_increase.point_estimate"
+    },
+    {
+      "复算值": -0.00010631174490775869,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.false_bright_rate_increase.lower"
+    },
+    {
+      "复算值": 0.0004166222058870014,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.false_bright_rate_increase.upper"
+    },
+    {
+      "复算值": 0.027952137219924844,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.high_frequency_residual_energy_relative_increase.point_estimate"
+    },
+    {
+      "复算值": 0.019956969968111,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.high_frequency_residual_energy_relative_increase.lower"
+    },
+    {
+      "复算值": 0.03806275305244859,
+      "状态": "PASS",
+      "项目": "Route B screen_a 13 项护栏.high_frequency_residual_energy_relative_increase.upper"
+    },
+    {
+      "复算值": 6.437842027180497e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.psnr_noninferiority.point_estimate"
+    },
+    {
+      "复算值": -0.014396988938750554,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.psnr_noninferiority.lower"
+    },
+    {
+      "复算值": 0.012938776368932656,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.psnr_noninferiority.upper"
+    },
+    {
+      "复算值": 8.001180129376785e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.ssim_noninferiority.point_estimate"
+    },
+    {
+      "复算值": -0.0014638049687461113,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.ssim_noninferiority.lower"
+    },
+    {
+      "复算值": 0.0014217477475028644,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.ssim_noninferiority.upper"
+    },
+    {
+      "复算值": 8.944581370993358e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.rmse_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.0012835143917554537,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.rmse_relative_increase.lower"
+    },
+    {
+      "复算值": 0.001764896318689743,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.rmse_relative_increase.upper"
+    },
+    {
+      "复算值": 0.00043543733254356023,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.mae_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.002859859533687434,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.mae_relative_increase.lower"
+    },
+    {
+      "复算值": 0.004761307695349009,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.mae_relative_increase.upper"
+    },
+    {
+      "复算值": 1.1063731614448813e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.absolute_mean_bias_increase.point_estimate"
+    },
+    {
+      "复算值": -0.0001011038713794106,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.absolute_mean_bias_increase.lower"
+    },
+    {
+      "复算值": 0.00013636637055626654,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.absolute_mean_bias_increase.upper"
+    },
+    {
+      "复算值": 0.004203132999652596,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.flat_residual_variance_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.013842591937165336,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.flat_residual_variance_relative_increase.lower"
+    },
+    {
+      "复算值": 0.023103518222926642,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.flat_residual_variance_relative_increase.upper"
+    },
+    {
+      "复算值": 6.101825047232929e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.flat_output_enl_relative_decrease.point_estimate"
+    },
+    {
+      "复算值": -0.02580699749747495,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.flat_output_enl_relative_decrease.lower"
+    },
+    {
+      "复算值": 0.03097207490196927,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.flat_output_enl_relative_decrease.upper"
+    },
+    {
+      "复算值": -0.002265832231378712,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.edge_amplitude_error_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.00605528964531259,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.edge_amplitude_error_relative_increase.lower"
+    },
+    {
+      "复算值": 0.0014987607816591118,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.edge_amplitude_error_relative_increase.upper"
+    },
+    {
+      "复算值": 0.002846506134595765,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_pixel_mae_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.006917633098984604,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_pixel_mae_relative_increase.lower"
+    },
+    {
+      "复算值": 0.012186474134457432,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_pixel_mae_relative_increase.upper"
+    },
+    {
+      "复算值": 0.0001856380585557015,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_peak_error_relative_increase.point_estimate"
+    },
+    {
+      "复算值": -0.006065068370840179,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_peak_error_relative_increase.lower"
+    },
+    {
+      "复算值": 0.00639483938788827,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_peak_error_relative_increase.upper"
+    },
+    {
+      "复算值": -0.0009468263866160292,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_integral_abs_error_increase.point_estimate"
+    },
+    {
+      "复算值": -0.002935393833342445,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_integral_abs_error_increase.lower"
+    },
+    {
+      "复算值": 0.001184882228973165,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.bright_integral_abs_error_increase.upper"
+    },
+    {
+      "复算值": 0.0003093049989724619,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.false_bright_rate_increase.point_estimate"
+    },
+    {
+      "复算值": -2.1082745957033125e-05,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.false_bright_rate_increase.lower"
+    },
+    {
+      "复算值": 0.0010139893681925577,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.false_bright_rate_increase.upper"
+    },
+    {
+      "复算值": 0.02252264133431638,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.high_frequency_residual_energy_relative_increase.point_estimate"
+    },
+    {
+      "复算值": 0.010668723834276068,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.high_frequency_residual_energy_relative_increase.lower"
+    },
+    {
+      "复算值": 0.036113736301640734,
+      "状态": "PASS",
+      "项目": "Route B screen_b 13 项护栏.high_frequency_residual_energy_relative_increase.upper"
+    },
+    {
+      "复算值": -0.06042648520637337,
+      "状态": "PASS",
+      "项目": "Route B Screen-C PSNR 点差"
+    },
+    {
+      "复算值": -0.5,
+      "状态": "PASS",
+      "项目": "Route B Screen-C 冻结点差底线"
+    },
+    {
+      "Screen-C 点差": -0.06042648520637337,
+      "总体 gate": true,
+      "状态": "PASS",
+      "项目": "Route B 非劣、13 项护栏与 Screen-C gate"
+    }
+  ],
+  "confidence_wording": {
+    "route_b_interval": "q05–q95 是双侧中央 90% 分位 bootstrap 区间；q05 同时为单侧 95% 下置信界。",
+    "route_b_noninferiority_margin_db": -0.15
+  },
+  "phase_k_historical_decisions": {
+    "historical_test_or_confirmation_opened": false,
+    "route_a_primary": "NOT_EVALUABLE",
+    "route_b": "PASS"
+  },
+  "phase_k_worktree": "/home/shy/.codex/worktrees/9664/JDSR",
+  "protocol_sha256": "453ed78dbadc7a28c97006115e1deccf9911c04defd4ee68fcf48d2af5886da4",
+  "raw_recovery": {
+    "all_repeated_rows_exact": true,
+    "duplicate_multiplicity_histogram": {
+      "1": 1248,
+      "10": 1248,
+      "11": 1248,
+      "12": 1248,
+      "13": 1248,
+      "14": 1248,
+      "15": 1248,
+      "16": 1248,
+      "17": 1248,
+      "18": 1248,
+      "19": 1248,
+      "2": 1248,
+      "20": 1248,
+      "21": 1248,
+      "22": 1248,
+      "23": 1248,
+      "24": 1248,
+      "25": 1248,
+      "26": 1248,
+      "27": 1248,
+      "28": 1248,
+      "29": 1248,
+      "3": 1248,
+      "30": 1248,
+      "31": 1248,
+      "32": 1248,
+      "4": 1248,
+      "5": 1248,
+      "6": 1248,
+      "7": 1248,
+      "8": 1248,
+      "9": 1248
+    },
+    "raw_row_count": 658944,
+    "removed_exact_duplicate_rows": 619008,
+    "unique_row_count": 39936
+  },
+  "route_b": {
+    "guardrails_screen_a_b": {
+      "screen_a": {
+        "familywise_alpha": 0.05,
+        "guardrail_count": 13,
+        "passes_all": true,
+        "per_guardrail": {
+          "absolute_mean_bias_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -2.2208017247590808e-05,
+            "margin": 0.005,
+            "null_value": 0.005,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 3.398459279727314e-05,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 9.624801643715003e-05,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "bright_integral_abs_error_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.0020934924150786136,
+            "margin": 0.01,
+            "null_value": 0.01,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": -0.0007751086820110814,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.000647403359610722,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "bright_peak_error_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.00419484046921368,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.005695457233614097,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.016625437990944965,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "bright_pixel_mae_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.004812699451197536,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.0055957760055420774,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.01808235486875456,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "edge_amplitude_error_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 504.0,
+            "lower": -0.004034893344513892,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.0017683633242533356,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.010075368369295937,
+            "valid_group_count": 504,
+            "valid_group_fraction": 0.984375
+          },
+          "false_bright_rate_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.00010631174490775869,
+            "margin": 0.005,
+            "null_value": 0.005,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.00010845342683929304,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.0004166222058870014,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "flat_output_enl_relative_decrease": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "lower",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.010646887058221113,
+            "margin": -0.1,
+            "null_value": -0.1,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 9.999000099990002e-05,
+            "passes_guardrail": true,
+            "point_estimate": 0.0015197807896257718,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.011177282980140535,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "flat_residual_variance_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.006667277949461334,
+            "margin": 0.1,
+            "null_value": 0.1,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.007945896413652375,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.023128972936655317,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "high_frequency_residual_energy_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": 0.019956969968111,
+            "margin": 0.1,
+            "null_value": 0.1,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.027952137219924844,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.03806275305244859,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "mae_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.004144253197848318,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.002900516964308822,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.007704340681247902,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "psnr_noninferiority": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "lower",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.059662774783933246,
+            "margin": -0.15,
+            "null_value": -0.15,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 9.999000099990002e-05,
+            "passes_guardrail": true,
+            "point_estimate": -0.017085265584198896,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.031356275693448725,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "rmse_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.0035092614494387545,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.00215721960309892,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.007159654352342936,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "ssim_noninferiority": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "lower",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.0019508957867984556,
+            "margin": -0.01,
+            "null_value": -0.01,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 9.999000099990002e-05,
+            "passes_guardrail": true,
+            "point_estimate": -0.000998411948529836,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.0003349213063159248,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          }
+        },
+        "per_guardrail_alpha": 0.0038461538461538464
+      },
+      "screen_b": {
+        "familywise_alpha": 0.05,
+        "guardrail_count": 13,
+        "passes_all": true,
+        "per_guardrail": {
+          "absolute_mean_bias_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.0001011038713794106,
+            "margin": 0.005,
+            "null_value": 0.005,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 1.1063731614448813e-05,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.00013636637055626654,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "bright_integral_abs_error_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.002935393833342445,
+            "margin": 0.01,
+            "null_value": 0.01,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": -0.0009468263866160292,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.001184882228973165,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "bright_peak_error_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.006065068370840179,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.0001856380585557015,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.00639483938788827,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "bright_pixel_mae_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.006917633098984604,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.002846506134595765,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.012186474134457432,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "edge_amplitude_error_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 510.0,
+            "lower": -0.00605528964531259,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": -0.002265832231378712,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.0014987607816591118,
+            "valid_group_count": 510,
+            "valid_group_fraction": 0.99609375
+          },
+          "false_bright_rate_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -2.1082745957033125e-05,
+            "margin": 0.005,
+            "null_value": 0.005,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.0003093049989724619,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.0010139893681925577,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "flat_output_enl_relative_decrease": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "lower",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.02580699749747495,
+            "margin": -0.1,
+            "null_value": -0.1,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 9.999000099990002e-05,
+            "passes_guardrail": true,
+            "point_estimate": 6.101825047232929e-05,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.03097207490196927,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "flat_residual_variance_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.013842591937165336,
+            "margin": 0.1,
+            "null_value": 0.1,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.004203132999652596,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.023103518222926642,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "high_frequency_residual_energy_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": 0.010668723834276068,
+            "margin": 0.1,
+            "null_value": 0.1,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.02252264133431638,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.036113736301640734,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "mae_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.002859859533687434,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 0.00043543733254356023,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.004761307695349009,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "psnr_noninferiority": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "lower",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.014396988938750554,
+            "margin": -0.15,
+            "null_value": -0.15,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 9.999000099990002e-05,
+            "passes_guardrail": true,
+            "point_estimate": 6.437842027180497e-05,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.012938776368932656,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "rmse_relative_increase": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "upper",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.0012835143917554537,
+            "margin": 0.05,
+            "null_value": 0.05,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 1.0,
+            "passes_guardrail": true,
+            "point_estimate": 8.944581370993358e-05,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.001764896318689743,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          },
+          "ssim_noninferiority": {
+            "alpha": 0.0038461538461538464,
+            "bootstrap_replicates": 10000.0,
+            "direction": "lower",
+            "familywise_alpha": 0.05,
+            "group_count": 512.0,
+            "lower": -0.0014638049687461113,
+            "margin": -0.01,
+            "null_value": -0.01,
+            "one_sided_lower_bound_level": 0.9961538461538462,
+            "p_one_sided_improvement": 9.999000099990002e-05,
+            "passes_guardrail": true,
+            "point_estimate": 8.001180129376785e-05,
+            "seed_count": 3.0,
+            "total_group_count": 512,
+            "two_sided_interval_level": 0.9923076923076923,
+            "upper": 0.0014217477475028644,
+            "valid_group_count": 512,
+            "valid_group_fraction": 1.0
+          }
+        },
+        "per_guardrail_alpha": 0.0038461538461538464
+      }
+    },
+    "overall_gate_passes": true,
+    "per_cohort_noninferiority": {
+      "screen_a": {
+        "alpha": 0.050000000000000044,
+        "bootstrap_replicates": 10000.0,
+        "group_count": 512.0,
+        "lower": -0.04650439959636591,
+        "noninferiority_margin_db": -0.15,
+        "null_value": -0.15,
+        "one_sided_lower_bound_level": 0.95,
+        "p_one_sided_improvement": 9.999000099990002e-05,
+        "passes_noninferiority": true,
+        "point_estimate": -0.017085265584198896,
+        "seed_count": 3.0,
+        "two_sided_interval_level": 0.8999999999999999,
+        "upper": 0.012630737280984669
+      },
+      "screen_b": {
+        "alpha": 0.050000000000000044,
+        "bootstrap_replicates": 10000.0,
+        "group_count": 512.0,
+        "lower": -0.007697919889680043,
+        "noninferiority_margin_db": -0.15,
+        "null_value": -0.15,
+        "one_sided_lower_bound_level": 0.95,
+        "p_one_sided_improvement": 9.999000099990002e-05,
+        "passes_noninferiority": true,
+        "point_estimate": 6.437842027180497e-05,
+        "seed_count": 3.0,
+        "two_sided_interval_level": 0.8999999999999999,
+        "upper": 0.0075427877278791975
+      },
+      "screen_c": {
+        "alpha": 0.050000000000000044,
+        "bootstrap_replicates": 10000.0,
+        "group_count": 512.0,
+        "lower": -0.1616771959010159,
+        "noninferiority_margin_db": -0.15,
+        "null_value": -0.15,
+        "one_sided_lower_bound_level": 0.95,
+        "p_one_sided_improvement": 0.0912908709129087,
+        "passes_noninferiority": false,
+        "point_estimate": -0.06042648520637337,
+        "seed_count": 3.0,
+        "two_sided_interval_level": 0.8999999999999999,
+        "upper": 0.03864390500985157
+      }
+    },
+    "screen_c_mean_psnr_delta_db": -0.06042648520637337,
+    "screen_c_point_floor_db": -0.5,
+    "screen_c_stress_passes": true
+  },
+  "screen_capture_arrays_read": false,
+  "screen_cohorts": {
+    "screen_a": 512,
+    "screen_b": 512,
+    "screen_c": 512
+  },
+  "screen_rows": 39936,
+  "screen_unique_keys": 39936,
+  "seed_summary": {
+    "rows": 78,
+    "sha256": "8cf3986ede3d92fc636b2e1e79bfe4fd6ac8a2e56a53837e203ad19f00fba6ae"
+  },
+  "test_or_confirmation_payloads_read": false,
+  "training_log_zip_member_count": 82
+}

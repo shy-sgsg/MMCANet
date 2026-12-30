@@ -1,0 +1,25 @@
+{
+  "band": "vv",
+  "credential_saved": false,
+  "elapsed_seconds": 4.036,
+  "ended_utc": "2026-12-18T01:59:11+00:00",
+  "evaluation_l4_accessed": false,
+  "failure_message": "VSICURL_QUERY_STRING 方式未能打开 RTC COG",
+  "failure_type": "OSError",
+  "gdal_query_option_cleared_after_read": true,
+  "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+  "l6_evaluation_accessed": false,
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1e",
+  "protocol_sha256": "a0c198772f4d99bab82e4874feced5c7ac8af642e3d9ce74c15c2f8bb68f59ae",
+  "range_preflight_limit_bytes": 65536,
+  "signed_url_saved": false,
+  "started_utc": "2026-12-18T01:59:07+00:00",
+  "status": "failed",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "window_shape_pixels": [
+    256,
+    256
+  ]
+}

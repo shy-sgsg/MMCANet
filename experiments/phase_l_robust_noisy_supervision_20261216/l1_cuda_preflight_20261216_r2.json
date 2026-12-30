@@ -1,0 +1,43 @@
+{
+  "compute_process_rows": [
+    "47184, /usr/bin/nautilus, 67",
+    "516889, /usr/bin/resources, 30",
+    "2048320, /home/shy/anaconda3/envs/AISAR/bin/python, 1316",
+    "2048318, /home/shy/anaconda3/envs/AISAR/bin/python, 1382"
+  ],
+  "cuda_runtime": "12.8",
+  "desktop_graphics_process_rows_ignored": [
+    "47184, /usr/bin/nautilus, 67",
+    "516889, /usr/bin/resources, 30"
+  ],
+  "foreign_compute_process_rows_blocking": [
+    "2048320, /home/shy/anaconda3/envs/AISAR/bin/python, 1316",
+    "2048318, /home/shy/anaconda3/envs/AISAR/bin/python, 1382"
+  ],
+  "gpu_rows": [
+    "NVIDIA GeForce RTX 3050 Laptop GPU, 100, 4096, 3567, 194"
+  ],
+  "host_memory": {
+    "MemAvailable": "8183944 kB",
+    "SwapFree": "4 kB",
+    "SwapTotal": "12582904 kB"
+  },
+  "model_allocated": false,
+  "output_run_directory_created": false,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "preflight_only": true,
+  "profile_started": false,
+  "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+  "pytorch": "2.8.0+cu128",
+  "root_filesystem": {
+    "free_bytes": 25316528128,
+    "total_bytes": 497777065984,
+    "used_bytes": 447099629568
+  },
+  "status": "BLOCKED_BY_FOREIGN_COMPUTE",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "timestamp_local": "2026-12-16T16:27:46+08:00",
+  "torch_cuda_available": true,
+  "training_started": false
+}

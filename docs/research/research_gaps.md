@@ -1,3 +1,13 @@
+## 2026-12-16 Phase L 多参考权重的目标偏差与模型级验证缺口
+
+预登记的 CPU 标量 Gamma 试验表明，当前 MAD 距离可靠性权重会偏向本批参考的样本中位数：在 M=8、L=4、clean intensity 0.5 下，其目标偏差约为 −0.045 至 −0.066，且目标 MSE 高于等权均值。固定阈值变化 mask 的补充筛查在无变化时 FPR=13.26%，单参考 5%–20% 局部变化的 TPR 仅 13.58%–15.34%。这些试验不含图像空间结构真实性、地物变化多样性、错位或网络拟合，因此只定位候选定义本身的偏差/检出风险。仍需在同一模型、输入、初始化、训练更新与开发选择下比较等权、多参考稳健融合及 RRNS；检查网络是否补偿目标偏差，并量化亮点、边缘、辐射偏差和变化 mask 误报/漏报。CUDA 训练资源当前被其他进程占用，真实产品也受认证阻塞；目前不能判断这些候选的模型级价值或真实 SAR 适用性。此观察不更新 optical 效用、C2/C3 或总纲 gate。详见 [Phase L 研究报告](PHASE_L_RESEARCH_REPORT.md)与 [决策 D-2026-12-16-005](DECISION_LOG.md#d-2026-12-16-005--发现当前-rrns-权重在-gamma-目标上存在负偏差)。
+
+L1 runner 的模型初始化现已在模型构建前固定 seed；CPU 重复 run 确认相同 seed 产生相同 checkpoint。矩阵恢复入口也已通过 CPU 故障注入，并校验源代码和输入/配置绑定。这解决了正式 L1 训练前发现的软件可复现性缺陷；CUDA 模型性能、clean/noisy 监督差异与优化器收敛仍完全未知。
+
+**解析替代边界：** 在等方差、等协方差的参考模型中，线性无偏广义最小二乘解与算术均值相同。因而仅估计共同相关系数不能为当前 RRNS 候选提供非均匀权重收益；若异方差/参考质量无法由独立校准或采集元数据支持，等权均值应保留为无偏对照。后续应先冻结并测试独立估计的参考噪声方差，或依据独立来源元数据预筛低相关参考，再决定是否进入网络训练。此为模型假设下的解析推论，不是实际 SAR 证据。详见 [Phase L 研究报告](PHASE_L_RESEARCH_REPORT.md)。
+
+**已知噪声统计的边界：** 独立校准 looks 在 IID、简化纹理/块相关和共同 Gamma 噪声相关 screen 中降低了各自模拟的目标 MSE；相关度最高的 k=0.8 条件下，估计边际 looks 权重 MSE 为等权的 0.4064，但为已知协方差 GLS 的 1.7345 倍。解析 patch 的局部变化/亚像素错位 screen 中，六种扰动下 MSE 低于等权，却只有无扰动基线通过全部偏差检查；20% 局部变化时偏差 +0.0259，1 px 错位时偏差 −0.0737。结果说明随机方差的降低没有消除目标偏差。当前剩余缺口是模型训练能否补偿偏差、可靠变化拒绝/配准校正能否在亮点和边缘护栏内改善恢复，以及真实多时相数据上的空间/时间协方差与校准有效域。所有机制诊断都是受控合成，不构成真实 SAR 可迁移证据。结果见[Phase L 报告](PHASE_L_RESEARCH_REPORT.md)、[参考相关协议](../../protocols/phase_l/phase_l_l3_reference_correlation_mc_v1.json)和[变化/错位协议](../../protocols/phase_l/phase_l_l3_change_shift_mc_v1.json)。
+
 ## 2026-11-30 F5 效用门槛失败后的剩余缺口
 
 AllClear 的受控 Optical screen 中，Matched−M1 ΔPSNR 为 +0.03069 dB，95% CI 为 [+0.02506,+0.03560]，未达预冻结 +0.05 dB 门槛。当前同一 screen 不再用于调参或选择。F6 的残差幅值/频率相关与云影覆盖相关不能证明错误残差可由 Optical 结构预测；其中一个预登记“解释量”实际与响应量 ΔPSNR 是单调等价变换，已排除其机制解释。
@@ -21,6 +31,11 @@ SARptical metadata 容许 28 个 250 m 网格组/1,528 个保守内缩 SAR patch
 当前正值观测项在 `z<0,y>0` 区域经双重 clamp 后梯度为零；这会使 posterior guidance 无法修复负振铃与正观测的冲突。未来要提出明确定义的支持域模型和边界测试，当前 D2 配置已停止。详见 [审查复核](PHASE_D2_RESEARCH_DECISION_REVIEW_20261124.md)。
 
 # 候选研究缺口
+
+## 2026-12-21 L4/L5之后的正式证据缺口
+
+L4虽有512组一次性评价，但四臂各只有一个训练seed，且conditioned模型呈现明显名义质量损失与组合退化收益。尚缺三seed配对复现、全压力strata的结构/亮点/辐射护栏与成本核算。L5 v1z虽然使用真实RTC输入，但全部12个地理组此前均已读取；4个开发组的M3目标带噪且无clean reference，结果只支持pseudo-target一致性观察，不能证明clean restoration。完成L5后，需按冻结v1a完成L6独立评价与stress，才能判断总体方案是否具备稳定、任务匹配的收益。
+
 
 ## 2026-11-24 SAR 表示域 clamp 零值的后验建模未解决
 
@@ -713,3 +728,22 @@ JR1–JR5 缩小了含噪时序参考研究的统计缺口，但没有消除真�
 - **真实数据资格：** JR1 没有形成真实组资格器，JR5 新合格地理组为 0。仍缺少有可追溯 footprint/source group、配准和独立参考的真实 development cohort。
 - **参考噪声估计：** S2 仅在独立无偏等方差模拟假设下呈现较小偏差；没有验证过的无真值 RTC 噪声/时间相关估计器，N2 和 GLS 保持暂停。
 - **真实恢复结论：** JR4 的 Bicubic 与 Lee7+Bicubic 只支持单组 noisy-reference consistency 对比。尚无 clean truth 或多来源组支持恢复质量与泛化主张。
+
+## 2026-12-18 Phase L L2/L3与真实数据缺口
+
+- **多参考模型证据：** L2 clean控制、noisy M=1和M=2 fixed/dynamic四臂已完成20,000更新。M=2 dynamic best/final clean-development_l2为30.5667045/30.5068345 dB（step7,500/20,000），相对clean控制best低0.1080731 dB；相对M=1与M=2 fixed best高0.6080705与0.2991244 dB。elapsed 6,694.47秒、峰值allocated/reserved 491.7/880.8 MB；独立哈希与日志完整性审计通过。M=4 fixed完成20,000步，best/final为30.4935364/30.3330763 dB，best相对clean控制低0.1812412 dB，独立审计通过。M=4 dynamic完成20,000步，best/final为30.5910/30.4908 dB，较clean控制best低0.0837853 dB，独立审计通过。当前M=8 fixed截至22:10的train log到1,100/20,000、manifest/selection到1,000/20,000；之后仅余M=8 dynamic。均为单seed development观察；尚无完整矩阵配对结果，Monte Carlo不能替代训练梯度、收敛曲线及恢复质量。L2完成前不启动L3。
+- **RRNS候选：** 当前解析/Monte Carlo结果已显示样本离差加权可能偏置目标，变化mask检出能力不足。冻结的L3 screen将联合报告target bias/MSE/variance、mask覆盖与逐组结构/辐射评价；仍缺模型级观察和多seed确认。oracle使用已知参考clean值，不是推理可用算法。
+- **评价设施：** 统一评价器原先拒绝已冻结的`development_l3`角色，现已按角色注册表修复并通过定向测试；尚未对该cohort运行任何模型评价。
+- **真实数据：** Planetary Computer v1t已补足12组公开RTC窗口载荷、同组轨道/极化/网格和有效值资格，WorldCover 2021辅助多样性检查通过；v1u增加图像空间关联、四时相变化和局部异质性描述。仍缺真实RTC噪声相关性/无真值噪声估计、完整影像配准误差、clean SAR参照与模型恢复结论。CDSE匿名内容仍HTTP401；AWS Requester Pays冲突路径未请求。
+
+### L5真实RTC窗口后的剩余缺口（2026-12-18）
+
+- 12个空间分离地理组满足受限256×256 RTC窗口和同组网格对齐要求，可支持探索性试验设计；不能代表完整影像级配准质量或所有Sentinel-1产品。
+- 两时相空间Pearson相关反映场景像素结构相似性；四时相CV混合噪声、地物变化、残余配准和采集差异，不识别noise-only correlation。
+- WorldCover 2021与2026 RTC采集有时间差且属于辅助产品，不是同期真值；候选ID不可作为训练/评价标签。
+- 无clean reference；v1x角色、v1y训练组全局尺度和v1z输入退化/target/baseline/指标语义现已冻结，真实模型训练和pseudo-target一致性报告仍未运行。全部12组此前已读像元，所有结果仍属探索性，不作clean恢复或阶段gate。
+- 线性RTC窗口最大有效值达1,191.6078，而窗口中位数的跨窗中位数约0.08962。v1y已用训练组冻结VV/VH p99.9尺度42.8465253/8.03979567，未裁剪尾部；MSE对亮点的敏感性和预测辐射误差仍待v1z训练结果分析。
+
+## 2026-12-30 07:56 CST Phase L L6最终缺口
+
+EDSR noisy-M1非劣门未通过（−1.0930 dB，对−0.15 dB门）；randomized-M8 stress质量与容量匹配门也失败（均值−0.3743 dB），尽管SSIM及预登记辐射/结构误差护栏通过。现有L6评价不支持clean SAR真实恢复或跨地理泛化。下一步缺口是以新预登记development groups区分目标污染、优化过程和模型容量作用；已访问L6 evaluation/stress不能充当新的选模数据，project test仍封存。

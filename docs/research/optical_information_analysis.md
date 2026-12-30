@@ -659,3 +659,11 @@ TUM 官方开放数据页列出 SEN1-2 为 282,384 对配准 SAR–Optical patch
 ## 2026-12-09 Phase J-R 同步
 
 JR1–JR6 全程没有将 optical 作为输入、监督、筛选变量或评价依据。因此本阶段对 optical 的增量信息、错配风险和可靠回退能力没有新增观察；既有 Q1/Q2 状态和 C2/C3-B gate 保持不变。
+
+## 2026-12-18 Phase L5同步
+
+L5 v1y/v1z使用Sentinel-1 RTC多时相数据，不读取或使用Optical。本轮不提供匹配Optical增量、错配风险或回退能力证据；Q1/H1与C2/C3-B状态不变。
+
+## 2026-12-30 07:56 CST Phase L最终同步
+
+L1–L6未把Optical作为输入或选择因素；本阶段不更新Optical增量效用与错配回退证据，历史C2/C3-B状态不变。L6正式评价的negative gate属于含噪监督/多参考压力问题，不能外推为Optical有效或无效。

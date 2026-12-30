@@ -1,0 +1,35 @@
+{
+  "code_state": {
+    "commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "dirty": true
+  },
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_method_figures --output-dir experiments/phase_l_robust_noisy_supervision_20261216/method_figures_20261216_v3",
+  "created_utc": "2026-12-16T08:31:37+00:00",
+  "environment": {
+    "matplotlib": "3.10.7",
+    "python": "3.13.7"
+  },
+  "figure_type": "代码结构与协议流程图；不是模型性能结果",
+  "figures": {
+    "architectures": "phase_l_architectures.pdf",
+    "supervision": "phase_l_multireference_supervision.pdf",
+    "training_flow": "phase_l_training_flow.pdf"
+  },
+  "notes_zh": [
+    "网络图按当前 Direct-HR、EDSR-Joint 与 DN→SR 构造器绘制。",
+    "监督图区分训练目标、开发选择与冻结后 evaluation/stress 角色。",
+    "训练流程图显式标出 GPU 训练和正式评价尚未运行；它不代表任何模型性能。"
+  ],
+  "run_id": "phase_l_method_figures_20261216_v3",
+  "source_files_sha256": {
+    "protocols/phase_l/phase_l_protocol_v1_draft.json": "ae8537ec66c31bfb86f40d55f1cda62b833bd5fc54ad17d049dd3f9414e616cb",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "cce6807b1ca974f520939e5b3bf1664c7659a0fe5437998e32c1d5367ed7e005",
+    "scripts/phase_l_runner.py": "116336496f869199765fee9def0b47b43b54b080921ca57591d1fff17cbaec71",
+    "scripts/phase_l_training.py": "69f443f70d20ada56cc5552eaa952a933254692317b99377accbad6017a2414f"
+  },
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,9 @@
+{
+  "figure_status": "superseded_due_to_missing_minus_glyph",
+  "metric_results_status": "valid_and_preserved",
+  "observed_warning_zh": "WenQuanYi Zen Hei 缺少 U+2212 数学负号；v1 图件轴刻度存在缺字警告。",
+  "run_id": "phase_l_l3_heteroskedastic_look_weights_mc_20261216_v1",
+  "superseded_by": "phase_l_l3_heteroskedastic_look_weights_mc_20261216_v3",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

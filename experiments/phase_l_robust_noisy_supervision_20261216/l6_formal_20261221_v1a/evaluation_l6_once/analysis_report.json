@@ -1,0 +1,146 @@
+{
+  "analysis_source_sha256": "ced6db0dc90e4bc57a3544b9b465874a27f133d8ddc7a5fd19f97c60fdb225ec",
+  "development_baseline_selection_sha256": "8d0fe7c5f618937825ba68a2b6c6f282331b92dc1e4e9753f26dff022c41623e",
+  "development_selection_scores": {
+    "dnsr_noisy_m1": 21.93308925597618,
+    "edsr_noisy_m1": 21.836857738283772,
+    "edsr_noisy_m8_fixed": 21.951369350776076
+  },
+  "evaluation_group_count": 512,
+  "evaluation_summary_sha256": "171c328fbaaafd13581c69e15b7c02adfe64c5d73cb425be6f105b1b78c2fa56",
+  "formal_method_count": 7,
+  "gates": {
+    "l1_noisy_m1_noninferiority": false,
+    "l4_randomized_m8_capacity_matched_control": false,
+    "l4_randomized_m8_complete": false,
+    "l4_randomized_m8_quality_and_psnr": false
+  },
+  "interpretation_zh": "结果仅适用于本协议的程序化normalized intensity、固定合成scene groups与退化分布；不构成定标真实SAR或跨地理泛化证据。",
+  "paired_seeds": [
+    20261222,
+    20261223,
+    20261224
+  ],
+  "per_group_metrics_sha256": "723742707ab0579a490730206195536f5f3f328e7b3b771e88f8932f57e790e9",
+  "protocol_sha256": "fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18",
+  "sealed_flags": {
+    "evaluation_accessed": true,
+    "stress_accessed": true,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "selected_same_supervision_stress_baseline": "edsr_noisy_m8_fixed",
+  "statistics": {
+    "absolute_bias_paired_group_count": 4096,
+    "edge_guard_paired_group_count": 3490,
+    "l1_dnsr_noisy_vs_clean_nominal_psnr_secondary": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261223,
+      "group_only_one_sided_95_lower": -0.9771849625189277,
+      "group_only_one_sided_95_upper": -0.8474807767718452,
+      "hierarchical_one_sided_95_lower": -1.7256762055535266,
+      "hierarchical_one_sided_95_upper": -0.18533433525507217,
+      "paired_group_count": 512,
+      "paired_seed_count": 3,
+      "point_estimate": -0.9111766688922954,
+      "seed_only_one_sided_95_lower": -1.622392620003155,
+      "seed_only_one_sided_95_upper": -0.19996071778143554
+    },
+    "l1_edsr_noisy_vs_clean_nominal_psnr": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261222,
+      "group_only_one_sided_95_lower": -1.1649328305928208,
+      "group_only_one_sided_95_upper": -1.0214451411265393,
+      "hierarchical_one_sided_95_lower": -1.8847815452568628,
+      "hierarchical_one_sided_95_upper": -0.3534506007435009,
+      "paired_group_count": 512,
+      "paired_seed_count": 3,
+      "pass": false,
+      "point_estimate": -1.0930000423663992,
+      "seed_only_one_sided_95_lower": -1.8103083866267167,
+      "seed_only_one_sided_95_upper": -0.37569169810608144
+    },
+    "randomized_m8_vs_fixed_m8_capacity_control_stress_psnr": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261229,
+      "group_only_one_sided_95_lower": -0.4957784698986417,
+      "group_only_one_sided_95_upper": -0.2517283005926874,
+      "hierarchical_one_sided_95_lower": -0.5279685400143855,
+      "hierarchical_one_sided_95_upper": -0.22135008900716954,
+      "paired_group_count": 4096,
+      "paired_seed_count": 3,
+      "point_estimate": -0.37430106830307946,
+      "seed_only_one_sided_95_lower": -0.45172648716216574,
+      "seed_only_one_sided_95_upper": -0.29687564944399314
+    },
+    "randomized_m8_vs_selected_baseline_stress_guards": {
+      "absolute_radiometric_bias_increase": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261226,
+        "group_only_one_sided_95_lower": 0.006142982148502255,
+        "group_only_one_sided_95_upper": 0.008294490220703468,
+        "hierarchical_one_sided_95_lower": 0.005645712780883939,
+        "hierarchical_one_sided_95_upper": 0.008959313829354361,
+        "paired_group_count": 4096,
+        "paired_seed_count": 3,
+        "point_estimate": 0.007222046211818542,
+        "seed_only_one_sided_95_lower": 0.006263986273267671,
+        "seed_only_one_sided_95_upper": 0.008180106150369413
+      },
+      "bright_integral_relative_error_increase": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261227,
+        "group_only_one_sided_95_lower": 0.015323301659256052,
+        "group_only_one_sided_95_upper": 0.021276869390487584,
+        "hierarchical_one_sided_95_lower": 0.002522446942820234,
+        "hierarchical_one_sided_95_upper": 0.034058026478108634,
+        "paired_group_count": 4096,
+        "paired_seed_count": 3,
+        "point_estimate": 0.018326231675959453,
+        "seed_only_one_sided_95_lower": 0.004671341019894066,
+        "seed_only_one_sided_95_upper": 0.03198112233202483
+      },
+      "edge_amplitude_mae_increase": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261228,
+        "group_only_one_sided_95_lower": 0.008761241583232354,
+        "group_only_one_sided_95_upper": 0.010018810703826325,
+        "hierarchical_one_sided_95_lower": 0.008487548799018755,
+        "hierarchical_one_sided_95_upper": 0.010270438371023228,
+        "paired_group_count": 3490,
+        "paired_seed_count": 3,
+        "point_estimate": 0.009388188671982982,
+        "seed_only_one_sided_95_lower": 0.008844309713389611,
+        "seed_only_one_sided_95_upper": 0.009932067630576353
+      },
+      "ssim_difference": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261225,
+        "group_only_one_sided_95_lower": 0.040579164749788996,
+        "group_only_one_sided_95_upper": 0.05264401342543733,
+        "hierarchical_one_sided_95_lower": 0.04032170997122993,
+        "hierarchical_one_sided_95_upper": 0.05269926851678641,
+        "paired_group_count": 4096,
+        "paired_seed_count": 3,
+        "point_estimate": 0.046599949253477047,
+        "seed_only_one_sided_95_lower": 0.04558646528510152,
+        "seed_only_one_sided_95_upper": 0.04761343322185258
+      }
+    },
+    "randomized_m8_vs_selected_baseline_stress_psnr": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20261224,
+      "group_only_one_sided_95_lower": -0.49464617028101454,
+      "group_only_one_sided_95_upper": -0.2545247699151692,
+      "hierarchical_one_sided_95_lower": -0.5268727966935994,
+      "hierarchical_one_sided_95_upper": -0.22109010941075447,
+      "paired_group_count": 4096,
+      "paired_seed_count": 3,
+      "point_estimate": -0.37430106830307946,
+      "seed_only_one_sided_95_lower": -0.45172648716216574,
+      "seed_only_one_sided_95_upper": -0.29687564944399314
+    }
+  },
+  "status": "complete",
+  "stress_group_count": 4096
+}

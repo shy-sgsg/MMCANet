@@ -1,0 +1,1871 @@
+{
+  "candidate_audit_sha256": "0e28afdaf3481cdd064ec6ac39258f2405246e82c565b391f941cd9f9c91a43e",
+  "candidate_metadata_sha256": "7113b15dce356de69f8657602c7e36e1aed8b8affd367f526f973df05c23a9b1",
+  "candidate_protocol_sha256": "bea78fe9b5e76ce89b6ff1f011bbb9010c50dc6bbf5ea0cf1fec65c00583d93d",
+  "current_site": null,
+  "ended_utc": "2026-12-18T03:40:55+00:00",
+  "imported_v1r_sampler_sha256": "6006989338c5a9ade108155d110595fc9c1bbe70db8ff32c6f8eca36b711c79e",
+  "network": {
+    "method": "v1r-imported ss helper, worker PID-scoped TCP bytes_received high-water sum",
+    "retry_count": 0,
+    "total_new_site_limit_bytes": 138412032,
+    "total_new_site_tcp_bytes_received_high_water_sum": 2551043
+  },
+  "new_sites_read": [
+    "AGR-01",
+    "FOR-01",
+    "URB-02",
+    "AGR-02",
+    "FOR-02",
+    "URB-03",
+    "AGR-03",
+    "FOR-03",
+    "WAT-03",
+    "URB-04",
+    "FOR-04"
+  ],
+  "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+  "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+  "query_manifest_sha256": "47d83f199c732ac3a9b1181c7d6b56b31d041214cd2724cf5a6c32fb4463ba27",
+  "scope_flags": {
+    "carried_forward_worldcover_sample": true,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "new_worldcover_pixels_read": true,
+    "sar_cog_opened": false,
+    "sar_pixels_read": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "training_started": false
+  },
+  "sites": [
+    {
+      "candidate_id": "URB-01",
+      "carried_forward_from": {
+        "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r/worldcover_site_manifest.json",
+        "manifest_sha256": "9c6de19af8bc5f1ba76d46a3e9155785d9ca1528ee57a66a5509985934ddd1fa",
+        "pixel_read_repeated": false,
+        "protocol": "protocols/phase_l/phase_l_l5_worldcover_site_classification_v1r.json",
+        "sample": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r/URB-01.npz",
+        "sample_sha256": "5cb07685a79cab22cfe6599ac906d030db2419e0a050c9a08baf80788b738ee4"
+      },
+      "credential_saved": false,
+      "elapsed_seconds": 4.7,
+      "ended_utc": "2026-12-18T03:28:05+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 51,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 230945,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": false,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1r",
+      "protocol_sha256": "630944c9549ba3d852e6aafa011693be2d0a0a6493ae657a2048737f8d9ce0d4",
+      "range_body_bytes_read": 65536,
+      "range_body_sha256": "980a122f58a970b8245d220d7c8ec05dc50f69beb52439caac35c14c48b2c4a3",
+      "range_content_range": "bytes 0-65535/5877422",
+      "range_http_status": 206,
+      "raster": {
+        "block_size_pixels": [
+          1024,
+          1024
+        ],
+        "crs": "EPSG:4326",
+        "dtype": "uint8",
+        "geo_transform": [
+          -12.0,
+          8.333333333333333e-05,
+          0.0,
+          39.0,
+          0.0,
+          -8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "pixel_spacing_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "raster_size_pixels": [
+          36000,
+          36000
+        ],
+        "source_crs_wkt_sha256": "098594a383d0f72a096520659a44ddcbbce385a1e0f5e311fe957293fe8da999"
+      },
+      "sample": {
+        "path": "URB-01.npz",
+        "sha256": "5cb07685a79cab22cfe6599ac906d030db2419e0a050c9a08baf80788b738ee4",
+        "size_bytes": 7028
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "signed_url_saved": false,
+      "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W012_Map.tif",
+      "started_utc": "2026-12-18T03:28:00+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "tile_id": "N36W012",
+      "window": {
+        "bbox_lon_lat": [
+          -9.154037983408623,
+          38.710724041818146,
+          -9.124562016591378,
+          38.73387595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 16,
+            "forest": 11198,
+            "other_or_mixed": 3562,
+            "urban": 84267,
+            "water": 2,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.00016154273310111565,
+            "forest": 0.11305972032914331,
+            "other_or_mixed": 0.035963450956635876,
+            "urban": 0.8507950931394821,
+            "water": 2.0192841637639457e-05,
+            "wetland_mangrove": 0.0
+          },
+          "qualifying_broad_classes_ge_threshold": [
+            "urban"
+          ],
+          "unknown_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 11198,
+            "100": 0,
+            "20": 30,
+            "30": 3088,
+            "40": 16,
+            "50": 84267,
+            "60": 444,
+            "70": 0,
+            "80": 2,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.11305972032914331,
+            "100": 0.0,
+            "20": 0.00030289262456459186,
+            "30": 0.03117774748851532,
+            "40": 0.00016154273310111565,
+            "50": 0.8507950931394821,
+            "60": 0.00448281084355596,
+            "70": 0.0,
+            "80": 2.0192841637639457e-05,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 99045
+        },
+        "nodata_pixel_count": 0,
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "pixel_window_xywh": [
+          34151,
+          3193,
+          355,
+          279
+        ],
+        "shape_pixels": [
+          279,
+          355
+        ],
+        "unknown_value_pixel_count": 0,
+        "valid_fraction": 1.0
+      },
+      "worldcover_pixels_read": true,
+      "worldcover_pixels_read_reused": true
+    },
+    {
+      "candidate_id": "AGR-01",
+      "elapsed_seconds": 7.649,
+      "ended_utc": "2026-12-18T03:39:56+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 82,
+        "socket_count_observed": 3,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 329732,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "AGR-01.npz",
+        "sha256": "043a9685b458f945a09fd0b29050b9bd84d6d9314e7af914393d15b636afbd6f",
+        "size_bytes": 3351
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            -96.0,
+            8.333333333333333e-05,
+            0.0,
+            42.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            29814,
+            0,
+            372,
+            139
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "c6e7e77b66f26e5cc3245a0694d6108ab7f9f1ede54ee5597f45d3bcc50083e3",
+            "range_content_range": "bytes 0-65535/107126889",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            139,
+            372,
+            139
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W096_Map.tif",
+          "tile_id": "N39W096"
+        },
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            -96.0,
+            8.333333333333333e-05,
+            0.0,
+            45.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            29814,
+            35861,
+            372,
+            139
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "0d229cff30e054c9ad77f6c59bf3ddee5ae5493fa65a175c66398c294d0f073e",
+            "range_content_range": "bytes 0-65535/65506565",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            372,
+            139
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W096_Map.tif",
+          "tile_id": "N42W096"
+        }
+      ],
+      "started_utc": "2026-12-18T03:39:49+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          -93.51547260055602,
+          41.98842404181815,
+          -93.48452739944398,
+          42.01157595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 94421,
+            "forest": 1357,
+            "other_or_mixed": 3592,
+            "urban": 3818,
+            "water": 228,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.9130211959464686,
+            "forest": 0.013121760655991336,
+            "other_or_mixed": 0.034733503519764834,
+            "urban": 0.03691885201516206,
+            "water": 0.0022046878626131353,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "agriculture"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 1357,
+            "100": 0,
+            "20": 0,
+            "30": 3555,
+            "40": 94421,
+            "50": 3818,
+            "60": 37,
+            "70": 0,
+            "80": 228,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.013121760655991336,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.034375725226270595,
+            "40": 0.9130211959464686,
+            "50": 0.03691885201516206,
+            "60": 0.0003577782934942369,
+            "70": 0.0,
+            "80": 0.0022046878626131353,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 103416
+        },
+        "global_pixel_window_xywh": [
+          1037814,
+          575861,
+          372,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          372
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "FOR-01",
+      "elapsed_seconds": 6.671,
+      "ended_utc": "2026-12-18T03:40:03+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 72,
+        "socket_count_observed": 3,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 268355,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "FOR-01.npz",
+        "sha256": "4ff679d99a918de85b6fd94231801629c6142884599255acf116411d570b99da",
+        "size_bytes": 10865
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            -126.0,
+            8.333333333333333e-05,
+            0.0,
+            51.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            34340,
+            20468,
+            424,
+            279
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "ab1b1f4c089ad5b98fa775eacdd15395d99369a1a273cb3fa20913cd195aef08",
+            "range_content_range": "bytes 0-65535/50743200",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            424,
+            279
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W126_Map.tif",
+          "tile_id": "N48W126"
+        }
+      ],
+      "started_utc": "2026-12-18T03:39:57+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          -123.13832670867042,
+          49.27112404181815,
+          -123.10307329132958,
+          49.29427595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 0,
+            "forest": 17380,
+            "other_or_mixed": 4556,
+            "urban": 69125,
+            "water": 27234,
+            "wetland_mangrove": 1
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.0,
+            "forest": 0.1469195915331034,
+            "other_or_mixed": 0.03851355920741192,
+            "urban": 0.5843392845066613,
+            "water": 0.230219111381619,
+            "wetland_mangrove": 8.45337120443633e-06
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "urban"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 17380,
+            "100": 0,
+            "20": 0,
+            "30": 2505,
+            "40": 0,
+            "50": 69125,
+            "60": 2051,
+            "70": 0,
+            "80": 27234,
+            "90": 1,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.1469195915331034,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.021175694867113005,
+            "40": 0.0,
+            "50": 0.5843392845066613,
+            "60": 0.017337864340298912,
+            "70": 0.0,
+            "80": 0.230219111381619,
+            "90": 8.45337120443633e-06,
+            "95": 0.0
+          },
+          "valid_pixel_count": 118296
+        },
+        "global_pixel_window_xywh": [
+          682340,
+          488468,
+          424,
+          279
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          279,
+          424
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "URB-02",
+      "elapsed_seconds": 4.904,
+      "ended_utc": "2026-12-18T03:40:09+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 53,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 263411,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "URB-02.npz",
+        "sha256": "44dccedb1d54ea51c79e07649fe9bd21179dc6abc29513aa8c809e83b03ea125",
+        "size_bytes": 8896
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            36.0,
+            8.333333333333333e-05,
+            0.0,
+            0.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            9724,
+            15366,
+            277,
+            279
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "d7cf54f7ea0b853eb55ef90e171407a0bfa82b5688a910ed487b196cf55cfcc7",
+            "range_content_range": "bytes 0-65535/135162419",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            277,
+            279
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S03E036_Map.tif",
+          "tile_id": "S03E036"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:04+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          36.810398692499334,
+          -1.3036759581818511,
+          36.833401307500665,
+          -1.280524041818149
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 1223,
+            "forest": 12061,
+            "other_or_mixed": 7702,
+            "urban": 56084,
+            "water": 213,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.015824955035389412,
+            "forest": 0.15606278224189019,
+            "other_or_mixed": 0.09965969229972957,
+            "urban": 0.7256964662344888,
+            "water": 0.0027561041885019993,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "urban"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 12061,
+            "100": 0,
+            "20": 2226,
+            "30": 3630,
+            "40": 1223,
+            "50": 56084,
+            "60": 1846,
+            "70": 0,
+            "80": 213,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.15606278224189019,
+            "100": 0.0,
+            "20": 0.0288032296882885,
+            "30": 0.04697022631109041,
+            "40": 0.015824955035389412,
+            "50": 0.7256964662344888,
+            "60": 0.02388623630035066,
+            "70": 0.0,
+            "80": 0.0027561041885019993,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 77283
+        },
+        "global_pixel_window_xywh": [
+          2601724,
+          1095366,
+          277,
+          279
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          279,
+          277
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "AGR-02",
+      "elapsed_seconds": 5.747,
+      "ended_utc": "2026-12-18T03:40:15+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 63,
+        "socket_count_observed": 3,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 135776,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "AGR-02.npz",
+        "sha256": "3e39e1df4496903cc9beb00bdf5c93059e7f570da8af397a39d2207a89fa0cd9",
+        "size_bytes": 2236
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            -63.0,
+            8.333333333333333e-05,
+            0.0,
+            -33.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            32233,
+            14261,
+            334,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "3b15089d673807d64848d25903a80522225c60e8c9dc30db2319d0b223b4d4af",
+            "range_content_range": "bytes 0-65535/65923452",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            334,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S36W063_Map.tif",
+          "tile_id": "S36W063"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:09+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          -60.3139023734779,
+          -34.211575958181854,
+          -60.28609762652209,
+          -34.18842404181815
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 88819,
+            "forest": 3062,
+            "other_or_mixed": 860,
+            "urban": 111,
+            "water": 0,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.9565652866928015,
+            "forest": 0.03297721104553483,
+            "other_or_mixed": 0.009262051436694955,
+            "urban": 0.0011954508249687676,
+            "water": 0.0,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "agriculture"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 3062,
+            "100": 0,
+            "20": 0,
+            "30": 860,
+            "40": 88819,
+            "50": 111,
+            "60": 0,
+            "70": 0,
+            "80": 0,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.03297721104553483,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.009262051436694955,
+            "40": 0.9565652866928015,
+            "50": 0.0011954508249687676,
+            "60": 0.0,
+            "70": 0.0,
+            "80": 0.0,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 92852
+        },
+        "global_pixel_window_xywh": [
+          1436233,
+          1490261,
+          334,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          334
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "FOR-02",
+      "elapsed_seconds": 5.051,
+      "ended_utc": "2026-12-18T03:40:20+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 54,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 230121,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "FOR-02.npz",
+        "sha256": "60eea3f843f2e6a1106d16da24791c9197a09a128fe399e9c778ad0eb133b12d",
+        "size_bytes": 5592
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            -63.0,
+            8.333333333333333e-05,
+            0.0,
+            -3.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            35601,
+            1289,
+            277,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "9737ca3e9c5445c83c5464b8e0e3e1df5fc5c5f6acc7888320ebe8266b26254f",
+            "range_content_range": "bytes 0-65535/22173195",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            277,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06W063_Map.tif",
+          "tile_id": "S06W063"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:15+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          -60.0332154410676,
+          -3.130575958181851,
+          -60.01018455893241,
+          -3.1074240418181494
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 0,
+            "forest": 9272,
+            "other_or_mixed": 2195,
+            "urban": 64952,
+            "water": 30,
+            "wetland_mangrove": 557
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.0,
+            "forest": 0.12040620211412098,
+            "other_or_mixed": 0.02850427239435888,
+            "urban": 0.8434667428512064,
+            "water": 0.0003895800327247228,
+            "wetland_mangrove": 0.007233202607589019
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "urban"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 9272,
+            "100": 0,
+            "20": 0,
+            "30": 1912,
+            "40": 0,
+            "50": 64952,
+            "60": 283,
+            "70": 0,
+            "80": 30,
+            "90": 557,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.12040620211412098,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.024829234085655662,
+            "40": 0.0,
+            "50": 0.8434667428512064,
+            "60": 0.0036750383087032178,
+            "70": 0.0,
+            "80": 0.0003895800327247228,
+            "90": 0.007233202607589019,
+            "95": 0.0
+          },
+          "valid_pixel_count": 77006
+        },
+        "global_pixel_window_xywh": [
+          1439601,
+          1117289,
+          277,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          277
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "URB-03",
+      "elapsed_seconds": 4.899,
+      "ended_utc": "2026-12-18T03:40:26+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 53,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 330553,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "URB-03.npz",
+        "sha256": "19492efcb7e58b89032f0b83cb1fc546c3a3234a96aa89cefd9f1cbd74992c40",
+        "size_bytes": 9479
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            75.0,
+            8.333333333333333e-05,
+            0.0,
+            30.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            26350,
+            16494,
+            316,
+            279
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "716d8e4e296f7e0dddc0d27776853d23a4e9d1fc80b6a8cc12763feb3765f759",
+            "range_content_range": "bytes 0-65535/91078639",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            316,
+            279
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E075_Map.tif",
+          "tile_id": "N27E075"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:21+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          77.1959019049399,
+          28.60232404181815,
+          77.2220980950601,
+          28.625475958181852
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 255,
+            "forest": 44325,
+            "other_or_mixed": 3348,
+            "urban": 40223,
+            "water": 13,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.0028923370083027084,
+            "forest": 0.5027562270314414,
+            "other_or_mixed": 0.0379746835443038,
+            "urban": 0.456229299941019,
+            "water": 0.00014745247493307926,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "urban",
+            "forest"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 44325,
+            "100": 0,
+            "20": 12,
+            "30": 2488,
+            "40": 255,
+            "50": 40223,
+            "60": 848,
+            "70": 0,
+            "80": 13,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.5027562270314414,
+            "100": 0.0,
+            "20": 0.00013610997686130393,
+            "30": 0.028220135202577015,
+            "40": 0.0028923370083027084,
+            "50": 0.456229299941019,
+            "60": 0.009618438364865478,
+            "70": 0.0,
+            "80": 0.00014745247493307926,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 88164
+        },
+        "global_pixel_window_xywh": [
+          3086350,
+          736494,
+          316,
+          279
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          279,
+          316
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "AGR-03",
+      "elapsed_seconds": 5.018,
+      "ended_utc": "2026-12-18T03:40:31+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 54,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 142878,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "AGR-03.npz",
+        "sha256": "1e7ea05d00022149968b7cd41d9e8de17c451d7215037a0dcd7de1b2db79a237",
+        "size_bytes": 1846
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            30.0,
+            8.333333333333333e-05,
+            0.0,
+            48.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            23799,
+            17861,
+            402,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "90b39078b6b845c468e1d87d51cca6488a90d0a94993abc75c7c1bdd319346f0",
+            "range_content_range": "bytes 0-65535/38379267",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            402,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E030_Map.tif",
+          "tile_id": "N45E030"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:26+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          31.983295842802676,
+          46.48842404181815,
+          32.016704157197324,
+          46.51157595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 0,
+            "forest": 20,
+            "other_or_mixed": 40,
+            "urban": 53,
+            "water": 103784,
+            "wetland_mangrove": 7859
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.0,
+            "forest": 0.00017896130856508822,
+            "other_or_mixed": 0.00035792261713017644,
+            "urban": 0.0004742474676974838,
+            "water": 0.9286660224059559,
+            "wetland_mangrove": 0.07032284620065142
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "water"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 20,
+            "100": 0,
+            "20": 0,
+            "30": 40,
+            "40": 0,
+            "50": 53,
+            "60": 0,
+            "70": 0,
+            "80": 103784,
+            "90": 7859,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.00017896130856508822,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.00035792261713017644,
+            "40": 0.0,
+            "50": 0.0004742474676974838,
+            "60": 0.0,
+            "70": 0.0,
+            "80": 0.9286660224059559,
+            "90": 0.07032284620065142,
+            "95": 0.0
+          },
+          "valid_pixel_count": 111756
+        },
+        "global_pixel_window_xywh": [
+          2543799,
+          521861,
+          402,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          402
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "FOR-03",
+      "elapsed_seconds": 5.798,
+      "ended_utc": "2026-12-18T03:40:37+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 63,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 184778,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "FOR-03.npz",
+        "sha256": "963e5bb570fb8e0e4a1db609bd34c14ab2f90e8c50ab5ea2bad7db5c71857b15",
+        "size_bytes": 927
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            9.0,
+            8.333333333333333e-05,
+            0.0,
+            3.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            26262,
+            29861,
+            276,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "283b507384f971b1a64e9bb83d3eb7d0f9fce3effad83a493fe4459e5e1e9319",
+            "range_content_range": "bytes 0-65535/10132372",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            276,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N00E009_Map.tif",
+          "tile_id": "N00E009"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:31+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          11.18850117912025,
+          0.4884240418181489,
+          11.211498820879749,
+          0.5115759581818511
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 0,
+            "forest": 76728,
+            "other_or_mixed": 0,
+            "urban": 0,
+            "water": 0,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.0,
+            "forest": 1.0,
+            "other_or_mixed": 0.0,
+            "urban": 0.0,
+            "water": 0.0,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "forest"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 76728,
+            "100": 0,
+            "20": 0,
+            "30": 0,
+            "40": 0,
+            "50": 0,
+            "60": 0,
+            "70": 0,
+            "80": 0,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 1.0,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.0,
+            "40": 0.0,
+            "50": 0.0,
+            "60": 0.0,
+            "70": 0.0,
+            "80": 0.0,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 76728
+        },
+        "global_pixel_window_xywh": [
+          2294262,
+          1073861,
+          276,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          276
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "WAT-03",
+      "elapsed_seconds": 5.639,
+      "ended_utc": "2026-12-18T03:40:43+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 62,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 193377,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "WAT-03.npz",
+        "sha256": "8cd460b56ca83ddc506296866c5db614562152846b5c388944aaa9ad6c694a4d",
+        "size_bytes": 10429
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            105.0,
+            8.333333333333333e-05,
+            0.0,
+            12.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            9459,
+            23861,
+            282,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "9bdbc5d5a963ad2cd29477b2b1d0073e87fbc75eaa2ae5a6ead53d9ce3a83f2e",
+            "range_content_range": "bytes 0-65535/92338709",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            282,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E105_Map.tif",
+          "tile_id": "N09E105"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:38+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          105.78832423586765,
+          9.98842404181815,
+          105.81167576413235,
+          10.01157595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 8547,
+            "forest": 32060,
+            "other_or_mixed": 4350,
+            "urban": 31488,
+            "water": 1951,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.10902341956222256,
+            "forest": 0.40894943619572427,
+            "other_or_mixed": 0.055487524873718046,
+            "urban": 0.40165314556865145,
+            "water": 0.02488647379968366,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "urban",
+            "forest"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 32060,
+            "100": 0,
+            "20": 0,
+            "30": 3867,
+            "40": 8547,
+            "50": 31488,
+            "60": 483,
+            "70": 0,
+            "80": 1951,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.40894943619572427,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.049326496249808664,
+            "40": 0.10902341956222256,
+            "50": 0.40165314556865145,
+            "60": 0.006161028623909383,
+            "70": 0.0,
+            "80": 0.02488647379968366,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 78396
+        },
+        "global_pixel_window_xywh": [
+          3429459,
+          959861,
+          282,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          282
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "URB-04",
+      "elapsed_seconds": 6.034,
+      "ended_utc": "2026-12-18T03:40:50+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 64,
+        "socket_count_observed": 3,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 275441,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "URB-04.npz",
+        "sha256": "b4dbcd1eec874ff51e6cb418062e2973ec6f74526734ecb7124251c374a6d6e3",
+        "size_bytes": 4627
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            -48.0,
+            8.333333333333333e-05,
+            0.0,
+            -21.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            16249,
+            30467,
+            302,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "02872631af795fc785a1ddc2f7fb36f6e46ebd8af4ca75d0c1debccfc659d34a",
+            "range_content_range": "bytes 0-65535/121365788",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            302,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24W048_Map.tif",
+          "tile_id": "S24W048"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:44+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          -46.645843121392076,
+          -23.56207595818185,
+          -46.62075687860792,
+          -23.53892404181815
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 4,
+            "forest": 5865,
+            "other_or_mixed": 858,
+            "urban": 77184,
+            "water": 45,
+            "wetland_mangrove": 0
+          },
+          "broad_class_fractions": {
+            "agriculture": 4.7644004002096336e-05,
+            "forest": 0.06985802086807376,
+            "other_or_mixed": 0.010219638858449663,
+            "urban": 0.9193387012244509,
+            "water": 0.0005359950450235838,
+            "wetland_mangrove": 0.0
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "urban"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 5865,
+            "100": 0,
+            "20": 0,
+            "30": 596,
+            "40": 4,
+            "50": 77184,
+            "60": 262,
+            "70": 0,
+            "80": 45,
+            "90": 0,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.06985802086807376,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.007098956596312354,
+            "40": 4.7644004002096336e-05,
+            "50": 0.9193387012244509,
+            "60": 0.00312068226213731,
+            "70": 0.0,
+            "80": 0.0005359950450235838,
+            "90": 0.0,
+            "95": 0.0
+          },
+          "valid_pixel_count": 83956
+        },
+        "global_pixel_window_xywh": [
+          1600249,
+          1362467,
+          302,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          302
+        ],
+        "valid_fraction": 1.0
+      }
+    },
+    {
+      "candidate_id": "FOR-04",
+      "elapsed_seconds": 4.817,
+      "ended_utc": "2026-12-18T03:40:55+00:00",
+      "evaluation_l4_accessed": false,
+      "l6_evaluation_accessed": false,
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 52,
+        "socket_count_observed": 2,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 196621,
+        "worker_exit_code": 0
+      },
+      "new_worldcover_pixels_read": true,
+      "proj_data_directory": "/home/shy/anaconda3/envs/AISAR/share/proj",
+      "proj_db_exists": true,
+      "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+      "protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+      "sample": {
+        "path": "FOR-04.npz",
+        "sha256": "49b7c6470784a870f16b85f761c2ff17b309fb3b2ec6146a0aaf1e643852655b",
+        "size_bytes": 6611
+      },
+      "sar_cog_opened": false,
+      "sar_pixels_read": false,
+      "segments": [
+        {
+          "crs": "EPSG:4326",
+          "dtype": "uint8",
+          "geo_transform": [
+            24.0,
+            8.333333333333333e-05,
+            0.0,
+            66.0,
+            0.0,
+            -8.333333333333333e-05
+          ],
+          "nodata": 0.0,
+          "pixel_window_xywh": [
+            11685,
+            23861,
+            630,
+            278
+          ],
+          "range": {
+            "range_body_bytes_read": 65536,
+            "range_body_sha256": "5d3df52ada4c38138f164b6d3a4c0085390e247fcf9dc84fab73fcf727bcb624",
+            "range_content_range": "bytes 0-65535/50191910",
+            "range_http_status": 206
+          },
+          "raster_size_pixels": [
+            36000,
+            36000
+          ],
+          "site_window_xywh": [
+            0,
+            0,
+            630,
+            278
+          ],
+          "source_url_without_query": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E024_Map.tif",
+          "tile_id": "N63E024"
+        }
+      ],
+      "started_utc": "2026-12-18T03:40:50+00:00",
+      "status": "complete",
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "window": {
+        "bbox_lon_lat": [
+          24.973770210188086,
+          63.98842404181815,
+          25.026229789811914,
+          64.01157595818185
+        ],
+        "class_summary": {
+          "broad_class_counts": {
+            "agriculture": 34849,
+            "forest": 125034,
+            "other_or_mixed": 15185,
+            "urban": 0,
+            "water": 0,
+            "wetland_mangrove": 72
+          },
+          "broad_class_fractions": {
+            "agriculture": 0.19897796048875185,
+            "forest": 0.7139088729016787,
+            "other_or_mixed": 0.08670206691789425,
+            "urban": 0.0,
+            "water": 0.0,
+            "wetland_mangrove": 0.00041109969167523125
+          },
+          "nodata_pixel_count": 0,
+          "qualifying_broad_classes_ge_threshold": [
+            "forest"
+          ],
+          "unknown_value_pixel_count": 0,
+          "valid_class_counts": {
+            "10": 125034,
+            "100": 0,
+            "20": 0,
+            "30": 15185,
+            "40": 34849,
+            "50": 0,
+            "60": 0,
+            "70": 0,
+            "80": 0,
+            "90": 72,
+            "95": 0
+          },
+          "valid_class_fractions": {
+            "10": 0.7139088729016787,
+            "100": 0.0,
+            "20": 0.0,
+            "30": 0.08670206691789425,
+            "40": 0.19897796048875185,
+            "50": 0.0,
+            "60": 0.0,
+            "70": 0.0,
+            "80": 0.0,
+            "90": 0.00041109969167523125,
+            "95": 0.0
+          },
+          "valid_pixel_count": 175140
+        },
+        "global_pixel_window_xywh": [
+          2459685,
+          311861,
+          630,
+          278
+        ],
+        "physical_size_meters": [
+          2560,
+          2560
+        ],
+        "shape_pixels": [
+          278,
+          630
+        ],
+        "valid_fraction": 1.0
+      }
+    }
+  ],
+  "source": {
+    "asset_name_template": "ESA_WorldCover_10m_2021_v200_{tile_id}_Map.tif",
+    "bucket_base_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+    "crs": "EPSG:4326",
+    "data_type": "uint8",
+    "dataset_year": 2021,
+    "landcover_classes": {
+      "10": "tree_cover",
+      "100": "moss_lichen",
+      "20": "shrubland",
+      "30": "grassland",
+      "40": "cropland",
+      "50": "built_up",
+      "60": "bare_sparse_vegetation",
+      "70": "snow_ice",
+      "80": "permanent_water",
+      "90": "herbaceous_wetland",
+      "95": "mangroves"
+    },
+    "license": "CC-BY-4.0",
+    "nominal_resolution_m": 10,
+    "official_data_access": "https://esa-worldcover.org/en/data-access",
+    "official_dataset_doi": "https://doi.org/10.5281/zenodo.7254221",
+    "product": "ESA WorldCover 10 m 2021 v200 Map layer",
+    "tile_grid": "3 by 3 degree COG tiles; tile ID is southwest corner derived by floor(latitude/3)*3 and floor(longitude/3)*3"
+  },
+  "source_code_sha256": "69c2330eb6a65597a8e5042840e2c0836e3593d7d4801ff44fa4e9a47d800523",
+  "started_utc": "2026-12-18T03:39:49+00:00",
+  "status": "complete",
+  "updated_utc": "2026-12-18T03:40:55+00:00",
+  "v1r_failure_manifest_sha256": "9c6de19af8bc5f1ba76d46a3e9155785d9ca1528ee57a66a5509985934ddd1fa"
+}

@@ -1,0 +1,18 @@
+{
+  "asset_sample_written": false,
+  "credential_saved": false,
+  "ended_utc": "2026-12-18T01:37:18+00:00",
+  "evaluation_l4_accessed": false,
+  "failure_message": "首次GDAL远程窗口读取的本地代理连接累计接收55,256,885字节，超过256×256窗口的预期传输量；初始v1协议未预登记网络字节硬上限，因此由操作者基于超预期流量停止。未生成窗口文件。",
+  "failure_type": "StoppedAfterUnexpectedTransferVolume",
+  "l6_evaluation_accessed": false,
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-asset-pilot-v1",
+  "protocol_sha256": "7dac691e23c4f0f644f10fa521a8119bb39778d63dc81f5a822cd3a0431c79b0",
+  "signed_urls_saved": false,
+  "started_utc": "2026-12-18T01:31:05+00:00",
+  "status": "failed",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_started": false
+}

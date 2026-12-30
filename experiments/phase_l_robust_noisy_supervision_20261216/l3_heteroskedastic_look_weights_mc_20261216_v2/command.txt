@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l3_look_weight_mc --protocol protocols/phase_l/phase_l_l3_heteroskedastic_look_weights_mc_v1.json --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_heteroskedastic_look_weights_mc_20261216_v2

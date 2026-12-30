@@ -1,0 +1,37 @@
+{
+  "active_log_sha256": {
+    "selection_log.csv": "3d39126162b5aaf0e9a2637ffc4f155b609ef35706774b88b90849838435fb82",
+    "train_log.csv": "0acf0f5d7798a077bf94d314a3f62c676601a5a34b9bba405e58499dc380a3f3"
+  },
+  "archive_dir": "recovery_logs/resume_before_3500_20261218_084140",
+  "archived": true,
+  "current_source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "efb0d487b18077add7180079e91a8d70b88690feb043696e3b979a60c3bdf701",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "durable_update": 3500,
+  "original_log_sha256": {
+    "selection_log.csv": "3d39126162b5aaf0e9a2637ffc4f155b609ef35706774b88b90849838435fb82",
+    "train_log.csv": "4ee6a5710beaf28bd4e8f19737f3dcb983a314b39b9e20b98607e020b6b9f169"
+  },
+  "prior_manifest_sha256": "99c7a8025d9c344115fadcc0e78387a7c843519e6e0d35b9895e4a780443f29e",
+  "recorded_at": "2026-12-18T08:41:40+08:00",
+  "removed_updates": {
+    "selection_log.csv": [],
+    "train_log.csv": [
+      3600
+    ]
+  },
+  "resume_state_sha256": "690714781fa6a628f13c193e6fbbf48f3f5b97302b33459815c78439e6058d20",
+  "run_id": "clean_m1_s20261219"
+}

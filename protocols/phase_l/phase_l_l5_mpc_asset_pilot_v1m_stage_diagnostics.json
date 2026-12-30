@@ -1,0 +1,38 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1m",
+  "title_zh": "Phase L5 COG 读取阶段诊断补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1l_tiff_extension.json",
+  "diagnostic_basis": {
+    "v1l_result": "改用 .tiff 白名单后，受监控 TCP 接收量为88,381字节；进程在输出‘Range预检通过’后抛出 RuntimeError，未输出‘COG元数据检查完成’，说明失败发生于GDAL打开或波段/地理元数据读取阶段。"
+  },
+  "amendment_reason_zh": "不改变 v1l 数据、/vsicurl/签名URL、后缀白名单、窗口、SAS范围或网络边界。只在清单增加当前执行阶段，并在RuntimeError时读取GDAL最后错误号及清洗后的短错误摘要，以区分OpenEx、波段元数据、坐标换算和窗口块读取。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0",
+    "observed_asset_extension": ".tiff"
+  },
+  "io_contract": {
+    "gdal_allowed_extensions": ".tiff",
+    "range_preflight_bytes": 65536,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "raw_gdal_error_text_persisted": false,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1m.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1m"
+}

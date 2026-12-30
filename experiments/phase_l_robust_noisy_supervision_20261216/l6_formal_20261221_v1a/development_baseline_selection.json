@@ -1,0 +1,36 @@
+{
+  "eligible_method_ids": [
+    "edsr_noisy_m1",
+    "dnsr_noisy_m1",
+    "edsr_noisy_m8_fixed"
+  ],
+  "evaluation_accessed": false,
+  "mean_selection_psnr_db_by_method": {
+    "dnsr_noisy_m1": 21.93308925597618,
+    "edsr_noisy_m1": 21.836857738283772,
+    "edsr_noisy_m8_fixed": 21.951369350776076
+  },
+  "seed_selection_psnr_db_by_method": {
+    "dnsr_noisy_m1": [
+      21.809695358388126,
+      21.88291678391397,
+      22.106655625626445
+    ],
+    "edsr_noisy_m1": [
+      21.895024124532938,
+      21.80226396024227,
+      21.81328513007611
+    ],
+    "edsr_noisy_m8_fixed": [
+      21.885137709788978,
+      21.96817329339683,
+      22.00079704914242
+    ]
+  },
+  "selected_method_id": "edsr_noisy_m8_fixed",
+  "selection_role": "development_l1_formal",
+  "selection_rule": "三seed各自best checkpoint的四条件development PSNR均值，再按method等权比较；只在三个预登记同含噪监督baseline中选最大者。",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

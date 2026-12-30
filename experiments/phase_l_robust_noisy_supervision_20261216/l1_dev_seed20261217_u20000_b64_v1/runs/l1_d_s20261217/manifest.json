@@ -1,0 +1,81 @@
+{
+  "checkpoint_sha256": {
+    "best.pt": "1b7a81abc7af775aa8642a524f58d008e2c31ff00a3990aabdf0b08f3b9fc851",
+    "last.pt": "317c560d15fa0f81f5e8995b1029691db1c4123a689f39feb02753e2248cb5d9",
+    "resume_state.pt": "9f9440daf807c1803171a7d57ee7ca63110490c48bfe3846988a3d387fb2da5f"
+  },
+  "completed_updates": 20000,
+  "config_sha256": "75862a7eec6128f85afaad1d3a564dfce1467a211b9fd456464c0b386adc13eb",
+  "configured_updates": 20000,
+  "environment": {
+    "cuda_available": true,
+    "cuda_build": "12.8",
+    "cudnn": 91002,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "deterministic_algorithms": false,
+    "device": "cuda",
+    "float32_matmul_precision": "highest",
+    "git_commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "git_dirty": true,
+    "git_dirty_entries": 228,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_bytes": 3942383616,
+    "numpy": "2.3.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128"
+  },
+  "input_fingerprint": {
+    "clean_development_target_sha256": "479b741010a436c04f3cd0e54b60299264cdeca636ec54e6bf933d6a1497b149",
+    "dataset_roles": {
+      "development": 256,
+      "train": 1024
+    },
+    "development_condition_vectors_sha256": "d5f125ad1f3e46e7356f810154f485c4dc4d87d4cf6e92a374c49ade56a4cf09",
+    "development_group_ids_sha256": "7202813d68ae2dba4f051b9895791ae11b8255c0d7904106f945ddd70099a0f4",
+    "development_input_sha256": "36720d257ea4b861793d012b51205d7875603d8502b051c29570c2f5a31a9341",
+    "selection_condition_vectors_sha256": null,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "train_condition_vectors_sha256": null,
+    "train_group_ids_sha256": "5d7c809b0e3f9947f247b5b7b02dcaef2fb7333c38b511cf928253bff025a46e",
+    "train_input_sha256": "6a20bf7e0489d213ed3bd24cced88ab67764a81f38f734d90da45e2988807e06",
+    "training_pixel_mask_sha256": null,
+    "training_target_sha256": "48bc48a0ac2ee0f2673e8142f9689b17f427ef8426c784428b1deae9c849a3f2"
+  },
+  "input_fingerprint_sha256": "661adf00431ca333cf21354a49d9187326219ad3becf9f44d75f676a47083f5a",
+  "run_id": "l1_d_s20261217",
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.077206946909428,
+    "best_step": 5500,
+    "completed_updates": 20000,
+    "device": "cuda",
+    "elapsed_s": 25546.839025877,
+    "peak_allocated_bytes": 489845248,
+    "peak_reserved_bytes": 958398464,
+    "status": "complete",
+    "updates_per_second": 0.782875720152365
+  },
+  "seed": 20261217,
+  "selection_target_role": "clean_development_hr",
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "8f3d796e0060c9f4d51b7449f01c5baa8d3658f41acc40903684be7305bad276",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "cce6807b1ca974f520939e5b3bf1664c7659a0fe5437998e32c1d5367ed7e005",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_target_role": "noisy_hr_target"
+}

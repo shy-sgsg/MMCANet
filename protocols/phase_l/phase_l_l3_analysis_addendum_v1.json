@@ -1,0 +1,45 @@
+{
+  "analysis_id": "phase-l-l3-development-paired-analysis-v1",
+  "status": "FROZEN_BEFORE_L3_PER_GROUP_EVALUATION",
+  "base_protocol": "protocols/phase_l/phase_l_l3_rrns_screen_v1.json",
+  "base_protocol_sha256": "e229469ddec2dc24de2ef8b6d0b12a0c542c97a4ca1e1d20fda85fef1cfbb9cf",
+  "purpose_zh": "把L3冻结协议中的best/final逐组评价和配对bootstrap细节固定为可执行分析合同；不改变训练、选择规则或晋级门槛。",
+  "evaluation": {
+    "role": "development_l3",
+    "groups": "按冻结cohort registry完整读取256个development_l3 group；不得读取train图像或evaluation、stress、test角色。",
+    "checkpoint_variants": {
+      "best": "训练run自带checkpoint_freeze.json绑定的best.pt。",
+      "final": "manifest所列last.pt；在分析目录构造仅含只读manifest副本和last.pt硬链接的临时评价视图，并记录checkpoint SHA。"
+    },
+    "evaluator": "scripts/phase_l_evaluation.py:evaluate_frozen_model",
+    "primary_metric": "per-group clean-development_l3 model_psnr_db，data_range固定为统一评价器合同。",
+    "descriptive_metrics": "保留统一评价器的逐组全部结构、辐射、亮峰和计算成本字段；缺失指标记录有效数与缺失数，不作静默交集。",
+    "selection_scope_zh": "Best权重已由同一development_l3选择，因此best结果是有选择偏差的探索screen；final与best均不构成独立泛化或阶段晋级证据。"
+  },
+  "paired_analysis": {
+    "comparators": [
+      "L3-A-single",
+      "L3-B-equal"
+    ],
+    "unit": "同一development_l3 group_id逐组配对差值，方向为候选减比较方法。",
+    "estimands": [
+      "per-group PSNR差值的算术均值",
+      "per-group PSNR差值的中位数"
+    ],
+    "bootstrap": {
+      "unit": "group_id",
+      "replicates": 2000,
+      "seed": 20261220,
+      "interval": "双侧95% percentile区间，分别覆盖均值与中位数",
+      "rng": "numpy.default_rng"
+    },
+    "promotion": "NONE; descriptive single-seed development analysis only"
+  },
+  "sealed_roles": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  }
+}

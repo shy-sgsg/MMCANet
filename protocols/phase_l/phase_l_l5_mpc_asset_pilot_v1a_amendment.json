@@ -1,0 +1,45 @@
+{
+  "amendment_reason_zh": "首次 GDAL 窗口读取期间，本地代理连接累计接收 55,256,885 字节，尚未生成窗口文件。ss -ti 的 last receive age 约为 0.2 秒，表明传输仍活跃；不是网络空闲。初始 v1 协议没有预先登记网络字节硬上限，操作者因流量显著超过预期而停止。记录见 l5_mpc_berlin_asset_pilot_20261218_v1/asset_read_attempt_r1.json。无法从 TCP 计数单独区分各 HTTP 请求的字节。",
+  "next_gate_zh": "只有首个 vv 窗口在 12 MiB 总接收量及 90 秒无数据界限内读取完成，并通过 float32、gamma-naught 非负和值域检查，才冻结后续 7 个极化/时相窗口的同一 IO 路径；未通过则保留失败证据并改查服务端 Range 支持。",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1.json",
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-asset-pilot-v1a",
+  "retry_io_rules": {
+    "credential_policy": "SAS令牌只保留在进程内；manifest、命令、错误记录不得包含令牌或签名URL。",
+    "first_asset_only": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc / vv",
+    "gdal_window": {
+      "enforcement_zh": "由独立只读连接计数轮询监控；超过任一界限即停止本次代理启动的读取进程。",
+      "http_retries": 0,
+      "http_timeout_seconds": 30,
+      "max_idle_seconds": 90,
+      "max_total_process_socket_receive_bytes": 12582912,
+      "only_after_http_preflight_passes": true,
+      "window_shape_pixels": [
+        256,
+        256
+      ]
+    },
+    "http_preflight": {
+      "max_response_body_bytes": 65536,
+      "method": "GET",
+      "on_mismatch_zh": "立即关闭连接，不读取响应体，不调用 GDAL。",
+      "range": "bytes=0-65535",
+      "required_content_range_prefix": "bytes 0-65535/",
+      "required_status": 206
+    }
+  },
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "training_started": false
+  },
+  "status": "FROZEN_BEFORE_RETRY",
+  "title_zh": "Phase L5 远程 COG 读取边界补充",
+  "unchanged_scientific_scope": [
+    "柏林固定中心坐标和 256×256 窗口",
+    "同一组四个 Sentinel-1C、IW、升轨、relative orbit 44、VV/VH acquisition ID",
+    "只核验真实 RTC 数据访问、文件语义、值域和同位置栅格读取；不训练、不评价模型"
+  ]
+}

@@ -1,6 +1,8 @@
 # JDSR / MMCANet：面向高保真 SAR 的联合去斑与超分辨率
+> **当前研究状态（2026-12-30 07:56 CST）：** Phase L L6正式矩阵21/21 run完成，独立审计通过并freeze；evaluation/stress 42/42 bundle完成。含噪监督非劣门和randomized-M8质量/容量门失败，阶段裁决为**REFINE**。结构/辐射护栏通过但不改变主门；project test未访问，继续封存。系统盘仅约4.4 GiB可用，后续长训练前需先解决空间。详见[Phase L最终报告](docs/research/PHASE_L_RESEARCH_REPORT.md)、[权威状态](docs/research/CURRENT_STATE.md)、[实验登记](docs/research/EXPERIMENT_REGISTRY.md)和[独立审查请求](docs/research/CHATGPT_REVIEW_REQUEST_PHASE_L.md)。
 
-> **当前研究状态（2026-12-15）：** Phase K 合成研究、唯一 Screen、结果分析和最终研究包已完成；Route B 按冻结规则通过，最终裁决为 **CONTINUE_NOISY_SUPERVISION**。Route A 的主要边缘检验因指标未定义而不可判定，且 Screen-A 亮峰护栏失败，因此 CSD 不晋级。所有结论限于受控合成强度域。详见[Phase K 最终研究报告](docs/research/PHASE_K_FINAL_RESEARCH_REPORT.md)、[ChatGPT 审查请求](docs/research/CHATGPT_REVIEW_REQUEST_PHASE_K.md)与[当前状态](docs/research/CURRENT_STATE.md)。
+
+> **Phase K 终态（2026-12-15）：** Route B 按冻结规则通过，最终裁决为 **CONTINUE_NOISY_SUPERVISION**；Route A 的主要边缘检验因指标未定义而不可判定，Screen-A 亮峰护栏失败，因此 CSD 不晋级。所有结论限于受控合成强度域。详见[Phase K 最终研究报告](docs/research/PHASE_K_FINAL_RESEARCH_REPORT.md)与[ChatGPT 审查请求](docs/research/CHATGPT_REVIEW_REQUEST_PHASE_K.md)。
 
 > **Phase D 执行记录：** 已完成 D0 Residual DDPM 失败分析、固定退化算子往返和零值支持审计；完成 EDSR 30 轮 SAR 任务适配及全 development 配对评价；完成 observation-aware diffusion 5 轮 Pilot 与 800 次后验 draw 评价并按结果 STOP。EDSR 与 D2 的全部运行限于 C1 v2 train/development SAR 输入；confirmation/test/Optical flags 均为 false。训练和评价过程无 CUDA OOM。已记录数据来源审计、配对限制与后续决策。
 

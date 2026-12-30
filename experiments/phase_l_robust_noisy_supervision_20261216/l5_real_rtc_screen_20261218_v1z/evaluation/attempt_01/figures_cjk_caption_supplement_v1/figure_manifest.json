@@ -1,0 +1,72 @@
+{
+  "status": "complete_caption_only_recomposition",
+  "source_directory": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/evaluation/attempt_01/figures",
+  "output_directory": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/evaluation/attempt_01/figures_cjk_caption_supplement_v1",
+  "source_figure_count": 8,
+  "font_family": "Noto Sans CJK SC",
+  "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "panel_pixels_changed": false,
+  "model_inference_rerun": false,
+  "metrics_recomputed": false,
+  "display_transform": "原样保留原PNG中由冻结协议asinh映射产生的面板像素",
+  "panel_titles_zh": [
+    "Anchor RTC（10 m）",
+    "M3 含噪 pseudo-target",
+    "Bicubic",
+    "Lee + Bicubic",
+    "EDSR M1",
+    "EDSR M3 equal",
+    "EDSR RRNS",
+    "DN→SR M1"
+  ],
+  "figures": [
+    {
+      "source_path": "AGR-03_VH_2026-10-01.png",
+      "source_sha256": "fdf7da18f5ed4b8cde9014cd38817f3ac0c64b1c70a42c50b2ee7de080128942",
+      "output_path": "AGR-03_VH_2026-10-01.png",
+      "output_sha256": "c4bb234be59d57742f465234e9442aecf0a5dc05b96988fd47202a23bb674d0e"
+    },
+    {
+      "source_path": "AGR-03_VV_2026-10-01.png",
+      "source_sha256": "a5e19b3d8c3e891c01061481dd3d7980624f47ef614e25f19a46d26f8a62d0a0",
+      "output_path": "AGR-03_VV_2026-10-01.png",
+      "output_sha256": "665f788eb24ae0a23f5d38963269a648f6677150052d6681dfe266d9aa2895c4"
+    },
+    {
+      "source_path": "FOR-03_VH_2026-10-08.png",
+      "source_sha256": "25bff42287158f772911672727e9db7309fe434cdbbe607c815ee126cebb6d45",
+      "output_path": "FOR-03_VH_2026-10-08.png",
+      "output_sha256": "752cf4eaf4325a71203d131bafd27d7d85d126743af476ead948df4f18b45008"
+    },
+    {
+      "source_path": "FOR-03_VV_2026-10-08.png",
+      "source_sha256": "d530c373cf2ce3528c4af393f3a81984f2391e90f90072c84c8948985ad5d1a0",
+      "output_path": "FOR-03_VV_2026-10-08.png",
+      "output_sha256": "5ec35ece06b0da80da59603c1efc63c28084b9aa22c93e121f475469f52fb2ec"
+    },
+    {
+      "source_path": "FOR-04_VH_2026-10-01.png",
+      "source_sha256": "e4c3f4c63ba6aa392321a2c81c44039c94a77235942c3ca34e422aa6d30bac0b",
+      "output_path": "FOR-04_VH_2026-10-01.png",
+      "output_sha256": "d2c9f9412354e5b86f814c91327915ad258f28d17042f27811b389e7515e9e3b"
+    },
+    {
+      "source_path": "FOR-04_VV_2026-10-01.png",
+      "source_sha256": "ca18287b57fb41c65226021acfe98b76d2f83cc63596138aa18c4b95cf87aa60",
+      "output_path": "FOR-04_VV_2026-10-01.png",
+      "output_sha256": "26492843a8348a52fb9a121cb0ea0e8e9cbf39104182aa456bbd2ce7d420f9de"
+    },
+    {
+      "source_path": "URB-04_VH_2026-10-01.png",
+      "source_sha256": "b3a1d3145efdf7de0882f03c7dcca6bbdc064d93021209fbd71e8845dba39c74",
+      "output_path": "URB-04_VH_2026-10-01.png",
+      "output_sha256": "aa1c717646cbe686d8b26f8f93e3e12f27d9acd377e35614b1a66532405c7839"
+    },
+    {
+      "source_path": "URB-04_VV_2026-10-01.png",
+      "source_sha256": "56c70f0e2a560e0c31a82771eb441ff63364e60c0124885fb2e1a83e04c8d646",
+      "output_path": "URB-04_VV_2026-10-01.png",
+      "output_sha256": "ec19c7006e8e8ace392ab52524328ea353e11f4c2594a0cee8269e8ca738ff2e"
+    }
+  ]
+}

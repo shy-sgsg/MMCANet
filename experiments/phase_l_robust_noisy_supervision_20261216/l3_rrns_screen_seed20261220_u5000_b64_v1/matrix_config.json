@@ -1,0 +1,17 @@
+{
+  "architecture": "EDSR-Joint",
+  "batch_size": 64,
+  "blocks": 8,
+  "change_mask_threshold": "per-image median + 4 × 1.4826 × MAD of maximum relative reference deviation",
+  "development_role": "development_l3",
+  "device": "cuda",
+  "features": 32,
+  "learning_rate": 0.0003,
+  "looks": 4,
+  "protocol": "L3 RRNS candidate matrix v1",
+  "seed": 20261220,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_conditions": {},
+  "updates": 5000
+}

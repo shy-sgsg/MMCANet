@@ -1,0 +1,41 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1k",
+  "title_zh": "Phase L5 清理后 SAS URL 的随机窗口读取补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1j_vsiaz_sanitized_error.json",
+  "diagnostic_basis": {
+    "v1j_result": "脱敏 GDAL 错误摘要为路径不存在/不识别数据集；TCP 接收 79,384 字节，仅为 STAC、SAS 与 64 KiB Range 预检量级。",
+    "range_evidence": "同一公开资产的无查询串 URL 加匿名集合 SAS 在 64 KiB HTTP Range 中返回206。"
+  },
+  "amendment_reason_zh": "用经核实的 query-free 原始 blob HTTPS 地址与新匿名 SAS 在工作进程内构造完整签名 URL，再通过 GDAL /vsicurl/ 读取。与早期 v1c 不同，先从 STAC href 去除已有查询参数，避免把旧查询串与新 SAS 叠加；签名 URL 不写入文件、命令行或日志。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "gdal_path": "/vsicurl/<query-free-asset-url>?<fresh-sas>",
+    "range_preflight_bytes": 65536,
+    "gdal_http_timeout_seconds": 30,
+    "gdal_http_retries": 0,
+    "gdal_curl_chunk_size_bytes": 8192,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "signed_url_persisted": false,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1k.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1k"
+}

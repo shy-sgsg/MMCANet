@@ -1,0 +1,183 @@
+{
+  "code_state": {
+    "commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "dirty": true,
+    "protocol_sha256": "ae8537ec66c31bfb86f40d55f1cda62b833bd5fc54ad17d049dd3f9414e616cb",
+    "runner_source_sha256": "2ed634fed68b353ee2571efcc73f0c4ed5a2f23561adcb3f8b805e895bead4ba",
+    "supervision_source_sha256": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f"
+  },
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l3_change_mask_mc --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_change_mask_mc_20261216_v1",
+  "condition_count": 4,
+  "ended_utc": "2026-12-16T08:08:13+00:00",
+  "environment": {
+    "cuda_runtime": "12.8",
+    "device": "CPU",
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128"
+  },
+  "figure": "figures/l3_change_mask_detection.png",
+  "noise_empirical_summary": {
+    "mean_multiplier": 1.0001400974702541,
+    "mean_pairwise_reference_correlation": 2.3959478404361172e-05,
+    "variance_multiplier": 0.2501085479803797
+  },
+  "protocol": {
+    "change_fractions": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "change_region": [
+      24,
+      40,
+      24,
+      40
+    ],
+    "looks": 4,
+    "mask_parameters": {
+      "dilation_size": 3,
+      "epsilon": 0.02,
+      "robust_z": 4.0
+    },
+    "no_threshold_tuning": true,
+    "noise": "independent per-reference/per-pixel Gamma(shape=L, rate=L), same seeded noise bank reused across paired change conditions",
+    "one_changed_reference": "group_index % reference_count",
+    "reference_count": 8,
+    "replications": 256,
+    "scene_shape": [
+      64,
+      64
+    ],
+    "scene_structure": "background=0.2; horizontal line=0.6; separated bright block=0.9",
+    "seed": 20261216
+  },
+  "results": [
+    {
+      "change_fraction": 0.0,
+      "changed_reference_per_group": null,
+      "false_negative_rate": null,
+      "false_positive_rate": {
+        "ci95_normal_approx": [
+          0.1304128276591945,
+          0.1347582233661961
+        ],
+        "mean": 0.1325855255126953,
+        "standard_deviation_across_replications": 0.017736309008169793,
+        "standard_error": 0.001108519313010612
+      },
+      "pooled_precision": 0.0,
+      "predicted_positive_fraction": 0.1325855255126953,
+      "true_positive_rate": null,
+      "truth_region_pixels_per_group": 0
+    },
+    {
+      "change_fraction": 0.05,
+      "changed_reference_per_group": "group_index % 8",
+      "false_negative_rate": {
+        "ci95_normal_approx": [
+          0.856640641753994,
+          0.871752912933506
+        ],
+        "mean": 0.86419677734375,
+        "standard_deviation_across_replications": 0.0616827395082123,
+        "standard_error": 0.0038551712192632687
+      },
+      "false_positive_rate": {
+        "ci95_normal_approx": [
+          0.13012152134860433,
+          0.1344719845107707
+        ],
+        "mean": 0.1322967529296875,
+        "standard_deviation_across_replications": 0.017756992498638283,
+        "standard_error": 0.0011098120311648927
+      },
+      "pooled_precision": 0.06405043431951811,
+      "predicted_positive_fraction": 0.13251590728759766,
+      "true_positive_rate": {
+        "ci95_normal_approx": [
+          0.128247087066494,
+          0.143359358246006
+        ],
+        "mean": 0.13580322265625,
+        "standard_deviation_across_replications": 0.0616827395082123,
+        "standard_error": 0.0038551712192632687
+      },
+      "truth_region_pixels_per_group": 256
+    },
+    {
+      "change_fraction": 0.1,
+      "changed_reference_per_group": "group_index % 8",
+      "false_negative_rate": {
+        "ci95_normal_approx": [
+          0.8537024231920172,
+          0.8693200377454828
+        ],
+        "mean": 0.86151123046875,
+        "standard_deviation_across_replications": 0.06374536552434969,
+        "standard_error": 0.0039840853452718554
+      },
+      "false_positive_rate": {
+        "ci95_normal_approx": [
+          0.12984763378524072,
+          0.1341985901730926
+        ],
+        "mean": 0.13202311197916666,
+        "standard_deviation_across_replications": 0.017759005664701597,
+        "standard_error": 0.0011099378540438498
+      },
+      "pooled_precision": 0.06536079504536944,
+      "predicted_positive_fraction": 0.13242721557617188,
+      "true_positive_rate": {
+        "ci95_normal_approx": [
+          0.13067996225451717,
+          0.14629757680798283
+        ],
+        "mean": 0.13848876953125,
+        "standard_deviation_across_replications": 0.06374536552434969,
+        "standard_error": 0.0039840853452718554
+      },
+      "truth_region_pixels_per_group": 256
+    },
+    {
+      "change_fraction": 0.2,
+      "changed_reference_per_group": "group_index % 8",
+      "false_negative_rate": {
+        "ci95_normal_approx": [
+          0.8382792871008455,
+          0.8548969824304045
+        ],
+        "mean": 0.846588134765625,
+        "standard_deviation_across_replications": 0.06782732787575087,
+        "standard_error": 0.004239207992234429
+      },
+      "false_positive_rate": {
+        "ci95_normal_approx": [
+          0.12915559435933113,
+          0.13343392386983552
+        ],
+        "mean": 0.13129475911458333,
+        "standard_deviation_across_replications": 0.01746256943063016,
+        "standard_error": 0.001091410589414385
+      },
+      "pooled_precision": 0.07226750621756443,
+      "predicted_positive_fraction": 0.1326770782470703,
+      "true_positive_rate": {
+        "ci95_normal_approx": [
+          0.1451030175695955,
+          0.1617207128991545
+        ],
+        "mean": 0.153411865234375,
+        "standard_deviation_across_replications": 0.06782732787575087,
+        "standard_error": 0.004239207992234429
+      },
+      "truth_region_pixels_per_group": 256
+    }
+  ],
+  "run_id": "phase_l_l3_change_mask_mc_20261216_v1",
+  "scope_zh": "固定归一化合成场景上的变化掩码机制筛查；像元级 Monte Carlo 复制不是独立地理场景，也不代表真实 SAR 校准或网络性能。",
+  "started_utc": "2026-12-16T08:08:12+00:00",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

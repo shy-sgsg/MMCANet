@@ -1,0 +1,200 @@
+[
+  {
+    "architecture": "Direct-HR",
+    "arm_id": "L1-A",
+    "checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "622c37b27b96ce6ce183cf0b709a313530a83e7a623b91395ffe7457423d0872",
+      "config_sha256": "cd2ddda780d51d35f7c1d49fdb0d9e4dcf4320ba6110fc3b67dafc24d8431319",
+      "manifest_sha256": "fb05a097f7079b1fd107c20b1b343a09b6b56a7f1ad6d9743e534a95668c8c0d",
+      "run_id": "l1_a_s20261217",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "stage": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.433579482138157,
+      "best_step": 16000,
+      "completed_updates": 20000,
+      "device": "cuda",
+      "elapsed_s": 13413.681152922001,
+      "peak_allocated_bytes": 387638784,
+      "peak_reserved_bytes": 446693376,
+      "status": "complete",
+      "updates_per_second": 1.4910150145952479
+    },
+    "supervision": "clean"
+  },
+  {
+    "architecture": "Direct-HR",
+    "arm_id": "L1-B",
+    "checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "ffe12089d100b8cf766cb29a3e9ff7d2c3f94fab98719f922f59333e9e900ce7",
+      "config_sha256": "9326ac702e871ab7531b613dc1058117018b709b13b9dba54e0f82440510ac84",
+      "manifest_sha256": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+      "run_id": "l1_b_s20261217",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "stage": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.125366777181625,
+      "best_step": 16000,
+      "completed_updates": 20000,
+      "device": "cuda",
+      "elapsed_s": 12768.489573868002,
+      "peak_allocated_bytes": 388923904,
+      "peak_reserved_bytes": 448790528,
+      "status": "complete",
+      "updates_per_second": 1.5663559800316562
+    },
+    "supervision": "noisy"
+  },
+  {
+    "architecture": "EDSR-Joint",
+    "arm_id": "L1-C",
+    "checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "a02572eedbf5d2c79441df2b8cce639181c5cdb99a6c09b67ac813a65d97dded",
+      "config_sha256": "8d304dcce752b881bea1a58a2d78a4dff6a8d4e779a14b0332ea6a6ba16464cc",
+      "manifest_sha256": "dc1c9ecb2cffaff20dadb8089798042e8187cf03da2fd9cc3ec3330814a04eb8",
+      "run_id": "l1_c_s20261217",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "stage": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.753940857946873,
+      "best_step": 11000,
+      "completed_updates": 20000,
+      "device": "cuda",
+      "elapsed_s": 6596.456402824995,
+      "peak_allocated_bytes": 488270336,
+      "peak_reserved_bytes": 956301312,
+      "status": "complete",
+      "updates_per_second": 3.0319309002686365
+    },
+    "supervision": "clean"
+  },
+  {
+    "architecture": "EDSR-Joint",
+    "arm_id": "L1-D",
+    "checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "1b7a81abc7af775aa8642a524f58d008e2c31ff00a3990aabdf0b08f3b9fc851",
+      "config_sha256": "75862a7eec6128f85afaad1d3a564dfce1467a211b9fd456464c0b386adc13eb",
+      "manifest_sha256": "1f7b632224225b962c8b4acf2921f65e565c3006946c20c5936822e01f96a6bc",
+      "run_id": "l1_d_s20261217",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "stage": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.077206946909428,
+      "best_step": 5500,
+      "completed_updates": 20000,
+      "device": "cuda",
+      "elapsed_s": 25546.839025877,
+      "peak_allocated_bytes": 489845248,
+      "peak_reserved_bytes": 958398464,
+      "status": "complete",
+      "updates_per_second": 0.782875720152365
+    },
+    "supervision": "noisy"
+  },
+  {
+    "architecture": "DN→SR",
+    "arm_id": "L1-E",
+    "stage1": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 32.44651259481907,
+      "best_step": 9500,
+      "completed_updates": 10000,
+      "device": "cuda",
+      "elapsed_s": 11634.397281982005,
+      "peak_allocated_bytes": 489845248,
+      "peak_reserved_bytes": 962592768,
+      "status": "complete",
+      "updates_per_second": 0.8595202448077677
+    },
+    "stage1_checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "d76b60dbaa20ebe0c4ca1671f97214135b3f54bc942b74b4c7391e8ffb02e409",
+      "config_sha256": "923273855e4158923f9308fba141e0bb9e6202f188aaa6825a751fca37e25c55",
+      "manifest_sha256": "62801195c446490749e07d933b4633e69103563a8aa788ca3cafc496a74406ad",
+      "run_id": "stage1_denoiser",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "stage2": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.684282071888447,
+      "best_step": 10000,
+      "completed_updates": 10000,
+      "device": "cuda",
+      "elapsed_s": 13350.770995522005,
+      "peak_allocated_bytes": 490828800,
+      "peak_reserved_bytes": 962592768,
+      "status": "complete",
+      "updates_per_second": 0.7490204126304099
+    },
+    "stage2_checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "5b16f17d966d5b2ad0c5e0905b596f2ef432a71fd4ad9e163e7316322b62a363",
+      "config_sha256": "ffd4d058c92b9f0bbf98d54d1eb289289be2d4553d18bf9f11c835a6e51c36f4",
+      "manifest_sha256": "90b133907c0a3f4cfe862be8b7526efa2023298c22858d594776cf92a6b7bbea",
+      "run_id": "stage2_super_resolution",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "supervision": "clean"
+  },
+  {
+    "architecture": "DN→SR",
+    "arm_id": "L1-F",
+    "stage1": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.865067452192307,
+      "best_step": 1500,
+      "completed_updates": 10000,
+      "device": "cuda",
+      "elapsed_s": 11019.030465272997,
+      "peak_allocated_bytes": 490828800,
+      "peak_reserved_bytes": 964689920,
+      "status": "complete",
+      "updates_per_second": 0.9075208596178655
+    },
+    "stage1_checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "5859166882f1d5a4563b684b8aefff714410aabe28959bac890e0f1991b70092",
+      "config_sha256": "e068251586dfb675d6e5354bd330705873fbf8aaf9ee8015d03e25c2eb9267a7",
+      "manifest_sha256": "ea3d457ddee79fa81a4da815f593c345abb92662c0e132b942936c83fd797088",
+      "run_id": "stage1_denoiser",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "stage2": {
+      "amp_enabled": true,
+      "best_selection_psnr_db": 30.331774353981018,
+      "best_step": 10000,
+      "completed_updates": 10000,
+      "device": "cuda",
+      "elapsed_s": 10230.479964394995,
+      "peak_allocated_bytes": 493682688,
+      "peak_reserved_bytes": 964689920,
+      "status": "complete",
+      "updates_per_second": 0.9774712461979173
+    },
+    "stage2_checkpoint_freeze": {
+      "checkpoint": "checkpoints/best.pt",
+      "checkpoint_sha256": "66af75637548d80fa43c764e8feb360192f87b094b41329a62599d142684a451",
+      "config_sha256": "85f2d3e466cfbc852ed05dd675121f1c508648ddfff708e6a3f6323b6c71eabc",
+      "manifest_sha256": "72b1979b4440ee58f007d0a83c4a414d85fc69ec079e6afa1d81b358b272d2ff",
+      "run_id": "stage2_super_resolution",
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "supervision": "noisy"
+  }
+]

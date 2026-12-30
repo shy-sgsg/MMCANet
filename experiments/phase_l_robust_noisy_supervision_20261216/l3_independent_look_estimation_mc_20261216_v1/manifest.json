@@ -1,0 +1,16 @@
+{
+  "figure_font_path": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+  "figure_font_sha256": "79c18ebe7b811951e8311bad7103ebeae8c337ed9988ea69e8a78a66cfe029b9",
+  "git_commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+  "git_dirty": true,
+  "matplotlib": "3.10.7",
+  "numpy": "2.3.4",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "protocol_sha256": "6dc59cb54247c0edfb71b5e5acbce21a0c023b798c15cbc5f47619c958d91651",
+  "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+  "run_id": "l3_independent_look_estimation_mc_20261216_v1",
+  "source_sha256": "5a5b2cf38ab22b72d210203b0640020d0538206c40e699704a693d44cab7a1ed",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

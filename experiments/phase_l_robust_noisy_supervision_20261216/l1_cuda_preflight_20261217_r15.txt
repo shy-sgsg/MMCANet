@@ -1,0 +1,14 @@
+2026-12-17 01:24:09 CST
+NVIDIA GeForce RTX 3050 Laptop GPU, 100 %, 805 MiB, 4096 MiB
+9241, /usr/bin/nautilus, 23 MiB
+26469, /home/shy/anaconda3/envs/AISAR/bin/python, 232 MiB
+26546, /usr/bin/resources, 29 MiB
+    PID     ELAPSED %CPU %MEM COMMAND
+  26469    03:36:50 98.8 12.1 /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/score_d2a_r10.py
+torch 2.8.0+cu128 compiled_cuda 12.8 available True devices 1
+device0 NVIDIA GeForce RTX 3050 Laptop GPU free_total_bytes (3020226560, 3942383616)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  417G   24G  95% /
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.5Gi       1.2Gi        80Mi       8.6Gi       9.5Gi
+Swap:           11Gi       2.0Gi        10Gi

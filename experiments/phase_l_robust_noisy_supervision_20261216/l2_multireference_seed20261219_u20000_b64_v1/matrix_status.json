@@ -1,0 +1,19 @@
+{
+  "completed_runs": [
+    "clean_m1_s20261219",
+    "m1_single_s20261219",
+    "m2_fixed_s20261219",
+    "m2_dynamic_s20261219",
+    "m4_fixed_s20261219",
+    "m4_dynamic_s20261219",
+    "m8_fixed_s20261219",
+    "m8_dynamic_s20261219"
+  ],
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "matrix_results_sha256": "1ed89cd411c4a3938179cec5a044b924370e1b330d9e157a010fc48994017ff7",
+  "status": "complete",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

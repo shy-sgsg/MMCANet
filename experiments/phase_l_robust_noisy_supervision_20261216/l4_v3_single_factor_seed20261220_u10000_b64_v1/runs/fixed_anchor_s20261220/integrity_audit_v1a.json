@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-18T22:25:46.463216+00:00",
+  "run_id": "fixed_anchor_s20261220",
+  "checks": {
+    "complete_status": true,
+    "identity_budget": true,
+    "target_roles": true,
+    "sealed_flags_false": true,
+    "matrix_arm_complete": true,
+    "config_manifest_freeze_hash": true,
+    "manifest_freeze_hash": true,
+    "checkpoint_hashes": true,
+    "source_hashes": true,
+    "dataset_fingerprint": true,
+    "train_log": true,
+    "selection_log_numeric_and_sequence": true,
+    "runtime_best_matches_selection": true
+  },
+  "train_log": {
+    "rows": 101,
+    "expected_rows": 101,
+    "steps_match": true,
+    "numeric_fields": [
+      "update",
+      "loss",
+      "gradient_norm",
+      "learning_rate",
+      "elapsed_s",
+      "reference_count"
+    ],
+    "finite": true,
+    "first_step": 1,
+    "last_step": 10000,
+    "sha256": "0ede9459cda5fba3200eb31e8cd803168546d95627ea7c4a22bdac3e06fa0421",
+    "pass": true
+  },
+  "selection_log": {
+    "rows": 20,
+    "expected_rows": 20,
+    "steps_match": true,
+    "numeric_fields": [
+      "update",
+      "selection_psnr_db"
+    ],
+    "finite": true,
+    "first_step": 500,
+    "last_step": 10000,
+    "sha256": "9d6e912d87deda75ed16f07d73d40d249b78962b5730186407a04ed37b728311",
+    "pass": true
+  },
+  "checkpoint_sha256": {
+    "best.pt": "7484963558711ffaee1cdce48b1184b6745f797bb05b3e8734692fec9a0076a4",
+    "last.pt": "61c65bb1a8eccebd12268dd1fc0a22a8f6a3a7110141e52c9fa08e85120dfdda",
+    "resume_state.pt": "737eadcd2286e08b63f87f1a47f92085f849b93497c583239a9bb7ecf6bedf0b"
+  },
+  "config_sha256": "82ae8b4a7f7d554b64706c5d56882403680c47d19e0d83bd4dbe0a078f4f2f46",
+  "manifest_sha256": "c741fc9c23c7fc32929bab9df1ba4925f80279e76d827a7a02bcd34c5e1c9e25",
+  "source_file_count": 12,
+  "prior_attempt": {
+    "path": "runs/fixed_anchor_s20261220/integrity_audit.json",
+    "sha256": "ee42ccf1fa0b8205c404507f859e5fd80e11051d914d1782dc8ffa8cb4dbe86c",
+    "status": "FAIL",
+    "reason": "审计器v1将selection_target_role字符串误按数值解析；原始selection日志中该类别字段定义正确且无NaN/Inf。此审计器缺陷不影响训练或checkpoint。"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

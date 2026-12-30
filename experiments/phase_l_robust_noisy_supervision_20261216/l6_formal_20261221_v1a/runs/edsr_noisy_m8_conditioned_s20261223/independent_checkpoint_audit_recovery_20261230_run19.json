@@ -1,0 +1,43 @@
+{
+  "stage_audits": [
+    {
+      "stage": "edsr_noisy_m8_conditioned_s20261223",
+      "checkpoint_sha256": "faa8fb498dbcdff5bf97004a0ee0371dca4588bf11a025c526b73b254ab0e406",
+      "config_sha256": "9763914cd65650cc9c2c1d33113684dcf7cf75787128f810a08395b1c231fa70",
+      "manifest_sha256": "5f5634a43f097cd19a769b7187199fd1ee6b0d7b0d1b325d7c16fd8191ad5e2c",
+      "source_closure": {
+        "outer_source_count": 12,
+        "stage_source_count": 12,
+        "common_source_count": 8,
+        "stage_only_source_paths": [
+          "scripts/phase_k_training.py",
+          "scripts/phase_l_multireference_runner.py",
+          "scripts/phase_l_robustness_runner.py",
+          "scripts/phase_l_screen_writer.py"
+        ],
+        "outer_only_source_paths": [
+          "scripts/phase_l_evaluation.py",
+          "scripts/phase_l_l4_combination_v3.py",
+          "scripts/phase_l_l4_screen_v3.py",
+          "scripts/phase_l_l6_formal_v1.py"
+        ]
+      },
+      "completed_updates": 20000,
+      "train_log_rows": 201,
+      "seed": 20261223,
+      "best_selection_psnr_db": 28.181719561107457
+    }
+  ],
+  "status": "pass",
+  "run_id": "edsr_noisy_m8_conditioned_s20261223",
+  "audited_at_local": "2026-12-30 02:02:42 CST",
+  "completed_updates": 20000,
+  "run_manifest_sha256": "5f5634a43f097cd19a769b7187199fd1ee6b0d7b0d1b325d7c16fd8191ad5e2c",
+  "train_log_sha256": "fd397adc728ec96d5e61a350922175d8fd20be7b8ff917ae998ed520c3c61d66",
+  "sealed_flags": {
+    "evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  }
+}

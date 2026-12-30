@@ -1,3 +1,70 @@
+## 2026-12-30 07:56 CST Phase L最终风险与限制
+
+- L6 EDSR noisy-M1非劣门失败（ΔPSNR−1.0930 dB，对−0.15 dB门槛）；DN→SR noisy-M1次要差值−0.9112 dB。随机M8相对fixed-M8压力PSNR−0.3743 dB，质量与容量匹配门均失败。结构/辐射护栏虽通过，不能替代主质量门；不得把conditioned-M8的描述性压力表现当作预登记候选晋级。
+- L6评估仅对程序化normalized intensity和固定合成组/退化分布成立；L5是4个已访问RTC探索组的noisy-pseudo-target一致性结果。clean-reference真实SAR质量、来源地理外推和采集独立性仍未获证据。
+- 项目test flags仍为false且保持封存；L6 evaluation/stress已打开，不能再用于新一轮模型选择。后续开发必须使用新的、预登记且可追溯的cohort。
+- 当前系统分区仅约4.4 GiB可用、使用率约100%。当前已确认无安全清理候选；新训练前先解决容量，不触碰原始数据、checkpoint、历史结果或失败证据。
+- 训练已结束；当前执行环境的`nvidia-smi`无法连接driver，因此只依据冻结run中的CUDA环境记录描述训练设备，不声称此刻GPU在线状态。
+
+# 2026-12-22 06:47 CST L6执行风险续记
+
+第5个run到10,000/20,000步；selection继续仅用于训练过程。4/21矩阵进度和6个stage只读预审范围没有改变，不能外推为完整正式审计。保留所有日志和checkpoint；evaluation、stress与project test保持封存。
+
+# 2026-12-22 06:20 CST L6执行风险续记
+
+第5个run日志达到5,100步，step5,000的development selection仅可用于checkpoint过程记录。L6矩阵仍为4/21，真实全矩阵审计尚未执行；不把当前selection解释为独立性能证据。所有训练日志、checkpoint和manifest继续保留，evaluation512、stress4096及project test继续封存。
+
+# 2026-12-22 05:57 CST L6执行风险续记
+
+L6 v1a训练矩阵当前4/21；现有独立只读预审通过范围为4个完整run、6个stage，不能代替剩余17个run的审计。第5个run仍在训练，训练日志、checkpoint及运行状态必须继续保留。原runner源码清单集合比较缺陷由独立恢复器处理，真实全矩阵审计尚未执行；evaluation512、stress4096和project test继续封存。未发现需要改变协议或当前队列的新增证据。
+
+## 2026-12-21 10:37 CST Phase L 组合训练状态
+
+- L4 v3a数据银行已构造完毕；fixed臂当前step3,800/20,000，step3,500 Selection 29.7750 dB。step3,800 loss与gradient norm有限，训练正在GPU上执行。早期数据银行CPU高负载/GPU低占用已结束，不能代表训练期资源表现。
+- 四臂全体仍在运行，未完成任何arm冻结或最终审计；evaluation_l4、L6 evaluation、stress、test仍关闭。L2/L3报告汇总图v5经字体修正、类别轴检查和PDF实际渲染；失败v1/v2与被视觉优化替代的v3/v4输出及记录保留，未混入正式图件。最近分区余量约20 GB，不删除任何历史或归属不明文件。
+
+## 2026-12-22 02:11 CST L6 CUDA队列资源状态
+
+- L6第二个正式run达到15,300/20,000 updates，loss与gradient norm有限；训练manifest为1/21 complete且evaluation/stress/test均false。`nvidia-smi`的一次独立监控查询曾报驱动不可通信，但训练日志持续增长；不据此重启或改动冻结训练。
+- 项目分区约20 GB可用，本次L6 run目录约9.6 MB。持续监测资源；没有发现可安全清理且属于当前任务的临时文件，不删除历史证据、checkpoint或归属不明文件。
+
+## 2026-12-22 02:37 CST L6队列更新
+
+- 前两个正式EDSR-M1 run已完成20,000步，第三个DN→SR clean stage1正在运行；manifest记录2/21 complete。训练日志与manifest一致，sealed evaluation/stress及project test仍未访问。队列依旧较长，按冻结配置串行推进，不以此刻的GPU/日志状态估算方法胜负。
+
+## 2026-12-22 02:43 CST DN→SR stage1进度
+
+- `l1_e_s20261222`的DN→SR clean stage1达到1,500步，loss/gradient norm有限。manifest仍为2/21 complete，评价封存标记为false；报告中的运行状态已同步到最新日志。
+
+## 2026-12-22 02:49 CST DN→SR stage1进度
+
+- 第三个正式run的DN→SR clean stage1达到3,000步，loss与gradient norm有限；matrix manifest仍为2/21 complete，evaluation/stress/project test均false。长队列继续按原顺序运行，不以单次stage进度推断恢复性能。
+
+## 2026-12-22 02:59 CST DN→SR stage1进度
+
+- 第三个正式run的stage1达到5,100步，当前loss与gradient norm有限；manifest仍为2/21 complete，evaluation/stress/project test均false。磁盘余量约20 GB且L6产物占用很小，暂不清理任何历史数据或证据。
+
+## 2026-12-22 03:07 CST DN→SR stage1进度
+
+- 第三个正式run的stage1达到7,000步，loss与gradient norm有限；manifest仍为2/21 complete，sealed evaluation/stress/project test均未访问。维持原顺序及训练预算，避免将耗时观察误作模型质量证据。
+
+## 2026-12-22 03:12 CST DN→SR stage1进度
+
+- 第三个正式run的stage1达到8,100步，loss与gradient norm有限；manifest仍为2/21 complete，evaluation/stress/project test保持封存。队列继续按冻结顺序运行。
+
+## 2026-12-22 03:21 CST DN→SR stage1进度
+
+- 第三个正式run的stage1达到10,000步，loss与gradient norm有限；manifest仍为2/21 complete，evaluation/stress/project test保持封存。没有据中途状态修改正式矩阵或门槛。
+
+## 2026-12-22 03:26 CST DN→SR clean stage2启动
+
+- stage1已按协议完成10,000步，stage2运行至1,000步且日志值有限；run整体尚未完成，matrix仍为2/21 complete。evaluation/stress/project test保持封存，阶段内selection记录不得解释为方法性能。
+
+## 2026-12-21 Phase L 状态补记（2026-12-21 10:13 CST）
+
+- L4 v3单因素25臂全部完成且各自独立审计PASS；v3分析仅基于256个development组。组合中选`looks=1`与`intensity_scale=0.6`遵循冻结阈值，但screen与因子选择仍有development复用/选择偏差，不能视为独立鲁棒性或泛化证明。
+- v3a组合训练正在CPU构造银行，CUDA梯度更新尚未开始；此时低GPU利用率不代表模型训练期间吞吐。分区余量约20 GB；暂无已确认可安全删除的当前任务临时数据。评价封存标记均false。
+
 ## 2026-12-15 Phase K 训练结束、Screen待执行
 
 - 三项冻结鲁棒训练均完成10,000更新并通过checkpoint、101/10行日志、六项源码指纹、test flags与训练后源码闭包核验；source closure记录包含B5和三项鲁棒run。`profile-models`已完成。Screen捕获链目前核验捕获脚本、validator源码与定性协议SHA；图件入口核验并记录开始/分析完成marker哈希。Phase K全套73项测试及相关Python编译通过。
@@ -5,6 +72,50 @@
 - 当前系统盘可用约25 GiB，高于协议5 GiB最低值；1TB外置盘未使用。freeze与所有Screen marker尚不存在；不得根据Selection或Screen之外的值提前裁决，下一步完成覆盖审计、freeze与单次Screen。
 
 # 研究风险与证据边界
+
+## 2026-12-21 23:43 CST L6执行监控
+
+- L6 v1a仍处首个正式run（8,000/20,000 updates），一次独立`nvidia-smi`查询报驱动不可通信；训练CSV之后继续推进。当前可确认的是训练循环仍在写日志，不能据此声称GPU驱动监控已恢复。若训练日志停止增长或run退出，先保存退出证据并按run/config/checkpoint/source哈希恢复；evaluation/stress继续等到21个checkpoint全部冻结审计通过。
+- L6绘图脚本与两项CPU测试已经通过；实际图件生成、PDF/PNG视觉检查以及正式gate分析尚未运行，须等待evaluation产物。
+
+## 2026-12-21 22:01 CST L5训练进度
+
+- L5 v1z VV五阶段及VH EDSR-M1/M3-equal/RRNS和DN→SR stage1均完成5,000步，当前开始最后的VH DN→SR stage2；模型尚未统一冻结/审计，因此4个已访问开发组的评价仍未开放。
+- 训练过程loss/gradient有限，单卡CUDA利用率约98%、显存约1.7/4 GiB；低显存占用不表示设备闲置。项目分区约20 GB可用，L6长队列须继续监控checkpoint增长。
+- v1z开发组已用于探索并非独立确认；M3是含噪pseudo-target，没有clean SAR ground truth，结果仅支持该RTC表示域的一致性描述。
+
+## 2026-12-21 L4组合evaluation与L5运行风险
+
+- L4 v3a只有单seed。conditioned在所选组合输入下比fixed高9.148 dB，但名义条件低0.891 dB；必须由L6配对三seed和结构/辐射门槛判断该权衡，当前不能晋级。
+- L4组合因素及组合级别由development筛选确定；evaluation_l4一次性使用后不得再用于调参或改gate。统计只描述这次程序化normalized-intensity任务。
+- L5 12个地理组均曾读像元，v1z的4个开发组不是untouched holdout；M3是noisy pseudo-target，不能作为clean SAR ground truth或干净恢复准确率。
+- 普通沙箱里的CUDA不可见；后续CUDA工作须使用已授权GPU执行路径并在启动前核对解释器、设备和分区空间。此次普通shell CUDA失败发生在L4评价目录创建前，没有消耗一次性评价；提权PyTorch检查和冻结评价均通过。
+
+
+## 2026-12-21 L6 runner/analyzer复核更新
+
+- **已修正：** L6 analyzer原先把formal方法逐组行数按两条/组计算；评价器实际每个method×seed×cohort×group输出一行。现按`7×3×(512+4096)=96,768`条核验，并增加纯函数回归测试。
+- **已修正：** L6 evaluation成功后training manifest的evaluation/stress访问标记为true；重复恢复入口原先仍要求这些标记为false。现在只接受与evaluation complete状态、摘要SHA及封存标记一致的正常终态，同时保留最终manifest提交间隙的恢复路径。
+- **验证与边界：** L6定向14项通过，`py_compile`与`git diff --check`通过；CPU假运行覆盖失败后resume、正常完成后复核与最终manifest提交间隙。未运行L6模型、未读取L6 development/evaluation/stress/test payload。
+
+
+## 2026-12-20 Phase L 当前状态补记
+
+L4 v3单因素矩阵完成并独立审计20/25臂。`random_shift_px_s20261220`完成10,000 updates，best/final Selection为30.4908193424/30.4802809879 dB，独立审计13/13通过；elapsed3,394.57秒、2.94588 updates/s、峰值allocated/reserved 524,528,128/914,358,272 bytes。当前`conditioned_shift_px_s20261220`训练日志到5,100步，最近落盘状态为5,000步；Selection 30.2337499931 dB且为当前best，elapsed1,702.91秒，数值有限，checkpoint SHA与manifest匹配。单臂仅用于development筛选；evaluation_l4、L6 evaluation、stress和test继续封存。
+
+## 2026-12-19 Phase L 当前风险（L4 v3运行中）
+
+- **L1单seed解释范围：** 六臂20k矩阵已完成，best clean-development Selection中noisy相对clean差0.3082/0.6767/0.3525 dB；8个阶段斜率均未触发共同延长。development曾重复用于checkpoint选择，这些数值只支持探索性骨干筛选，不支持独立泛化或投稿主张。
+- **DN→SR stage1 target hash错绑：** E/F run manifest的`clean_development_target_sha256`记录为clean-HR数据hash，但runner的实际stage1选择target为clean-LR；selection role明确为`clean_development_lr`。收敛JSON披露了逐臂错绑并按冻结日志斜率计算，不修改历史run。后续训练前应修复runner，再以新run记录一致指纹。
+- **L2计算时间与并发：** RTX3050 Laptop为4 GiB设备，正式运行环境见每臂manifest。clean控制、noisy M=1及M=2 fixed/dynamic已完成20,000步。M=2 fixed best/final 30.2676/29.9046 dB；M=2 dynamic best/final 30.5667/30.5068 dB，相对clean best低0.1081 dB，单seed且仅development。M=2 dynamic elapsed 6,694.47s、2.988 updates/s、peak allocated/reserved 491.7/880.8 MB，独立完整性审计通过。M=4 fixed已完成20,000步，best相对clean控制低0.1812 dB，独立审计通过。M=4 dynamic已完成20,000步，best相对clean控制低0.0838 dB，独立审计通过。M=8 fixed完成20,000步，best/final 30.5656/30.4744 dB，best相对clean控制−0.1092 dB且独立审计通过；L2八臂矩阵已完成；M=8 dynamic best/final 30.5671/30.5004 dB，独立审计通过。reference-draw诊断用固定32组train、每臂64 draws完成，迹值按M总体下降至M=8数值零附近；因各臂模型checkpoint不同，不将跨臂差异解释为单独的M因果效应。结果仅为单seed development，test/evaluation/stress仍封存。batch64和冻结配置已按协议完成。此前r92/r93为重启前共享GPU快照，不能当作当前负载。保留checkpoint、日志和恢复记录；本次外部会话退出143后从6500步续跑，恢复数值字段与中断日志一致。按用户指示不设GPU小时硬上限。
+- **新队列隔离：** L2、L3、L4 development各自使用独立256 group IDs；L4 evaluation另512组，L6 evaluation保留原512组，stress 4,096组封存。cohort范围见冻结协议。禁止为了增加样本把L1 development、L4 evaluation或stress合并复用。
+- **L2机制范围：** Gamma参考独立、looks=4、PSF sigma=0.8及no-change只代表受控合成normalized-intensity队列。即使多参考改善development Selection，也不等同真实SAR多时相收益；报告需同时给clean控制、noisy M=1和固定/动态reference策略。
+- **RRNS目标偏差：** 现有机制Monte Carlo显示当前可靠性权重在独立参考下也可能引入负目标偏差；changes/misregistration扰动下的bias gate失败，mask存在误报/漏报。模型级L3须保留等权对照并报告偏差，oracle只作机制诊断。 冻结L3 target audit已实测：equal-mean MSE 0.002660，median/RRNS MSE 0.004900/0.005080且负bias约−0.035/−0.0336；RRNS mask排除13.66%，有效区MSE不可与全像素MSE直接比较；oracle近似equal target但推理不可用。该证据支持按冻结设计继续模型screen，不支持预写权重改进。
+- **L3开发筛选结果：** 六臂独立审计均PASS；equal mean相对single的256组paired差+0.1361 dB（95% bootstrap CI [+0.1123,+0.1626]）。该区间以用于best checkpoint选择的同一development估计，存在选择偏差，不能替代独立验证。Median/RRNS/mask target具有负偏差且模型均值PSNR低约3.7–4.0 dB；mask覆盖与全像素损失不同。Oracle相对A略高但不可推理。v1a评估未访问evaluation/stress/test；下一项为L4冻结screen。
+- **L4运行与条件可用性：** v3 single-factor screen已启CUDA，EDSR-Joint、25臂、每臂10,000步、batch64；fixed anchor及`random_looks`、`conditioned_looks`均完成并通过独立审计。anchor首轮审计器误将类别字段按数值解析；失败与修订记录均保留。两个looks模式的best均来自step9,000，单臂Selection不用于跨臂推断；`rrns_looks`已通过独立完整性审计；当前`random_psf_sigma`已通过独立完整性审计；`conditioned_psf_sigma`已通过独立完整性审计；`rrns_psf_sigma`已完成10,000步并通过独立审计v1b（13项全通过；best step7,000、26.4518904 dB）；两轮审计器误判均已留档并由v1b纠正。`random_intensity_scale`已完成10,000步并通过独立审计v1（13项全通过；best step4,000、26.3659994 dB）；运行峰值分配/保留显存约518/891 MB。`conditioned_intensity_scale`已完成10,000步并通过独立审计v1（13项全通过；best step5,000、29.88135695 dB）；峰值分配/保留显存约521/893 MB。`rrns_intensity_scale`已完成10,000步，best step2,000、development Selection PSNR 25.6780303 dB、elapsed 12,584.60秒、峰值分配/保留显存525,578,240/897,581,056 bytes；独立完整性审计13/13项通过。该单臂结果不用于因素间比较或晋级。当前`random_input_noise_spatial_sigma_s20261220`推进至9,500/10,000步（elapsed 12,018.82秒），本步loss、gradient_norm和learning_rate均有限。本次训练会话返回143；resume_state在6,500步，6,600与6,700步的loss、gradient_norm、learning_rate及target字段与原日志备份一致，elapsed因恢复延长。恢复记录见[恢复JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_single_factor_seed20261220_u10000_b64_v1/runs/random_input_noise_spatial_sigma_s20261220/recovery_20261219/recovery.json)。 恢复检查点哈希核验通过。共享GPU导致吞吐下降的资源快照见D-2026-12-19-138/140及D-2026-12-19-142；保留其他作业并按冻结配置运行。RTX3050 Laptop为4 GiB显存；运行保持batch64与单卡串行。Conditioned模型只接收协议假定可由采集/校准元数据提供的输入端参数，不把它们声称为从单幅影像估计值；参考端污染参数在推理时不可得。组合因素必须过预登记的目标/质量阈值及协方差可行性检查；evaluation_l4保持未访问。
+- **L5真实产品、时序与动态范围：** PC v1t成功读取96个GRD-derived RTC gamma-naught窗口，12组均满足同组窗口网格对齐，v1s WorldCover 2021 broad class diversity通过；这只是有限12-site panel，不代表完整影像级配准或所有RTC产品资格。v1u图像空间Pearson与四时相像素CV混合场景结构/变化、残余配准和测量误差，不能分离speckle-noise correlation。全部96窗的manifest最大值达1,191.6078，69窗有像元超过1，窗口中位数总体较低；MSE可能被稀疏亮散射点主导。v1x虽做了8/4组隔离，但所有组均已读取，不是独立confirmation。v1y现已只用8个训练组冻结VV/VH p99.9尺度42.8465253/8.03979567；v1z冻结了受控2×2退化、参考目标、基线、预算与一次开发报告，但尚无模型结果，且scale不能消除真实场景变化/时相噪声相关或亮点对MSE的影响。WorldCover距2026采集约五年且自身使用S1/S2，仅作辅助描述。无clean SAR reference，禁止报clean恢复精度。CDSE匿名产品仍HTTP401，AWS Requester Pays未请求；PC为本轮成功路径。
+- **L6封存边界：** 目前test/evaluation/stress均未访问。最终方法与checkpoint冻结前不读这些组的图像或指标；L4 evaluation不得替代L6独立evaluation。
+- **验证记录：** 已有收敛/曲线定向测试6项、数据/多参考/梯度方差定向测试15项、L5 v1x–v1z测试16项通过；本轮v1x/v1y/v1z Python编译通过。定向软件测试不等于模型正确、训练收敛之外的质量证据或真实数据资格。
 
 ## 2026-12-15 Phase K Selection量程核验
 
@@ -1831,3 +1942,190 @@ K-B4在固定GradScaler 4,096下于step1,768发生可复现的AMP反向梯度溢
 - **恢复记录：** Screen writer输出曾包含658,944行，其中39,936个唯一身份键；恢复只剔除完整字段一致的同键重复。官方分析入口因缺失边缘值fail-closed，报告使用冻结函数完成Route B并把Route A记为NOT_EVALUABLE。不得把该流程写成原始official analyze-screen通过。
 - **数据与claim：** 所有算法数字来自受控normalized synthetic intensity，Gamma speckle与PSF为预设合成设置；无真实SAR clean-reference、sensor calibration、真实泛化或投稿准备证据。
 - **审查：** 当前由主代理完成第二遍源码/协议审计；没有可用的独立审查服务或获准委派 reviewer。本阶段独立外部审查尚待ChatGPT按请求文件完成，故审查项状态为PARTIAL。
+# 2026-12-21 Phase L运行风险更新
+
+- L4四臂组合训练仍在进行，当前单GPU串行fixed臂至9,100/20,000步；训练日志当前行有限。尚未完成训练或逐臂审计，不提前执行evaluation_l4。20项L4/L5 runner相关CPU测试通过；测试时隐藏CUDA。
+- 根分区约20 GB可用（96%已用）；L4与L5输出预计远小于余量，但L6多seed预测/逐组CSV尚待做明确空间估算。未确认可安全清理项，历史数据、checkpoint、失败证据均保留。
+- L5真实RTC试验为12个已读取地理组上的探索性noisy-pseudo-target一致性分析，不能支撑clean-SAR恢复或独立泛化主张。L5 v1z软件测试通过不代表GPU运行结果。
+- L6 evaluation 512组及stress 4,096组仍封存；要先冻结候选、seed、完整paired统计及训练/评价代码，再开启一次性访问。
+- L6 v1现已冻结；7方法×3seed共21个checkpoint，按当前L4吞吐推算会占用较长单卡训练时间且保存多组resume状态。分区余量约20 GB，训练前/后需要复核；不得设GPU小时硬上限或压低协议更新数，真实OOM则按失败证据处理。
+
+## 2026-12-21 11:35 CST L6软件合同补充
+
+- L4 fixed arm最新日志为13,600/20,000步，训练值有限；其余三臂、逐臂审计及evaluation_l4仍待执行。
+- L6 runner/analyzer新增8项测试通过，覆盖protocol结构、balanced stress assignment、selection target隔离、baseline选择和paired bootstrap。完整矩阵、全量预测、GPU peak memory与一次性sealed evaluator尚未实际执行。
+- 当前L6 evaluator对sealed cohort中途故障的resume尚未完备；必须在首次evaluation/stress像元访问前补齐并测试持久化输入、逐run增量结果和安全恢复，避免访问后因软件故障造成无法完成正式一次性分析。
+
+## 2026-12-21 L6 stress协议审计更正
+
+- L6 v1的reference-correlation stress strata经生成器审计确认不会改变推理输入；已在像元访问前由v1a替换为实际输入因素压力。旧v1保留且不用于执行。相关性对训练目标污染的作用仍由L4和研究报告处理，不能写成inference stress。
+- evaluator支持固定输入bank与逐run partial结果哈希恢复；CPU合同覆盖NPZ/manifest提交间隙、partial CSV/runtime/sample验证。完整GPU阶段的真实异常恢复仍待正式训练后核验。
+
+## 2026-12-21 L6 CPU集成故障恢复验证
+
+注入评价中断的fake-run在持久cohort输入之后成功续跑，并验证没有第二次调用cohort生成器。此证据只覆盖CPU软件故障合同；正式GPU运行仍需检查峰值显存、每个方法/seed的实际耗时与产物完整性。若训练/评价阶段出现真实异常，保留failure manifest和partial输入，按源、数据、checkpoint hash核对后续跑。
+
+## 2026-12-21 23:06 CST L5完成与L6运行风险更新
+
+- L5 v1z十阶段训练和唯一探索评价完成。评价仅覆盖4个曾读取地理组；目标是三参考含噪pseudo-target，不能给出clean SAR恢复精度、独立泛化或多seed不确定性。
+- L5独立完整性审计通过，但图件使用协议冻结的asinh显示映射，低值视觉上接近黑色；CJK caption补充仅修复标题字体，保留原面板像素与色阶。读图需结合可追溯CSV，不能从显示亮度反推指标。
+- L6 v1a正式训练已开始。开始时磁盘约20 GB可用，首个run尚处早期更新；后续按阶段复核占用与剩余空间。不要删除历史结果或checkpoint；如遇真实空间不足，保留失败证据并先评估仅当前任务生成、可重建的临时文件。
+- 授权执行配置可见RTX 3050 Laptop，启动时约2.7 GiB空闲；训练中nvidia-smi显示GPU利用率100%，L6进程占用约926 MiB、整卡约2,119 MiB。该快照已保存；GPU compute饱和时继续提高batch不能仅凭空闲显存推断会加速，且v1a batch64已冻结。不得因训练时间长缩减更新数或改变seed矩阵。
+
+## 2026-12-22 03:47 CST DN→SR clean stage2中点
+
+- stage2 seed20261223已达5,000/10,000步，loss/gradient norm有限，clean-development selection仍是训练中选择量；run整体与矩阵未完成，evaluation/stress/project test继续封存。
+
+## 2026-12-22 03:59 CST DN→SR clean stage2进度
+
+- stage2已达7,000/10,000步，loss与gradient norm有限；stage内Selection只参与checkpoint选择。第三个run和完整矩阵未完成，evaluation/stress/project test继续封存。
+
+## 2026-12-22 04:28 CST L6源码闭合审计恢复风险
+
+- 原L6 runner的final audit要求stage source hash路径集合完全落在外层矩阵source map中；stage manifest多记录4个当前仍匹配的训练依赖，导致原检查会在全部21-run完成后误拒冻结登记。
+- 独立恢复器目前通过合成21-run/27-stage fixture和6项定向测试，包括不完整日志与NaN拒绝；真实矩阵已完成3个run/4个stage的只读部分审计，完整update序列、数值有限性、config和checkpoint/config/manifest SHA通过。剩余18个run尚未审计；任一stage错误时必须fail closed，不能写入`checkpoints_frozen`。
+- 为阻止后续evaluation再次触发原误拒，postrun watcher改走兼容审计入口；旧watcher进程已停止且日志保留，新watcher使用独立日志。恢复器只在真实训练进程结束并且完整run数为21时使用。evaluation/stress/test现均未访问，用户测试边界不变。
+# 2026-12-22 07:14 CST L6执行风险续记
+
+第5个run训练日志已到15,100步；step15,000 selection不提供独立性能或晋级证据。矩阵仍4/21，全部run的真实闭合审计和冻结尚未发生；保留运行产物，继续封存evaluation512、stress4096与project test。
+# 2026-12-22 07:43 CST L6执行风险续记
+
+5/21个run现已完成；独立预审覆盖7个已完成stage，但其余16个run尚未审计。单run预审不是全矩阵freeze。第6个run正在训练，保存全部checkpoint和日志；evaluation512、stress4096、project test继续封存。development selection不可解释为正式性能证据。
+# 2026-12-22 08:09 CST L6执行风险续记
+
+第6个run处于训练中，step5,000 selection仅用于过程跟踪；全矩阵状态仍5/21。此前第5个run的单run审计不代表全矩阵freeze。保留所有run证据，sealed cohorts继续关闭。
+# 2026-12-22 08:35 CST L6执行风险续记
+
+第6个run处于半程训练，selection只作过程记录；矩阵仍5/21，真实全矩阵freeze审计未发生。保留所有训练证据并继续封存评价角色。
+
+# 2026-12-28 14:57:06 CST L6恢复后训练与存储风险
+
+第六个run已从update 15,500的durable checkpoint恢复，日志观察到15,500/20,000；原日志中未checkpoint的step15100保留为独立副本，未覆盖失败/运行证据。恢复记录中的日志SHA是观察快照，活动训练继续时会变化。此前可见分区余量约5.8 GB；本轮未清理任何无法确认可重建且归本任务的文件。继续监控磁盘；评价角色仍封存，矩阵未freeze。
+
+# 2026-12-28 19:47:10 CST L6恢复run审计与运行空间
+
+第6个run已从update15000恢复并完成20,000步；独立单run审计PASS。当前矩阵8/21，第9个run在训练中。训练进程/工作目录和L6产物位于内置NVMe；外置盘虽不被该run使用，但挂载点仍被其他进程占用，不能在其活动时拔除。内置分区余量在本轮观察约3.8 GB；当前L6目录约36 MB。未清理或移动其他数据，冻结评价前再次核算空间。
+
+# 2026-12-28 20:04:32 CST L6第九run的SIGTERM恢复
+
+第九run保存checkpoint5500，原日志多出step5600、5700、5800；副本和恢复manifest均保留。环境、源码闭合、checkpoint哈希验证通过，续训正在进行。停止来源没有证据，故不归因。矩阵8/21；evaluation、stress和project test继续封存。
+
+# 2026-12-29 10:07:47 CST L6第九run审计完成与空间快照
+
+第9个run恢复训练后独立审计通过。矩阵15/21，第16个run训练中。项目分区可用空间约2.7 GiB；项目训练目录小于该分区总占用增量，未清理其他数据。待全矩阵冻结前再核算evaluation/stress输入bank和输出的空间需求；sealed cohorts尚未读取。
+
+# 2026-12-29 10:46:49 CST L6第十六run 5k检查点与空间
+
+第16个run已到5,000并保存checkpoint；矩阵15/21。项目分区当前余量约8.0 GiB，未清理历史数据或其他项目文件。评价启动前需按冻结cohort输入bank及输出路径再核算空间。
+
+# 2026-12-29 15:11:12 CST L6第十六run审计与队列
+
+第16个run通过独立闭合审计；矩阵17/21，第18个run在训练。项目分区可用空间约6.9 GiB，当前没有安全清理候选。未触碰历史数据和结果。
+
+# 2026-12-29 20:54:19 CST L6第十八run第二次恢复
+
+会话终止时checkpoint9000、日志9100；额外日志副本已保留。恢复前环境、源码和checkpoint hash匹配，训练及新watcher已重启。项目分区余量约5.7 GiB；未清理任何历史/未知文件。旧watcher因连续60分钟日志无变化退出，新的watcher使用独立日志文件。
+
+# 2026-12-29 21:13:57 CST L6第十八run恢复后半程
+
+run18恢复后达到10,000步并保存checkpoint。矩阵17/21；分区余量约5.7 GiB。本阶段没有清理文件；后续按预登记封存顺序执行，不访问test。
+
+
+# 2026-12-29 21:23:17 CST L6第十八run继续训练
+
+run18训练日志与耐久checkpoint均达到10,500/20,000，最近诊断有限。矩阵17/21；分区余量约5.8 GiB。本阶段未清理文件，evaluation、stress与project test仍封存。
+
+
+# 2026-12-29 21:30:14 CST L6第十八run继续训练
+
+run18训练日志与耐久checkpoint均达到11,000/20,000，最近诊断有限。矩阵17/21；分区余量约5.8 GiB。本阶段未清理文件，evaluation、stress与project test仍封存。
+
+
+# 2026-12-29 21:48:59 CST L6第十八run再次恢复
+
+runner会话第二次以code143退出，来源未确认；耐久checkpoint为11,000，日志曾到11,400。未checkpoint日志SHA256副本已写入run目录；活动日志回齐checkpoint后，detached runner通过环境、源码、配置和恢复状态核验并重启。项目分区余量5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:06:02 CST L6第十八run恢复进度
+
+detached runner已达到11,500/20,000，活动日志与durable checkpoint同步；11,100–11,400中断日志留存。恢复启动时有两个D2A Python计算进程同时占用GPU；L6数据bank准备阶段约11分钟后开始写入训练step，GPU共享可能降低吞吐。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:14:51 CST L6第十八run继续训练
+
+run18活动日志到12,700，耐久checkpoint到12,500；checkpoint哈希闭合，最近训练诊断有限。恢复阶段曾观察到同机D2A GPU负载，可能影响吞吐。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:17:45 CST L6第十八run继续训练
+
+run18活动日志到13,100，durable checkpoint到13,000；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:21:08 CST L6第十八run继续训练
+
+run18活动日志到13,600，durable checkpoint到13,500；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:24:18 CST L6第十八run继续训练
+
+run18活动日志到14,100，durable checkpoint到14,000；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:27:52 CST L6第十八run继续训练
+
+run18活动日志到14,600，durable checkpoint到14,500；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:31:01 CST L6第十八run继续训练
+
+run18活动日志到15,100，durable checkpoint到15,000；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:33:18 CST L6第十八run继续训练
+
+run18活动日志与durable checkpoint均到15,500；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:36:30 CST L6第十八run继续训练
+
+run18活动日志与durable checkpoint均到16,000；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 22:40:00 CST L6第十八run继续训练
+
+run18活动日志到16,600，durable checkpoint到16,500；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+# 2026-12-29 22:43:03 CST L6第十八run继续训练
+
+run18活动日志到17,100，durable checkpoint到17,000；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+# 2026-12-29 22:52:02 CST L6第十八run继续训练
+
+run18活动日志到18,600，durable checkpoint到18,500；checkpoint SHA闭合，最近loss与gradient norm有限。11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+# 2026-12-29 22:55:15 CST L6第十八run接近完成
+
+run18训练日志与durable checkpoint均到19,000/20,000；checkpoint SHA闭合，最近loss与gradient norm有限。此前11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+# 2026-12-29 22:59:11 CST L6第十八run接近完成
+
+run18训练日志与durable checkpoint均到19,500/20,000；checkpoint SHA闭合，最近loss与gradient norm有限。此前11,100–11,400未checkpoint日志已归档。项目分区余量约5.7 GiB；未清理文件，sealed cohorts继续关闭。
+
+
+# 2026-12-29 23:11:48 CST L6运行与空间风险快照
+
+run18已完成并通过单run独立checkpoint闭合审计；run19仍活动，矩阵18/21。此前两次code143停止来源未确认，因此继续保留未checkpoint日志备份并依赖耐久checkpoint恢复。项目分区余量约5.6 GiB；本轮未清理任何实验、数据或缓存。evaluation、stress和project test保持关闭，避免训练中误读。
+
+
+# 2026-12-29 23:22:55 CST L6第十九run进度与空间快照
+
+run19活动日志到1500步（manifest 1500步），最新loss/gradient norm有限；run18独立审计已PASS。项目分区可用空间约5.6 GiB，本轮未清理任何实验、数据或缓存。旧code143停止来源仍未确认，相关日志副本保留。
+
+
+# 2026-12-30 02:12:00 CST L6第二十run进程可见性与资源快照
+
+普通沙箱未能查看主机runner，提权核验确认PID 921667仍活动；run20日志到4000、durable checkpoint到4000步。额外日志快照SHA256 `413390f61f255ecf228b10d28dc37a3f417b6bead07c3a2576677a698ebb7b92`为活动日志精确前缀，仅作过程证据，未用于恢复。CUDA仍可见；02:05:50 CST快照为RTX 3050 Laptop、利用率100%、可用显存约1.8 GiB，L6进程占用约950 MiB；项目分区余量约5.6 GiB。没有清理文件。旧code143停止来源仍未确认；evaluation/stress/test继续封存。
+
+# 2026-12-30 07:18 CST L6 evaluation/stress资源快照
+
+全矩阵通过独立审计并冻结后，唯一evaluation/stress watcher正在顺序处理42个method/seed/cohort bundle。项目分区余量约4.8 GiB；sealed输入数组约200 MiB已生成，当前评价CSV约4.1 MiB，尚未发现可安全清理且属于本任务的临时文件。RTX 3050 Laptop仍与另一个项目进程共享显存；不干预其他项目，不并行启动评价。project test flags保持false。

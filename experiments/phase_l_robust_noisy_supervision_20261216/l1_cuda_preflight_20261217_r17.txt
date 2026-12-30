@@ -1,0 +1,451 @@
+2026-12-17T01:40:49+08:00
+$ nvidia-smi
+Thu Dec 17 01:40:49 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   57C    P0             22W /   95W |    1326MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    288MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         2MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        116MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        23MiB |
+|    0   N/A  N/A           26469      C   ...aconda3/envs/AISAR/bin/python        232MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python        516MiB |
++-----------------------------------------------------------------------------------------+
+
+$ df -h .
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  417G   24G  95% /
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       7.2Gi       336Mi        92Mi       7.8Gi       7.8Gi
+Swap:           11Gi       2.0Gi        10Gi
+
+$ ps -eo pid,etime,pcpu,pmem,comm --sort=-pcpu
+    PID     ELAPSED %CPU %MEM COMMAND
+ 125148       13:30  104 13.8 python
+ 131543       00:00  100  0.0 ps
+  26469    03:53:30 98.9 12.1 python
+ 131477       00:00 14.2  0.0 python
+   4539    03:56:32  6.0  3.5 gnome-shell
+  27064    03:53:14  4.7  0.1 resources-proce
+  10508    03:55:19  4.6  0.6 gnome-terminal-
+   1565    03:56:41  2.4  0.0 nvidia-powerd
+  18646    03:54:28  2.4  1.0 codex
+   9667    03:55:43  2.0  0.2 ToDesk_Service
+  14166    03:55:02  1.8  1.9 codex
+   6083    03:56:28  1.6  0.3 WeChatAppEx
+  10224    03:55:31  1.6  1.2 WeChatAppEx
+  26546    03:53:15  1.4  0.9 resources
+   4743    03:56:30  1.2  1.0 wechat
+   9241    03:55:45  0.8  0.9 nautilus
+   5298    03:56:29  0.7  0.0 mount.ntfs
+   6098    03:56:28  0.6  0.2 verge-mihomo
+   4905    03:56:30  0.3  0.2 localsearch-3
+   8995    03:55:47  0.3  3.6 firefox
+   9796    03:55:43  0.3  3.8 Isolated Web Co
+   4934    03:56:30  0.2  0.2 xdg-desktop-por
+    778    03:56:44  0.2  0.0 irq/95-rtw89_pci
+ 120831       21:41  0.1  0.0 kworker/u48:3-events_unbound
+ 101688    01:10:36  0.1  0.0 kworker/u48:2-events_unbound
+   4709    03:56:30  0.1  0.5 MathWorksServic
+   6489    03:56:27  0.1  0.2 MathWorksServic
+   4099    03:56:32  0.1  0.0 dbus-daemon
+ 123924       15:04  0.1  0.0 kworker/u48:0-events_unbound
+    120    03:56:48  0.0  0.0 kswapd0
+     99    03:56:48  0.0  0.0 kcompactd0
+  27572    03:53:01  0.0  0.0 watch
+   4703    03:56:30  0.0  0.4 clash-verge
+  14108    03:55:03  0.0  0.6 codex
+   5671    03:56:29  0.0  0.8 WeChatAppEx
+     15    03:56:48  0.0  0.0 rcu_preempt
+ 129204       05:05  0.0  0.0 kworker/u49:2-rtw89_tx_wq
+   9421    03:55:44  0.0  0.8 WebExtensions
+    393    03:56:45  0.0  0.0 systemd-oomd
+      1    03:56:48  0.0  0.1 systemd
+  10150    03:55:31  0.0  0.6 WeChatAppEx
+ 127134       10:37  0.0  0.0 kworker/u49:1-rtw89_tx_wq
+  18554    03:54:33  0.0  0.0 codex-code-mode
+   1747    03:56:41  0.0  0.1 NetworkManager
+   1555    03:56:41  0.0  0.0 dbus-daemon
+  10149    03:55:31  0.0  0.5 WeChatAppEx
+  36587    03:37:18  0.0  0.2 fwupd
+   2501    03:56:37  0.0  0.0 upowerd
+  30324    03:51:10  0.0  2.0 python
+    700    03:56:44  0.0  0.0 nvidia-modeset/kthread_q
+     18    03:56:48  0.0  0.0 migration/0
+   3257    03:56:37  0.0  0.1 geoclue
+   1575    03:56:41  0.0  0.0 nvidia-persiste
+   4930    03:56:30  0.0  0.3 Xwayland
+   9214    03:55:45  0.0  0.9 Privileged Cont
+   1578    03:56:41  0.0  0.1 snapd
+     36    03:56:48  0.0  0.0 migration/6
+ 123542       16:09  0.0  0.0 kworker/u49:0-rtw89_tx_wq
+   6066    03:56:28  0.0  0.4 WeChatAppEx
+  22276    03:54:09  0.0  0.1 codex
+  23079    03:54:07  0.0  0.2 codex
+  10073    03:55:32  0.0  0.4 WeChatAppEx
+   4071    03:56:32  0.0  0.0 systemd
+   1748    03:56:41  0.0  0.0 wpa_supplicant
+  88385    01:40:49  0.0  0.0 dart:firmware-n
+   1856    03:56:41  0.0  0.0 canonical-livep
+     24    03:56:48  0.0  0.0 migration/2
+     48    03:56:48  0.0  0.0 migration/10
+    349    03:56:45  0.0  0.3 systemd-journal
+   4772    03:56:30  0.0  0.2 fcitx5
+   1567    03:56:41  0.0  0.0 polkitd
+    106    03:56:48  0.0  0.0 kworker/4:1-mm_percpu_wq
+   4671    03:56:30  0.0  0.0 gsd-sharing
+   1605    03:56:41  0.0  0.0 udisksd
+    394    03:56:45  0.0  0.0 systemd-udevd
+  31126    03:50:31  0.0  0.0 kworker/0:1-events
+  14265    03:55:02  0.0  0.5 codex
+  27052    03:53:14  0.0  0.0 nvidia-drm/timeline-5d
+   4701    03:56:30  0.0  0.1 update-notifier
+    288    03:56:46  0.0  0.0 jbd2/nvme0n1p4-8
+    132    03:56:48  0.0  0.0 kworker/5:1-mm_percpu_wq
+ 111783       41:58  0.0  0.0 kworker/8:1-events
+   5149    03:56:29  0.0  0.0 gvfsd-metadata
+   4556    03:56:31  0.0  0.0 nvidia-drm/timeline-7
+   4908    03:56:30  0.0  0.1 xdg-desktop-por
+     14    03:56:48  0.0  0.0 ksoftirqd/0
+  43503    03:20:49  0.0  0.0 kworker/9:0-events
+ 112067       41:25  0.0  0.0 kworker/2:1-mm_percpu_wq
+ 116534       30:49  0.0  0.0 kworker/10:0-events
+   9338    03:55:45  0.0  0.1 python3
+   4649    03:56:30  0.0  0.0 gsd-housekeepin
+   9340    03:55:45  0.0  0.1 snap
+   4114    03:56:32  0.0  0.1 wireplumber
+   1602    03:56:41  0.0  0.0 systemd-logind
+   4979    03:56:30  0.0  0.0 gvfs-afc-volume
+   5559    03:56:29  0.0  0.2 mutter-x11-fram
+   1583    03:56:41  0.0  0.0 accounts-daemon
+ 108931       50:49  0.0  0.0 kworker/6:1-mm_percpu_wq
+   4576    03:56:31  0.0  0.0 at-spi2-registr
+   2467    03:56:38  0.0  0.1 colord
+   9331    03:55:45  0.0  0.0 gvfsd-wsdd
+   4692    03:56:30  0.0  0.3 evolution-alarm
+    101    03:56:48  0.0  0.0 khugepaged
+   4763    03:56:30  0.0  0.2 remmina
+   4574    03:56:31  0.0  0.0 dbus-daemon
+   1548    03:56:41  0.0  0.0 avahi-daemon
+    389    03:56:45  0.0  0.0 systemd-resolve
+  88436    01:40:49  0.0  0.0 kworker/3:0-mm_percpu_wq
+     42    03:56:48  0.0  0.0 migration/8
+     54    03:56:48  0.0  0.0 migration/1
+   9828    03:55:42  0.0  0.6 Isolated Web Co
+   5726    03:56:29  0.0  0.1 xdg-desktop-por
+    417    03:56:45  0.0  0.0 kworker/11:2-events
+     30    03:56:48  0.0  0.0 migration/4
+   6977    03:56:26  0.0  0.0 snapd-desktop-i
+   4870    03:56:30  0.0  0.0 goa-identity-se
+     74    03:56:48  0.0  0.0 kworker/7:0-events
+  15999    03:54:54  0.0  0.2 MainThread
+  10061    03:55:32  0.0  0.1 wxocr
+  18792    03:54:25  0.0  0.2 MainThread
+   4974    03:56:30  0.0  0.2 evolution-addre
+   1663    03:56:41  0.0  0.0 rsyslogd
+     72    03:56:48  0.0  0.0 migration/7
+  23193    03:54:03  0.0  0.2 MainThread
+   4104    03:56:32  0.0  0.0 gnome-keyring-d
+    241    03:56:47  0.0  0.0 kworker/1:2-events
+   1283    03:56:42  0.0  0.0 UVM global queue
+   5558    03:56:29  0.0  0.1 MathWorksCrashR
+   1285    03:56:42  0.0  0.0 UVM Tools Event Queue
+     60    03:56:48  0.0  0.0 migration/3
+   1803    03:56:41  0.0  0.0 ModemManager
+     31    03:56:48  0.0  0.0 ksoftirqd/4
+   2073    03:56:40  0.0  0.0 rtkit-daemon
+   1921    03:56:40  0.0  0.0 gdm3
+ 111245       43:18  0.0  0.1 cups-browsed
+   4910    03:56:30  0.0  0.1 evolution-calen
+     84    03:56:48  0.0  0.0 migration/11
+  10086    03:55:31  0.0  0.0 wxplayer
+  10089    03:55:31  0.0  0.0 wxplayer
+   6899    03:56:26  0.0  0.0 user-session-he
+   4621    03:56:30  0.0  0.1 gjs
+   4607    03:56:30  0.0  0.1 evolution-sourc
+   4203    03:56:32  0.0  0.0 xdg-document-po
+   4100    03:56:32  0.0  0.0 pipewire
+   1860    03:56:41  0.0  0.1 unattended-upgr
+     43    03:56:48  0.0  0.0 ksoftirqd/8
+     49    03:56:48  0.0  0.0 ksoftirqd/10
+   9529    03:55:43  0.0  0.0 uuidd
+   9221    03:55:45  0.0  0.1 RDD Process
+   4961    03:56:30  0.0  0.0 gvfs-udisks2-vo
+   4836    03:56:30  0.0  0.1 gjs
+   4522    03:56:32  0.0  0.0 gnome-session-s
+   1554    03:56:41  0.0  0.0 bluetoothd
+     67    03:56:48  0.0  0.0 ksoftirqd/5
+   9721    03:55:43  0.0  0.0 power-profiles-
+    772    03:56:44  0.0  0.0 kworker/10:1H-kblockd
+    387    03:56:45  0.0  0.0 systemd-timesyn
+    286    03:56:46  0.0  0.0 kworker/8:1H-kblockd
+     25    03:56:48  0.0  0.0 ksoftirqd/2
+     37    03:56:48  0.0  0.0 ksoftirqd/6
+     79    03:56:48  0.0  0.0 ksoftirqd/9
+     17    03:56:48  0.0  0.0 rcu_exp_gp_kthread_worker
+  10421    03:55:22  0.0  0.4 Web Content
+   4654    03:56:30  0.0  0.0 gsd-media-keys
+   4643    03:56:30  0.0  0.0 gsd-color
+   1588    03:56:41  0.0  0.0 switcheroo-cont
+    759    03:56:44  0.0  0.0 kworker/2:1H-kblockd
+    249    03:56:46  0.0  0.0 kworker/6:1H-kblockd
+    246    03:56:46  0.0  0.0 kworker/4:1H-kblockd
+  31356    03:50:29  0.0  0.4 Web Content
+  26468    03:53:30  0.0  0.0 screen
+  12119    03:55:13  0.0  0.4 Web Content
+  10092    03:55:31  0.0  0.0 wxutility
+    749    03:56:44  0.0  0.0 nv_queue
+     55    03:56:48  0.0  0.0 ksoftirqd/1
+  30323    03:51:10  0.0  0.0 screen
+  18785    03:54:25  0.0  0.0 node_repl
+  16002    03:54:54  0.0  0.0 node_repl
+  10783    03:55:19  0.0  0.0 bash
+  10321    03:55:29  0.0  0.2 WeChatAppEx
+   9198    03:55:46  0.0  0.1 forkserver
+   5541    03:56:29  0.0  0.0 gsd-xsettings
+   5516    03:56:29  0.0  0.0 nvidia-drm/timeline-8
+   4773    03:56:30  0.0  0.1 goa-daemon
+   4723    03:56:30  0.0  0.0 gsd-disk-utilit
+   4657    03:56:30  0.0  0.0 gsd-power
+   4510    03:56:32  0.0  0.0 gvfsd
+   4105    03:56:32  0.0  0.0 mpris-proxy
+   4121    03:56:32  0.0  0.0 pipewire-pulse
+    247    03:56:46  0.0  0.0 kworker/0:1H-kblockd
+     66    03:56:48  0.0  0.0 migration/5
+     78    03:56:48  0.0  0.0 migration/9
+  27300    03:53:04  0.0  0.0 bash
+  23266    03:54:03  0.0  0.0 node_repl
+  23199    03:54:03  0.0  0.0 node_repl
+  21186    03:54:16  0.0  0.0 bash
+  18879    03:54:25  0.0  0.0 node_repl
+  18285    03:54:38  0.0  0.0 bash
+  16109    03:54:54  0.0  0.0 node_repl
+  12102    03:55:14  0.0  0.0 bash
+   9789    03:55:43  0.0  0.1 Utility Process
+   9312    03:55:45  0.0  0.0 gvfsd-recent
+   9301    03:55:45  0.0  0.0 nvidia-drm/timeline-1c
+   5924    03:56:29  0.0  0.3 WeChatAppEx
+   4600    03:56:30  0.0  0.0 gnome-shell-cal
+     93    03:56:48  0.0  0.0 khungtaskd
+   9749    03:55:43  0.0  0.0 nfsd
+   9750    03:55:43  0.0  0.0 nfsd
+   9752    03:55:43  0.0  0.0 nfsd
+   9754    03:55:43  0.0  0.0 nfsd
+   9755    03:55:43  0.0  0.0 nfsd
+   9756    03:55:43  0.0  0.0 nfsd
+   9757    03:55:43  0.0  0.0 nfsd
+   9759    03:55:43  0.0  0.0 nfsd
+   9760    03:55:43  0.0  0.0 nfsd
+   9761    03:55:43  0.0  0.0 nfsd
+   9763    03:55:43  0.0  0.0 nfsd
+   9764    03:55:43  0.0  0.0 nfsd
+   9199    03:55:46  0.0  0.0 nvidia-drm/timeline-16
+   5925    03:56:29  0.0  0.2 WeChatAppEx
+   5381    03:56:29  0.0  0.0 gvfsd-trash
+   5001    03:56:30  0.0  0.0 gvfs-mtp-volume
+   4988    03:56:30  0.0  0.0 gvfs-gphoto2-vo
+   4691    03:56:30  0.0  0.0 gsd-sound
+   4697    03:56:30  0.0  0.0 gsd-usb-protect
+   4700    03:56:30  0.0  0.0 gsd-wwan
+   4661    03:56:30  0.0  0.0 gsd-print-notif
+   4665    03:56:30  0.0  0.0 gsd-rfkill
+   4647    03:56:30  0.0  0.0 gsd-datetime
+   4652    03:56:30  0.0  0.0 gsd-keyboard
+   4608    03:56:30  0.0  0.0 dconf-service
+    762    03:56:44  0.0  0.0 kworker/9:1H-kblockd
+    747    03:56:44  0.0  0.0 irq/93-nvidia
+    384    03:56:45  0.0  0.0 kworker/11:1H-kblockd
+     61    03:56:48  0.0  0.0 ksoftirqd/3
+     73    03:56:48  0.0  0.0 ksoftirqd/7
+     85    03:56:48  0.0  0.0 ksoftirqd/11
+   9748    03:55:43  0.0  0.0 nfsd
+   9751    03:55:43  0.0  0.0 nfsd
+   9753    03:55:43  0.0  0.0 nfsd
+   9758    03:55:43  0.0  0.0 nfsd
+   9324    03:55:45  0.0  0.0 gvfsd-dnssd
+   9313    03:55:45  0.0  0.0 gvfsd-network
+   4682    03:56:30  0.0  0.0 gsd-smartcard
+   4642    03:56:30  0.0  0.0 gsd-a11y-settin
+   4266    03:56:32  0.0  0.0 gnome-session-i
+   3888    03:56:35  0.0  0.0 gdm-session-wor
+   1586    03:56:41  0.0  0.0 cron
+   1029    03:56:42  0.0  0.0 rpcbind
+    757    03:56:44  0.0  0.0 kworker/5:1H-kblockd
+    751    03:56:44  0.0  0.0 kworker/1:1H-kblockd
+    385    03:56:45  0.0  0.0 kworker/7:1H-kblockd
+    248    03:56:46  0.0  0.0 kworker/3:1H-kblockd
+      2    03:56:48  0.0  0.0 kthreadd
+      3    03:56:48  0.0  0.0 pool_workqueue_release
+      4    03:56:48  0.0  0.0 kworker/R-rcu_gp
+      5    03:56:48  0.0  0.0 kworker/R-sync_wq
+      6    03:56:48  0.0  0.0 kworker/R-kvfree_rcu_reclaim
+      7    03:56:48  0.0  0.0 kworker/R-slub_flushwq
+      8    03:56:48  0.0  0.0 kworker/R-netns
+     10    03:56:48  0.0  0.0 kworker/0:0H-kblockd
+     13    03:56:48  0.0  0.0 kworker/R-mm_percpu_wq
+     16    03:56:48  0.0  0.0 rcu_exp_par_gp_kthread_worker/0
+     19    03:56:48  0.0  0.0 kprobe-optimizer
+     20    03:56:48  0.0  0.0 idle_inject/0
+     21    03:56:48  0.0  0.0 cpuhp/0
+     22    03:56:48  0.0  0.0 cpuhp/2
+     23    03:56:48  0.0  0.0 idle_inject/2
+     27    03:56:48  0.0  0.0 kworker/2:0H-kblockd
+     28    03:56:48  0.0  0.0 cpuhp/4
+     29    03:56:48  0.0  0.0 idle_inject/4
+     33    03:56:48  0.0  0.0 kworker/4:0H-kblockd
+     34    03:56:48  0.0  0.0 cpuhp/6
+     35    03:56:48  0.0  0.0 idle_inject/6
+     39    03:56:48  0.0  0.0 kworker/6:0H-kblockd
+     40    03:56:48  0.0  0.0 cpuhp/8
+     41    03:56:48  0.0  0.0 idle_inject/8
+     45    03:56:48  0.0  0.0 kworker/8:0H-kblockd
+     46    03:56:48  0.0  0.0 cpuhp/10
+     47    03:56:48  0.0  0.0 idle_inject/10
+     51    03:56:48  0.0  0.0 kworker/10:0H-kblockd
+     52    03:56:48  0.0  0.0 cpuhp/1
+     53    03:56:48  0.0  0.0 idle_inject/1
+     57    03:56:48  0.0  0.0 kworker/1:0H-kblockd
+     58    03:56:48  0.0  0.0 cpuhp/3
+     59    03:56:48  0.0  0.0 idle_inject/3
+     63    03:56:48  0.0  0.0 kworker/3:0H-kblockd
+     64    03:56:48  0.0  0.0 cpuhp/5
+     65    03:56:48  0.0  0.0 idle_inject/5
+     69    03:56:48  0.0  0.0 kworker/5:0H-kblockd
+     70    03:56:48  0.0  0.0 cpuhp/7
+     71    03:56:48  0.0  0.0 idle_inject/7
+     75    03:56:48  0.0  0.0 kworker/7:0H-kblockd
+     76    03:56:48  0.0  0.0 cpuhp/9
+     77    03:56:48  0.0  0.0 idle_inject/9
+     81    03:56:48  0.0  0.0 kworker/9:0H-kblockd
+     82    03:56:48  0.0  0.0 cpuhp/11
+     83    03:56:48  0.0  0.0 idle_inject/11
+     87    03:56:48  0.0  0.0 kworker/11:0H-kblockd
+     88    03:56:48  0.0  0.0 kdevtmpfs
+     89    03:56:48  0.0  0.0 kworker/R-inet_frag_wq
+     90    03:56:48  0.0  0.0 rcu_tasks_kthread
+     91    03:56:48  0.0  0.0 rcu_tasks_rude_kthread
+     92    03:56:48  0.0  0.0 kauditd
+     95    03:56:48  0.0  0.0 oom_reaper
+     97    03:56:48  0.0  0.0 kworker/R-writeback
+    100    03:56:48  0.0  0.0 ksmd
+    102    03:56:48  0.0  0.0 kworker/R-kblockd
+    103    03:56:48  0.0  0.0 kworker/R-blkcg_punt_bio
+    104    03:56:48  0.0  0.0 kworker/R-kintegrityd
+    105    03:56:48  0.0  0.0 irq/9-acpi
+    107    03:56:48  0.0  0.0 kworker/R-tpm_dev_wq
+    108    03:56:48  0.0  0.0 kworker/R-ata_sff
+    109    03:56:48  0.0  0.0 kworker/R-md_bitmap
+    110    03:56:48  0.0  0.0 kworker/R-md_llbitmap_io
+    111    03:56:48  0.0  0.0 kworker/R-md_llbitmap_unplug
+    112    03:56:48  0.0  0.0 kworker/R-edac-poller
+    113    03:56:48  0.0  0.0 kworker/R-devfreq_wq
+    114    03:56:48  0.0  0.0 watchdogd
+    115    03:56:48  0.0  0.0 kworker/R-quota_events_unbound
+    116    03:56:48  0.0  0.0 irq/25-AMD-Vi0-Evt
+    117    03:56:48  0.0  0.0 irq/26-AMD-Vi0-PPR
+    118    03:56:48  0.0  0.0 irq/27-AMD-Vi0-GA
+    121    03:56:48  0.0  0.0 ecryptfs-kthread
+    123    03:56:48  0.0  0.0 kworker/R-kthrotld
+    125    03:56:48  0.0  0.0 kworker/R-acpi_thermal_pm
+    129    03:56:48  0.0  0.0 kworker/R-mld
+    130    03:56:48  0.0  0.0 kworker/R-ipv6_addrconf
+    131    03:56:48  0.0  0.0 kworker/R-kstrp
+    150    03:56:48  0.0  0.0 kworker/R-charger_manager
+    226    03:56:48  0.0  0.0 scsi_eh_0
+    227    03:56:48  0.0  0.0 kworker/R-scsi_tmf_0
+    228    03:56:48  0.0  0.0 scsi_eh_1
+    229    03:56:48  0.0  0.0 kworker/R-scsi_tmf_1
+    235    03:56:47  0.0  0.0 irq/59-MSFT0001:00
+    236    03:56:47  0.0  0.0 kworker/R-nvme-wq
+    237    03:56:47  0.0  0.0 kworker/R-nvme-reset-wq
+    238    03:56:47  0.0  0.0 kworker/R-nvme-delete-wq
+    239    03:56:47  0.0  0.0 kworker/R-nvme-auth-wq
+    242    03:56:46  0.0  0.0 kworker/R-uas
+    243    03:56:46  0.0  0.0 scsi_eh_2
+    244    03:56:46  0.0  0.0 kworker/R-scsi_tmf_2
+    289    03:56:46  0.0  0.0 kworker/R-ext4-rsv-conversion
+    395    03:56:45  0.0  0.0 kworker/R-rpciod
+    396    03:56:45  0.0  0.0 kworker/R-xprtiod
+    419    03:56:45  0.0  0.0 psimon
+    521    03:56:44  0.0  0.0 kworker/R-cfg80211
+    600    03:56:44  0.0  0.0 nv_queue
+    601    03:56:44  0.0  0.0 nv_queue
+    613    03:56:44  0.0  0.0 nv_open_q
+    701    03:56:44  0.0  0.0 nvidia-modeset/deferred_close_kthread_q
+    748    03:56:44  0.0  0.0 nvidia
+   1127    03:56:42  0.0  0.0 nfsdcld
+   1284    03:56:42  0.0  0.0 UVM deferred release queue
+   1559    03:56:41  0.0  0.0 fsidd
+   1643    03:56:41  0.0  0.0 avahi-daemon
+   2011    03:56:40  0.0  0.0 psimon
+   2182    03:56:39  0.0  0.0 krfcommd
+   4079    03:56:32  0.0  0.0 (sd-pam)
+   4119    03:56:32  0.0  0.0 pipewire
+   4207    03:56:32  0.0  0.0 xdg-permission-
+   4214    03:56:32  0.0  0.0 fusermount3
+   4251    03:56:32  0.0  0.0 gdm-wayland-ses
+   4494    03:56:32  0.0  0.0 gcr-ssh-agent
+   4495    03:56:32  0.0  0.0 gnome-session-c
+   4496    03:56:32  0.0  0.0 ssh-agent
+   4519    03:56:32  0.0  0.0 gvfsd-fuse
+   4567    03:56:31  0.0  0.0 at-spi-bus-laun
+   4666    03:56:30  0.0  0.0 gsd-screensaver
+   5006    03:56:30  0.0  0.0 gvfs-goa-volume
+   5016    03:56:30  0.0  0.0 crashpad_handle
+   5609    03:56:29  0.0  0.0 gsd-printer
+   5901    03:56:29  0.0  0.0 crashpad_handle
+   7050    03:56:25  0.0  0.0 bwrap
+   7064    03:56:25  0.0  0.0 bwrap
+   7065    03:56:25  0.0  0.0 glycin-image-rs
+   9073    03:55:47  0.0  0.0 crashhelper
+   9295    03:55:45  0.0  0.0 nvidia-drm/timeline-18
+   9298    03:55:45  0.0  0.0 nvidia-drm/timeline-1b
+   9598    03:55:43  0.0  0.0 clash-verge-ser
+   9670    03:55:43  0.0  0.0 rpc.idmapd
+   9684    03:55:43  0.0  0.0 rpc.mountd
+   9685    03:55:43  0.0  0.0 rpc.statd
+   9715    03:55:43  0.0  0.0 lockd
+   9719    03:55:43  0.0  0.0 in.tftpd
+  12077    03:55:15  0.0  0.0 nvidia-drm/timeline-47
+  26497    03:53:29  0.0  0.0 vidmem lazy free
+  26498    03:53:29  0.0  0.0 UVM GPU1 BH
+  26499    03:53:29  0.0  0.0 UVM GPU1 KC
+  27045    03:53:14  0.0  0.0 nvidia-drm/timeline-5b
+  27049    03:53:14  0.0  0.0 nvidia-drm/timeline-5c
+  31322    03:50:30  0.0  0.0 nvidia-drm/timeline-6b
+ 100211    01:14:24  0.0  0.0 kworker/5:0
+ 111244       43:18  0.0  0.0 cupsd
+ 114900       33:48  0.0  0.0 kworker/9:1-events
+ 120709       21:54  0.0  0.0 kworker/4:2
+ 120998       21:11  0.0  0.0 kworker/10:1-events
+ 122844       17:26  0.0  0.0 kworker/8:0-events
+ 122963       17:26  0.0  0.0 kworker/1:1-events
+ 124507       14:28  0.0  0.0 kworker/11:0-events_freezable
+ 124864       14:28  0.0  0.0 kworker/7:2-events
+ 126417       12:12  0.0  0.0 kworker/6:2
+ 127313       10:19  0.0  0.0 kworker/2:0-events
+ 127603       10:19  0.0  0.0 kworker/3:2-events
+ 127987       09:11  0.0  0.0 kworker/0:2-events
+ 129939       03:25  0.0  0.0 kworker/u48:1-events_unbound
+ 130301       02:34  0.0  0.0 kworker/2:2-events
+ 131044       00:49  0.0  0.0 kworker/11:1-cgroup_release
+ 131045       00:49  0.0  0.0 kworker/11:3-cgroup_free
+ 131386       00:18  0.0  0.0 kworker/u48:4-events_unbound
+

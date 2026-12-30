@@ -1,0 +1,167 @@
+{
+  "all_conditions_within_five_standard_errors": true,
+  "code_state": {
+    "commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "dirty": true,
+    "protocol_sha256": "88401b260ea3c52aaf33edf348736541c482adfd0dde1407efc54f3d25e25ae2",
+    "runner_source_sha256": "b8cde6a8f31bf1fa79fbfb36d9175d8f6599bedd6379b84b5d83766d1c57b37e",
+    "supervision_source_sha256": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f"
+  },
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l2_variance_mc --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l2_reference_variance_mc_20261216_v1",
+  "condition_count": 12,
+  "ended_utc": "2026-12-16T07:53:39+00:00",
+  "environment": {
+    "cuda_runtime": "12.8",
+    "device": "CPU",
+    "python": "3.13.7",
+    "torch": "2.8.0+cu128"
+  },
+  "figure": "figures/l2_reference_mean_variance.png",
+  "protocol": {
+    "distribution": "shared Gaussian common factor plus independent Gaussian private factors",
+    "numerical_check": "absolute error <= 5*theoretical variance*sqrt(2/(trials-1))",
+    "pairwise_correlations": [
+      0.0,
+      0.3,
+      0.8
+    ],
+    "reference_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "seed": 81,
+    "single_reference_noise_variance": 0.25,
+    "theory": "Var(mean)=sigma^2*(1+(M-1)*rho)/M",
+    "trials_per_condition": 100000
+  },
+  "results": [
+    {
+      "absolute_error": 0.0004368126392364502,
+      "monte_carlo_standard_error_approx": 0.0011180395789617652,
+      "monte_carlo_variance": 0.25043681263923645,
+      "pairwise_correlation": 0.0,
+      "reference_count": 1,
+      "relative_error": 0.0017472505569458008,
+      "theoretical_variance": 0.25,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 9.339302778244019e-05,
+      "monte_carlo_standard_error_approx": 0.0005590197894808826,
+      "monte_carlo_variance": 0.12490660697221756,
+      "pairwise_correlation": 0.0,
+      "reference_count": 2,
+      "relative_error": 0.0007471442222595215,
+      "theoretical_variance": 0.125,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0003148093819618225,
+      "monte_carlo_standard_error_approx": 0.0002795098947404413,
+      "monte_carlo_variance": 0.06218519061803818,
+      "pairwise_correlation": 0.0,
+      "reference_count": 4,
+      "relative_error": 0.00503695011138916,
+      "theoretical_variance": 0.0625,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0003406144678592682,
+      "monte_carlo_standard_error_approx": 0.00013975494737022065,
+      "monte_carlo_variance": 0.030909385532140732,
+      "pairwise_correlation": 0.0,
+      "reference_count": 8,
+      "relative_error": 0.010899662971496582,
+      "theoretical_variance": 0.03125,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.000363767147064209,
+      "monte_carlo_standard_error_approx": 0.0011180395789617652,
+      "monte_carlo_variance": 0.2496362328529358,
+      "pairwise_correlation": 0.3,
+      "reference_count": 1,
+      "relative_error": 0.001455068588256836,
+      "theoretical_variance": 0.25,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0004180282354354914,
+      "monte_carlo_standard_error_approx": 0.0007267257263251474,
+      "monte_carlo_variance": 0.16208197176456451,
+      "pairwise_correlation": 0.3,
+      "reference_count": 2,
+      "relative_error": 0.002572481448833793,
+      "theoretical_variance": 0.1625,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0008487343788146917,
+      "monte_carlo_standard_error_approx": 0.0005310688000068384,
+      "monte_carlo_variance": 0.1179012656211853,
+      "pairwise_correlation": 0.3,
+      "reference_count": 4,
+      "relative_error": 0.007147236874228983,
+      "theoretical_variance": 0.11875,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0008600160479545621,
+      "monte_carlo_standard_error_approx": 0.000433240336847684,
+      "monte_carlo_variance": 0.09601498395204544,
+      "pairwise_correlation": 0.3,
+      "reference_count": 8,
+      "relative_error": 0.008877585011143867,
+      "theoretical_variance": 0.096875,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0011949390172958374,
+      "monte_carlo_standard_error_approx": 0.0011180395789617652,
+      "monte_carlo_variance": 0.24880506098270416,
+      "pairwise_correlation": 0.8,
+      "reference_count": 1,
+      "relative_error": 0.00477975606918335,
+      "theoretical_variance": 0.25,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0010243862867355402,
+      "monte_carlo_standard_error_approx": 0.0010062356210655888,
+      "monte_carlo_variance": 0.22397561371326447,
+      "pairwise_correlation": 0.8,
+      "reference_count": 2,
+      "relative_error": 0.004552827941046845,
+      "theoretical_variance": 0.225,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0013093292713165505,
+      "monte_carlo_standard_error_approx": 0.0009503336421175005,
+      "monte_carlo_variance": 0.21119067072868347,
+      "pairwise_correlation": 0.8,
+      "reference_count": 4,
+      "relative_error": 0.006161549512077884,
+      "theoretical_variance": 0.21250000000000002,
+      "within_five_standard_errors": true
+    },
+    {
+      "absolute_error": 0.0013085633516311812,
+      "monte_carlo_standard_error_approx": 0.0009223826526434563,
+      "monte_carlo_variance": 0.20494143664836884,
+      "pairwise_correlation": 0.8,
+      "reference_count": 8,
+      "relative_error": 0.006344549583666333,
+      "theoretical_variance": 0.20625000000000002,
+      "within_five_standard_errors": true
+    }
+  ],
+  "run_id": "phase_l_l2_reference_variance_mc_20261216_v1",
+  "scope_zh": "仅核验等方差、等相关加性高斯噪声的参考均值方差公式与 Monte Carlo 实现；不是 Gamma 表示域退化、模型训练或 SAR 性能实验。",
+  "started_utc": "2026-12-16T07:53:38+00:00",
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

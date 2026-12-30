@@ -1,0 +1,755 @@
+{
+  "all_asset_requests": false,
+  "all_cog_reads": false,
+  "all_sar_pixel_reads": false,
+  "audit_id": "phase-l-l5-mpc-geography-candidate-independent-audit-v1q",
+  "candidate_metadata": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_metadata.json",
+  "candidate_metadata_sha256": "7113b15dce356de69f8657602c7e36e1aed8b8affd367f526f973df05c23a9b1",
+  "created_utc": "2026-12-18T03:14:34+00:00",
+  "decision_zh": "12个候选组通过STAC元数据、4时相、同组轨道/极化一致、10 km窗口footprint覆盖、500 km中心间隔及source orbit不复用检查；这些仍是metadata候选，不是已验证土地覆盖或已读取像元的数据组。",
+  "groups": [
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "URB-01",
+      "coordinates_lon_lat": [
+        -9.1393,
+        38.7223
+      ],
+      "dates_utc": [
+        "2026-10-06",
+        "2026-10-18",
+        "2026-10-30",
+        "2026-11-11"
+      ],
+      "item_ids": [
+        "S1C_IW_GRDH_1SDV_20261006T183440_20261006T183505_009768_013745_rtc",
+        "S1C_IW_GRDH_1SDV_20261018T183440_20261018T183505_009943_013D25_rtc",
+        "S1C_IW_GRDH_1SDV_20261030T183440_20261030T183505_010118_014319_rtc",
+        "S1C_IW_GRDH_1SDV_20261111T183439_20261111T183504_010293_0148DF_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "ascending",
+      "platform": "sentinel-1c",
+      "provisional_landcover_hypothesis": "urban",
+      "relative_orbit": 45,
+      "source_group_keys": [
+        "sentinel-1c|9768",
+        "sentinel-1c|9943",
+        "sentinel-1c|10118",
+        "sentinel-1c|10293"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "AGR-01",
+      "coordinates_lon_lat": [
+        -93.5,
+        42.0
+      ],
+      "dates_utc": [
+        "2026-10-09",
+        "2026-10-21",
+        "2026-11-02",
+        "2026-11-14"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261009T000449_20261009T000514_004931_0094AE_rtc",
+        "S1D_IW_GRDH_1SDV_20261021T000459_20261021T000526_005106_009AB4_rtc",
+        "S1D_IW_GRDH_1SDV_20261102T000459_20261102T000526_005281_00A0BA_rtc",
+        "S1D_IW_GRDH_1SDV_20261114T000458_20261114T000525_005456_00A6B4_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "ascending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "agriculture",
+      "relative_orbit": 165,
+      "source_group_keys": [
+        "sentinel-1d|4931",
+        "sentinel-1d|5106",
+        "sentinel-1d|5281",
+        "sentinel-1d|5456"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "FOR-01",
+      "coordinates_lon_lat": [
+        -123.1207,
+        49.2827
+      ],
+      "dates_utc": [
+        "2026-10-10",
+        "2026-10-22",
+        "2026-11-03",
+        "2026-11-15"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261010T142042_20261010T142107_004954_009582_rtc",
+        "S1D_IW_GRDH_1SDV_20261022T142042_20261022T142107_005129_009B87_rtc",
+        "S1D_IW_GRDH_1SDV_20261103T142042_20261103T142107_005304_00A185_rtc",
+        "S1D_IW_GRDH_1SDV_20261115T142041_20261115T142106_005479_00A786_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "forest",
+      "relative_orbit": 13,
+      "source_group_keys": [
+        "sentinel-1d|4954",
+        "sentinel-1d|5129",
+        "sentinel-1d|5304",
+        "sentinel-1d|5479"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "URB-02",
+      "coordinates_lon_lat": [
+        36.8219,
+        -1.2921
+      ],
+      "dates_utc": [
+        "2026-10-01",
+        "2026-10-13",
+        "2026-10-25",
+        "2026-11-06"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261001T154734_20261001T154759_004823_0090EC_rtc",
+        "S1D_IW_GRDH_1SDV_20261013T154734_20261013T154759_004998_00970C_rtc",
+        "S1D_IW_GRDH_1SDV_20261025T154734_20261025T154759_005173_009D0D_rtc",
+        "S1D_IW_GRDH_1SDV_20261106T154733_20261106T154758_005348_00A307_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "ascending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "urban",
+      "relative_orbit": 57,
+      "source_group_keys": [
+        "sentinel-1d|4823",
+        "sentinel-1d|4998",
+        "sentinel-1d|5173",
+        "sentinel-1d|5348"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "AGR-02",
+      "coordinates_lon_lat": [
+        -60.3,
+        -34.2
+      ],
+      "dates_utc": [
+        "2026-10-02",
+        "2026-10-14",
+        "2026-10-26",
+        "2026-11-07"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261002T091424_20261002T091449_004834_00914F_rtc",
+        "S1D_IW_GRDH_1SDV_20261014T091424_20261014T091449_005009_00976D_rtc",
+        "S1D_IW_GRDH_1SDV_20261026T091424_20261026T091449_005184_009D74_rtc",
+        "S1D_IW_GRDH_1SDV_20261107T091424_20261107T091449_005359_00A36E_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "agriculture",
+      "relative_orbit": 68,
+      "source_group_keys": [
+        "sentinel-1d|4834",
+        "sentinel-1d|5009",
+        "sentinel-1d|5184",
+        "sentinel-1d|5359"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "FOR-02",
+      "coordinates_lon_lat": [
+        -60.0217,
+        -3.119
+      ],
+      "dates_utc": [
+        "2026-10-10",
+        "2026-10-22",
+        "2026-11-03",
+        "2026-11-15"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261010T093846_20261010T093911_004951_009569_rtc",
+        "S1D_IW_GRDH_1SDV_20261022T093846_20261022T093911_005126_009B6E_rtc",
+        "S1D_IW_GRDH_1SDV_20261103T093846_20261103T093911_005301_00A16B_rtc",
+        "S1D_IW_GRDH_1SDV_20261115T093845_20261115T093910_005476_00A76C_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "forest",
+      "relative_orbit": 10,
+      "source_group_keys": [
+        "sentinel-1d|4951",
+        "sentinel-1d|5126",
+        "sentinel-1d|5301",
+        "sentinel-1d|5476"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "URB-03",
+      "coordinates_lon_lat": [
+        77.209,
+        28.6139
+      ],
+      "dates_utc": [
+        "2026-10-11",
+        "2026-10-23",
+        "2026-11-04",
+        "2026-11-16"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261011T125439_20261011T125509_004968_0095FD_rtc",
+        "S1D_IW_GRDH_1SDV_20261023T125439_20261023T125509_005143_009BFB_rtc",
+        "S1D_IW_GRDH_1SDV_20261104T125439_20261104T125508_005318_00A1F7_rtc",
+        "S1D_IW_GRDH_1SDV_20261116T125439_20261116T125508_005493_00A7F5_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "ascending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "urban",
+      "relative_orbit": 27,
+      "source_group_keys": [
+        "sentinel-1d|4968",
+        "sentinel-1d|5143",
+        "sentinel-1d|5318",
+        "sentinel-1d|5493"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "AGR-03",
+      "coordinates_lon_lat": [
+        32.0,
+        46.5
+      ],
+      "dates_utc": [
+        "2026-10-01",
+        "2026-10-13",
+        "2026-10-25",
+        "2026-11-06"
+      ],
+      "item_ids": [
+        "S1C_IW_GRDH_1SDV_20261001T040400_20261001T040425_009686_01349A_rtc",
+        "S1C_IW_GRDH_1SDV_20261013T040400_20261013T040425_009861_013A87_rtc",
+        "S1C_IW_GRDH_1SDV_20261025T040359_20261025T040424_010036_014075_rtc",
+        "S1C_IW_GRDH_1SDV_20261106T040359_20261106T040424_010211_01463B_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1c",
+      "provisional_landcover_hypothesis": "agriculture",
+      "relative_orbit": 138,
+      "source_group_keys": [
+        "sentinel-1c|9686",
+        "sentinel-1c|9861",
+        "sentinel-1c|10036",
+        "sentinel-1c|10211"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "FOR-03",
+      "coordinates_lon_lat": [
+        11.2,
+        0.5
+      ],
+      "dates_utc": [
+        "2026-10-08",
+        "2026-10-20",
+        "2026-11-01",
+        "2026-11-13"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261008T045810_20261008T045835_004919_009440_rtc",
+        "S1D_IW_GRDH_1SDV_20261020T045810_20261020T045835_005094_009A44_rtc",
+        "S1D_IW_GRDH_1SDV_20261101T045810_20261101T045835_005269_00A050_rtc",
+        "S1D_IW_GRDH_1SDV_20261113T045809_20261113T045834_005444_00A653_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "forest",
+      "relative_orbit": 153,
+      "source_group_keys": [
+        "sentinel-1d|4919",
+        "sentinel-1d|5094",
+        "sentinel-1d|5269",
+        "sentinel-1d|5444"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "WAT-03",
+      "coordinates_lon_lat": [
+        105.8,
+        10.0
+      ],
+      "dates_utc": [
+        "2026-10-10",
+        "2026-10-22",
+        "2026-11-03",
+        "2026-11-15"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261010T224506_20261010T224531_004959_0095AE_rtc",
+        "S1D_IW_GRDH_1SDV_20261022T224506_20261022T224531_005134_009BB0_rtc",
+        "S1D_IW_GRDH_1SDV_20261103T224506_20261103T224531_005309_00A1B1_rtc",
+        "S1D_IW_GRDH_1SDV_20261115T224505_20261115T224530_005484_00A7AF_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "water_or_coastal",
+      "relative_orbit": 18,
+      "source_group_keys": [
+        "sentinel-1d|4959",
+        "sentinel-1d|5134",
+        "sentinel-1d|5309",
+        "sentinel-1d|5484"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "URB-04",
+      "coordinates_lon_lat": [
+        -46.6333,
+        -23.5505
+      ],
+      "dates_utc": [
+        "2026-10-01",
+        "2026-10-13",
+        "2026-10-25",
+        "2026-11-06"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261001T083022_20261001T083051_004819_0090BF_rtc",
+        "S1D_IW_GRDH_1SDV_20261013T083022_20261013T083052_004994_0096E4_rtc",
+        "S1D_IW_GRDH_1SDV_20261025T083022_20261025T083052_005169_009CDF_rtc",
+        "S1D_IW_GRDH_1SDV_20261106T083022_20261106T083051_005344_00A2DA_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 12,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "urban",
+      "relative_orbit": 53,
+      "source_group_keys": [
+        "sentinel-1d|4819",
+        "sentinel-1d|4994",
+        "sentinel-1d|5169",
+        "sentinel-1d|5344"
+      ],
+      "span_days": 36
+    },
+    {
+      "all_four_footprints_cover_10km_square": true,
+      "candidate_id": "FOR-04",
+      "coordinates_lon_lat": [
+        25.0,
+        64.0
+      ],
+      "dates_utc": [
+        "2026-10-01",
+        "2026-10-25",
+        "2026-11-06",
+        "2026-11-18"
+      ],
+      "item_ids": [
+        "S1D_IW_GRDH_1SDV_20261001T044833_20261001T044858_004817_0090AC_rtc",
+        "S1D_IW_GRDH_1SDV_20261025T044834_20261025T044859_005167_009CCD_rtc",
+        "S1D_IW_GRDH_1SDV_20261106T044833_20261106T044858_005342_00A2C7_rtc",
+        "S1D_IW_GRDH_1SDV_20261118T044833_20261118T044858_005517_00A8D6_rtc"
+      ],
+      "landcover_status": "NOT_INDEPENDENTLY_VERIFIED",
+      "max_gap_days": 24,
+      "orbit_state": "descending",
+      "platform": "sentinel-1d",
+      "provisional_landcover_hypothesis": "forest",
+      "relative_orbit": 51,
+      "source_group_keys": [
+        "sentinel-1d|4817",
+        "sentinel-1d|5167",
+        "sentinel-1d|5342",
+        "sentinel-1d|5517"
+      ],
+      "span_days": 48
+    }
+  ],
+  "minimum_pairwise_center_distance_km": 1778.0256963542079,
+  "pairwise_center_distances": [
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "AGR-01",
+      "distance_km": 6850.185046799979
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "FOR-01",
+      "distance_km": 8283.807914762938
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "FOR-01",
+      "distance_km": 2422.4227823405517
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "URB-02",
+      "distance_km": 6462.975068405653
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "URB-02",
+      "distance_km": 13312.85830779547
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "URB-02",
+      "distance_km": 14347.266558422845
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "AGR-02",
+      "distance_km": 9669.295373873532
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "AGR-02",
+      "distance_km": 9124.242755780762
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "AGR-02",
+      "distance_km": 11157.907382363474
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "AGR-02",
+      "distance_km": 10580.70983324703
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "FOR-02",
+      "distance_km": 6980.414649112482
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "FOR-02",
+      "distance_km": 6045.840706319021
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "FOR-02",
+      "distance_km": 8374.891784853218
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "FOR-02",
+      "distance_km": 10759.333110424135
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "FOR-02",
+      "distance_km": 3456.174514130432
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "URB-03",
+      "distance_km": 7775.659932886378
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "URB-03",
+      "distance_km": 12105.483506901079
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "URB-03",
+      "distance_km": 11121.817930581981
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "URB-03",
+      "distance_km": 5434.792941819982
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "URB-03",
+      "distance_km": 15964.180755052636
+    },
+    {
+      "candidate_a": "FOR-02",
+      "candidate_b": "URB-03",
+      "distance_km": 14681.254079444467
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "AGR-03",
+      "distance_km": 3434.118611248775
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "AGR-03",
+      "distance_km": 8800.605335774453
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "AGR-03",
+      "distance_km": 9097.051720417172
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "AGR-03",
+      "distance_km": 5335.1643866476625
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "AGR-03",
+      "distance_km": 12843.439765200708
+    },
+    {
+      "candidate_a": "FOR-02",
+      "candidate_b": "AGR-03",
+      "distance_km": 10413.763593475547
+    },
+    {
+      "candidate_a": "URB-03",
+      "candidate_b": "AGR-03",
+      "distance_km": 4377.237491790729
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "FOR-03",
+      "distance_km": 4728.65152905927
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "FOR-03",
+      "distance_km": 11178.326065664749
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "FOR-03",
+      "distance_km": 12975.1357000928
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "FOR-03",
+      "distance_km": 2855.8043840136074
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "FOR-03",
+      "distance_km": 8348.187873016725
+    },
+    {
+      "candidate_a": "FOR-02",
+      "candidate_b": "FOR-03",
+      "distance_km": 7925.987770081033
+    },
+    {
+      "candidate_a": "URB-03",
+      "candidate_b": "FOR-03",
+      "distance_km": 7653.804300581487
+    },
+    {
+      "candidate_a": "AGR-03",
+      "candidate_b": "FOR-03",
+      "distance_km": 5501.23193886446
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "WAT-03",
+      "distance_km": 11390.380752867813
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "WAT-03",
+      "distance_km": 13906.819504451987
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "WAT-03",
+      "distance_km": 11885.538556223115
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "WAT-03",
+      "distance_km": 7734.436643191437
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "WAT-03",
+      "distance_km": 16974.644540363628
+    },
+    {
+      "candidate_a": "FOR-02",
+      "candidate_b": "WAT-03",
+      "distance_km": 18272.905368278505
+    },
+    {
+      "candidate_a": "URB-03",
+      "candidate_b": "WAT-03",
+      "distance_km": 3627.1322721949973
+    },
+    {
+      "candidate_a": "AGR-03",
+      "candidate_b": "WAT-03",
+      "distance_km": 7965.3400337452995
+    },
+    {
+      "candidate_a": "FOR-03",
+      "candidate_b": "WAT-03",
+      "distance_km": 10501.564257362203
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "URB-04",
+      "distance_km": 7949.045700983184
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "URB-04",
+      "distance_km": 8735.032917645103
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "URB-04",
+      "distance_km": 11051.41314762571
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "URB-04",
+      "distance_km": 9283.08036708188
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "URB-04",
+      "distance_km": 1778.0256963542079
+    },
+    {
+      "candidate_a": "FOR-02",
+      "candidate_b": "URB-04",
+      "distance_km": 2689.4687256848706
+    },
+    {
+      "candidate_a": "URB-03",
+      "candidate_b": "URB-04",
+      "distance_km": 14428.242164912459
+    },
+    {
+      "candidate_a": "AGR-03",
+      "candidate_b": "URB-04",
+      "distance_km": 11066.589244565008
+    },
+    {
+      "candidate_a": "FOR-03",
+      "candidate_b": "URB-04",
+      "distance_km": 6784.894092406609
+    },
+    {
+      "candidate_a": "WAT-03",
+      "candidate_b": "URB-04",
+      "distance_km": 16726.04335560331
+    },
+    {
+      "candidate_a": "URB-01",
+      "candidate_b": "FOR-04",
+      "distance_km": 3591.004255475905
+    },
+    {
+      "candidate_a": "AGR-01",
+      "candidate_b": "FOR-04",
+      "distance_km": 7062.544553262901
+    },
+    {
+      "candidate_a": "FOR-01",
+      "candidate_b": "FOR-04",
+      "distance_km": 7116.267389425577
+    },
+    {
+      "candidate_a": "URB-02",
+      "candidate_b": "FOR-04",
+      "distance_km": 7325.2009925866005
+    },
+    {
+      "candidate_a": "AGR-02",
+      "candidate_b": "FOR-04",
+      "distance_km": 13164.517475948756
+    },
+    {
+      "candidate_a": "FOR-02",
+      "candidate_b": "FOR-04",
+      "distance_km": 10077.120551672167
+    },
+    {
+      "candidate_a": "URB-03",
+      "candidate_b": "FOR-04",
+      "distance_km": 5361.9739196319715
+    },
+    {
+      "candidate_a": "AGR-03",
+      "candidate_b": "FOR-04",
+      "distance_km": 1993.0162918844703
+    },
+    {
+      "candidate_a": "FOR-03",
+      "candidate_b": "FOR-04",
+      "distance_km": 7150.654531882874
+    },
+    {
+      "candidate_a": "WAT-03",
+      "candidate_b": "FOR-04",
+      "distance_km": 8561.070385346351
+    },
+    {
+      "candidate_a": "URB-04",
+      "candidate_b": "FOR-04",
+      "distance_km": 11502.464972736772
+    }
+  ],
+  "protocol": "protocols/phase_l/phase_l_l5_mpc_geography_candidate_screen_v1q.json",
+  "protocol_sha256": "bea78fe9b5e76ce89b6ff1f011bbb9010c50dc6bbf5ea0cf1fec65c00583d93d",
+  "provisional_classes": [
+    "agriculture",
+    "forest",
+    "urban",
+    "water_or_coastal"
+  ],
+  "query_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/metadata_query_manifest.json",
+  "query_manifest_sha256": "47d83f199c732ac3a9b1181c7d6b56b31d041214cd2724cf5a6c32fb4463ba27",
+  "selected_group_count": 12,
+  "selected_scene_metadata_count": 48,
+  "status": "PASS_METADATA_CANDIDATES_ONLY",
+  "unique_platform_absolute_orbit_key_count": 48
+}

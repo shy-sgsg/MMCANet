@@ -1,0 +1,88 @@
+{
+  "run_id": "l3_f_oracle_s20261220",
+  "method_id": "L3-F-oracle",
+  "status": "PASS",
+  "checks": {
+    "complete": true,
+    "identity": true,
+    "common_budget": true,
+    "method_target_role": true,
+    "test_flags_false": true,
+    "config_hash_closure": true,
+    "manifest_freeze_closure": true,
+    "checkpoint_hash_closure": true,
+    "source_hash_closure": true,
+    "input_fingerprint_closure": true,
+    "train_log": true,
+    "selection_log": true
+  },
+  "train_log": {
+    "path": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_f_oracle_s20261220/train_log.csv",
+    "rows": 101,
+    "expected_rows": 101,
+    "step_coverage": true,
+    "strictly_increasing_steps": true,
+    "all_numeric_fields_finite": true,
+    "first_step": 1,
+    "last_step": 5000,
+    "sha256": "a31ad1f92c8ac520d2398d3ea921a38b99e62f3130c84f133d191d657b492b9b",
+    "pass": true
+  },
+  "selection_log": {
+    "path": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_f_oracle_s20261220/selection_log.csv",
+    "rows": 10,
+    "expected_rows": 10,
+    "step_coverage": true,
+    "strictly_increasing_steps": true,
+    "all_numeric_fields_finite": true,
+    "first_step": 500,
+    "last_step": 5000,
+    "sha256": "2dc32f00dce5525c6dcfccf5ef6dc129d81ad17a0ffeca760bf73f2535559709",
+    "pass": true
+  },
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.311363518238068,
+    "best_step": 4000,
+    "completed_updates": 5000,
+    "device": "cuda",
+    "elapsed_s": 1673.0597369490133,
+    "peak_allocated_bytes": 492759552,
+    "peak_reserved_bytes": 880803840,
+    "status": "complete",
+    "updates_per_second": 2.988536445876096
+  },
+  "config_sha256": "a76ff5fa2ef62cfe0f2c235d2e165eb909d02bac51c4b8aba50dea78b1aa7b89",
+  "manifest_sha256": "1cd5065be150dd01dac091b25824d6ba231b1c2f470e67436c15ddcfb09ebf47",
+  "input_fingerprint_sha256": "7c3d93992b8bddf1138ecc53bb1deaba7532a1ad994ae6d9a416969908ca32ca",
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "efb0d487b18077add7180079e91a8d70b88690feb043696e3b979a60c3bdf701",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "checkpoint_sha256": {
+    "best.pt": "e10e84637eba0c43311cc4ce5661f39d7a88b48fbc7f9f7a5ab2c959d744180d",
+    "last.pt": "456308405e85c01ad0ecb051ca5c86b726c676495859fa4bf4f06f6c7fb10e32",
+    "resume_state.pt": "a35d9911f562d114c5f8548f4773049b65a3bb8d9dd71e1fe1c086ec06caba34"
+  },
+  "best_checkpoint": {
+    "checkpoint": "checkpoints/best.pt",
+    "checkpoint_sha256": "e10e84637eba0c43311cc4ce5661f39d7a88b48fbc7f9f7a5ab2c959d744180d",
+    "config_sha256": "a76ff5fa2ef62cfe0f2c235d2e165eb909d02bac51c4b8aba50dea78b1aa7b89",
+    "manifest_sha256": "1cd5065be150dd01dac091b25824d6ba231b1c2f470e67436c15ddcfb09ebf47",
+    "run_id": "l3_f_oracle_s20261220",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

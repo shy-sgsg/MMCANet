@@ -1,0 +1,32 @@
+{
+  "protocol_id": "phase-l-l5-temporal-stability-figure-rerender-v1w",
+  "title_zh": "Phase L5 RTC 探索分析图件中文字体修复 v1w",
+  "created_date": "2026-12-18",
+  "status": "FROZEN_BEFORE_FONT_FILE_RERENDER_FORMAT_ONLY",
+  "purpose": "对已完成的v1u探索统计作纯格式重绘。v1v在Matplotlib字体族名解析阶段失败，未读CSV、未创建输出；本版直接绑定系统Noto TTC字体文件并重新绘图，不重算或选择研究指标，不改变统计值或解释。",
+  "inputs": {
+    "v1u_analysis_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_exploratory_20261218_v1u/analysis_manifest.json",
+    "v1u_analysis_manifest_sha256": "f698dab02ae781e5f9a8f06a888d0b8927375559090270398bb0930203a20a8a",
+    "per_acquisition_statistics_sha256": "3fec34b587b7d60efbf270a385cd63ada19908d43d9391f077de70e302428745",
+    "pairwise_temporal_statistics_sha256": "6e4a2752c257063dd8e89ec36cf5d1b008e655676bedd7b78676a1974edb5f2a",
+    "four_date_stability_statistics_sha256": "45594da59fbb8727281d1b86ae06144e4451cb0fab2b826c33561e2736339f22",
+    "v1t_independent_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_independent_audit.json",
+    "font_file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+  },
+  "scope": {
+    "only_render_existing_summary_csvs": true,
+    "metric_recomputation": false,
+    "sample_or_site_selection": false,
+    "output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_figure_rerender_20261218_v1w",
+    "refuse_overwrite": true
+  },
+  "outputs": ["temporal_correlation_by_group.png", "local_heterogeneity_by_group.png", "figure_manifest.json"],
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  }
+}

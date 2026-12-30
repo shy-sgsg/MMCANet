@@ -1,0 +1,13 @@
+{
+  "title_zh": "L6逐组评价CSV可传输压缩副本",
+  "source_file": "per_group_metrics.csv",
+  "source_sha256": "723742707ab0579a490730206195536f5f3f328e7b3b771e88f8932f57e790e9",
+  "source_size_bytes": 115609642,
+  "compressed_file": "per_group_metrics.csv.gz",
+  "compressed_sha256": "89643d2c71936b00ac8c26e67dc836f7209a028f31f9f944245fbce2f54b95a3",
+  "compressed_size_bytes": 46922900,
+  "data_rows": 96768,
+  "lossless_round_trip_sha256_verified": true,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

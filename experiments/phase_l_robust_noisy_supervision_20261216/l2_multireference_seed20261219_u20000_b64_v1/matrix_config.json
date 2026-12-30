@@ -1,0 +1,22 @@
+{
+  "architecture": "EDSR-Joint",
+  "batch_size": 64,
+  "blocks": 8,
+  "development_role": "development_l2",
+  "device": "cuda",
+  "features": 32,
+  "includes_clean_reference_control": true,
+  "learning_rate": 0.0003,
+  "protocol": "L2 reference count v1",
+  "reference_counts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seed": 20261219,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_conditions": {},
+  "updates": 20000
+}

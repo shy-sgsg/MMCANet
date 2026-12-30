@@ -1,0 +1,13 @@
+{
+  "status": "failed_before_evaluation",
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l3_analysis --matrix-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1 --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1 --device cuda --batch-size 64",
+  "exception_type": "ValueError",
+  "exception": "JSON根节点必须为对象：experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/matrix_results.json",
+  "source_sha256_before_fix": "d55ac962f545908d98aaf5f2a5c538f4d4b1afc0dc94e26822d8599b00bd0c79",
+  "matrix_results_sha256": "2a45f037d9867a63f9bb90e34d341b539b9046b9ac393ef444156016f95d562e",
+  "output_directory_created": false,
+  "per_group_metrics_read": false,
+  "checkpoint_evaluations_started": false,
+  "sealed_roles_accessed": false,
+  "resolution": "新增v1a冻结补充，读取runner的list格式matrix_results.json；分析统计合同不变。"
+}

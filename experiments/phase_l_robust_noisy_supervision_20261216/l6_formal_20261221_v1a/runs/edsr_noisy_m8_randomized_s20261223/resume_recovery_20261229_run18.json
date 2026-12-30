@@ -1,0 +1,200 @@
+{
+  "status": "resume_in_progress_detached",
+  "created_local": "2026-12-29 20:51:43 CST",
+  "run_id": "edsr_noisy_m8_randomized_s20261223",
+  "reason": "training session exited with code 143 after no training-log change for at least 60 minutes; watcher also stopped after its idle timeout. run manifest and durable resume checkpoint remain at update9000 while train_log.csv reached9100. The stop source is not established. Preserve the original log and align active log to checkpoint before resuming.",
+  "checkpoint_completed_updates": 9000,
+  "selection_log_last_update": 9000,
+  "preserved_original_train_log": "train_log_before_resume_checkpoint_9000_20261229.csv",
+  "original_train_log_sha256": "77cba77112467deae988a33f2cb2669c9c03d6a1a14f14d649fef6db8581c97c",
+  "original_train_log_data_rows": 92,
+  "preserved_uncheckpointed_log_updates": [
+    9100
+  ],
+  "active_train_log_sha256": "8eb09565312b63750b86a87c96f0eb62e8f30dad55c805f8c0ed8c011965f7bd",
+  "active_train_log_data_rows": 91,
+  "resume_state_sha256": "a49b36f91849d73ec7f651b3071de8f327cf9fcdbee17d4da4a4deedae2230fa",
+  "config_sha256": "d0effef2bc1c8065e0fa43986d0c5d2d7b641868759d808ee2e56d6756c27a40",
+  "input_fingerprint_sha256": "ae1b77ac9e01974162993dc0330ed96d5885d00543ede64f699699f57c5d0dcd",
+  "root_training_manifest_sha256": "6c2e03842da916a64c44a9c2ce13ce3ba57c4aaee2a4cb82755fb626feac00f3",
+  "matrix_completed_runs_at_recovery": 17,
+  "source_closure": {
+    "outer_source_count": 12,
+    "stage_source_count": 12,
+    "common_source_count": 8,
+    "stage_only_source_paths": [
+      "scripts/phase_k_training.py",
+      "scripts/phase_l_multireference_runner.py",
+      "scripts/phase_l_robustness_runner.py",
+      "scripts/phase_l_screen_writer.py"
+    ],
+    "outer_only_source_paths": [
+      "scripts/phase_l_evaluation.py",
+      "scripts/phase_l_l4_combination_v3.py",
+      "scripts/phase_l_l4_screen_v3.py",
+      "scripts/phase_l_l6_formal_v1.py"
+    ]
+  },
+  "environment_mismatches": {},
+  "sealed_flags": {
+    "evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "resume_started_local": "2026-12-29 21:47:44 CST",
+  "latest_observed_update": 19500,
+  "latest_observed_train_log_sha256": "904db97d4944f689ef90692823cc2e232dcebc86d86fe78a8f64ebc24ae2ce1a",
+  "latest_observed_train_log_data_rows": 196,
+  "watcher_log": "postrun_pipeline_recovery_20261229_run18.log",
+  "recovery_note": "detached runner活动日志与durable checkpoint均到19500；best/last/resume_state SHA256与manifest匹配，最近诊断有限。",
+  "latest_observed_metrics": {
+    "loss": "0.005223390180617571",
+    "gradient_norm": "0.009226653528545124",
+    "learning_rate": "4.623999400308099e-07",
+    "elapsed_s": "11008.637820478965"
+  },
+  "latest_durable_checkpoint_update": 19500,
+  "latest_durable_resume_state_sha256": "b8d555d349156394c016d7705ccc2f2198446b5e7405dd14fa18e5037d3fa21d",
+  "observation_local": "2026-12-29 22:59:11 CST",
+  "current_uncheckpointed_log_updates": [],
+  "runner_exits": [
+    {
+      "session_id": "55050",
+      "exit_code": 143,
+      "exit_observed_local": "2026-12-29 21:38:42 CST",
+      "resume_started_local": "2026-12-29 20:53:22 CST",
+      "checkpoint_completed_updates": 11000,
+      "train_log_last_update_before_alignment": 11400,
+      "uncheckpointed_log_updates": [
+        11100,
+        11200,
+        11300,
+        11400
+      ],
+      "uncheckpointed_log_backup": "train_log_before_resume_checkpoint_11000_20261229_run2.csv",
+      "uncheckpointed_log_backup_sha256": "ac984e0ae5966fd77d507eb0edd010c0be8c04c5248ba7e262cb187aec8280da",
+      "stop_source": "未确认"
+    }
+  ],
+  "latest_runner_exit": {
+    "session_id": "55050",
+    "exit_code": 143,
+    "exit_observed_local": "2026-12-29 21:38:42 CST",
+    "resume_started_local": "2026-12-29 20:53:22 CST",
+    "checkpoint_completed_updates": 11000,
+    "train_log_last_update_before_alignment": 11400,
+    "uncheckpointed_log_updates": [
+      11100,
+      11200,
+      11300,
+      11400
+    ],
+    "uncheckpointed_log_backup": "train_log_before_resume_checkpoint_11000_20261229_run2.csv",
+    "uncheckpointed_log_backup_sha256": "ac984e0ae5966fd77d507eb0edd010c0be8c04c5248ba7e262cb187aec8280da",
+    "stop_source": "未确认"
+  },
+  "aligned_active_train_log_sha256": "bdb309d72ddccd7b3dadc91063fdd317df94fdaaa55c440596f2a5d13a9fd078",
+  "aligned_active_train_log_data_rows": 111,
+  "resume_process": {
+    "pid": 921667,
+    "runner_log": "runner_detached_resume_20261229_attempt2.log",
+    "command": [
+      "/home/shy/anaconda3/envs/AISAR/bin/python",
+      "-m",
+      "scripts.phase_l_l6_formal_v1",
+      "train",
+      "--output-dir",
+      "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a",
+      "--device",
+      "cuda",
+      "--batch-size",
+      "64",
+      "--updates",
+      "20000",
+      "--learning-rate",
+      "0.0003",
+      "--features",
+      "32",
+      "--blocks",
+      "8",
+      "--resume"
+    ],
+    "detached_session": true,
+    "preflight_environment": {
+      "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+      "torch": "2.8.0+cu128",
+      "cuda_build": "12.8",
+      "cudnn": 91002,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_total_memory_bytes": 3942383616,
+      "numpy": "2.3.4"
+    },
+    "source_closure": {
+      "outer_source_count": 12,
+      "stage_source_count": 12,
+      "common_source_count": 8,
+      "stage_only_source_paths": [
+        "scripts/phase_k_training.py",
+        "scripts/phase_l_multireference_runner.py",
+        "scripts/phase_l_robustness_runner.py",
+        "scripts/phase_l_screen_writer.py"
+      ],
+      "outer_only_source_paths": [
+        "scripts/phase_l_evaluation.py",
+        "scripts/phase_l_l4_combination_v3.py",
+        "scripts/phase_l_l4_screen_v3.py",
+        "scripts/phase_l_l6_formal_v1.py"
+      ]
+    },
+    "resume_state_progress": {
+      "completed_updates": 11000
+    },
+    "post_resume_active_log_update": 19500,
+    "post_resume_durable_checkpoint_update": 19500,
+    "post_resume_active_log_sha256": "904db97d4944f689ef90692823cc2e232dcebc86d86fe78a8f64ebc24ae2ce1a",
+    "post_resume_observation_local": "2026-12-29 22:59:11 CST",
+    "post_resume_metrics": {
+      "loss": "0.005223390180617571",
+      "gradient_norm": "0.009226653528545124",
+      "learning_rate": "4.623999400308099e-07",
+      "elapsed_s": "11008.637820478965"
+    },
+    "post_resume_uncheckpointed_updates": []
+  },
+  "completion_and_matrix_snapshot_20261229": {
+    "observed_at_local": "2026-12-29 23:11:48 CST",
+    "run18_completion": {
+      "run_id": "edsr_noisy_m8_randomized_s20261223",
+      "status": "complete",
+      "completed_updates": 20000,
+      "independent_audit_file": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/independent_checkpoint_audit_recovery_20261229_run18_attempt2.json",
+      "independent_audit_status": "pass",
+      "independent_audit_sha256": "2db297774a1188bca69a577795869695e755ce97a00db6913585f3b71ca5894a",
+      "run_manifest_sha256": "cf401d5f17f8f5abf21ecc9d0f0a0cae7f9d3a76246859dd78991e8abcb76ff8",
+      "train_log_sha256": "24e59d667df0c3d559c012bf389934250f6d416b4b8a54cff7798b86c02c95ad",
+      "checkpoint_sha256": "68dbdf67dbc8fad683c489a36d7cf333bf5eff29f78bee67baec5e46d419a633"
+    },
+    "matrix_snapshot": {
+      "status": "training",
+      "completed_run_count": 18,
+      "expected_run_count": 21,
+      "evaluation_accessed": false,
+      "stress_accessed": false,
+      "test_set_accessed": false,
+      "test_set_used": false
+    },
+    "current_run": {
+      "run_id": "edsr_noisy_m8_conditioned_s20261223",
+      "manifest_status": "training",
+      "manifest_completed_updates": 500,
+      "train_log_last_update": 700,
+      "train_log_mtime_local": "2026-12-29 23:10:25 CST",
+      "loss": "0.005558636039495468",
+      "gradient_norm": "0.016307871504173062",
+      "learning_rate": "0.00029909414331827746"
+    },
+    "disk_free_bytes": 6058418176,
+    "runner_pid_921667_observed_active": true
+  }
+}

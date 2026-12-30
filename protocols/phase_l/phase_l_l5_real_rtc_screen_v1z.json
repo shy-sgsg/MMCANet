@@ -1,0 +1,132 @@
+{
+  "protocol_id": "phase-l-l5-real-rtc-screen-v1z",
+  "title_zh": "Phase L5真实Sentinel-1 RTC受控联合恢复探索screen",
+  "created_date": "2026-12-18",
+  "status": "FROZEN_BEFORE_L5_MODEL_TRAINING; PRIOR_EXPLORATORY_READS_DISCLOSED",
+  "research_question_zh": "在同组多时相Sentinel-1 RTC窗口上，单参考含噪MSE、多参考均值、RRNS候选和DN→SR对受控2×重建及含噪参考一致性的表现有何差异？",
+  "evidence_inputs": {
+    "acquisition_protocol": "protocols/phase_l/phase_l_l5_mpc_sentinel1_12group_window_read_v1t.json",
+    "acquisition_protocol_sha256": "0940b9c3f60ad0c5d39398e238f6be2b1963d62c9e536c88daa68c2e8ff4efb4",
+    "acquisition_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_window_manifest.json",
+    "acquisition_manifest_sha256": "5b6109a48b795e3a8e88175c8866c77e0a1212c4bc0d34cc89185734766c7449",
+    "independent_asset_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_independent_audit.json",
+    "independent_asset_audit_sha256": "8fb5a2758ca4b19631dded70e9ac9562be986dff5feeb922d0e9c293b911c484",
+    "role_protocol": "protocols/phase_l/phase_l_l5_real_data_group_roles_v1x.json",
+    "role_protocol_sha256": "4f45016923c01ab87079fcc3c9c66b6fe42ac7bef8a82d0dcfabc2b313e8fa3b",
+    "role_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_real_data_group_roles_20261218_v1x/group_role_manifest.json",
+    "role_manifest_sha256": "3daa26a4d38b67f8fc535985cc8e39d6d1fe03b6e79826b665d55034bc85c6b4",
+    "scale_protocol": "protocols/phase_l/phase_l_l5_train_scale_target_construction_v1y.json",
+    "scale_protocol_sha256": "5812fa7ef31ee9267b96a5ea9bb5919216786fcc461c1fb113a8b3d2cd9b927e",
+    "scale_calibration_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_global_scale_calibration_20261218_v1y/calibration_manifest.json",
+    "scale_calibration_manifest_sha256": "b7aaa17f1f221f844d9232c23710ba426279d9817df5e92403b3dc9b07e9ddc0"
+  },
+  "scope_and_claims": {
+    "train_groups": ["URB-01", "URB-02", "URB-03", "AGR-01", "AGR-02", "FOR-01", "FOR-02", "WAT-03"],
+    "development_groups": ["URB-04", "AGR-03", "FOR-03", "FOR-04"],
+    "assets": "four dates per group, VV and VH; train 64 assets, development 32 assets.",
+    "prior_pixel_access": "all 12 groups were already read for qualification/description before role freezing; development is a group-separated exploratory report cohort, not untouched confirmation or test.",
+    "sealed_roles": ["project_test", "evaluation_l4", "l6_evaluation", "stress"],
+    "clean_reference_available": false,
+    "noise_only_temporal_correlation_identified": false,
+    "permitted_claim": "exploratory agreement with a held-out-by-role multi-date noisy pseudo-target on these 12 previously accessed RTC windows.",
+    "forbidden_claims": ["clean-SAR recovery accuracy", "noise-independent references", "test generalization", "official Sentinel-1 20 m native-resolution reconstruction"]
+  },
+  "start_condition": {
+    "l2_matrix_status": "experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/matrix_status.json",
+    "required_l2_status": "complete",
+    "required_completed_run_ids": [
+      "clean_m1_s20261219",
+      "m1_single_s20261219",
+      "m2_fixed_s20261219",
+      "m2_dynamic_s20261219",
+      "m4_fixed_s20261219",
+      "m4_dynamic_s20261219",
+      "m8_fixed_s20261219",
+      "m8_dynamic_s20261219"
+    ],
+    "active_gpu_matrix_must_be_idle": true
+  },
+  "data_and_preprocessing": {
+    "source_domain": "unaltered provider float32 linear RTC gamma-naught values; no dB/log conversion or per-image min-max/percentile transform.",
+    "polarization_models": "train separate one-channel model weights for VV and VH; no cross-polarization pooling in model parameters.",
+    "global_scales": {
+      "vv": 42.84652532958934,
+      "vh": 8.039795674324031,
+      "definition": "per-polarization pooled training-only p99.9 from 8 groups×4 dates; exact values and source hashes are in the frozen v1y calibration manifest.",
+      "operation": "divide every input and target for a polarization by the corresponding one fixed scalar; no clipping, including values above one after scaling."
+    },
+    "controlled_lr_degradation": "non-overlapping 2×2 arithmetic mean in linear RTC intensity, float64 accumulation then float32; 256×256 at nominal 10 m becomes 128×128 controlled LR. This is not a native 20 m acquisition.",
+    "anchor_and_targets": {
+      "anchor_input": "one date's RTC image; its controlled 2×2 block mean is the LR input.",
+      "m1_target": "temporally nearest of the other three same-group, same-polarization dates; exact date-distance ties resolve to the earlier date; anchor date excluded.",
+      "m3_target": "arithmetic mean in linear intensity of all three other dates; anchor date excluded.",
+      "rrns_target": "apply existing reliability_reference_weights to the same three reference images using temperature=1.0 and epsilon=1e-4 after the fixed polarization scale; anchor date excluded.",
+      "development_target": "m3 target for every anchor date, identical across evaluated methods; report only noisy-pseudo-target consistency.",
+      "dn_sr_stage1_target": "2×2 block mean of the m1 HR pseudo-target; stage 1 maps anchor LR input to this noisy LR pseudo-target.",
+      "dn_sr_stage2_target": "the corresponding m1 HR pseudo-target; train stage 2 using the frozen stage 1 output, with no clean intermediate label.",
+      "synthetic_speckle_injection": "none"
+    },
+    "patch_sampler": {
+      "hr_patch": [128, 128],
+      "lr_patch": [64, 64],
+      "batch_size": 64,
+      "per_update_anchor_balance": "32 group/date anchors per polarization, each sampled exactly twice; each batch therefore contains all eight train groups and all four input dates.",
+      "crop_rule": "sample HR top-left coordinates uniformly from even offsets 0..128 inclusive; LR crop uses corresponding half-resolution coordinates; same seed creates identical anchor/crop schedule across methods within a polarization.",
+      "augmentation": "none"
+    }
+  },
+  "methods": [
+    {"id": "bicubic", "kind": "fixed_baseline", "definition": "bicubic interpolation 2× from LR to HR; PyTorch align_corners=false; no output clipping."},
+    {"id": "lee_bicubic", "kind": "fixed_baseline", "definition": "7×7 reflect-padded local mean/variance Lee-style filter on LR, then bicubic 2× align_corners=false; nominal looks=4 is a fixed heuristic derived from four-pixel block averaging and is not a measured RTC equivalent number of looks."},
+    {"id": "edsr_m1", "kind": "trained", "architecture": "EDSR-Joint", "target": "fixed nearest single noisy reference M1"},
+    {"id": "edsr_m3_equal", "kind": "trained", "architecture": "EDSR-Joint", "target": "equal mean of three remaining noisy references M3"},
+    {"id": "edsr_rrns", "kind": "trained", "architecture": "EDSR-Joint", "target": "three-reference reliability-weighted target using the existing Phase L RRNS formula"},
+    {"id": "dn_sr_m1", "kind": "trained_two_stage", "architecture": "EDSR denoiser scale=1 then EDSR super-resolver scale=2", "target": "single noisy-reference M1 at both stages; no clean intermediate supervision"}
+  ],
+  "training": {
+    "seed": 20261221,
+    "updates_per_stage_and_polarization": 5000,
+    "batch_size": 64,
+    "optimizer": "Adam default betas/epsilon",
+    "learning_rate": 0.0003,
+    "scheduler": "CosineAnnealingLR with T_max=5000 updates",
+    "loss": "FP32-accumulated MSE in the globally scaled linear RTC intensity domain",
+    "amp": "CUDA float16 autocast; GradScaler init_scale=4096, growth_interval=1000000; fail on non-finite loss or unscaled gradients.",
+    "architecture": {"features": 32, "residual_blocks": 8},
+    "checkpointing": "write an immutable, uniquely named full-resume checkpoint every 500 updates through the final update; never overwrite a prior checkpoint. If a step checkpoint was written just before an interruption, validate and reuse it on resume.",
+    "model_selection": "none; train a fixed 5000 updates and freeze the final checkpoint before reading development pixels for this model screen.",
+    "run_order": "for VV then VH, train EDSR M1, EDSR M3, EDSR RRNS, then DN→SR stage 1 and stage 2; no concurrent jobs on the active GPU."
+  },
+  "development_reporting": {
+    "when_opened": "only after all final model checkpoints are frozen and hashed; one final inference pass over the four development groups.",
+    "pairing": "for each group/polarization/input date, compare every method against the same m3 noisy pseudo-target built without the anchor date.",
+    "metrics": [
+      "per-anchor normalized-domain RMSE and MAE",
+      "signed mean radiometric bias and bias divided by pseudo-target mean",
+      "fixed 3×3 Sobel gradient-magnitude MAE",
+      "bright-pixel absolute mean bias and pixel MAE above the frozen training p99 and p99.9 thresholds, with support count",
+      "negative-output pixel fraction; no prediction clipping"
+    ],
+    "aggregation": "report all 4 geographic groups separately, then equal-weight group mean and median; no asymptotic test, confirmatory p-value, or independent-group CI from N=4.",
+    "metric_semantics": "all are noisy pseudo-target agreement or signal-preservation diagnostics. None is clean-reference recovery accuracy; target temporal change/noise correlation remains unidentified.",
+    "selection_from_development": false
+  },
+  "qualitative_visualization": {
+    "sample_rule": "for every development geographic group and polarization, use the earliest date in chronological order; generate all 4 groups×2 polarizations without choosing by method outcome.",
+    "panels": ["anchor-date 10 m RTC", "M3 noisy pseudo-target", "bicubic", "Lee+bicubic", "EDSR M1", "EDSR M3 equal", "EDSR RRNS", "DN→SR M1"],
+    "display_transform": "asinh(scaled linear intensity/0.1), fixed vmin=0 and vmax=asinh(50) for every panel; clip negative values only for display and leave metrics/predictions unchanged.",
+    "interpretation": "display-only transform; pseudo-target is noisy and method panels use the same display mapping."
+  },
+  "resource_and_outputs": {
+    "device": "CUDA required for the full screen; record GPU, driver, PyTorch, CUDA, cuDNN, peak allocated/reserved memory and runtime. Do not start if CUDA is not visible.",
+    "output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z",
+    "outputs": ["frozen_config.json", "environment.json", "git_state.txt", "run_manifest.json", "train_log.csv", "checkpoints/", "development_per_anchor_metrics.csv", "development_group_summary.csv", "development_method_summary.csv", "figures/", "runtime.json"],
+    "refuse_overwrite": true,
+    "preserve_failures": true,
+    "project_test_accessed": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "interpretation_zh": "单seed、固定预算和4个已访问开发组仅构成真实RTC探索screen。它不能证明光学效用、clean SAR恢复、独立噪声假设、独立泛化或阶段晋级；若方法差异受地物变化或目标可靠性支配，应报告该限制并设计新来源组。"
+}

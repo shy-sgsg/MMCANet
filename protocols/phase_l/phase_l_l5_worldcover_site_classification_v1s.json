@@ -1,0 +1,720 @@
+{
+  "candidate_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_independent_audit.json",
+  "candidate_evidence_hashes": {
+    "candidate_audit_sha256": "0e28afdaf3481cdd064ec6ac39258f2405246e82c565b391f941cd9f9c91a43e",
+    "candidate_metadata_sha256": "7113b15dce356de69f8657602c7e36e1aed8b8affd367f526f973df05c23a9b1",
+    "candidate_protocol_sha256": "bea78fe9b5e76ce89b6ff1f011bbb9010c50dc6bbf5ea0cf1fec65c00583d93d",
+    "query_manifest_sha256": "47d83f199c732ac3a9b1181c7d6b56b31d041214cd2724cf5a6c32fb4463ba27"
+  },
+  "candidate_protocol": "protocols/phase_l/phase_l_l5_mpc_geography_candidate_screen_v1q.json",
+  "carried_forward_site": {
+    "candidate_id": "URB-01",
+    "pixel_read_repeated": false,
+    "reason": "the v1s geographic extent, pixel grid, and window are identical; carry forward byte-for-byte to avoid a redundant reread.",
+    "source_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r/worldcover_site_manifest.json",
+    "source_manifest_sha256": "9c6de19af8bc5f1ba76d46a3e9155785d9ca1528ee57a66a5509985934ddd1fa",
+    "source_protocol": "protocols/phase_l/phase_l_l5_worldcover_site_classification_v1r.json",
+    "source_sample": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r/URB-01.npz",
+    "source_sample_sha256": "5cb07685a79cab22cfe6599ac906d030db2419e0a050c9a08baf80788b738ee4"
+  },
+  "created_date": "2026-12-18",
+  "failure_evidence": {
+    "automatic_retry_of_v1r": false,
+    "failed_candidate_id": "AGR-01",
+    "failed_stage": "raster_metadata",
+    "failed_tile_metadata_request_and_range_preflight_occurred": true,
+    "failure": "the frozen 2.56 km geographic window crossed the single-tile COG boundary; no Iowa pixels were read.",
+    "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r/worldcover_site_manifest.json",
+    "manifest_sha256": "9c6de19af8bc5f1ba76d46a3e9155785d9ca1528ee57a66a5509985934ddd1fa"
+  },
+  "grid_contract": {
+    "boundary_rule": "split each frozen geographic window at every crossed multiple-of-3-degree boundary; each segment is read from its tile, then placed by frozen site_pixel_window_xywh; require exact, nonoverlapping coverage.",
+    "north_up_geotransform": "[tile_west_lon, 1/12000, 0, tile_north_lat, 0, -1/12000]",
+    "pixel_spacing_degrees": [
+      8.333333333333333e-05,
+      8.333333333333333e-05
+    ],
+    "raster_size_pixels": [
+      36000,
+      36000
+    ],
+    "reference_observation": "URB-01 v1r COG metadata: 36000x36000, EPSG:4326, origin (-12,39), pixel spacing 1/12000 degree.",
+    "tile_grid": "each Map COG is one 3 by 3 degree EPSG:4326 tile; tile IDs use the southwest 3-degree coordinate.",
+    "window_pixel_origin": "global grid origin at longitude -180 and latitude +90; read all pixels intersecting each frozen WGS84 extent."
+  },
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1s",
+  "planned_outputs": [
+    "{candidate_id}.npz (one window per site; URB-01 copied byte-for-byte from v1r)",
+    "worldcover_site_manifest.json",
+    "worldcover_classification_summary.json"
+  ],
+  "protocol_id": "phase-l-l5-worldcover-site-classification-v1s",
+  "read_limits": {
+    "all_new_site_reads_tcp_bytes_received_max": 138412032,
+    "automatic_retry": false,
+    "http_timeout_seconds": 30,
+    "on_any_read_or_quality_failure_zh": "停止后续站点；保留已完成的样本及失败清单，不重试。",
+    "per_site_tcp_bytes_received_max": 12582912,
+    "per_tile_http_range_preflight_bytes": 65536,
+    "worker_idle_timeout_seconds": 90,
+    "worker_wall_timeout_seconds": 180
+  },
+  "scope_flags_at_v1s_start": {
+    "carried_forward_worldcover_sample": true,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "new_worldcover_pixels_read": false,
+    "sar_cog_opened": false,
+    "sar_pixels_read": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "training_started": false
+  },
+  "sites": [
+    {
+      "candidate_id": "URB-01",
+      "global_pixel_window_xywh": [
+        2050151,
+        615193,
+        355,
+        279
+      ],
+      "latitude": 38.7223,
+      "longitude": -9.1393,
+      "reuse_v1r_sample": true,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            -9.154037983408623,
+            38.710724041818146,
+            -9.124562016591378,
+            38.73387595818185
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            355,
+            279
+          ],
+          "tile_id": "N36W012",
+          "tile_pixel_window_xywh": [
+            34151,
+            3193,
+            355,
+            279
+          ]
+        }
+      ],
+      "shape_pixels": [
+        279,
+        355
+      ],
+      "window_bbox_lon_lat": [
+        -9.154037983408623,
+        38.710724041818146,
+        -9.124562016591378,
+        38.73387595818185
+      ]
+    },
+    {
+      "candidate_id": "AGR-01",
+      "global_pixel_window_xywh": [
+        1037814,
+        575861,
+        372,
+        278
+      ],
+      "latitude": 42.0,
+      "longitude": -93.5,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            -93.51547260055602,
+            41.98842404181815,
+            -93.48452739944398,
+            42
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            139,
+            372,
+            139
+          ],
+          "tile_id": "N39W096",
+          "tile_pixel_window_xywh": [
+            29814,
+            0,
+            372,
+            139
+          ]
+        },
+        {
+          "extent_lon_lat": [
+            -93.51547260055602,
+            42,
+            -93.48452739944398,
+            42.01157595818185
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            372,
+            139
+          ],
+          "tile_id": "N42W096",
+          "tile_pixel_window_xywh": [
+            29814,
+            35861,
+            372,
+            139
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        372
+      ],
+      "window_bbox_lon_lat": [
+        -93.51547260055602,
+        41.98842404181815,
+        -93.48452739944398,
+        42.01157595818185
+      ]
+    },
+    {
+      "candidate_id": "FOR-01",
+      "global_pixel_window_xywh": [
+        682340,
+        488468,
+        424,
+        279
+      ],
+      "latitude": 49.2827,
+      "longitude": -123.1207,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            -123.13832670867042,
+            49.27112404181815,
+            -123.10307329132958,
+            49.29427595818185
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            424,
+            279
+          ],
+          "tile_id": "N48W126",
+          "tile_pixel_window_xywh": [
+            34340,
+            20468,
+            424,
+            279
+          ]
+        }
+      ],
+      "shape_pixels": [
+        279,
+        424
+      ],
+      "window_bbox_lon_lat": [
+        -123.13832670867042,
+        49.27112404181815,
+        -123.10307329132958,
+        49.29427595818185
+      ]
+    },
+    {
+      "candidate_id": "URB-02",
+      "global_pixel_window_xywh": [
+        2601724,
+        1095366,
+        277,
+        279
+      ],
+      "latitude": -1.2921,
+      "longitude": 36.8219,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            36.810398692499334,
+            -1.3036759581818511,
+            36.833401307500665,
+            -1.280524041818149
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            277,
+            279
+          ],
+          "tile_id": "S03E036",
+          "tile_pixel_window_xywh": [
+            9724,
+            15366,
+            277,
+            279
+          ]
+        }
+      ],
+      "shape_pixels": [
+        279,
+        277
+      ],
+      "window_bbox_lon_lat": [
+        36.810398692499334,
+        -1.3036759581818511,
+        36.833401307500665,
+        -1.280524041818149
+      ]
+    },
+    {
+      "candidate_id": "AGR-02",
+      "global_pixel_window_xywh": [
+        1436233,
+        1490261,
+        334,
+        278
+      ],
+      "latitude": -34.2,
+      "longitude": -60.3,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            -60.3139023734779,
+            -34.211575958181854,
+            -60.28609762652209,
+            -34.18842404181815
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            334,
+            278
+          ],
+          "tile_id": "S36W063",
+          "tile_pixel_window_xywh": [
+            32233,
+            14261,
+            334,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        334
+      ],
+      "window_bbox_lon_lat": [
+        -60.3139023734779,
+        -34.211575958181854,
+        -60.28609762652209,
+        -34.18842404181815
+      ]
+    },
+    {
+      "candidate_id": "FOR-02",
+      "global_pixel_window_xywh": [
+        1439601,
+        1117289,
+        277,
+        278
+      ],
+      "latitude": -3.119,
+      "longitude": -60.0217,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            -60.0332154410676,
+            -3.130575958181851,
+            -60.01018455893241,
+            -3.1074240418181494
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            277,
+            278
+          ],
+          "tile_id": "S06W063",
+          "tile_pixel_window_xywh": [
+            35601,
+            1289,
+            277,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        277
+      ],
+      "window_bbox_lon_lat": [
+        -60.0332154410676,
+        -3.130575958181851,
+        -60.01018455893241,
+        -3.1074240418181494
+      ]
+    },
+    {
+      "candidate_id": "URB-03",
+      "global_pixel_window_xywh": [
+        3086350,
+        736494,
+        316,
+        279
+      ],
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            77.1959019049399,
+            28.60232404181815,
+            77.2220980950601,
+            28.625475958181852
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            316,
+            279
+          ],
+          "tile_id": "N27E075",
+          "tile_pixel_window_xywh": [
+            26350,
+            16494,
+            316,
+            279
+          ]
+        }
+      ],
+      "shape_pixels": [
+        279,
+        316
+      ],
+      "window_bbox_lon_lat": [
+        77.1959019049399,
+        28.60232404181815,
+        77.2220980950601,
+        28.625475958181852
+      ]
+    },
+    {
+      "candidate_id": "AGR-03",
+      "global_pixel_window_xywh": [
+        2543799,
+        521861,
+        402,
+        278
+      ],
+      "latitude": 46.5,
+      "longitude": 32.0,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            31.983295842802676,
+            46.48842404181815,
+            32.016704157197324,
+            46.51157595818185
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            402,
+            278
+          ],
+          "tile_id": "N45E030",
+          "tile_pixel_window_xywh": [
+            23799,
+            17861,
+            402,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        402
+      ],
+      "window_bbox_lon_lat": [
+        31.983295842802676,
+        46.48842404181815,
+        32.016704157197324,
+        46.51157595818185
+      ]
+    },
+    {
+      "candidate_id": "FOR-03",
+      "global_pixel_window_xywh": [
+        2294262,
+        1073861,
+        276,
+        278
+      ],
+      "latitude": 0.5,
+      "longitude": 11.2,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            11.18850117912025,
+            0.4884240418181489,
+            11.211498820879749,
+            0.5115759581818511
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            276,
+            278
+          ],
+          "tile_id": "N00E009",
+          "tile_pixel_window_xywh": [
+            26262,
+            29861,
+            276,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        276
+      ],
+      "window_bbox_lon_lat": [
+        11.18850117912025,
+        0.4884240418181489,
+        11.211498820879749,
+        0.5115759581818511
+      ]
+    },
+    {
+      "candidate_id": "WAT-03",
+      "global_pixel_window_xywh": [
+        3429459,
+        959861,
+        282,
+        278
+      ],
+      "latitude": 10.0,
+      "longitude": 105.8,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            105.78832423586765,
+            9.98842404181815,
+            105.81167576413235,
+            10.01157595818185
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            282,
+            278
+          ],
+          "tile_id": "N09E105",
+          "tile_pixel_window_xywh": [
+            9459,
+            23861,
+            282,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        282
+      ],
+      "window_bbox_lon_lat": [
+        105.78832423586765,
+        9.98842404181815,
+        105.81167576413235,
+        10.01157595818185
+      ]
+    },
+    {
+      "candidate_id": "URB-04",
+      "global_pixel_window_xywh": [
+        1600249,
+        1362467,
+        302,
+        278
+      ],
+      "latitude": -23.5505,
+      "longitude": -46.6333,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            -46.645843121392076,
+            -23.56207595818185,
+            -46.62075687860792,
+            -23.53892404181815
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            302,
+            278
+          ],
+          "tile_id": "S24W048",
+          "tile_pixel_window_xywh": [
+            16249,
+            30467,
+            302,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        302
+      ],
+      "window_bbox_lon_lat": [
+        -46.645843121392076,
+        -23.56207595818185,
+        -46.62075687860792,
+        -23.53892404181815
+      ]
+    },
+    {
+      "candidate_id": "FOR-04",
+      "global_pixel_window_xywh": [
+        2459685,
+        311861,
+        630,
+        278
+      ],
+      "latitude": 64.0,
+      "longitude": 25.0,
+      "reuse_v1r_sample": false,
+      "segments": [
+        {
+          "extent_lon_lat": [
+            24.973770210188086,
+            63.98842404181815,
+            25.026229789811914,
+            64.01157595818185
+          ],
+          "site_pixel_window_xywh": [
+            0,
+            0,
+            630,
+            278
+          ],
+          "tile_id": "N63E024",
+          "tile_pixel_window_xywh": [
+            11685,
+            23861,
+            630,
+            278
+          ]
+        }
+      ],
+      "shape_pixels": [
+        278,
+        630
+      ],
+      "window_bbox_lon_lat": [
+        24.973770210188086,
+        63.98842404181815,
+        25.026229789811914,
+        64.01157595818185
+      ]
+    }
+  ],
+  "source": {
+    "asset_name_template": "ESA_WorldCover_10m_2021_v200_{tile_id}_Map.tif",
+    "bucket_base_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+    "crs": "EPSG:4326",
+    "data_type": "uint8",
+    "dataset_year": 2021,
+    "landcover_classes": {
+      "10": "tree_cover",
+      "100": "moss_lichen",
+      "20": "shrubland",
+      "30": "grassland",
+      "40": "cropland",
+      "50": "built_up",
+      "60": "bare_sparse_vegetation",
+      "70": "snow_ice",
+      "80": "permanent_water",
+      "90": "herbaceous_wetland",
+      "95": "mangroves"
+    },
+    "license": "CC-BY-4.0",
+    "nominal_resolution_m": 10,
+    "official_data_access": "https://esa-worldcover.org/en/data-access",
+    "official_dataset_doi": "https://doi.org/10.5281/zenodo.7254221",
+    "product": "ESA WorldCover 10 m 2021 v200 Map layer",
+    "tile_grid": "3 by 3 degree COG tiles; tile ID is southwest corner derived by floor(latitude/3)*3 and floor(longitude/3)*3"
+  },
+  "status": "FROZEN_BEFORE_V1S_NEW_PIXEL_READS",
+  "supersedes": "v1r stopped after the Iowa window crossed the N42/N39 tile boundary before any Iowa pixels were read; v1r remains immutable.",
+  "title_zh": "Phase L5 WorldCover 候选站点跨瓦片窗口采样（边界修订）",
+  "window_and_summary_rules": {
+    "broad_class_mapping": {
+      "agriculture": [
+        40
+      ],
+      "forest": [
+        10
+      ],
+      "other_or_mixed": [
+        20,
+        30,
+        60,
+        70,
+        100
+      ],
+      "urban": [
+        50
+      ],
+      "water": [
+        80
+      ],
+      "wetland_mangrove": [
+        90,
+        95
+      ]
+    },
+    "diversity_gate": "for a broad class to count, at least one site window must have >=40 percent of valid pixels in that class; the gate passes only if at least 3 of urban/agriculture/forest/water count, otherwise record FAIL and do not claim the proposed 4-type diversity",
+    "interpretation": "WorldCover 2021 labels only characterize the 2021 product window; they are not ground truth for 2026 and do not establish 2026 land-cover stability.",
+    "minimum_valid_fraction_per_window": 0.9,
+    "per_site_broad_class_threshold_fraction": 0.4,
+    "physical_window_meters": [
+      2560,
+      2560
+    ],
+    "unknown_or_nodata": "record separately; do not map to another class",
+    "valid_values": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      95,
+      100
+    ],
+    "wgs84_extent_formula": {
+      "latitude_half_degrees": "1.28 / 110.574",
+      "longitude_half_degrees": "1.28 / (111.320 * cos(latitude_degrees))"
+    },
+    "window_center": "candidate coordinate",
+    "window_read": "read the full WorldCover Map pixels intersecting the frozen 2.56 km square extent; do not resample or change class IDs"
+  }
+}

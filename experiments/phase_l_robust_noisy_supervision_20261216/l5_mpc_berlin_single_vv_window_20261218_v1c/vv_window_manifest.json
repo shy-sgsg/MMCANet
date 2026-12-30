@@ -1,0 +1,24 @@
+{
+  "band": "vv",
+  "credential_saved": false,
+  "elapsed_seconds": 13.348,
+  "ended_utc": "2026-12-18T01:52:32+00:00",
+  "evaluation_l4_accessed": false,
+  "failure_message": "显式 /vsicurl/ 随机读取未能打开 RTC COG",
+  "failure_type": "OSError",
+  "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+  "l6_evaluation_accessed": false,
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1c",
+  "protocol_sha256": "90993f544a7d9d0334b4919dbcfca05be5d94c780334a0d34bd6880d7baaf585",
+  "range_preflight_limit_bytes": 65536,
+  "signed_url_saved": false,
+  "started_utc": "2026-12-18T01:52:19+00:00",
+  "status": "failed",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "window_shape_pixels": [
+    256,
+    256
+  ]
+}

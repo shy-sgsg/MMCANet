@@ -1,0 +1,597 @@
+{
+  "assets": [
+    {
+      "band": "vh",
+      "cohort_attributes": {
+        "datetime": "2026-12-17T17:00:01.090568Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "index_recovery": "worker_succeeded_before_parent_index_path_error",
+      "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc_vh.manifest.json",
+      "manifest_sha256": "c1c888f2ca546d279f457831487b081a2dea6878fd34dc247dc6782b45c29143",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 166,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1875358,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523020.0,
+          10.0,
+          0.0,
+          5996470.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27482,
+          16661
+        ],
+        "raster_size_pixels": [
+          29735,
+          22102
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.9563140869140625,
+        "valid_max": 62.880950927734375,
+        "valid_median": 0.11781194061040878,
+        "valid_min": 0.0025982654187828302,
+        "valid_quantiles_01_50_99": [
+          0.012359369099140167,
+          0.11781194061040878,
+          3.200640192031859
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc_vh.npz",
+        "sha256": "46587ade6263571f3b93b00a2d953232b3188ba6a6d704c240a17884e0f091e4",
+        "size_bytes": 228321
+      },
+      "status": "complete"
+    },
+    {
+      "band": "vv",
+      "cohort_attributes": {
+        "datetime": "2026-12-05T17:00:01.626914Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "item_id": "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc_vv.manifest.json",
+      "manifest_sha256": "98f808f5da31b0f189839792282f64af7b21d20849891a491a21651345583332",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 141,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1898328,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523170.0,
+          10.0,
+          0.0,
+          5996500.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27467,
+          16664
+        ],
+        "raster_size_pixels": [
+          29735,
+          22102
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.957672119140625,
+        "valid_max": 241.89578247070312,
+        "valid_median": 0.45548173785209656,
+        "valid_min": 0.014046791940927505,
+        "valid_quantiles_01_50_99": [
+          0.05410160906612873,
+          0.45548173785209656,
+          14.493843927383406
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc_vv.npz",
+        "sha256": "11174ae09b992213d53f9ae8ebf7dc30b5208d445aba963a9e24dd9eb65a8da8",
+        "size_bytes": 228872
+      },
+      "status": "complete"
+    },
+    {
+      "band": "vh",
+      "cohort_attributes": {
+        "datetime": "2026-12-05T17:00:01.626914Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "item_id": "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc_vh.manifest.json",
+      "manifest_sha256": "5f59f8d8ac8ea86bfbcec7b05601110710df46c8c9b391b4cfc915252bc6ea2f",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 181,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1873450,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523170.0,
+          10.0,
+          0.0,
+          5996500.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27467,
+          16664
+        ],
+        "raster_size_pixels": [
+          29735,
+          22102
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.957672119140625,
+        "valid_max": 55.9313850402832,
+        "valid_median": 0.10991928726434708,
+        "valid_min": 0.0027519073337316513,
+        "valid_quantiles_01_50_99": [
+          0.010915887309238315,
+          0.10991928726434708,
+          3.092385935783386
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc_vh.npz",
+        "sha256": "0ba93ac988f1a0b43e49e3a2562cfa545c8a554a43c5521fb02847bc2579d0c2",
+        "size_bytes": 228959
+      },
+      "status": "complete"
+    },
+    {
+      "band": "vv",
+      "cohort_attributes": {
+        "datetime": "2026-11-23T17:00:02.302883Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "item_id": "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc_vv.manifest.json",
+      "manifest_sha256": "7fea5fadd86f29d1cd62576ea39665c91c613c4da49dac9f05647cd145abacb5",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 99,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1900220,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523190.0,
+          10.0,
+          0.0,
+          5996520.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27465,
+          16666
+        ],
+        "raster_size_pixels": [
+          29734,
+          22103
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.9552001953125,
+        "valid_max": 328.890625,
+        "valid_median": 0.4956646263599396,
+        "valid_min": 0.01538773998618126,
+        "valid_quantiles_01_50_99": [
+          0.06228269182145595,
+          0.4956646263599396,
+          15.336517696380632
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc_vv.npz",
+        "sha256": "48b47ff1b715615328684a19e3efaebaa1e275836598579eae0e8ec7ab221ae9",
+        "size_bytes": 228095
+      },
+      "status": "complete"
+    },
+    {
+      "band": "vh",
+      "cohort_attributes": {
+        "datetime": "2026-11-23T17:00:02.302883Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "item_id": "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc_vh.manifest.json",
+      "manifest_sha256": "332495f1c0ba6626278b0ee07c6e83e6567e0178f10ef4c9fcbb1cfde8cbdfb8",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 314,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1867585,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523190.0,
+          10.0,
+          0.0,
+          5996520.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27465,
+          16666
+        ],
+        "raster_size_pixels": [
+          29734,
+          22103
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.9552001953125,
+        "valid_max": 48.221473693847656,
+        "valid_median": 0.11392920464277267,
+        "valid_min": 0.0025922267232090235,
+        "valid_quantiles_01_50_99": [
+          0.01221740442328155,
+          0.11392920464277267,
+          3.109890491962439
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261123T165949_20261123T170014_010467_014EB2_rtc_vh.npz",
+        "sha256": "ab6427218462db6e10e35b63dd29f1328d9f73779f50c008aada89bd4f0f603c",
+        "size_bytes": 228144
+      },
+      "status": "complete"
+    },
+    {
+      "band": "vv",
+      "cohort_attributes": {
+        "datetime": "2026-11-11T17:00:02.465512Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "item_id": "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc_vv.manifest.json",
+      "manifest_sha256": "628cab393b0082862e7192538503a7168f4a504e4d49cff1ce7ba3ee469512c2",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 137,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1897225,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523160.0,
+          10.0,
+          0.0,
+          5996520.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27468,
+          16666
+        ],
+        "raster_size_pixels": [
+          29734,
+          22102
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.9512481689453125,
+        "valid_max": 175.53982543945312,
+        "valid_median": 0.4491032660007477,
+        "valid_min": 0.009117914363741875,
+        "valid_quantiles_01_50_99": [
+          0.05639747604727745,
+          0.4491032660007477,
+          14.208515357971187
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc_vv.npz",
+        "sha256": "0418972239408da3e5d921658dbb16d3738a3d0feca6bf17c64de7ca12df38b7",
+        "size_bytes": 227206
+      },
+      "status": "complete"
+    },
+    {
+      "band": "vh",
+      "cohort_attributes": {
+        "datetime": "2026-11-11T17:00:02.465512Z",
+        "instrument_mode": "IW",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VV",
+          "VH"
+        ],
+        "relative_orbit": 44
+      },
+      "failure_message": null,
+      "failure_stage": null,
+      "failure_type": null,
+      "item_id": "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc",
+      "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p/S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc_vh.manifest.json",
+      "manifest_sha256": "1f632ce1acd69884727f86a1801cee64b3fc0d8af7fb2325b6ce6b175653dcf5",
+      "network_monitor": {
+        "max_bytes": 12582912,
+        "method": "ss -H -O -t -i -p -n, worker PID scoped",
+        "monitor_error": false,
+        "poll_interval_seconds": 0.025,
+        "poll_samples_with_worker_sockets": 140,
+        "socket_count_observed": 5,
+        "stop_reason": null,
+        "tcp_bytes_received_high_water_sum": 1891950,
+        "worker_exit_code": 0
+      },
+      "protocol_status": "READ_IN_THIS_PROTOCOL",
+      "raster": {
+        "block_size_pixels": [
+          512,
+          512
+        ],
+        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 32N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32632\"]]",
+        "dtype": "float32",
+        "geo_transform": [
+          523160.0,
+          10.0,
+          0.0,
+          5996520.0,
+          0.0,
+          -10.0
+        ],
+        "nodata": -32768.0,
+        "pixel_spacing_m": [
+          10.0,
+          10.0
+        ],
+        "pixel_window_xy": [
+          27468,
+          16666
+        ],
+        "raster_size_pixels": [
+          29734,
+          22102
+        ],
+        "shape": [
+          256,
+          256
+        ],
+        "valid_fraction": 0.9512481689453125,
+        "valid_max": 68.38373565673828,
+        "valid_median": 0.10848742723464966,
+        "valid_min": 0.0029045729897916317,
+        "valid_quantiles_01_50_99": [
+          0.011461896635591983,
+          0.10848742723464966,
+          2.9222171783447206
+        ]
+      },
+      "sample": {
+        "path": "S1C_IW_GRDH_1SDV_20261111T165949_20261111T170014_010292_0148D7_rtc_vh.npz",
+        "sha256": "d975e1b32b460d1dad627f6df75cbc6064dce5207bedda9942d0597376c159ea",
+        "size_bytes": 227352
+      },
+      "status": "complete"
+    }
+  ],
+  "current_asset": null,
+  "first_asset_reference": {
+    "manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1o/vv_window_manifest.json",
+    "manifest_sha256": "83eccc548c8c4f0fb235b460659314fd8b7aaa07002cc35ce90eb564cc1e99f5",
+    "network_monitor": {
+      "max_bytes": 12582912,
+      "method": "ss -H -O -t -i -p -n, worker PID scoped",
+      "monitor_error": false,
+      "poll_interval_seconds": 0.025,
+      "poll_samples_with_worker_sockets": 127,
+      "socket_count_observed": 5,
+      "stop_reason": null,
+      "tcp_bytes_received_high_water_sum": 1886669,
+      "worker_exit_code": 0
+    },
+    "sample": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1o/vv_window_sample.npz",
+    "sample_sha256": "33ed19a0230dd0f85cd3fce158acf5a03f3e2757e840ecee9212dacbdc0f1a3d",
+    "status": "already_read_in_v1o"
+  },
+  "protocol_id": "phase-l-l5-mpc-berlin-multitemporal-pilot-v1p",
+  "protocol_sha256": "1f795d259c9d2e7703f05bae1298452ec80bcf93cd3f15a94052f0a31a13e10b",
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "training_started": false
+  },
+  "started_utc": "2026-12-18T02:45:03+00:00",
+  "status": "complete",
+  "updated_utc": "2026-12-18T02:50:11+00:00"
+}

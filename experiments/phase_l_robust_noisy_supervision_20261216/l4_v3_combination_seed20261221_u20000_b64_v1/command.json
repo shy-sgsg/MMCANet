@@ -1,0 +1,18 @@
+{
+  "batch_size": 64,
+  "blocks": 8,
+  "combination_amendment_sha256": "95bcf464ab221b279681d291127f66be8991e3657a141002f9acb2089c6e3041",
+  "device": "cuda",
+  "entrypoint": "python -m scripts.phase_l_l4_combination_v3 train",
+  "evaluation_l4_accessed": false,
+  "factor_decision_sha256": "92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7",
+  "features": 32,
+  "l6_evaluation_accessed": false,
+  "learning_rate": 0.0003,
+  "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+  "seed": 20261220,
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "updates": 20000
+}

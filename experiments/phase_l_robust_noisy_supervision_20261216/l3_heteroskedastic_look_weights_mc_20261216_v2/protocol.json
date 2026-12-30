@@ -1,0 +1,67 @@
+{
+  "analytic_expectations": {
+    "equal_mean_variance": "x^2 * sum(1/L_i) / M^2",
+    "known_looks_precision_variance": "x^2 / sum(L_i)",
+    "known_looks_to_equal_variance_ratio": "M^2 / (sum(L_i) * sum(1/L_i)) = 0.5688888888888889"
+  },
+  "domain": "normalized synthetic intensity; not calibrated SAR",
+  "estimators": [
+    {
+      "definition": "1/M weights",
+      "id": "equal_mean"
+    },
+    {
+      "definition": "ordinary sample median; descriptive comparator",
+      "id": "sample_median"
+    },
+    {
+      "definition": "existing reliability_reference_weights; temperature=1.0, epsilon=1e-4",
+      "id": "sample_mad_rrns"
+    },
+    {
+      "definition": "weights w_i=L_i/sum(L); independent known-look oracle, not deployable unless calibrated outside target batch",
+      "id": "known_looks_precision"
+    }
+  ],
+  "metrics": [
+    "target_bias",
+    "target_variance",
+    "target_mse",
+    "relative_mse_vs_equal_mean",
+    "bias_mc_standard_error",
+    "five_se_bias_check"
+  ],
+  "model": {
+    "M": 8,
+    "clean_intensities": [
+      0.05,
+      0.5,
+      0.9
+    ],
+    "common_random_numbers_across_intensities": true,
+    "looks_vector": [
+      1,
+      1,
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "multiplier": "independent G_i ~ Gamma(shape=L_i, rate=L_i), E[G_i]=1 and Var[G_i]=1/L_i",
+    "reference": "R_i = x * G_i",
+    "seed": 20261217,
+    "trials_per_intensity": 100000
+  },
+  "predeclared_checks": [
+    "For equal_mean and known_looks_precision, absolute Monte Carlo bias must be <= 5 empirical standard errors at every clean intensity.",
+    "Report exact theoretical and observed variances without tuning the looks vector or estimator.",
+    "This is a mechanism diagnostic only; do not claim network recovery, real-SAR transfer, promotion, or use of evaluation/test data."
+  ],
+  "protocol_id": "phase_l_l3_heteroskedastic_look_weights_mc_v1",
+  "question_zh": "当各参考的有效 looks 不同且独立参考噪声统计已知时，按 looks 的逆方差权重能否保持目标无偏并降低目标方差；它与同批样本离差 RRNS 有何差异？",
+  "status": "FROZEN_FOR_CPU_MECHANISM_DIAGNOSTIC",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

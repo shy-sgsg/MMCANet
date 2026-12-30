@@ -1,0 +1,15 @@
+{
+  "combination_results_sha256": "85ab2620fbc7ade7138e503a310225486e0a5c290697fe5d55fb7cce1f07f565",
+  "completed_arms": [
+    "fixed",
+    "random",
+    "conditioned",
+    "rrns"
+  ],
+  "evaluation_l4_accessed": true,
+  "l6_evaluation_accessed": false,
+  "status": "evaluation_complete",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

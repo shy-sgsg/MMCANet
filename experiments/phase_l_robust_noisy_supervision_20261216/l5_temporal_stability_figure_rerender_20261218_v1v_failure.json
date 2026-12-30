@@ -1,0 +1,16 @@
+{
+  "attempt_id": "phase-l-l5-temporal-stability-figure-rerender-v1v",
+  "status": "FAILED_BEFORE_OUTPUT_DIRECTORY_CREATION",
+  "protocol_path": "protocols/phase_l/phase_l_l5_temporal_stability_figure_rerender_v1v.json",
+  "protocol_sha256": "5cece6aec6270d459c2b6bda74d3725f128a4dfe998736535e173151e5c6b774",
+  "source_path": "scripts/phase_l_l5_temporal_stability_figures_v1v.py",
+  "source_sha256": "08ceb912c23c5d1768c06e9616960de0e6b2dd9d4f3de85c975da1b452bc1750",
+  "exit_code": 1,
+  "failure_stage": "matplotlib_font_resolution",
+  "error": "Matplotlib font_manager.findfont could not resolve Noto Sans CJK SC by family name despite fontconfig listing the system font; failure occurred before output directory creation and before reading the summary CSVs.",
+  "output_created": false,
+  "metrics_recomputed": false,
+  "input_csvs_read": false,
+  "test_set_accessed": false,
+  "training_started": false
+}

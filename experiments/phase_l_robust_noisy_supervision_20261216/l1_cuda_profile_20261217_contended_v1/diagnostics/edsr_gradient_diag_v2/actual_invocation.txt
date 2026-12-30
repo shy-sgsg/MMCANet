@@ -1,0 +1,3 @@
+工作目录：JDSR/phase_l
+PYTHONPATH=/home/shy/AIR/SAR+AI/project/JDSR/phase_l /home/shy/anaconda3/envs/AISAR/bin/python experiments/phase_l_robust_noisy_supervision_20261216/l1_cuda_profile_20261217_contended_v1/diagnostics/edsr_gradient_diagnostic.py
+allowlisted CUDA process PID 26469, command verified as scripts/score_d2a_r10.py

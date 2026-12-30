@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "run_id": "l3_a_single_s20261220",
+  "audit_scope": "L3-A run artifact integrity; no prediction, evaluation, stress, or test payloads read",
+  "checks": {
+    "run_complete": true,
+    "updates_match": true,
+    "run_identity": true,
+    "selection_role": true,
+    "test_flags_false": true,
+    "config_hash_closure": true,
+    "manifest_freeze_closure": true,
+    "checkpoint_freeze_closure": true,
+    "last_checkpoint_hash": true,
+    "resume_checkpoint_hash": true,
+    "source_hash_closure": true,
+    "input_fingerprint_closure": true,
+    "matrix_running_records_arm": true,
+    "train_log.csv_coverage": true,
+    "train_log.csv_finite_order": true,
+    "selection_log.csv_coverage": true,
+    "selection_log.csv_finite_order": true
+  },
+  "log_metadata": {
+    "train_log.csv": {
+      "data_rows": 101,
+      "first_step": 1,
+      "last_step": 5000,
+      "unique_strict_steps": true,
+      "all_numeric_values_finite": true,
+      "sha256": "695ec9f8d6fb5ce8bec20d08220fc9abc05ccbb97a2aaed26fbf4d10e98968e1"
+    },
+    "selection_log.csv": {
+      "data_rows": 10,
+      "first_step": 500,
+      "last_step": 5000,
+      "unique_strict_steps": true,
+      "all_numeric_values_finite": true,
+      "sha256": "edc7dce553a6d923542d74a00d002a05f91872116b46af72e68864fa9546878d"
+    }
+  },
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.196535177528858,
+    "best_step": 5000,
+    "completed_updates": 5000,
+    "device": "cuda",
+    "elapsed_s": 1692.1891919620102,
+    "peak_allocated_bytes": 486985216,
+    "peak_reserved_bytes": 876609536,
+    "status": "complete",
+    "updates_per_second": 2.9547523549673222
+  },
+  "selection_tail": {
+    "update": "5000",
+    "selection_psnr_db": "30.196535177528858",
+    "selection_target_role": "clean_development_l3_hr"
+  },
+  "protected_flags": {
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  }
+}

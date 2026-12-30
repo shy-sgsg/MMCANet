@@ -1,0 +1,28 @@
+{
+  "command": "/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l3_look_weight_mc --protocol protocols/phase_l/phase_l_l3_heteroskedastic_look_weights_mc_v1.json --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_heteroskedastic_look_weights_mc_20261216_v3",
+  "created_utc": "2026-12-16T08:48:16+00:00",
+  "environment": {
+    "device": "CPU",
+    "matplotlib": "3.10.7",
+    "numpy": "2.3.4",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128"
+  },
+  "figure_file_sha256": "22888260a2675d879705dbf26ba6d2f5af32b44c5260cadd4a8f60ac5808181e",
+  "git": {
+    "commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+    "dirty": true
+  },
+  "protocol_id": "phase_l_l3_heteroskedastic_look_weights_mc_v1",
+  "protocol_sha256": "a027e2aa4c8975ce9a3384074b9d39fba4fc7b6cf9039cd44c6238fcdb58817a",
+  "results_file_sha256": "53ec1e3afa9a038bc4bd87120df7b4ed12ffca5d47ebafcb1f14ac12be393efa",
+  "run_id": "phase_l_l3_heteroskedastic_look_weights_mc_20261216_v3",
+  "source_files_sha256": {
+    "protocols/phase_l/phase_l_l3_heteroskedastic_look_weights_mc_v1.json": "a027e2aa4c8975ce9a3384074b9d39fba4fc7b6cf9039cd44c6238fcdb58817a",
+    "scripts/phase_l_l3_look_weight_mc.py": "95d3d60a3f0c4fe18734a4b8e4ed0fdbf20bd73e336cefb7608ec80b6c437cdb",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f"
+  },
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

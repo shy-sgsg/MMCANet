@@ -1,0 +1,13 @@
+{
+  "batch_size": 64,
+  "blocks": 8,
+  "device": "cuda",
+  "entrypoint": "python -m scripts.phase_l_l4_screen_v3",
+  "features": 32,
+  "learning_rate": 0.0003,
+  "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+  "seed": 20261220,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "updates": 10000
+}

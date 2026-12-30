@@ -1,0 +1,10 @@
+{
+  "status": "failed_manifest_path_handling",
+  "reason": "字体修复后PNG/PDF写出，但manifest构造将仓库外字体路径传给Path.relative_to，导致manifest未生成。",
+  "preserved_outputs": "保留partial figure outputs；修复manifest路径记录逻辑后写入新v3目录，不覆盖本目录。",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

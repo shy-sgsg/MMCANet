@@ -1,0 +1,10 @@
+{
+  "status": "failed_render_missing_cjk_glyphs",
+  "reason": "matplotlib使用DejaVu Sans回退字体；保存图件时出现中文字符缺字警告，PNG/PDF不可作为报告图。",
+  "preserved_outputs": "保留原图与figure_manifest作为失败证据；后续使用WenQuanYi Zen Hei独立重绘。",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

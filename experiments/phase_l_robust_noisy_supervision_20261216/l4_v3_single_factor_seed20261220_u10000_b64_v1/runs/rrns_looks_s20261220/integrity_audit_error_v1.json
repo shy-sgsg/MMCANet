@@ -1,0 +1,11 @@
+{
+  "status": "CHECKER_ERROR",
+  "checked_utc": "2026-12-19T01:18:44 UTC",
+  "run_id": "rrns_looks_s20261220",
+  "attempt": "integrity_audit_v1",
+  "error_type": "KeyError",
+  "error_message": "'training_target_role'",
+  "diagnosis": "审计器误把训练目标角色当作train_log.csv列；真实表头使用target_strategy。训练日志表头已读核验。本记录只说明审计器字段假设错误，不表示训练或产物失败。",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

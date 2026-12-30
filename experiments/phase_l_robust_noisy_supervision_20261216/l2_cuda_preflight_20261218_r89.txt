@@ -1,0 +1,14 @@
+Phase L L2 CUDA preflight snapshot
+Date/time: 2026-12-18 07:04:57 CST
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+Driver: 580.196.07; CUDA runtime reported by nvidia-smi: 13.0
+GPU utilization: 100%
+GPU memory: 1868 MiB / 4096 MiB
+Temperature: 56 C
+Compute processes observed:
+- PID 335005: python, 484 MiB (external process; not interrupted)
+- PID 875293: Phase L Python, 668 MiB
+Filesystem: /dev/nvme0n1p4, 464 GiB total, 419 GiB used, 22 GiB available
+RAM: 14 GiB total, approximately 9.7 GiB available
+Swap: 11 GiB total, approximately 6.2 GiB used
+Interpretation: shared, contended GPU snapshot; not an idle-device throughput benchmark.

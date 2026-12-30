@@ -1,0 +1,9 @@
+{
+  "checkpoint": "checkpoints/best.pt",
+  "checkpoint_sha256": "0b1cb2300382b12dd4243233aacf68ddbd10caab3d72f939c2c6c8823c0caab4",
+  "config_sha256": "495075878281704bea6cb6d1228ffd25d94211e311710d531d8fc90b221a30ee",
+  "manifest_sha256": "ab5fbf597bb9617f90d271fc0ba535e87001e6c62d8a8b0be07b3c60d60c73d4",
+  "run_id": "rrns_reference_noise_correlation_s20261220",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

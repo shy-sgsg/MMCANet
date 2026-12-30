@@ -1,0 +1,49 @@
+{
+  "group_ids": [
+    1020000001,
+    1020000004,
+    1020000002,
+    1020000007,
+    1020000005,
+    1020000006,
+    1020000003,
+    1020000000
+  ],
+  "npz_sha256": "ceec125a7c0f89567bfa2f7f4d6ef951716fbf39b4d4c0c866abe9a1852855d0",
+  "prediction_keys": [
+    "dnsr_clean_m1_s20261222",
+    "dnsr_clean_m1_s20261223",
+    "dnsr_clean_m1_s20261224",
+    "dnsr_noisy_m1_s20261222",
+    "dnsr_noisy_m1_s20261223",
+    "dnsr_noisy_m1_s20261224",
+    "edsr_clean_m1_s20261222",
+    "edsr_clean_m1_s20261223",
+    "edsr_clean_m1_s20261224",
+    "edsr_noisy_m1_s20261222",
+    "edsr_noisy_m1_s20261223",
+    "edsr_noisy_m1_s20261224",
+    "edsr_noisy_m8_conditioned_s20261222",
+    "edsr_noisy_m8_conditioned_s20261223",
+    "edsr_noisy_m8_conditioned_s20261224",
+    "edsr_noisy_m8_fixed_s20261222",
+    "edsr_noisy_m8_fixed_s20261223",
+    "edsr_noisy_m8_fixed_s20261224",
+    "edsr_noisy_m8_randomized_s20261222",
+    "edsr_noisy_m8_randomized_s20261223",
+    "edsr_noisy_m8_randomized_s20261224"
+  ],
+  "rule": "evaluation cohort中按group ID递增，选取每个预登记scene_type的首个样本；8类全部保留，对所有method/seed采用同一组IDs，不按模型结果挑选。",
+  "scene_types": [
+    "continuous_texture",
+    "geometric_shapes",
+    "multilevel_steps",
+    "multiscale_nonstationary",
+    "sparse_bright_points",
+    "texture_bright_mixture",
+    "thin_lines",
+    "uniform_background"
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}

@@ -1,0 +1,9 @@
+{
+  "status": "CHECKER_ERROR",
+  "checked_utc": "2026-12-19T04:09:48Z",
+  "run_id": "rrns_psf_sigma_s20261220",
+  "error_type": "KeyError",
+  "error_message": "'psnr_db'",
+  "cause": "首轮独立审计器误判 selection_log.csv 指标列名；文件实际使用 selection_psnr_db。审计器在写入结果前失败，训练及其产物未修改。",
+  "corrective_action": "保留此错误记录，并在 integrity_audit_v1a.json 中按实际列名重新执行完整审计。"
+}

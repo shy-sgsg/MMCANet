@@ -1,0 +1,45 @@
+Phase L CUDA 快照 r78
+2026-12-18 03:10:28 CST
+
+[GPU]
+100 %, 2657 MiB, 4096 MiB, 56
+
+
+[磁盘]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  419G   22G  96% /
+
+
+[内存]
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       5.3Gi       360Mi       102Mi       9.6Gi       9.7Gi
+Swap:           11Gi       8.4Gi       3.6Gi
+
+
+[进程]
+    PID     ELAPSED %CPU %MEM STAT
+ 125148  1-01:43:09  103  2.4 Rsl
+ 335003    16:31:10 99.7 52.4 Rsl+
+ 335005    16:31:10  100 51.6 Rsl+
+
+
+[matrix]
+{"status": "running", "completed_arms": ["L1-A", "L1-B", "L1-C", "L1-D", "L1-E"], "test_set_accessed": false, "test_set_used": false}
+
+[train]
+8000,0.020104017108678818,0.015733911583648164,2.864745084375776e-05,8815.119858010003,single_reference,1
+8100,0.020324449986219406,0.01208884148311854,2.5937913858815613e-05,8926.61977741099,single_reference,1
+8200,0.02343278005719185,0.02147658588950476,2.335081117469763e-05,9036.554742784996,single_reference,1
+8300,0.021865807473659515,0.014213348527285919,2.088869594940836e-05,9146.447440887001,single_reference,1
+
+[selection]
+6500,29.633900426328182,clean_development_lr
+7000,29.62048628926277,clean_development_lr
+7500,29.566355288028717,clean_development_lr
+8000,29.543753292411566,clean_development_lr
+
+best.pt: size=643121, sha256=5859166882f1d5a4563b684b8aefff714410aabe28959bac890e0f1991b70092
+
+last.pt: size=643121, sha256=f7145815573fd23c0717d157b0cb05da11ac0c2b1baa66c6285a6b03259acfb2
+
+resume_state.pt: size=2609403, sha256=f9defe4531368cf2cdb030eca22ff02b48659982498bc5b8ef5728331ff0e03c

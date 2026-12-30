@@ -1,0 +1,6 @@
+{
+  "status": "superseded_for_visual_clarity",
+  "reason": "目视检查后将L2/L3零起点柱状图改为同一dB范围内的best/final点图；v3原图及其manifest保留为有效但不作为最终报告图。",
+  "test_set_accessed": false,
+  "l6_evaluation_accessed": false
+}

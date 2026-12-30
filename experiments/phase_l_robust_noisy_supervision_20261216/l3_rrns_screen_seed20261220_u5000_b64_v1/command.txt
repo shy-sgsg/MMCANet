@@ -1,0 +1,1 @@
+/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_multireference_runner.py --mode l3 --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1 --architecture EDSR-Joint --seed 20261220 --updates 5000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda --development-role development_l3 --looks 4

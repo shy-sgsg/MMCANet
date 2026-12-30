@@ -1,0 +1,44 @@
+{
+  "status": "resumed_run_complete",
+  "created_local": "2026-12-28 14:47:31 CST",
+  "run_id": "l1_d_s20261223",
+  "reason": "resume_state.pt and run manifest are checkpointed at update 15000 while train_log.csv included an uncheckpointed update 15100; align append log with saved optimizer/RNG state to avoid duplicate update rows on resume.",
+  "checkpoint_completed_updates": 15000,
+  "selection_log_last_update": 15000,
+  "preserved_original_train_log": "train_log_before_resume_checkpoint_15000_20261228.csv",
+  "original_train_log_sha256": "4f32c318aa775439073e3a73f655ad8b2dccae067ff843576e5fe0df80bae50b",
+  "original_train_log_data_rows": 152,
+  "preserved_uncheckpointed_log_updates": [
+    15100
+  ],
+  "active_train_log_sha256": "86a17a322d66875aebfee27a8011e82296ebb72610db8730f9e926d90ef3aeeb",
+  "active_train_log_data_rows": 151,
+  "resume_state_sha256": "c9f46e3ec2334409ca4ee2ec0d5164711959908f6b8b754dea606c73c4e90bcd",
+  "config_sha256": "0dc9f6e4a46cafebbda6b9341daa8837f5170d111dc3a17821c437a2f7a7b374",
+  "input_fingerprint_sha256": "7fa1473fe5356e1b2dca8fd92164d863055d6c76e58d77f8114d785bef6d0733",
+  "root_training_manifest_sha256": "a90a5f7d2ab82574307daa481afe7b7bc0b5c592dc4f7d85698389fcbf1f94cb",
+  "sealed_flags": {
+    "evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "resume_started_local": "2026-12-28 14:48 CST",
+  "latest_observed_update": 20000,
+  "latest_observed_train_log_sha256": "b79c8e2c966c07848558c661ba1b1f4ef84e82c312b67f8c9e7d0a573fcfb413",
+  "latest_observed_train_log_data_rows": 201,
+  "latest_observed_metrics": {
+    "loss": "0.0169888436794281",
+    "gradient_norm": "0.004099774920959148",
+    "learning_rate": "3.593910515999546e-05",
+    "elapsed_s": "5240.906048614983"
+  },
+  "manifest_completed_updates_at_observation": 15500,
+  "observation_local": "2026-12-28 14:57:06 CST",
+  "recovery_note": "该run已完成20,000 updates；独立单run checkpoint/source/log审计通过。全矩阵仍在训练，尚未执行sealed cohort评价。",
+  "completion_observed_local": "2026-12-28 19:47:10 CST",
+  "final_run_manifest_sha256": "e64b7aa761b21784c0996abacfd23225e5404912925cc09d028d0ffe72a79df1",
+  "independent_run_audit": "independent_checkpoint_audit_recovery_20261228.json",
+  "independent_run_audit_sha256": "1c3d30a29de7f1acfdf266aa36b3647a73bbb4134cbdcf4950727b78eda6adc4",
+  "matrix_completed_run_count_at_completion": 8
+}

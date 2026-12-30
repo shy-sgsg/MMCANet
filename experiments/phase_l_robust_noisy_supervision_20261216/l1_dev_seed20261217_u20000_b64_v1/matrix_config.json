@@ -1,0 +1,25 @@
+{
+  "arms": [
+    "L1-A",
+    "L1-B",
+    "L1-C",
+    "L1-D",
+    "L1-E",
+    "L1-F"
+  ],
+  "batch_size": 64,
+  "blocks": 8,
+  "cascade_stage_updates": [
+    10000,
+    10000
+  ],
+  "device": "cuda",
+  "features": 32,
+  "learning_rate": 0.0003,
+  "seed": 20261217,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_conditions": {},
+  "updates_per_arm": 20000,
+  "use_amp": true
+}

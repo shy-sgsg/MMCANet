@@ -1,0 +1,38 @@
+2026-12-17T04:18:01+08:00
+Thu Dec 17 04:18:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   59C    P0             22W /   95W |    1322MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    288MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         2MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        112MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        23MiB |
+|    0   N/A  N/A           26469      C   ...aconda3/envs/AISAR/bin/python        232MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python        516MiB |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  417G   24G  95% /
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       7.2Gi       394Mi        92Mi       7.7Gi       7.8Gi
+Swap:           11Gi       2.0Gi         9Gi
+  26468   23442  0.0  0.0 SCREEN -L -Logfile .work/r10/score.log -dmS r10score env PYTHONPATH=src /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/score_d2a_r10.py
+  26469   23442 99.2 12.3 /home/shy/anaconda3/envs/AISAR/bin/python -u scripts/score_d2a_r10.py
+ 125148   10242  104 13.9 /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+matrix_status: {'completed_arms': [], 'completed_results': [], 'status': 'running', 'test_set_accessed': False, 'test_set_used': False}
+train_log_tail: 15100,0.0017336541786789894,0.002600641949785815,4.228105533552181e-05,10133.93490976,single_reference,1
+selection_log_tail: 15000,30.392133064568043,clean_development_hr

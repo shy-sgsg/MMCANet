@@ -1,5 +1,27 @@
 # 研究假设
 
+## 2026-12-21 L4组合泛化观察（单seed）
+
+L4 one-time evaluation在512个程序生成intensity group上观察到，conditioned训练将selected combined input（looks=1、scale=0.6）下的PSNR由fixed的17.2208提高到26.3685 dB；同时名义PSNR由30.6373降至29.7465 dB。该观察与“退化条件训练可提升已选压力组合上的适应性、同时产生名义质量代价”的假设相符，但只覆盖单seed、单次独立evaluation cohort和已选组合，不足以证明多seed稳定性、普遍鲁棒性或现实SAR适用性。该假设须由冻结L6 v1a的三seed paired evaluation/stress及结构/辐射门槛检验；不更新总纲H1–H6、C2/C3或历史gate。RRNS在该实验中没有超过conditioned模型。
+
+
+## 2026-12-16 Phase L 多参考目标机制的局部假设更新
+
+- **L2 理论核验观察：** 等方差、等 pairwise 相关的参考均值方差公式在预登记的 12 个加性高斯条件中均通过 5-SE 数值容差；这只支持公式/实现一致，不说明真实 Gamma 参考的恢复收益。
+- **L3 候选未获无偏支持：** 在 M=8、L=4 的 Gamma 乘性标量试验中，当前可靠性权重在独立、0.3 和 0.8 参考相关条件下均产生负目标偏差；x=0.5 时 MSE 分别为等权均值的 1.91、1.21、1.03 倍。可证伪的后续假设是：经过网络拟合后该偏差是否减弱且不损害亮点/边缘，仍待配对 GPU 训练和独立 evaluation cohort 验证。
+- **L3 解析替代边界：** 在等方差、等协方差参考中，GLS 线性无偏权重化简为等权；仅知道共同相关系数不能给出优于参考均值的非均匀线性权重。可证伪的下一项假设是：若真实存在可由独立校准或来源元数据核验的异方差/低相关参考筛选，则能在保持目标偏差与亮结构护栏的同时降低方差。当前只有解析推论，异方差场景与估计误差尚未实验。
+- **独立噪声统计权重观察：** 在预登记的异方差独立 Gamma 标量模拟中，已知 looks 权重保持无偏并将目标 MSE 降至等权的 0.56837；样本离差 RRNS 仍有约 −17.14% 相对偏差且 MSE 为等权的 1.36823 倍。该结果是生成参数已知的 oracle 对照。
+- **独立校准 looks 估计观察：** 新冻结协议用独立同质校准像元按 `mean²/sample_variance` 估计每参考 looks，45/45 偏差检查通过。x=0.5 时，Ncal=16/64/256/1024/4096 的估计权重 MSE/等权分别为 0.63792/0.58733/0.57494/0.57186/0.57188；最大块 MSE/oracle=1.00101。简化纹理/块相关 screen 的 6/6 条件优于等权、18/18 偏差检查通过，但 CV=0.6 时 MSE/等权约 0.65、平均权重向等权收缩。共同 Gamma 参考相关 screen 的 k=0/0.3/0.8 三档均通过偏差检查，估计 looks MSE/等权为 0.5762/0.4663/0.4064；MSE/已知协方差 GLS 为 1.0002/1.1433/1.7345。解析 patch 的局部变化/错位 screen 只有基线通过全部偏差检查；20% 局部变化和 1 px 错位下加权目标偏差分别为 +0.0259 与 −0.0737，虽然六种扰动的 MSE 均低于等权。**受限观察：** 多种合成机制中边际 looks 权重可降低 MSE，但不能据此说目标无偏或可靠；相关协方差 oracle 在高相关下明显更优，变化/错位留下结构偏差。真实 SAR 空间/时间协方差、地物纹理、配准质量及模型是否能补偿这些偏差仍未验证，需通过获准的模型配对训练和合格真实数据回答。
+- **变化 mask 观察与未确认假设：** 固定 `robust_z=4` mask 在受控 L=4、M=8 独立 Gamma 场下 FPR=13.26%，单参考 5%–20% 局部变化的 TPR 仅 13.58%–15.34%。该操作点未支持“可靠变化拒绝”。若另行研究，应先冻结独立噪声/稳定区标定或新的变化统计量，并在模型训练前通过预声明误报率和检出率门槛；当前数据不能支持直接调当前阈值。
+- **训练可复现性修正：** L1实现审查发现run seed此前只在模型构建之后应用，现已前移到参数初始化前。同seed重复CPU训练所得checkpoint参数逐项一致；矩阵中断恢复也通过故障注入验证并绑定源码与配置。该修正消除了实现层随机初始化混杂，不提供科学假设或性能门槛证据。状态快照（2026-12-18 22:10 CST）：L1六臂完成20k开发筛选；L2 clean、M=1、M=2 fixed/dynamic及M=4 fixed共五臂完成。M=4 fixed best/final为30.4935364/30.3330763 dB，相对clean控制best低0.1812412 dB，独立完整性审计通过。M=4 dynamic已完成，best/final为30.5910/30.4908 dB，相对clean控制best低0.0837853 dB，独立完整性审计通过。当前M=8 fixed train log到1,100/20,000、manifest/Selection到1,000/20,000；之后运行M=8 dynamic。全部仍为单seed development观察，不能判定多参考方法效果。
+- **L3待证伪假设：** 在同一SAR输入及八参考库下，鲁棒中位数或样本离差RRNS是否能在`development_l3`上改善clean恢复指标且不增加目标偏差/结构误差，仍未知。已冻结单seed六臂、每臂5k的探索筛选与目标偏差审计；`L3-F` oracle只提供已知异方差权重机制诊断，不会去除参考观测噪声。测试集、多seed泛化和真实SAR结论均不由此screen支持。
+- **边界：** 以上不更新 v1.9 GQ/H1–H6、C2/C3 gate、optical 效用或真实 SAR 迁移判断。标量 Gamma 诊断无空间结构；变化/错位 screen 仅用四类解析 patch 与独立乘性 Gamma，不代表真实地物、配准误差分布、mask 能力或模型拟合。运行见 [L2 Monte Carlo](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_reference_variance_mc_20261216_v1/monte_carlo_results.json)、[参考相关结果](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_reference_correlation_mc_20261216_v1/results.json)、[变化/错位结果](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_change_shift_mc_20261216_v1/results.json)与 [Phase L 报告](PHASE_L_RESEARCH_REPORT.md)。
+
+## 2026-12-18 Phase L5真实RTC目标构造的候选假设
+
+- **H-L5-T1（待检验）：** 在当前12组、四时相RTC探索面板上，排除输入日期后的三时相等权M3伪目标相对最近单时相M1，可能降低独立测量噪声造成的目标波动；但地表变化、残余配准与日期相关噪声可能使M3相对当前输入产生结构性偏差。v1z只允许在模型checkpoint全部冻结后，以预登记的M3含噪目标一致性指标作一次探索报告；没有clean reference，不能据此识别噪声方差或证明clean恢复收益。
+- **检验状态：** L5协议/尺度已冻结、模型尚未训练；12组均曾读像元，该候选假设未得到观察支持。此项不更新v1.9研究总纲H1–H6、Optical效用或正式阶段gate。
+
 ## 2026-12-03 Phase I 探索性更新
 
 - **观察到但未确认：** 单因素边缘项 TE1 在 I2 Selection 上同时改善 PSNR 与若干结构均值；在新 cohort、至少三个训练 seed 和冻结多重比较规则下仍能改善边缘/亮点质量，是可证伪假设。
@@ -446,3 +468,16 @@ ICMLA 2025 的对数正态乘性噪声 SDE 工作没有检验本项目的光学�
 - **TE1 边缘增益：未获支持。** JR6 三 seed × M0/M1 独立训练及一次 Screen 未通过预登记 gate；边缘幅值 MAE 方向三 seed 一致恶化，PSNR 非劣虽通过仍不足以晋级。停止 N1/N3，不追加训练。
 - **含噪参考恢复：方法假设开放。** JR4 证明同一 noisy reference 下的配对基线诊断可以执行，但 clean-reference 恢复质量、独立来源泛化与真实噪声估计仍缺证据。JR5 新合格地理组为 0。
 - **下一候选：** 仅在取得新合格来源组后，先以 N0 SAR-only EDSR/L1 作为任务基线；N2/N4 需等待无真值噪声估计和观测模型校准。
+
+## 2026-12-18 Phase L5 数据观察及假设边界
+
+- **已验证事实：** 12个空间分离的Planetary Computer RTC地理组各有4个同轨道/模式/极化时相；96个受限窗口全部有效，12组窗口栅格对齐。WorldCover 2021辅助广义地类多样性通过。
+- **探索性观察：** 同组跨日期的图像空间Pearson相关与四时相像素CV存在明显站点差异。相关性混合持久场景纹理与变化，CV混合散斑、真实场景变化、测量差异和残余配准；这两者都没有识别noise-only correlation。
+- **研究假设状态：** 多时相参考是否独立、是否有偏、是否对结构或噪声估计有价值仍开放。未比较恢复模型，未使用clean reference；因此本次数据探索不更新Phase L2/L3的方法效果假设或Q1–Q6结论。
+
+## 2026-12-30 07:56 CST Phase L最终假设状态
+
+- **高性能架构中的noisy-M1非劣：未获支持。** 三配对seed L6中EDSR noisy-M1相对clean-M1 nominal ΔPSNR −1.0930 dB，超过−0.15 dB非劣界；DN→SR noisy-M1次要差值−0.9112 dB。
+- **随机M8可同时保持名义质量并提升stress：未获支持。** 对selected及capacity-matched fixed-M8的压力PSNR差均−0.3743 dB，两个冻结门均失败。SSIM和结构/辐射误差guardrails通过，不能替代主质量门。
+- **conditioned M8权衡：描述性观察。** 其stress均值较高而nominal均值低于fixed-M8；未满足原randomized-M8 gate，也不构成经独立新门槛确认的晋级结果。
+- **研究裁决：REFINE。** 后续须使用新预登记development cohort诊断机制；不复用已访问L6 evaluation/stress作模型选择，project test保持封存。

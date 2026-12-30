@@ -1,0 +1,30 @@
+{
+  "protocol_id": "phase-l-l5-temporal-stability-figure-rerender-v1v",
+  "title_zh": "Phase L5 RTC 探索分析图件中文字体修复",
+  "created_date": "2026-12-18",
+  "status": "FROZEN_BEFORE_FIGURE_RERENDER_FORMAT_ONLY",
+  "purpose": "只从已完成的v1u统计CSV重新绘制两张图，修复原PNG因Matplotlib默认字体不含中文而产生的字形警告；不重算或选择研究指标，不改变任何统计值或研究解释。",
+  "inputs": {
+    "v1u_protocol_sha256": "196589e83198072005f9c72c6d590082dabdb6d3ea0419068101742a7de87697",
+    "v1u_analysis_manifest": "experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_exploratory_20261218_v1u/analysis_manifest.json",
+    "v1u_analysis_manifest_sha256": "f698dab02ae781e5f9a8f06a888d0b8927375559090270398bb0930203a20a8a",
+    "per_acquisition_statistics_sha256": "3fec34b587b7d60efbf270a385cd63ada19908d43d9391f077de70e302428745",
+    "pairwise_temporal_statistics_sha256": "6e4a2752c257063dd8e89ec36cf5d1b008e655676bedd7b78676a1974edb5f2a",
+    "figure_font": "Noto Sans CJK SC; resolved with fontconfig before rendering"
+  },
+  "scope": {
+    "only_render_existing_summary_csvs": true,
+    "metric_recomputation": false,
+    "sample_or_site_selection": false,
+    "output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_figure_rerender_20261218_v1v",
+    "refuse_overwrite": true
+  },
+  "outputs": ["temporal_correlation_by_group.png", "local_heterogeneity_by_group.png", "figure_manifest.json"],
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  }
+}

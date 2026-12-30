@@ -1,0 +1,29 @@
+{
+  "architecture": "EDSR-Joint",
+  "batch_size": 64,
+  "blocks": 8,
+  "device": "cuda",
+  "evaluation_l4_accessed": false,
+  "factor_names": [
+    "looks",
+    "psf_sigma",
+    "intensity_scale",
+    "input_noise_spatial_sigma",
+    "input_reference_noise_correlation",
+    "reference_noise_correlation",
+    "shift_px",
+    "local_change_fraction"
+  ],
+  "features": 32,
+  "l6_evaluation_accessed": false,
+  "learning_rate": 0.0003,
+  "protocol": "phase-l-l4-single-factor-and-combination-v3",
+  "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+  "reference_count": 8,
+  "seed": 20261220,
+  "status_scope": "single_seed_development_screen_only",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "updates_per_arm": 10000
+}

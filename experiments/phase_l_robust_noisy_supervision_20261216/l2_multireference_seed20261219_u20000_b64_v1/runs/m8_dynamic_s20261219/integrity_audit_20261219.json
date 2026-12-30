@@ -1,0 +1,97 @@
+{
+  "audit_id": "l2_m8_dynamic_integrity_audit_20261219_v1",
+  "audited_at_local": "2026-12-19 01:56:07 CST",
+  "scope": "独立静态完整性、日志与哈希闭包审计；不是科学晋级审查",
+  "protocol": "Phase L multi-reference candidate v1",
+  "run_id": "m8_dynamic_s20261219",
+  "role": "development_l2",
+  "completed_updates": 20000,
+  "checks": {
+    "run_complete": true,
+    "config_manifest_freeze_hash_closure": true,
+    "input_fingerprint_hash": true,
+    "source_hashes": true,
+    "best_last_resume_checkpoint_hashes": true,
+    "test_flags_false": true,
+    "evaluation_stress_test_matrix_flags_false": true,
+    "train_log_201_unique_monotonic_finite": true,
+    "selection_log_40_unique_monotonic_finite": true,
+    "manifest_metrics_match_logs": true,
+    "selection_role_is_development": true,
+    "all_checks_pass": true
+  },
+  "hashes": {
+    "best_checkpoint_sha256": "c4011e96e891b9a6cc139bc88ae977b29b0d3229cd25e8d2fc5971312b78e8bd",
+    "last_checkpoint_sha256": "6804064f6df7968b2277d6c836989f1b8ebd517aa463abd3e8dca1dd9f6fa08f",
+    "resume_state_sha256": "f53816150953571b4f574c2a4b6f33f1d172c336d3c60a804af7db70dad946ba",
+    "checkpoint_freeze_sha256": "06d6fece0e0434c436b178fe5513ff777687f7dd068a7a49d4f28b94f5b6f891",
+    "config_sha256": "719c836b0b6c17e7d76b29bb5841c49d952fcee9b6f33ccb18d33fcdea6285db",
+    "manifest_sha256": "280a22842e82595b28c7eb19c78dd594aebce08c01feadce51e81d9d8205a935",
+    "input_fingerprint_sha256": "786f33c2e1de099e8ac24c6075b083731d5eecadb58998ae875272e314f437ce",
+    "matrix_results_sha256": "1ed89cd411c4a3938179cec5a044b924370e1b330d9e157a010fc48994017ff7",
+    "train_log_sha256": "1ef44ed18ba305048e845e721e5bc695f5c57cd28d68b3b39e44d365659fcf84",
+    "selection_log_sha256": "cd61932d96b95e545e84a70c82d6b3bc371b39dc47d12a1d1b14643f787ab8fc"
+  },
+  "source_hash_checks": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": true,
+    "scripts/phase_k_models.py": true,
+    "scripts/phase_k_training.py": true,
+    "scripts/phase_l_data.py": true,
+    "scripts/phase_l_metrics.py": true,
+    "scripts/phase_l_models.py": true,
+    "scripts/phase_l_multireference_runner.py": true,
+    "scripts/phase_l_robustness_runner.py": true,
+    "scripts/phase_l_runner.py": true,
+    "scripts/phase_l_screen_writer.py": true,
+    "scripts/phase_l_supervision.py": true,
+    "scripts/phase_l_training.py": true
+  },
+  "checkpoint_hash_checks": {
+    "best.pt": true,
+    "last.pt": true,
+    "resume_state.pt": true
+  },
+  "log_rows": {
+    "train": 201,
+    "selection": 40
+  },
+  "metrics": {
+    "best_selection_psnr_db": 30.56706766784191,
+    "best_step": 11000,
+    "final_selection_psnr_db": 30.500403359532356,
+    "clean_control_best_selection_psnr_db": 30.674777634441853,
+    "best_minus_clean_control_db": -0.10770996659994125
+  },
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 30.56706766784191,
+    "best_step": 11000,
+    "completed_updates": 20000,
+    "device": "cuda",
+    "elapsed_s": 6873.545242694003,
+    "peak_allocated_bytes": 493284864,
+    "peak_reserved_bytes": 882900992,
+    "status": "complete",
+    "updates_per_second": 2.9097066061008774
+  },
+  "matrix_after_run": {
+    "completed_runs": [
+      "clean_m1_s20261219",
+      "m1_single_s20261219",
+      "m2_fixed_s20261219",
+      "m2_dynamic_s20261219",
+      "m4_fixed_s20261219",
+      "m4_dynamic_s20261219",
+      "m8_fixed_s20261219",
+      "m8_dynamic_s20261219"
+    ],
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "matrix_results_sha256": "1ed89cd411c4a3938179cec5a044b924370e1b330d9e157a010fc48994017ff7",
+    "status": "complete",
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "interpretation_boundary": "单seed、development_l2 checkpoint选择观察；best Selection相对clean控制best -0.1077100 dB。仅支持当前run描述，不作普遍效应、独立泛化或阶段晋级结论。test/evaluation/stress未访问。"
+}

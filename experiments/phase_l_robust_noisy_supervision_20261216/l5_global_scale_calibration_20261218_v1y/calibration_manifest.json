@@ -1,0 +1,533 @@
+{
+  "calibration_by_polarization": {
+    "vh": {
+      "maximum_training_value": 251.83349609375,
+      "minimum_training_value": 0.0005777192418463528,
+      "p99_9_linear_intensity_divisor": 8.039795674324031,
+      "pooled_training_quantiles": {
+        "p50": 0.04737263545393944,
+        "p99": 1.5471355485916136,
+        "p99.9": 8.039795674324031,
+        "p99.99": 40.546816073226935
+      },
+      "quantile_method": "NumPy quantile(method='linear')",
+      "training_asset_count": 32,
+      "training_valid_pixel_count": 2097152,
+      "values_above_scale_are_clipped": false
+    },
+    "vv": {
+      "maximum_training_value": 1191.6077880859375,
+      "minimum_training_value": 0.0022145500406622887,
+      "p99_9_linear_intensity_divisor": 42.84652532958934,
+      "pooled_training_quantiles": {
+        "p50": 0.2096344754099846,
+        "p99": 7.129781599044794,
+        "p99.9": 42.84652532958934,
+        "p99.99": 250.03462593235102
+      },
+      "quantile_method": "NumPy quantile(method='linear')",
+      "training_asset_count": 32,
+      "training_valid_pixel_count": 2097152,
+      "values_above_scale_are_clipped": false
+    }
+  },
+  "created_utc": "2026-12-18T05:05:53+00:00",
+  "environment": {
+    "numpy": "2.3.4",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]"
+  },
+  "interpretation_limit": "每极化单一训练组尺度；不对图像或开发组逐图归一化，不裁剪RTC亮值。该尺度仅用于数值表示，目标仍是含噪多时相pseudo-target。",
+  "manifest_id": "phase-l-l5-global-scale-calibration-v1y",
+  "protocol_path": "protocols/phase_l/phase_l_l5_train_scale_target_construction_v1y.json",
+  "protocol_sha256": "5812fa7ef31ee9267b96a5ea9bb5919216786fcc461c1fb113a8b3d2cd9b927e",
+  "read_boundary": {
+    "development_asset_count_declared_only": 32,
+    "development_pixel_arrays_read": false,
+    "pixel_value_roles_read": [
+      "exploratory_train"
+    ],
+    "test_evaluation_l4_l6_stress_accessed": false,
+    "train_asset_count": 64
+  },
+  "read_training_assets": [
+    {
+      "asset_id": "AGR-01__20261009__VH",
+      "band": "vh",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-10-09",
+      "sample_sha256": "0a8d08eda0942b61cac5542cf1b4563d39c5158502bd4e4fc6e9fd40e1f5d9d8"
+    },
+    {
+      "asset_id": "AGR-01__20261021__VH",
+      "band": "vh",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-10-21",
+      "sample_sha256": "861c4d229fa18940f7d9799b5b7d906afd41cc10fcd3ceb1fc16e79bf6c88773"
+    },
+    {
+      "asset_id": "AGR-01__20261102__VH",
+      "band": "vh",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-11-02",
+      "sample_sha256": "50d1de4ec1c17674f2b163d46a4542496d83b2ecf03550619ee289641e9e7478"
+    },
+    {
+      "asset_id": "AGR-01__20261114__VH",
+      "band": "vh",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-11-14",
+      "sample_sha256": "843471b11ca9bd0407ee9c33f4229dc0caae987d2db88ae8d46046df9789da62"
+    },
+    {
+      "asset_id": "AGR-02__20261002__VH",
+      "band": "vh",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-10-02",
+      "sample_sha256": "6eb45daa3a13be592b4ee536128de243c3e754377b2823a29548bb28edd2efa2"
+    },
+    {
+      "asset_id": "AGR-02__20261014__VH",
+      "band": "vh",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-10-14",
+      "sample_sha256": "19cd44749c7764287657cb629f55aec1562a6612ce7728f4888a78d70dd1550e"
+    },
+    {
+      "asset_id": "AGR-02__20261026__VH",
+      "band": "vh",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-10-26",
+      "sample_sha256": "d4ef12e97a16b6440a7b47ec5b0d95d3cf5aac6de2c9748db3089f0a72e1b149"
+    },
+    {
+      "asset_id": "AGR-02__20261107__VH",
+      "band": "vh",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-11-07",
+      "sample_sha256": "a1d9bc20fc542ba957cae3cfdb12e7ffe56e24067b2ff90c822be341769cbbc2"
+    },
+    {
+      "asset_id": "FOR-01__20261010__VH",
+      "band": "vh",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-10-10",
+      "sample_sha256": "984252a284f2e1e8903b24de5861077a91e3fd837a7549f15b81badff2c660d7"
+    },
+    {
+      "asset_id": "FOR-01__20261022__VH",
+      "band": "vh",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-10-22",
+      "sample_sha256": "ce77e7f91912f67e42328c49996b6b966f3fa632c9cfa9ecd44e90b5f0edc04d"
+    },
+    {
+      "asset_id": "FOR-01__20261103__VH",
+      "band": "vh",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-11-03",
+      "sample_sha256": "2c323f55103d3dd08960c9f80605a20b418b588b9f0ba1360d5faf4fef6fd981"
+    },
+    {
+      "asset_id": "FOR-01__20261115__VH",
+      "band": "vh",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-11-15",
+      "sample_sha256": "2691f93e3e212f671a1a43dbbd258dc34dbed80488cc06a606789c0596764bb8"
+    },
+    {
+      "asset_id": "FOR-02__20261010__VH",
+      "band": "vh",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-10-10",
+      "sample_sha256": "7dfa05b9ef73615d0e5cda8853220752ee4082469bbd39917668bd0473af1992"
+    },
+    {
+      "asset_id": "FOR-02__20261022__VH",
+      "band": "vh",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-10-22",
+      "sample_sha256": "19dcbe358b69cbe6d1cb2e3cda70a5675ee5f86e82596dc81e74b93b83623c1f"
+    },
+    {
+      "asset_id": "FOR-02__20261103__VH",
+      "band": "vh",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-11-03",
+      "sample_sha256": "065d702cc23a86930c52d6e7999d207ab1e488fb581df2632e73e84cc81493a9"
+    },
+    {
+      "asset_id": "FOR-02__20261115__VH",
+      "band": "vh",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-11-15",
+      "sample_sha256": "985617947b355af0128398e58836f086b6318a45a1d64a17b4ac358d8fe4ceb1"
+    },
+    {
+      "asset_id": "URB-01__20261006__VH",
+      "band": "vh",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-10-06",
+      "sample_sha256": "4d37e72243713e5808cc20d5d90aaeb37170c8e9aa78c2a182ea3ad4942522c9"
+    },
+    {
+      "asset_id": "URB-01__20261018__VH",
+      "band": "vh",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-10-18",
+      "sample_sha256": "9f8ee712d4fed70abbebafc277013d816e35bcf923030bae25cc41c4f5df8ae1"
+    },
+    {
+      "asset_id": "URB-01__20261030__VH",
+      "band": "vh",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-10-30",
+      "sample_sha256": "ab4f03845e776fba14013940d10214e9ec0b6aa6025364252a57a1abdad6cedf"
+    },
+    {
+      "asset_id": "URB-01__20261111__VH",
+      "band": "vh",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-11-11",
+      "sample_sha256": "bfa0d339e5c1e28d42231e438ddd92e4555ad160f777fe7e0748cde332073b70"
+    },
+    {
+      "asset_id": "URB-02__20261001__VH",
+      "band": "vh",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-10-01",
+      "sample_sha256": "f1f65abb5a08835aa838b6305d6882ef64190b86089612a03cee03662940f957"
+    },
+    {
+      "asset_id": "URB-02__20261013__VH",
+      "band": "vh",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-10-13",
+      "sample_sha256": "c56c50d0b7150a988b73d7fef86e21f8fec5d1b4f6e2d9183a7daf148bbbc28d"
+    },
+    {
+      "asset_id": "URB-02__20261025__VH",
+      "band": "vh",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-10-25",
+      "sample_sha256": "4789af2c182cc1ffadbf5e06a51b9fdbaf9133090ab7d6d8bfce6169febd979f"
+    },
+    {
+      "asset_id": "URB-02__20261106__VH",
+      "band": "vh",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-11-06",
+      "sample_sha256": "0676f77efc7cc932e1c51dee446f6f05c25c9bccab47fbcd03b80b823ed8c328"
+    },
+    {
+      "asset_id": "URB-03__20261011__VH",
+      "band": "vh",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-10-11",
+      "sample_sha256": "043494e8da2b1c903eb911bd7ba94f1d9f933a34167bc62cf97993eba2e316e0"
+    },
+    {
+      "asset_id": "URB-03__20261023__VH",
+      "band": "vh",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-10-23",
+      "sample_sha256": "55d171dad3ad52384cbf73cd71faaf1b64e36184f67fe5aa14d97fc624c47a6e"
+    },
+    {
+      "asset_id": "URB-03__20261104__VH",
+      "band": "vh",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-11-04",
+      "sample_sha256": "bc50055fdf42521f95376861f8e96543f9d377f2790cc8c9ebf3ffa2f3ac7fe5"
+    },
+    {
+      "asset_id": "URB-03__20261116__VH",
+      "band": "vh",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-11-16",
+      "sample_sha256": "4076931c7701ff94c56a031f1c584ac5312ab844f2370e85eced9508a47c2fbe"
+    },
+    {
+      "asset_id": "WAT-03__20261010__VH",
+      "band": "vh",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-10-10",
+      "sample_sha256": "eb595787330f61242ef0aad1c39f095ca483b6215cc217287935fd9e1f618d28"
+    },
+    {
+      "asset_id": "WAT-03__20261022__VH",
+      "band": "vh",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-10-22",
+      "sample_sha256": "061152b20952d9dbd6bfd95bc5c7e542f3cfec9f4755278931a0c8d9c209a43a"
+    },
+    {
+      "asset_id": "WAT-03__20261103__VH",
+      "band": "vh",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-11-03",
+      "sample_sha256": "d2af9b0cc2efa898cc2cb4ff886886a4f550c1aedeee810c5b88a3b340a28e91"
+    },
+    {
+      "asset_id": "WAT-03__20261115__VH",
+      "band": "vh",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-11-15",
+      "sample_sha256": "1062f35c8b31a1b938234bbc67a01c05e28e9b29b8658b96479b857f5bdddb38"
+    },
+    {
+      "asset_id": "AGR-01__20261009__VV",
+      "band": "vv",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-10-09",
+      "sample_sha256": "2547d3a979dcb23d0471d9a0edda1b3a0ecd8ee7e9d2ff05160baebef63e1326"
+    },
+    {
+      "asset_id": "AGR-01__20261021__VV",
+      "band": "vv",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-10-21",
+      "sample_sha256": "9f243c5afa15fb2a731e296cdef935a07b2f630025bb1e8e2f6bbd5b5c58f515"
+    },
+    {
+      "asset_id": "AGR-01__20261102__VV",
+      "band": "vv",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-11-02",
+      "sample_sha256": "39e2fe17636c127b3752edc60dd23d3b16c1c51307ecc52370c630a8c3bc5792"
+    },
+    {
+      "asset_id": "AGR-01__20261114__VV",
+      "band": "vv",
+      "candidate_id": "AGR-01",
+      "date_utc": "2026-11-14",
+      "sample_sha256": "a9175099fbd37c60d5d7f5a6c25a7f9fa90fe175b00f782b4b93177759d812e7"
+    },
+    {
+      "asset_id": "AGR-02__20261002__VV",
+      "band": "vv",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-10-02",
+      "sample_sha256": "0195a0bcdd273c4f05494b0e77b6bfd795c1683f8a9ef6f0784fc14e4c6eebc5"
+    },
+    {
+      "asset_id": "AGR-02__20261014__VV",
+      "band": "vv",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-10-14",
+      "sample_sha256": "dd297d7742e1499215c1115de66c5a337dfad99df2e0a9e9072deb8e3ae2e183"
+    },
+    {
+      "asset_id": "AGR-02__20261026__VV",
+      "band": "vv",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-10-26",
+      "sample_sha256": "bc9d12321e846ca1fecc3047fb262499752747d5adbc9cbc7fa3902162e61ae8"
+    },
+    {
+      "asset_id": "AGR-02__20261107__VV",
+      "band": "vv",
+      "candidate_id": "AGR-02",
+      "date_utc": "2026-11-07",
+      "sample_sha256": "4871f49d7230e07575e924239cb151dae339e877665366611d1345a452e718ae"
+    },
+    {
+      "asset_id": "FOR-01__20261010__VV",
+      "band": "vv",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-10-10",
+      "sample_sha256": "0d9c5f4d46027b162d7e675d7f35f533803b61ed814c42552a19f97af4c075a4"
+    },
+    {
+      "asset_id": "FOR-01__20261022__VV",
+      "band": "vv",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-10-22",
+      "sample_sha256": "584e6229aadcf7cff3e82ff7511121aac2b239b4bd98665cf59ea134a051f718"
+    },
+    {
+      "asset_id": "FOR-01__20261103__VV",
+      "band": "vv",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-11-03",
+      "sample_sha256": "e170407ce14a6b23575beeced6bc79d10bb5af267ab60cc4543bbd868762a1b6"
+    },
+    {
+      "asset_id": "FOR-01__20261115__VV",
+      "band": "vv",
+      "candidate_id": "FOR-01",
+      "date_utc": "2026-11-15",
+      "sample_sha256": "1c3be37766040f35a53de5357271da043df0fdec374334397b9b5aacbeb47a96"
+    },
+    {
+      "asset_id": "FOR-02__20261010__VV",
+      "band": "vv",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-10-10",
+      "sample_sha256": "3b879f346615fa493270e7c58689249c308fc866b179da27b246c1c3b115b2f7"
+    },
+    {
+      "asset_id": "FOR-02__20261022__VV",
+      "band": "vv",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-10-22",
+      "sample_sha256": "ece1cbb6cd19ef741dec2454e12101279b421c73093a6b942c44b95637f3c239"
+    },
+    {
+      "asset_id": "FOR-02__20261103__VV",
+      "band": "vv",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-11-03",
+      "sample_sha256": "547d2ecd59224c2df606c72fb1b8a2df275bc9a936838dba04adda1a43ce95d2"
+    },
+    {
+      "asset_id": "FOR-02__20261115__VV",
+      "band": "vv",
+      "candidate_id": "FOR-02",
+      "date_utc": "2026-11-15",
+      "sample_sha256": "53b4e25f85311f835d1012af3cfe63cabb57b2bf1655a3cc3bbe86b2d35b4a4d"
+    },
+    {
+      "asset_id": "URB-01__20261006__VV",
+      "band": "vv",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-10-06",
+      "sample_sha256": "0334514545f0af4820ef2b5bf023ce392dad1542fd96a59cb54ef71023eb8ec5"
+    },
+    {
+      "asset_id": "URB-01__20261018__VV",
+      "band": "vv",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-10-18",
+      "sample_sha256": "f188a3419f19b587f729b9604f96dbac0128b8496d3651757968419a49429fdb"
+    },
+    {
+      "asset_id": "URB-01__20261030__VV",
+      "band": "vv",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-10-30",
+      "sample_sha256": "2b90efc18fc8149aca002fc7e615c3b2a486ae23cf4fcf16a31560bc866aaa37"
+    },
+    {
+      "asset_id": "URB-01__20261111__VV",
+      "band": "vv",
+      "candidate_id": "URB-01",
+      "date_utc": "2026-11-11",
+      "sample_sha256": "11ba9fa27bd5537be0700709925f48c9c184afe95f0cf08873d30671f7f8d1dd"
+    },
+    {
+      "asset_id": "URB-02__20261001__VV",
+      "band": "vv",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-10-01",
+      "sample_sha256": "d09feb66445ab41d49b68c4bbdc5e8483b4c84fa88cb34fe5581625b945fb20a"
+    },
+    {
+      "asset_id": "URB-02__20261013__VV",
+      "band": "vv",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-10-13",
+      "sample_sha256": "968fc6367f5eeb6177f6afc45c09d6410c2b0ab1ce625d94cc0a6084895089ca"
+    },
+    {
+      "asset_id": "URB-02__20261025__VV",
+      "band": "vv",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-10-25",
+      "sample_sha256": "0087e375b34d3fe6ff9a31eb5b90190b9611a2bacdcf86b64292121dd1b1d506"
+    },
+    {
+      "asset_id": "URB-02__20261106__VV",
+      "band": "vv",
+      "candidate_id": "URB-02",
+      "date_utc": "2026-11-06",
+      "sample_sha256": "3f1f6019294b184d99dd319a17ef75e731927f168ce2f6e8d0a2642b2959fda2"
+    },
+    {
+      "asset_id": "URB-03__20261011__VV",
+      "band": "vv",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-10-11",
+      "sample_sha256": "636fb1aefb66437da58101d1708b29c0c762b6f16dc95ac0dd7a2851b109d4df"
+    },
+    {
+      "asset_id": "URB-03__20261023__VV",
+      "band": "vv",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-10-23",
+      "sample_sha256": "97ca607c8cb3305144a4602bb8b26cd4209e26f3ba10859351751c1ef6d4b084"
+    },
+    {
+      "asset_id": "URB-03__20261104__VV",
+      "band": "vv",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-11-04",
+      "sample_sha256": "880397e2063b6d74874d0337d8b1c89fa1bd9327955d22cc94b690dbbf4d4c00"
+    },
+    {
+      "asset_id": "URB-03__20261116__VV",
+      "band": "vv",
+      "candidate_id": "URB-03",
+      "date_utc": "2026-11-16",
+      "sample_sha256": "ece81ef12fc618bb1b452642b7af3151e0e33ca89a91e2a5e9fef78f2b2c9984"
+    },
+    {
+      "asset_id": "WAT-03__20261010__VV",
+      "band": "vv",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-10-10",
+      "sample_sha256": "bc4c817e3f86eacb470049b6b64b1ef0d18cfebc77e6f89470f8890bab916e66"
+    },
+    {
+      "asset_id": "WAT-03__20261022__VV",
+      "band": "vv",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-10-22",
+      "sample_sha256": "40bd3983e45fd4d23a2550a010400372b106f442fb8c975722e5265444180e23"
+    },
+    {
+      "asset_id": "WAT-03__20261103__VV",
+      "band": "vv",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-11-03",
+      "sample_sha256": "8e58f5030028fc5faedaad2a9ab9982c115aa088cebd75a21794c99ffd292ed5"
+    },
+    {
+      "asset_id": "WAT-03__20261115__VV",
+      "band": "vv",
+      "candidate_id": "WAT-03",
+      "date_utc": "2026-11-15",
+      "sample_sha256": "189b6aa55b2f17130c9bd189c50ae5bf4ed999557140e00a130f774b297a54f5"
+    }
+  ],
+  "role_groups": {
+    "exploratory_development": [
+      "URB-04",
+      "AGR-03",
+      "FOR-03",
+      "FOR-04"
+    ],
+    "exploratory_train": [
+      "URB-01",
+      "URB-02",
+      "URB-03",
+      "AGR-01",
+      "AGR-02",
+      "FOR-01",
+      "FOR-02",
+      "WAT-03"
+    ]
+  },
+  "role_manifest_sha256": "3daa26a4d38b67f8fc535985cc8e39d6d1fe03b6e79826b665d55034bc85c6b4",
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "model_evaluation_started": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "training_started": false
+  },
+  "source_code": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l5_train_scale_calibration_v1y.py",
+  "source_code_sha256": "03de070b8b59d0b9616cec27d96302416c28210f3a5ed17df76609b87045bbee",
+  "status": "complete_train_role_only_global_linear_scale"
+}

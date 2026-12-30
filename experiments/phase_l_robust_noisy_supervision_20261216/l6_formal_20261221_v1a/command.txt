@@ -1,0 +1,1 @@
+python -m scripts.phase_l_l6_formal_v1 train --device cuda --batch-size 64 --updates 20000 --learning-rate 0.0003 --features 32 --blocks 8

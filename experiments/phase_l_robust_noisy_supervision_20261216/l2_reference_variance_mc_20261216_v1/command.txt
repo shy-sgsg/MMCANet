@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_l2_variance_mc --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l2_reference_variance_mc_20261216_v1

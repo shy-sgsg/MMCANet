@@ -1,0 +1,66 @@
+{
+  "status": "resumed_run_complete",
+  "created_local": "2026-12-28 19:57:24 CST",
+  "run_id": "l1_c_s20261224",
+  "reason": "训练会话以SIGTERM结束；checkpoint和run manifest仍在update5500，train_log.csv包含到5800的未checkpoint日志。保留原日志并对齐活动日志至durable checkpoint，避免恢复时重复记录。停止原因尚未查明。",
+  "checkpoint_completed_updates": 5500,
+  "selection_log_last_update": 5500,
+  "preserved_original_train_log": "train_log_before_resume_checkpoint_5500_20261228.csv",
+  "original_train_log_sha256": "ef1982dfa918a4226061f3633eb43332a07f731e40e9e9a01a777a6a1640d991",
+  "original_train_log_data_rows": 59,
+  "preserved_uncheckpointed_log_updates": [
+    5600,
+    5700,
+    5800
+  ],
+  "active_train_log_sha256": "55274ec36c2e37d36abccdbacdd5d97799c5f947318284a47eb3b6958daebd5b",
+  "active_train_log_data_rows": 56,
+  "resume_state_sha256": "d943751d4f82165bccf344dbb7c71a8b24ad772396aa0b2cd97cbc1d402cd6c2",
+  "config_sha256": "816b97e2621725415951b103ea33cd7f13cc5d986fb3b49d115597f541296c6f",
+  "input_fingerprint_sha256": "281420b85f9002a3818b91f4e9544a5f0c7e6109662f64df68e0d075948d78db",
+  "root_training_manifest_sha256": "f08a6bbaf08652dc32caea13d503bb3afaac64a6d7c994db158d7fcdadd0aabc",
+  "matrix_completed_runs_at_recovery": 8,
+  "source_closure": {
+    "outer_source_count": 12,
+    "stage_source_count": 12,
+    "common_source_count": 8,
+    "stage_only_source_paths": [
+      "scripts/phase_k_training.py",
+      "scripts/phase_l_multireference_runner.py",
+      "scripts/phase_l_robustness_runner.py",
+      "scripts/phase_l_screen_writer.py"
+    ],
+    "outer_only_source_paths": [
+      "scripts/phase_l_evaluation.py",
+      "scripts/phase_l_l4_combination_v3.py",
+      "scripts/phase_l_l4_screen_v3.py",
+      "scripts/phase_l_l6_formal_v1.py"
+    ]
+  },
+  "sealed_flags": {
+    "evaluation_accessed": false,
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "recovery_note": "该run已从checkpoint5500恢复并完成20,000 updates；独立单run checkpoint/source/log审计通过。全矩阵仍在训练，sealed cohort评价尚未进行。",
+  "resume_started_local": "2026-12-28 20:02:05 CST",
+  "training_pid": 319505,
+  "latest_observed_update": 20000,
+  "latest_observed_train_log_sha256": "c965a2218430a3e1f75ce29f6bbaa2595c55ba88d4bb0fa6ef3084075451d09a",
+  "latest_observed_train_log_data_rows": 201,
+  "latest_observed_metrics": {
+    "loss": "0.0015840489650145173",
+    "gradient_norm": "0.005179424037610951",
+    "learning_rate": "0.00021809857496093266",
+    "elapsed_s": "3242.7991211199987"
+  },
+  "observation_local": "2026-12-28 20:19:21 CST",
+  "latest_durable_checkpoint_update": 7000,
+  "latest_durable_resume_state_sha256": "ba6531dfa4c5c56ab58d2644048ad15dc99507b45434893c89a356767968c7c7",
+  "completion_observed_local": "2026-12-29 10:06:52 CST",
+  "final_run_manifest_sha256": "c75224456546047f109b63daf9639eb7fa0e8a9a71d21b50953e16dfba0e0e2e",
+  "independent_run_audit": "independent_checkpoint_audit_recovery_20261229_run9.json",
+  "independent_run_audit_sha256": "07a868f4b15c0538aacaea1e4abfed1fda32314ee5726a7377d7fd089af325b2",
+  "matrix_completed_run_count_at_completion": 15
+}

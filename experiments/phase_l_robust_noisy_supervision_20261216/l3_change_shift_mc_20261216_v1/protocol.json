@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-16",
+  "design": {
+    "calibration": "For every replicate and reference, estimate looks from an independent homogeneous block of calibration_pixel_count Gamma samples by sample_mean^2 / unbiased_sample_variance; calibration is independent of scene changes, shifts, and target-pixel noise.",
+    "calibration_pixel_count": 1024,
+    "change_assignment": "Exactly two references receive the positive local multiplier 1+level, selected uniformly without replacement for each scene; all references share the same underlying scene.",
+    "conditions": [
+      {
+        "factor": "none",
+        "id": "baseline",
+        "level": 0.0
+      },
+      {
+        "factor": "local_change",
+        "id": "change_5pct",
+        "level": 0.05
+      },
+      {
+        "factor": "local_change",
+        "id": "change_10pct",
+        "level": 0.1
+      },
+      {
+        "factor": "local_change",
+        "id": "change_20pct",
+        "level": 0.2
+      },
+      {
+        "factor": "registration_shift",
+        "id": "shift_0p25px",
+        "level": 0.25
+      },
+      {
+        "factor": "registration_shift",
+        "id": "shift_0p5px",
+        "level": 0.5
+      },
+      {
+        "factor": "registration_shift",
+        "id": "shift_1px",
+        "level": 1.0
+      }
+    ],
+    "estimators": [
+      "equal_mean",
+      "independent_calibration_weight",
+      "known_looks_precision"
+    ],
+    "local_change_reference_count": 2,
+    "references_per_fusion": 8,
+    "replicates_per_condition": 3000,
+    "seed": 20261221,
+    "shift_assignment": "Each reference receives an independent direction sampled uniformly on the circle at the configured radius; no registration correction is applied.",
+    "speckle_model": "Independent Gamma multiplier N_i ~ Gamma(L_i, rate=L_i), with mean 1 and variance 1/L_i.",
+    "target_intensity_range": [
+      0.05,
+      0.95
+    ],
+    "target_scene_families": [
+      "homogeneous",
+      "ramp",
+      "edge",
+      "bright_scatterer"
+    ],
+    "true_looks": [
+      1,
+      1,
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ]
+  },
+  "limitations": [
+    "Analytic patch families are controlled synthetic surfaces, not real SAR texture or geospatial scenes.",
+    "Only independent Gamma reference noise is used; reference-reference correlation is covered by a separate frozen screen.",
+    "Local change affects two selected references at the target coordinate; it is not a learned change mask or a spatial change detector.",
+    "No network training, evaluation/test cohort, or real SAR data is used."
+  ],
+  "predeclared_interpretation": {
+    "condition_useful": "Independent-calibration looks are locally useful only when the five-SE bias check passes and noisy-target MSE is below equal averaging in that condition.",
+    "failure_rule": "A bias-check failure means noise-variance weighting does not establish an unbiased target under that perturbation, even if its MSE is lower. The known-looks method is an oracle reference, not deployable evidence.",
+    "reporting": "Report baseline, local-change, and shift conditions separately; do not pool factors or tune thresholds."
+  },
+  "primary_metrics": [
+    "prediction bias and five-standard-error check against the unshifted clean center pixel",
+    "prediction MSE relative to equal-reference averaging",
+    "noise-free structural bias under each estimator",
+    "mean estimated normalized looks weights"
+  ],
+  "protocol_id": "phase_l_l3_change_shift_mc_v1",
+  "research_question": "在含噪参考出现局部辐射变化或亚像素错位时，独立校准 looks 权重是否仍能降低相对干净中心像元的目标 MSE，且其目标偏差如何变化？",
+  "status": "FROZEN_BEFORE_RUN",
+  "synthetic_domain": "normalized intensity representation-domain; analytic homogeneous/ramp/edge/scatterer patches with independent Gamma noise; not calibrated SAR",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

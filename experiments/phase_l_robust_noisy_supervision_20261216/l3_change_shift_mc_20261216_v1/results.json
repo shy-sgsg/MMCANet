@@ -1,0 +1,488 @@
+{
+  "all_bias_checks_passed": false,
+  "bias_checks_passed": 4,
+  "bias_checks_total": 21,
+  "conditions_count": 7,
+  "created_utc": "2026-12-16T14:46:46.318254+00:00",
+  "interpretation_zh": "独立 Gamma 噪声乘以四类解析局部表面；用于隔离局部强度变化与配准错位对目标估计的影响，不代表真实 SAR、空间 speckle、变化掩码或模型训练。",
+  "protocol_id": "phase_l_l3_change_shift_mc_v1",
+  "protocol_sha256": "d242a59a718eb8afc46f3527e55b9d58e984cc04da4726ddf24ce2aba48a9725",
+  "records": [
+    {
+      "bias_checks_by_method": {
+        "equal_mean": true,
+        "independent_calibration_weight": true,
+        "known_looks_precision": true
+      },
+      "condition_id": "baseline",
+      "condition_useful_under_protocol_rule": true,
+      "factor": "none",
+      "level": 0.0,
+      "mean_normalized_estimated_weight_vector": [
+        0.033331506027696675,
+        0.03342692913782153,
+        0.06671808621745862,
+        0.06679877847429362,
+        0.13323115401516103,
+        0.1331991344179603,
+        0.26670766082461594,
+        0.26658675088499223
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.0018706444952477958,
+          "bias_mc_standard_error": 0.00224800563189279,
+          "five_se_bias_check": true,
+          "mse": 0.015159033744571686,
+          "mse_mc_standard_error": 0.0007118989527696175
+        },
+        "independent_calibration_weight": {
+          "bias": -0.0010969521639404925,
+          "bias_mc_standard_error": 0.0017085160941172888,
+          "five_se_bias_check": true,
+          "mse": 0.008755366008379506,
+          "mse_mc_standard_error": 0.00029381929664608716
+        },
+        "known_looks_precision": {
+          "bias": -0.0011242893956358137,
+          "bias_mc_standard_error": 0.0017063026549120645,
+          "five_se_bias_check": true,
+          "mse": 0.008732758808374859,
+          "mse_mc_standard_error": 0.00029357126432525197
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": 0.0,
+          "bias_mc_standard_error": 0.0,
+          "five_se_bias_check": true,
+          "mse": 0.0,
+          "mse_mc_standard_error": 0.0
+        },
+        "independent_calibration_weight": {
+          "bias": 1.1934897514720432e-18,
+          "bias_mc_standard_error": 9.338810281867306e-19,
+          "five_se_bias_check": true,
+          "mse": 2.616953608433376e-33,
+          "mse_mc_standard_error": 9.632733387625358e-35
+        },
+        "known_looks_precision": {
+          "bias": -9.520162436160718e-18,
+          "bias_mc_standard_error": 7.208187266066429e-19,
+          "five_se_bias_check": false,
+          "mse": 1.6488528230547256e-33,
+          "mse_mc_standard_error": 6.81000708142138e-35
+        }
+      }
+    },
+    {
+      "bias_checks_by_method": {
+        "equal_mean": true,
+        "independent_calibration_weight": false,
+        "known_looks_precision": false
+      },
+      "condition_id": "change_5pct",
+      "condition_useful_under_protocol_rule": false,
+      "factor": "local_change",
+      "level": 0.05,
+      "mean_normalized_estimated_weight_vector": [
+        0.03334989708758486,
+        0.03339287906050878,
+        0.06670085258637495,
+        0.06668475491670493,
+        0.13349481817309652,
+        0.13337807347857553,
+        0.26661668135448124,
+        0.26638204334267296
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": 0.007365787162069862,
+          "bias_mc_standard_error": 0.0022599221669885876,
+          "five_se_bias_check": true,
+          "mse": 0.015370892174855247,
+          "mse_mc_standard_error": 0.0005668874315594689
+        },
+        "independent_calibration_weight": {
+          "bias": 0.008810809388598326,
+          "bias_mc_standard_error": 0.00171861821060493,
+          "five_se_bias_check": false,
+          "mse": 0.008935622374997067,
+          "mse_mc_standard_error": 0.0003081534419851318
+        },
+        "known_looks_precision": {
+          "bias": 0.008926960330637244,
+          "bias_mc_standard_error": 0.0017160166781673733,
+          "five_se_bias_check": false,
+          "mse": 0.00891088562675078,
+          "mse_mc_standard_error": 0.00030742064086215423
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": 0.00607409541875694,
+          "bias_mc_standard_error": 3.389719418355135e-05,
+          "five_se_bias_check": false,
+          "mse": 4.03405454569427e-05,
+          "mse_mc_standard_error": 4.134296029233326e-07
+        },
+        "independent_calibration_weight": {
+          "bias": 0.0061217520135851,
+          "bias_mc_standard_error": 6.462800970635535e-05,
+          "five_se_bias_check": false,
+          "mse": 5.0002009852008925e-05,
+          "mse_mc_standard_error": 1.029868397443426e-06
+        },
+        "known_looks_precision": {
+          "bias": 0.006124755653297259,
+          "bias_mc_standard_error": 6.455383218515984e-05,
+          "five_se_bias_check": false,
+          "mse": 5.0010056364716263e-05,
+          "mse_mc_standard_error": 1.0282163184624983e-06
+        }
+      }
+    },
+    {
+      "bias_checks_by_method": {
+        "equal_mean": false,
+        "independent_calibration_weight": false,
+        "known_looks_precision": false
+      },
+      "condition_id": "change_10pct",
+      "condition_useful_under_protocol_rule": false,
+      "factor": "local_change",
+      "level": 0.1,
+      "mean_normalized_estimated_weight_vector": [
+        0.0334979000934976,
+        0.03338426770910961,
+        0.06678431199369848,
+        0.0667179040105725,
+        0.1331326010082554,
+        0.13317970320894135,
+        0.2665975572366832,
+        0.26670575473924185
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": 0.012341448504621585,
+          "bias_mc_standard_error": 0.002320229162977627,
+          "five_se_bias_check": false,
+          "mse": 0.016297317994019078,
+          "mse_mc_standard_error": 0.0006032125635855852
+        },
+        "independent_calibration_weight": {
+          "bias": 0.01325598816223653,
+          "bias_mc_standard_error": 0.0017312366935627206,
+          "five_se_bias_check": false,
+          "mse": 0.009164265509082163,
+          "mse_mc_standard_error": 0.00028348413799118133
+        },
+        "known_looks_precision": {
+          "bias": 0.01321452978514274,
+          "bias_mc_standard_error": 0.0017278783148506984,
+          "five_se_bias_check": false,
+          "mse": 0.009128328646765362,
+          "mse_mc_standard_error": 0.0002841043542214578
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": 0.012144306749794895,
+          "bias_mc_standard_error": 6.616666785629875e-05,
+          "five_se_bias_check": false,
+          "mse": 0.00016061389221079596,
+          "mse_mc_standard_error": 1.6168805954586524e-06
+        },
+        "independent_calibration_weight": {
+          "bias": 0.012045307349470543,
+          "bias_mc_standard_error": 0.0001222901581909436,
+          "five_se_bias_check": false,
+          "mse": 0.00018993912263151665,
+          "mse_mc_standard_error": 3.821362568278079e-06
+        },
+        "known_looks_precision": {
+          "bias": 0.012039860128784306,
+          "bias_mc_standard_error": 0.0001222452377131094,
+          "five_se_bias_check": false,
+          "mse": 0.00018977498245315036,
+          "mse_mc_standard_error": 3.8221077278010805e-06
+        }
+      }
+    },
+    {
+      "bias_checks_by_method": {
+        "equal_mean": false,
+        "independent_calibration_weight": false,
+        "known_looks_precision": false
+      },
+      "condition_id": "change_20pct",
+      "condition_useful_under_protocol_rule": false,
+      "factor": "local_change",
+      "level": 0.2,
+      "mean_normalized_estimated_weight_vector": [
+        0.03337463928002384,
+        0.03347272634248089,
+        0.0667320744320931,
+        0.06678837785735162,
+        0.1333486519803385,
+        0.1332272851554597,
+        0.2663829516162435,
+        0.2666732933360089
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": 0.0232414311413294,
+          "bias_mc_standard_error": 0.00236390019986201,
+          "five_se_bias_check": false,
+          "mse": 0.017298648562065207,
+          "mse_mc_standard_error": 0.0007033289619349451
+        },
+        "independent_calibration_weight": {
+          "bias": 0.025852639695042177,
+          "bias_mc_standard_error": 0.0018047611126670092,
+          "five_se_bias_check": false,
+          "mse": 0.010436589837913061,
+          "mse_mc_standard_error": 0.00036332998574911007
+        },
+        "known_looks_precision": {
+          "bias": 0.025911169688676343,
+          "bias_mc_standard_error": 0.001801612307712083,
+          "five_se_bias_check": false,
+          "mse": 0.010405563629627055,
+          "mse_mc_standard_error": 0.00036184160892229833
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": 0.024415587183672476,
+          "bias_mc_standard_error": 0.00013488209907535584,
+          "five_se_bias_check": false,
+          "mse": 0.0006506822462957829,
+          "mse_mc_standard_error": 6.6380220406987015e-06
+        },
+        "independent_calibration_weight": {
+          "bias": 0.024584636244921753,
+          "bias_mc_standard_error": 0.0002602773488653632,
+          "five_se_bias_check": false,
+          "mse": 0.000807569489993934,
+          "mse_mc_standard_error": 1.66392637450025e-05
+        },
+        "known_looks_precision": {
+          "bias": 0.024600610664741483,
+          "bias_mc_standard_error": 0.0002599822367612218,
+          "five_se_bias_check": false,
+          "mse": 0.0008078947446088648,
+          "mse_mc_standard_error": 1.6584053644733504e-05
+        }
+      }
+    },
+    {
+      "bias_checks_by_method": {
+        "equal_mean": false,
+        "independent_calibration_weight": false,
+        "known_looks_precision": false
+      },
+      "condition_id": "shift_0p25px",
+      "condition_useful_under_protocol_rule": false,
+      "factor": "registration_shift",
+      "level": 0.25,
+      "mean_normalized_estimated_weight_vector": [
+        0.03340567517822718,
+        0.03348025024745574,
+        0.06680671864587971,
+        0.066836937536172,
+        0.1334370175899548,
+        0.13332544088720802,
+        0.2663902377795227,
+        0.26631772213558014
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.012075978291730122,
+          "bias_mc_standard_error": 0.002228240961807962,
+          "five_se_bias_check": false,
+          "mse": 0.015036037545555075,
+          "mse_mc_standard_error": 0.0004998003056107488
+        },
+        "independent_calibration_weight": {
+          "bias": -0.00959308828532256,
+          "bias_mc_standard_error": 0.0017617998200159166,
+          "five_se_bias_check": false,
+          "mse": 0.009400739221668536,
+          "mse_mc_standard_error": 0.00027753936353639775
+        },
+        "known_looks_precision": {
+          "bias": -0.009412160242844041,
+          "bias_mc_standard_error": 0.0017600649965051167,
+          "five_se_bias_check": false,
+          "mse": 0.009378977307412722,
+          "mse_mc_standard_error": 0.000276831252737458
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": -0.010521006862843092,
+          "bias_mc_standard_error": 0.0005489796324895042,
+          "five_se_bias_check": false,
+          "mse": 0.0010145261174360366,
+          "mse_mc_standard_error": 5.800940934677827e-05
+        },
+        "independent_calibration_weight": {
+          "bias": -0.010113800269293814,
+          "bias_mc_standard_error": 0.0006144354482724737,
+          "five_se_bias_check": false,
+          "mse": 0.0012345041852484607,
+          "mse_mc_standard_error": 6.768059284522924e-05
+        },
+        "known_looks_precision": {
+          "bias": -0.010099850563551907,
+          "bias_mc_standard_error": 0.0006135735668830916,
+          "five_se_bias_check": false,
+          "mse": 0.0012310480748170215,
+          "mse_mc_standard_error": 6.753460824004613e-05
+        }
+      }
+    },
+    {
+      "bias_checks_by_method": {
+        "equal_mean": false,
+        "independent_calibration_weight": false,
+        "known_looks_precision": false
+      },
+      "condition_id": "shift_0p5px",
+      "condition_useful_under_protocol_rule": false,
+      "factor": "registration_shift",
+      "level": 0.5,
+      "mean_normalized_estimated_weight_vector": [
+        0.03341754780166397,
+        0.03336909256532786,
+        0.06669968130248577,
+        0.06675873894349565,
+        0.1331638421473375,
+        0.13348813506583854,
+        0.2668018372427532,
+        0.2663011249310975
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.036837159551503164,
+          "bias_mc_standard_error": 0.002499230370464904,
+          "five_se_bias_check": false,
+          "mse": 0.020089187505340663,
+          "mse_mc_standard_error": 0.0006439825134109993
+        },
+        "independent_calibration_weight": {
+          "bias": -0.035617645313622284,
+          "bias_mc_standard_error": 0.0020985518962502977,
+          "five_se_bias_check": false,
+          "mse": 0.014475972921392905,
+          "mse_mc_standard_error": 0.0004596637927849543
+        },
+        "known_looks_precision": {
+          "bias": -0.035544989962062304,
+          "bias_mc_standard_error": 0.00209695884776699,
+          "five_se_bias_check": false,
+          "mse": 0.014450758302678671,
+          "mse_mc_standard_error": 0.0004595992148900263
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": -0.034376292576229976,
+          "bias_mc_standard_error": 0.0013708576467993264,
+          "five_se_bias_check": false,
+          "mse": 0.006817602303963336,
+          "mse_mc_standard_error": 0.00032186042442905645
+        },
+        "independent_calibration_weight": {
+          "bias": -0.03424181689880216,
+          "bias_mc_standard_error": 0.0014298389516702698,
+          "five_se_bias_check": false,
+          "mse": 0.007303775868243988,
+          "mse_mc_standard_error": 0.0003351694925694737
+        },
+        "known_looks_precision": {
+          "bias": -0.034267283918945624,
+          "bias_mc_standard_error": 0.0014299262929102913,
+          "five_se_bias_check": false,
+          "mse": 0.0073062696674469785,
+          "mse_mc_standard_error": 0.00033496926725859694
+        }
+      }
+    },
+    {
+      "bias_checks_by_method": {
+        "equal_mean": false,
+        "independent_calibration_weight": false,
+        "known_looks_precision": false
+      },
+      "condition_id": "shift_1px",
+      "condition_useful_under_protocol_rule": false,
+      "factor": "registration_shift",
+      "level": 1.0,
+      "mean_normalized_estimated_weight_vector": [
+        0.03346570556943388,
+        0.03349305712934456,
+        0.06669591244754469,
+        0.0668303365475252,
+        0.13327070348336553,
+        0.13341904328991763,
+        0.26630962971657485,
+        0.2665156118162935
+      ],
+      "methods": {
+        "equal_mean": {
+          "bias": -0.07327879548411162,
+          "bias_mc_standard_error": 0.003449839923608092,
+          "five_se_bias_check": false,
+          "mse": 0.04106206696766461,
+          "mse_mc_standard_error": 0.0011462705581015064
+        },
+        "independent_calibration_weight": {
+          "bias": -0.07370772996582019,
+          "bias_mc_standard_error": 0.0031864310341215073,
+          "five_se_bias_check": false,
+          "mse": 0.035882704319617036,
+          "mse_mc_standard_error": 0.001054217804701849
+        },
+        "known_looks_precision": {
+          "bias": -0.07366663631843748,
+          "bias_mc_standard_error": 0.0031857072165530913,
+          "five_se_bias_check": false,
+          "mse": 0.03586281598479866,
+          "mse_mc_standard_error": 0.0010542010751553963
+        }
+      },
+      "noise_free_structural_error": {
+        "equal_mean": {
+          "bias": -0.07608696255284268,
+          "bias_mc_standard_error": 0.0027500571207902135,
+          "five_se_bias_check": false,
+          "mse": 0.02847010555917696,
+          "mse_mc_standard_error": 0.0009665805640124646
+        },
+        "independent_calibration_weight": {
+          "bias": -0.07596572959737265,
+          "bias_mc_standard_error": 0.0028030110327424843,
+          "five_se_bias_check": false,
+          "mse": 0.02933354775143972,
+          "mse_mc_standard_error": 0.0009710262011758191
+        },
+        "known_looks_precision": {
+          "bias": -0.07596320543329024,
+          "bias_mc_standard_error": 0.0028024839328239064,
+          "five_se_bias_check": false,
+          "mse": 0.02932430324471497,
+          "mse_mc_standard_error": 0.0009708974012564943
+        }
+      }
+    }
+  ],
+  "replicates_per_condition": 3000,
+  "run_id": "l3_change_shift_mc_20261216_v1",
+  "seed": 20261221,
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "useful_condition_count": 1
+}

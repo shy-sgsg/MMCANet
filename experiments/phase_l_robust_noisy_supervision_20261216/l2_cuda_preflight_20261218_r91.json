@@ -1,0 +1,82 @@
+{
+  "active_l2_processes": [],
+  "best_selection_psnr_db": 30.15946901589632,
+  "best_selection_step": 3500,
+  "commit": "f41ade96b80b12a0a879a99dbd0742e75c399e36",
+  "cuda_available": false,
+  "cuda_device_count": 0,
+  "device_nodes": [
+    "/dev/nvidia-caps"
+  ],
+  "durable_resume_completed_updates": 3500,
+  "evaluation_accessed": false,
+  "filesystem_free_bytes": 22474235904,
+  "manifest_completed_updates": 3500,
+  "matrix_status_previously_present": false,
+  "nvidia_smi_output": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "nvidia_smi_returncode": 9,
+  "resume_checkpoint_sha256": "690714781fa6a628f13c193e6fbbf48f3f5b97302b33459815c78439e6058d20",
+  "run_status": "training",
+  "selection_log_latest_update": 3500,
+  "selection_log_sha256": "3d39126162b5aaf0e9a2637ffc4f155b609ef35706774b88b90849838435fb82",
+  "source_hash_checks": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": {
+      "match": true,
+      "sha256": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243"
+    },
+    "scripts/phase_k_models.py": {
+      "match": true,
+      "sha256": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e"
+    },
+    "scripts/phase_k_training.py": {
+      "match": true,
+      "sha256": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f"
+    },
+    "scripts/phase_l_data.py": {
+      "match": true,
+      "sha256": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293"
+    },
+    "scripts/phase_l_metrics.py": {
+      "match": true,
+      "sha256": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea"
+    },
+    "scripts/phase_l_models.py": {
+      "match": true,
+      "sha256": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d"
+    },
+    "scripts/phase_l_multireference_runner.py": {
+      "match": true,
+      "sha256": "efb0d487b18077add7180079e91a8d70b88690feb043696e3b979a60c3bdf701"
+    },
+    "scripts/phase_l_robustness_runner.py": {
+      "match": true,
+      "sha256": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce"
+    },
+    "scripts/phase_l_runner.py": {
+      "match": true,
+      "sha256": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3"
+    },
+    "scripts/phase_l_screen_writer.py": {
+      "match": true,
+      "sha256": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be"
+    },
+    "scripts/phase_l_supervision.py": {
+      "match": true,
+      "sha256": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f"
+    },
+    "scripts/phase_l_training.py": {
+      "match": true,
+      "sha256": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+    }
+  },
+  "source_hash_closure_matches": true,
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "torch_cuda_build": "12.8",
+  "training_log_latest_update": 3600,
+  "training_log_sha256": "4ee6a5710beaf28bd4e8f19737f3dcb983a314b39b9e20b98607e020b6b9f169",
+  "分支": "codex/phase-l-robust-noisy-supervision",
+  "时间": "2026-12-18T08:29:18+08:00",
+  "阶段": "L2 多参考监督矩阵中断核验"
+}

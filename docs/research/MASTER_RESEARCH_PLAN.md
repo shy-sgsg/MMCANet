@@ -1,5 +1,47 @@
 # 总研究计划
 
+## 2026-12-30 07:56 CST Phase L最终执行状态与下一步
+
+Phase L的L0–L6运行、正式评价和报告已结束；最终裁决为 **REFINE**。L6 v1a完成7方法×3配对seed的21/21 run（每stage 20,000 updates，27个stage），训练退出，独立checkpoint/source closure审计通过。唯一评价完成42/42 bundle，覆盖512 evaluation groups与4,096 stress groups；project test未访问。
+
+冻结统计不支持当前含噪监督非劣或随机M8晋级：EDSR noisy-M1相对clean-M1的nominal ΔPSNR为−1.0930 dB（p05/p95 −1.8848/−0.3535，非劣界−0.15 dB）；随机M8在压力cohort相对fixed-M8为−0.3743 dB，质量与容量匹配门均失败。SSIM、绝对偏差、亮区积分及边缘幅值护栏通过，但不能抵消主门失败。研究限于程序化normalized intensity与固定合成场景组，不代表真实定标SAR或跨地理泛化。证据和解释见[最终报告](PHASE_L_RESEARCH_REPORT.md)、[状态](CURRENT_STATE.md)和[决策](DECISION_LOG.md)。
+
+后续只在新的、预登记且source groups可核验的development cohort上诊断监督差距与M8权衡；不得将已访问L6 evaluation/stress用于模型选择。project test继续封存。任何新GPU矩阵启动前先解决系统盘仅约4.4 GiB可用的问题并冻结资源方案。
+
+## 2026-12-21 18:36 CST Phase L执行状态
+
+L4 v3a四臂及512组一次性evaluation已完成，独立审计通过；conditioned在selected combined input下高于fixed 9.148 dB、名义输入低0.891 dB，继续作为L6待验证候选。L5 v1z正在CUDA串行训练：VV EDSR-M1已完成5,000 updates（1,602.6秒），VV EDSR-M3到900/5,000；项目test和开发像元未访问。保持冻结队列，L5全部stage和一次开发报告完成后再进入L6 v1a三seed正式验证。
+
+
+## 2026-12-21 18:08 CST Phase L执行状态
+L4 v3a四臂均按20,000 updates/batch64完成，冻结哈希与训练记录通过独立审计；一次性`evaluation_l4`覆盖512组，结果显示条件训练在selected combined input下显著优于fixed，但名义条件低0.891 dB。该发现是单seed受控合成的鲁棒性信号，不晋级方法。
+
+L5 v1z真实RTC探索screen已在CUDA启动，VV EDSR-M1截至18:06为1,100/5,000；所有项目test与L6 sealed cohort flags为false。L5队列完成并报告后，才进入L6 v1a三seed正式训练及一次性evaluation/stress。每个阶段按协议冻结checkpoint、输入和source hash；最终通过正式门槛后才裁决总体研究方向。
+
+
+## 2026-12-21 15:18 CST Phase L连续状态
+
+L4 v3a四臂组合screen仍按冻结队列串行运行；fixed/random已完成，conditioned到13,600/20,000步，loss、梯度与LR均有限，RRNS尚未启动。L4 evaluation_l4尚未打开。L6正式runner与分析器覆盖development baseline冻结选择、7方法×3配对seed矩阵、可恢复的一次性evaluation/stress逐组推理及预登记paired bootstrap/gate；14项CPU隔离定向测试和`py_compile`通过。测试发现并修正逐组记录行数检查的双倍计数，以及evaluation完成后的重复恢复入口状态处理。L6 v1a在任何L6像元访问前修正了不会影响推理输入的参考相关stress strata，方法、seed、development/evaluation角色及晋级门保持不变。L6 development/evaluation/stress/test像元均未读；L5 v1z仍排在L4 evaluation_l4之后。
+
+## 2026-12-21 11:08 CST Phase L最新执行顺序
+
+L4 v3单因素screen与因素分析已完成；四臂v3a组合screen正在CUDA串行训练，当前fixed arm为9,100/20,000 updates，step9,000 clean-development Selection为30.3859374970 dB。evaluation_l4仍须等四臂checkpoint与独立审计全部通过后才一次性读取。L4/L5相关四个测试文件共20项通过；pytest导入路径由新增`tests/conftest.py`固定到Phase L worktree。L5真实RTC十stage训练仍排在evaluation_l4之后。L6 v1正式协议已冻结且结构校验通过；development/evaluation/stress/test仍未访问。
+
+## 2026-12-21 10:13 CST Phase L 连续执行状态
+
+L4 v3单因素screen已完成25/25臂且25项独立完整性审计均PASS。冻结分析覆盖256个development组，v3a规则选中`looks=1`与`intensity_scale=0.6`；两项均只支撑development screen层面的组合选择。四臂×20,000 updates的组合screen已启动，数据银行构造完毕，当前fixed臂到3,800步（loss 0.004029、gradient norm 0.012512、LR 0.000274均有限），clean-development Selection step3,500为29.7750 dB。其余三臂依runner串行执行；所有封存评价角色仍未访问。
+
+执行顺序保持：组合四臂训练→逐臂独立审计与checkpoint冻结→唯一一次`evaluation_l4`→按准入条件运行L5 v1z→L6独立评价与结构/辐射/效率护栏→研究报告与最终裁决。L4因子分析图已检查；L2/L3新增4张PNG/PDF报告图已用中文字体重绘并检查PDF，manifest SHA256为`16dde7077951a8617efb5ce1393cbefc8fa0f2ca3c30cdc6fa0b1a7cab0c1e61`；指标、图件和决定证据见[实验登记](EXPERIMENT_REGISTRY.md)、[Phase L报告](PHASE_L_RESEARCH_REPORT.md)及决策D-2026-12-21-247至249。
+
+## 2026-12-19 Phase L 执行计划与状态
+
+- Phase K 终态保持`CONTINUE_NOISY_SUPERVISION`；Phase L L0与初始L1 development矩阵已完成。L1六臂共同预算20,000 updates，seed20261217、batch64；末段OLS斜率全部低于+0.02 dB/1,000 updates，冻结规则决定不延长。各臂best Selection及限制见[当前状态](CURRENT_STATE.md)与[收敛JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/convergence_decision_20261218_v1.json)。
+- L1 best Selection中noisy相对同架构clean分别低0.3082/0.6767/0.3525 dB。结果来自单seed、已反复使用的development，仅用于选研究候选，不构成泛化或阶段晋级证据。
+- 已冻结L2/L3/L4 development与evaluation cohort分配；L2以EDSR-Joint运行8臂共同20k预算并使用独立`development_l2`组。clean控制best 30.6747776344 dB（step7,500）；M=1 best/final 29.9586339891/29.0744060725 dB；M=2 fixed best/final 30.2675801367/29.9045537785 dB（step7,500/20,000）；M=2 dynamic best/final 30.5667045340/30.5068345293 dB（step7,500/20,000），相对clean best低0.1080731004 dB，均为单seed development观察。M=2 dynamic完整性审计通过。M=4 fixed完成20,000步，best/final为30.4935364/30.3330763 dB（step7,500/20,000），best相对clean控制低0.1812412 dB，独立完整性审计通过。M=4 dynamic完成20k，best/final 30.5909923/30.4907661 dB，best相对clean控制−0.0837853 dB、较M=4 fixed best高0.0974559 dB；审计通过。M=8 fixed完成20,000步，best/final 30.5655648/30.4743661 dB（best step7,500），相对clean best低0.1092 dB，独立完整性审计通过；L2八臂矩阵已完成，M=8 dynamic best/final 30.5670677/30.5004034 dB（best step11,000），相对clean best低0.1077100 dB，独立审计通过。固定32组train batch的64-draw梯度诊断已完成并归档；结果仅为单seed development与条件梯度方差观察。用户已取消GPU小时硬上限；后续按冻结队列串行执行。
+- L2八臂及L3六臂筛选完成。L3 v1a逐组评价覆盖256个development_l3组×12个best/final checkpoint，A–F各组主PSNR均256/256有限；final 8-reference equal相对single mean差+0.1361 dB，95% group-bootstrap CI [+0.1123,+0.1626]，median差+0.0821 dB。median/RRNS/RRNS-mask相对single明显较低，与target-bias audit观测一致；oracle略高于single但不可推理。均为单seed、已用于checkpoint选择的development证据，不构成晋级或泛化结论。下一步按冻结L4 v3/v3a执行。
+- L4 v3/v3a已预冻结；CUDA单因素screen唯一矩阵`l4_v3_single_factor_seed20261220_u10000_b64_v1`正在运行，anchor+8因素×3模式共25臂，EDSR-Joint、seed20261220、每臂10k、batch64。固定anchor已完成并通过独立完整性审计；best step8,500、clean-development_l4 nominal PSNR 30.5052281 dB。首轮审计器把Selection类别字符串误按数值解析，失败记录保留，修订审计v1a通过。`random_looks`与`conditioned_looks`均完成并通过独立审计，best分别为30.222504/30.227531 dB，耗时3,433.83/3,447.51秒；仅属单臂development记录。`rrns_looks`已完成并通过独立审计v1a（13项检查全通过；best step5,000，26.3129955 dB，耗时3,347.51秒）。首轮审计器字段错误及修订审计均保留。`random_psf_sigma`完成并通过独立审计v1（13项检查全通过；best step9,000、30.4998054 dB、3,434.60秒）。`conditioned_psf_sigma`完成并通过独立审计v1（13项检查全通过；best step9,000、30.4846168 dB、3,449.59秒）。`rrns_psf_sigma_s20261220`已完成10,000步（best step7,000；Selection PSNR 26.4518904 dB；3,347.39秒），独立审计v1b 13项全通过，首轮审计器错误均留档。`random_intensity_scale_s20261220`完成10,000步（best step4,000；Selection 26.3659994 dB；3,792.51秒），独立审计v1的13项检查全通过。`conditioned_intensity_scale_s20261220`完成10,000步（best step5,000；Selection 29.88135695 dB；12,630.17秒），独立审计v1的13项全通过；峰值分配/保留显存约521/893 MB。矩阵完成10/25臂；`rrns_intensity_scale_s20261220`完成10,000步，best step2,000、Selection 25.6780303 dB、elapsed 12,584.60秒、峰值分配/保留显存525,578,240/897,581,056 bytes，独立完整性审计13/13项通过。该单臂development Selection不作因素间比较。共享GPU记录见D-2026-12-19-138/140及D-2026-12-19-142；训练进度见D-2026-12-19-143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165。`random_input_noise_spatial_sigma_s20261220`后续完成10,000 updates（best step6,500、29.5583001524 dB）；恢复过程、早期日志与恢复后checkpoint核验见相邻恢复记录和实验登记。本次训练会话返回143；resume_state在6,500步，6,600与6,700步的loss、gradient_norm、learning_rate及target字段与原日志备份一致，elapsed因恢复延长。恢复记录见[恢复JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_single_factor_seed20261220_u10000_b64_v1/runs/random_input_noise_spatial_sigma_s20261220/recovery_20261219/recovery.json)。 9,500步checkpoint哈希与manifest一致。因素筛选门槛、配对输入、参考目标诊断与组合协方差约束均沿用冻结协议；L4 evaluation仅可在四臂组合checkpoint全部冻结后访问一次。GPU为RTX3050 Laptop 4 GiB；test/L6/stress封存。
+- L5 v1q–v1t已完成24个STAC候选中的12组metadata筛选、WorldCover 2021辅助类别多样性核验，以及12组×4时相×VV/VH共96个256² RTC窗口读取。独立审计96/96资产哈希/值域/网络边界通过、12/12组像素网格对齐；v1u描述统计和v1w图件完成。v1x将8个地理组/64项资产指定为探索训练，4组/32项指定为探索开发，并绑定全部样本hash；全部12组已读取，不存在untouched holdout。v1y只用训练组冻结VV/VH全局p99.9尺度42.8465253/8.03979567（各32项资产、共2,097,152像元，开发像元读取为0，不裁剪）；v1z的2×2线性块平均、M1/M3/RRNS及DN→SR目标、六种基线/方法、每stage 5,000步和冻结checkpoint后一次开发组M3 pseudo-target报告均已冻结，16项相关CPU测试通过。尚无L5模型训练；待L4单因素screen、组合screen与一次性evaluation_l4完成后再启动。空间Pearson与时序CV仍混合地物场景、变化、配准及测量效应，不代表噪声相关或clean reference。
+- 当前test/evaluation/stress均未访问；新增状态与执行证据见[Phase L报告](PHASE_L_RESEARCH_REPORT.md)、[实验登记](EXPERIMENT_REGISTRY.md)和[cohort协议](../../protocols/phase_l/phase_l_auxiliary_cohorts_v1.json)。
 
 ## 2026-12-15 Phase K 队列快照
 

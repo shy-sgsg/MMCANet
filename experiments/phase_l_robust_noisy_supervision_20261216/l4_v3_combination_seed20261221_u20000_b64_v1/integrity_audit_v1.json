@@ -1,0 +1,110 @@
+{
+  "arms": [
+    {
+      "checkpoint_sha256": "df82cce50536d17e58db8e4d1bf5745106b83eb32ff9ecb168c296aec86aac02",
+      "completed_updates": 20000,
+      "config_sha256": "900e575c1f4fbaa749f61d1ae9b20354dd42109171d504782eb1132690a4f5cf",
+      "finite_train_log_values": true,
+      "freeze_sha256": "0e1edb5e59d98ded6981bde7ffaf73ad210b0855657f944a1a3d0778244920bc",
+      "manifest_sha256": "77353553a191da914779a44a4c7ad3a231091488a8efe04c6ac9457e4cbb95ac",
+      "mode": "fixed",
+      "run_id": "fixed_s20261220",
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 201,
+      "update_first": 1,
+      "update_last": 20000
+    },
+    {
+      "checkpoint_sha256": "501067556084eee5ef331b940f2cd45ea965fd2fb31fc61db6d710a15dbdd3a9",
+      "completed_updates": 20000,
+      "config_sha256": "cb640c1c6c15378823b42d28cec8180ece62eb2aa2512e22437c990406004336",
+      "finite_train_log_values": true,
+      "freeze_sha256": "e69096718213a1752ba0542f270818be0361f27081e1776672d91b05632d4bab",
+      "manifest_sha256": "a82bd179e43bf12c62446956e92ebf5e303a074858eda75e280385a55243a41c",
+      "mode": "random",
+      "run_id": "random_s20261220",
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 201,
+      "update_first": 1,
+      "update_last": 20000
+    },
+    {
+      "checkpoint_sha256": "b8812b85e6a7baad44b6b19f9bc493f56d623d8e613e14519b91f44bf33ac7e8",
+      "completed_updates": 20000,
+      "config_sha256": "65cdf39e407ce998e01a414dab407f35904329edd5e7de65b5d0821cf09a8b10",
+      "finite_train_log_values": true,
+      "freeze_sha256": "5dce2d360f7cf28e9539a126b3c9abbdc945340ed95b2f6751f0e35176b1af91",
+      "manifest_sha256": "7fc2f1bbb6cbd5884f890a415084a73623d4fd5db096ccd4c4ddccd88b955ac0",
+      "mode": "conditioned",
+      "run_id": "conditioned_s20261220",
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 201,
+      "update_first": 1,
+      "update_last": 20000
+    },
+    {
+      "checkpoint_sha256": "4c5cd54688756bcf78e262bd720c6f9a212e0a3cf693837ae2e8c7a3d5276e91",
+      "completed_updates": 20000,
+      "config_sha256": "e54901b0f0bfec0e04986f4842d28ec799c1d1ae1b1a1ee901a2c452d476f11e",
+      "finite_train_log_values": true,
+      "freeze_sha256": "c8ed7dfa66a0d92bb274feeec231414e76a3833d1d4e9ee8b7339ac202e5a85b",
+      "manifest_sha256": "221e896d0707e3495e50742972375e1738fc2a70019a8e1667246f4f7123eef2",
+      "mode": "rrns",
+      "run_id": "rrns_s20261220",
+      "status": "complete",
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "train_log_rows": 201,
+      "update_first": 1,
+      "update_last": 20000
+    }
+  ],
+  "audit_status": "PASS",
+  "checks": [
+    "四臂20,000 updates及201行训练日志",
+    "训练损失/梯度/学习率/耗时有限",
+    "checkpoint/config/manifest/freeze哈希绑定",
+    "所有训练与评价test flags为false",
+    "evaluation_l4覆盖512组×2条件×4方法且4096条唯一有限记录",
+    "L6 evaluation与stress未访问"
+  ],
+  "combination_amendment_sha256": "95bcf464ab221b279681d291127f66be8991e3657a141002f9acb2089c6e3041",
+  "combination_config_sha256": "bf935cd45389123370126e18121e777de75ab79b2cd60028988c6ef2abf401ea",
+  "combination_results_sha256": "85ab2620fbc7ade7138e503a310225486e0a5c290697fe5d55fb7cce1f07f565",
+  "created_utc": "2026-12-21T10:12:46+00:00",
+  "evaluation": {
+    "conditions": [
+      "nominal",
+      "selected_combined_input"
+    ],
+    "groups": 512,
+    "inputs_manifest_sha256": "3fd956cc0b7689a8808fc086d169eb9010c0fe8f30f0dd57e548f7990f766a39",
+    "l6_evaluation_accessed": false,
+    "methods": [
+      "fixed",
+      "random",
+      "conditioned",
+      "rrns"
+    ],
+    "per_group_metric_rows": 4096,
+    "per_group_metrics_sha256": "cdf8d989d741c29ad8b6a0936403d7dfc3b2393cbadb2398c29c660c526233ad",
+    "status": "evaluation_complete",
+    "stress_accessed": false,
+    "summary_sha256": "06ff4b46746b40eae0a4696cb021909cc27345ee3865eefc35ac20080ccad969",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "factor_decision_sha256": "92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7",
+  "l6_evaluation_accessed": false,
+  "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_manifest_sha256": "e98ab20d60e5325306b47117eaf3af4c46cc8243fb5db8826f5219371e97f76a"
+}

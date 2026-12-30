@@ -1,5 +1,37 @@
 # 实验登记
 
+## Phase L（2026-12-16起；L1–L5探索已运行，L6正式训练中）
+
+| 实验/设施 | 状态 | 证据与边界 | 权威记录 |
+|---|---|---|---|
+| L0 Phase K只读审计与虚拟流水线 | `COMPLETE` | Phase K审计228项；虚拟训练—freeze—推理—逐组结果—配对统计—绘图链完成；不改历史gate | [L0审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l0_phase_k_audit.json)、[测试](../../tests) |
+| L1六臂development matrix | `COMPLETE_CONVERGED_AT_20K` | seed20261217，A–F及级联两阶段20k/arm；best clean-development Selection dB：A 30.4336、B 30.1254、C 30.7539、D 30.0772、E 30.6843、F 30.3318。斜率0.00553/0.00087/0.00083/−0.00964/0.01986/0.01027/−0.01808/0.00266，均低于+0.02门槛。单seed、重复development，仅探索性 | [matrix](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/)、[convergence JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/convergence_decision_20261218_v1.json) |
+| L1 Selection曲线 | `COMPLETE` | PNG/PDF、summary CSV与哈希manifest由clean-development日志生成；曲线生成器改为读取权威`matrix_results.json`，未访问evaluation/test | [曲线目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_training_curves_20261218_v1/)、[脚本](../../scripts/phase_l_training_curves.py) |
+| L1 stage1目标哈希字段 | `LEGACY_METADATA_MISBINDING_DISCLOSED` | E/F stage1角色为clean-development LR，旧manifest的target fingerprint继承clean-HR hash；斜率与选择日志角色通过，收敛JSON逐臂披露错绑；未改历史run文件 | [收敛JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/convergence_decision_20261218_v1.json)、[runner](../../scripts/phase_l_runner.py) |
+| L2 cohort与reference matrix | `COMPLETE` | seed20261219、EDSR-Joint、8臂×20k、batch64。M=8 dynamic best/final 30.5670677/30.5004034 dB（step11,000/20,000），相对clean best低0.1077100 dB；完整性审计通过。固定32个train group、每臂64次CUDA/FP32 reference draw梯度诊断完成；迹值M1 7.095e-6、M2 fixed/dynamic 3.043e-6/2.642e-6、M4 fixed/dynamic 8.712e-7/8.912e-7、M8 fixed/dynamic 1.845e-17/1.475e-17。均为单seed development观察，不自动晋级；test/evaluation/stress未访问 | [L2协议](../../protocols/phase_l/phase_l_l2_reference_screen_v1.json)、[矩阵](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/matrix_status.json)、[M8 dynamic审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/runs/m8_dynamic_s20261219/integrity_audit_20261219.json)、[梯度诊断](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/gradient_variance_20261219.json) |
+| L2 reference-draw梯度方差 | `COMPLETE_CUDA` | 固定32组输入、64次reference draw、FP32下固定32个train group、每臂64次reference draw；实际迹值见L2 matrix记录，诊断只隔离固定batch/模型下的参考抽样差异，不等同于完整训练梯度噪声 | [结果](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/gradient_variance_20261219.json)、[溯源](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_multireference_seed20261219_u20000_b64_v1/gradient_variance_provenance_20261219.json)、[脚本](../../scripts/phase_l_gradient_variance.py) |
+| L3 RRNS target-bias审计 | `COMPLETE_CPU_AUDITED` | 1,024个train group，6方法、6,144逐组记录；输出哈希、组覆盖、有限值及L2 input/reference-bank哈希闭合通过。equal mean近乎无偏/MSE 0.002660；median/RRNS呈负bias；RRNS mask排除13.6614%；oracle不可推理。仅train角色，保护集合未访问 | [审计manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_target_audit_20261219_v1/target_audit_manifest.json)、[summary](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_target_audit_20261219_v1/target_summary.json)、[逐组CSV](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_target_audit_20261219_v1/target_metrics_per_group.csv) |
+| L3 RRNS模型screen与配对分析 | `COMPLETE_DEVELOPMENT_ONLY` | 六臂各5,000 updates、独立审计PASS。final clean-development_l3 mean PSNR A–F为30.1965/30.3327/26.1905/26.3921/26.5089/30.3071 dB；v1a分析覆盖256个development_l3 group和12个best/final checkpoint，全部主PSNR 256/256有限。final B−A差+0.1361 dB，95% group-bootstrap CI [+0.1123,+0.1626]；C/D/E显著较低，F oracle不可推理。单seed、被用于checkpoint选择的development，不晋级 | [L3训练矩阵](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/)、[v1a分析协议](../../protocols/phase_l/phase_l_l3_analysis_addendum_v1a.json)、[分析manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1a/analysis_manifest.json)、[逐组结果](../../experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_model_screen_analysis_seed20261220_v1a/)
+| L2/L3 CPU机制Monte Carlo | `COMPLETE_CPU_ONLY` | 独立同质Gamma下looks估计支持候选；当前RRNS权重/mask偏差风险与局部变化、错位bias gate失败已登记，不作网络或SAR效果主张 | [L2 MC](../../experiments/phase_l_robust_noisy_supervision_20261216/l2_reference_variance_mc_20261216_v1/)、[研究报告](PHASE_L_RESEARCH_REPORT.md) |
+| L2/L3 Phase L报告汇总图 | `COMPLETE_VISUALLY_CHECKED` | 从L2 `matrix_results.json`及8份Selection日志、L3 `metric_summary.csv`和256组配对bootstrap生成；4张PNG/PDF，WenQuanYi Zen Hei嵌入并实际渲染核查。均为development描述性证据，不触碰L4/L6/stress/test。manifest SHA256 `16dde7077951a8617efb5ce1393cbefc8fa0f2ca3c30cdc6fa0b1a7cab0c1e61` | [图件目录](../../experiments/phase_l_robust_noisy_supervision_20261216/phase_l_results_and_cost_figures_20261221_v5/)、[生成脚本](../../scripts/phase_l_summary_figures.py) |
+| L4 v3单因素screen与v3a组合screen | `RUNNING_GPU_COMBINATION` | 冻结v3/v3a；single-factor矩阵anchor+8因素×3模式25/25完成、25项独立审计PASS；development factor analysis覆盖256组并选中`looks=1`、`intensity_scale=0.6`。组合run `l4_v3_combination_seed20261221_u20000_b64_v1` 四臂各20,000 updates、batch64、seed20261220、CUDA；数据银行完成；fixed臂至step3,800/20,000，step3,500 Selection 29.7750 dB，step3,800 loss/gradient/LR有限。analysis decision SHA256 `92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7`。analysis图已视觉检查；test/evaluation_l4/L6/stress均未访问。 | [v3协议](../../protocols/phase_l/phase_l_l4_screen_v3.json)、[v3a补充](../../protocols/phase_l/phase_l_l4_combination_amendment_v3a.json)、[组合run](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_combination_seed20261221_u20000_b64_v1/)、[factor analysis](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_factor_analysis_20261221_v1/) |
+| L5 STAC多地理组候选筛选v1q | `PASS_METADATA_ONLY_12_GROUPS` | 24候选中选12组；每组4日期、同平台/轨道方向/relative orbit/IW/VV-VH，地理组至少500km、实际最近1,778km；来源platform+absolute-orbit键跨组唯一；该步未请求COG资产 | [v1q协议](../../protocols/phase_l/phase_l_l5_mpc_geography_candidate_screen_v1q.json)、[元数据](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_metadata.json)、[独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_independent_audit.json) |
+| L5 WorldCover 2021辅助地类核验 | `PASS_12_GROUP_DIVERSITY_ANCILLARY` | v1r Iowa跨瓦片边界失败保留；v1s成功组合12站点/13瓦片段，全部有效，urban/agriculture/forest/water broad class diversity通过；2021地图仅辅助分类，不是2026地面真值，候选ID不是标签 | [v1r结果](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1r/worldcover_site_manifest.json)、[v1s独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_worldcover_landcover_validation_20261218_v1s/worldcover_independent_audit.json) |
+| L5 Planetary Computer RTC读取v1t | `PASS_96_ASSETS_12_ALIGNED_GROUPS` | 12组×4日期×VV/VH共96个256² float32窗口；96/96有效比例100%，12/12组网格对齐；独立hash/mask/range/network审计通过；TCP 190,740,747 bytes、零重试。源为GRD-derived RTC gamma-naught；无clean reference或恢复指标 | [v1t协议](../../protocols/phase_l/phase_l_l5_mpc_sentinel1_12group_window_read_v1t.json)、[独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t/sentinel1_independent_audit.json) |
+| L5多时相/局部变化探索v1u | `COMPLETE_EXPLORATORY_NOT_A_FORMAL_GATE` | 144个同组同极化日期对，所有Pearson r均可定义；VV日期对r中位数0.668（范围0.104–0.983），VH 0.819（0.242–0.990）；四时相像素CV与90m局部CV随站点变化。空间像素相关不等于噪声相关，变化混合场景/配准/测量因素；未训练 | [冻结方案](../../protocols/phase_l/phase_l_l5_temporal_stability_exploratory_v1u.json)、[manifest与CSV](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_exploratory_20261218_v1u/analysis_manifest.json) |
+| L5探索性group role v1x | `FROZEN_8_TRAIN_4_DEVELOPMENT_NO_TEST` | 按candidate_id整组分配，8组/64资产train、4组/32资产development，96个样本hash绑定。12组均已在资格分析中读取像元，因此无untouched holdout，不用于正式泛化或test主张 | [v1x协议](../../protocols/phase_l/phase_l_l5_real_data_group_roles_v1x.json)、[role manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_real_data_group_roles_20261218_v1x/group_role_manifest.json) |
+| L5中文统计图件v1v/v1w | `V1W_PASS; V1V_FONT_LOOKUP_FAILURE_PRESERVED` | v1v在输出创建和CSV读取前因字体族名解析失败；错误记录保留。v1w绑定Noto字体文件，只从v1u CSV重绘两图、未改统计值，并完成视觉检查 | [v1v失败记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_figure_rerender_20261218_v1v_failure.json)、[v1w图件/manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_temporal_stability_figure_rerender_20261218_v1w/) |
+| L5 Planetary Computer四时相×双极化RTC窗口 | PILOT_COMPLETE_SINGLE_GEO_GROUP | 按冻结v1p读取4日期×VV/VH共8个256² float32窗口；EPSG:32632、10m、NoData −32768；窗口网格差0，值域/传输边界通过；仅一个候选站点，未验证clean reference、时序噪声相关、独立土地覆盖或12组来源独立性 | v1p协议、pilot_group_manifest.json、grid_value_audit_v2_window_grid.json及受控读取器 |
+| 新增软件/数据核验 | PASS_FOR_L5_PILOT_SCOPE | L5受控读取器与窗口审计器py_compile通过；v1p 8项manifest、样本hash、shape/dtype/NoData/有限非负值、网格及TCP预算审计通过；本次未运行pytest，软件链通过不等于真实SAR资格或模型结论 | phase_l_l5_mpc_window_probe_v1p.py、phase_l_l5_mpc_grid_audit_v1p.py及grid_value_audit_v2_window_grid.json |
+| 新增软件验证 | `PASS` | 收敛/曲线6项；数据/多参考/梯度方差15项；L2恢复2项；L3 target audit 1项、注册development角色评价5项；L4 v3/v3a组合12项；Python编译通过。软件验证不替代模型/真实SAR结论 | [`tests/test_phase_l_l2_resume.py`](../../tests/test_phase_l_l2_resume.py)、[`tests/test_phase_l_l3_target_audit.py`](../../tests/test_phase_l_l3_target_audit.py)、[`tests/test_phase_l_evaluation.py`](../../tests/test_phase_l_evaluation.py)、[`tests/test_phase_l_l4_combination_v3.py`](../../tests/test_phase_l_l4_combination_v3.py) |
+| L5时序统计软件验证 | `PASS` | 新增4项CPU测试覆盖常量场局部CV、NoData邻域排除、共同有效mask Pearson、最小样本失败策略；分析器/v1t审计器/v1w渲染器`py_compile`通过。v1u首次图件的字体警告与v1v字体族解析失败均留档 | [测试](../../tests/test_phase_l_l5_temporal_stability_v1u.py)、[分析器](../../scripts/phase_l_l5_temporal_stability_v1u.py)、[审计器](../../scripts/phase_l_l5_mpc_sentinel1_audit_v1t.py) |
+| L5角色登记器验证 | `PASS` | 新增4项CPU测试验证12组互斥覆盖、64/32资产计数、无test角色与hash fail-closed；登记器`py_compile`通过。脚本仅读manifest/hash，不读NPZ像元 | [测试](../../tests/test_phase_l_l5_real_data_roles_v1x.py)、[登记器](../../scripts/phase_l_l5_real_data_roles_v1x.py) |
+| L5训练组全局尺度与目标构造v1y | `CALIBRATION_COMPLETE; TRAIN_ROLE_ONLY` | v1y冻结后仅读8个train组/64项资产；逐极化池化各32项资产×65,536像元。VV p99.9尺度42.8465253296、p50 0.2096345；VH尺度8.0397956743、p50 0.0473726。开发资产只检查metadata、像元读取数0；不裁剪RTC长尾 | [v1y协议](../../protocols/phase_l/phase_l_l5_train_scale_target_construction_v1y.json)、[校准清单](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_global_scale_calibration_20261218_v1y/calibration_manifest.json)、[校准器](../../scripts/phase_l_l5_train_scale_calibration_v1y.py) |
+| L5真实RTC受控恢复探索screen v1z | `FROZEN_IMPLEMENTED_CPU_VALIDATED_WAITING_FOR_L2_GPU` | 冻结2×2线性强度块平均、M1最近时相/M3三参考均值/RRNS、DN→SR noisy两阶段、VV/VH分开建模、每stage 5k updates/batch64与final checkpoint后一次开发组M3 noisy-target一致性报告；没有clean reference，开发组非untouched。runner有L2完成与CUDA前置检查、step checkpoint不可覆盖及resume。当前未启动训练 | [v1z协议](../../protocols/phase_l/phase_l_l5_real_rtc_screen_v1z.json)、[训练/评价runner](../../scripts/phase_l_l5_real_rtc_screen_v1z.py)、[CPU测试](../../tests/test_phase_l_l5_real_rtc_screen_v1z.py) |
+| L5 v1x–v1z定向CPU验证 | `PASS_16_TESTS` | 角色登记、训练尺度、RTC退化/目标构造、patch均衡、Lee baseline、noisy-target指标、CPU训练step及checkpoint不可覆盖共16项通过；v1y/v1z代码`py_compile`通过。软件验证不等于GPU训练或真实恢复结论 | [v1x测试](../../tests/test_phase_l_l5_real_data_roles_v1x.py)、[v1y测试](../../tests/test_phase_l_l5_train_scale_calibration_v1y.py)、[v1z测试](../../tests/test_phase_l_l5_real_rtc_screen_v1z.py) |
+
+GPU使用已由用户明确授权且无小时上限；当前训练与外部进程共享RTX3050。test/evaluation/stress flags保持false。
+
 ## 2026-12-12 恢复事件
 
 | 实验 | 状态 | 证据与范围 | 权威记录 |
@@ -3065,3 +3097,290 @@ OpenAlex reports the IOP PDF as the only location and no repository full text, t
 | 真实SAR训练 | NOT_RUN | 没有本阶段取得、来源许可及角色均可核验的新训练队列；合成路线不受此阻塞 | [真实数据路线](PHASE_K_REAL_DATA_ROUTE.md) |
 | Screen数据完整性/恢复 | COMPLETE_WITH_DISCLOSURE | 唯一一次Screen的行writer重复失败；逐字段精确去重后39,936行，原始CSV gzip解压SHA验证通过；Screen访问计数仍为1 | [恢复清单](../../experiments/phase_k_synthetic_20261211_v5/diagnostics/phase_k_screen_csv_recovery_20261215.json) |
 | Phase K报告/图件 | COMPLETE | 最终报告、审查请求、15张白底图、可追溯逐组CSV和seed级结果已生成 | [最终报告](PHASE_K_FINAL_RESEARCH_REPORT.md)、[审查请求](CHATGPT_REVIEW_REQUEST_PHASE_K.md) |
+# 2026-12-21 Phase L训练与验证补记
+
+| 实验 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L4 v3a组合screen | `RUNNING_FIXED_9100_OF_20000` | fixed_s20261220 step9100 loss 0.0039671585、gradient norm 0.0157168924、LR 0.0001711352均有限；step9000 clean-development Selection 30.3859374970 dB。唯一GPU进程按协议串行训练四臂；无evaluation/stress/test读取 | [运行目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_combination_seed20261221_u20000_b64_v1/)、[当前状态](CURRENT_STATE.md) |
+| L5 v1z定向软件验证 | `PASS_8_TESTS` | AISAR Python 3.13 `py_compile`通过；`CUDA_VISIBLE_DEVICES=`下8项测试通过（2.63秒），未读取sealed cohorts；真实RTC训练尚未启动 | [测试](../../tests/test_phase_l_l5_real_rtc_screen_v1z.py)、[冻结协议](../../protocols/phase_l/phase_l_l5_real_rtc_screen_v1z.json) |
+| L4 v3/v3a定向软件验证 | `PASS_12_TESTS` | screen、analysis、combination三个测试文件12项通过（17.18秒）；CUDA隐藏；导入路径问题现由`tests/conftest.py`修复 | [pytest配置](../../tests/conftest.py)、[screen测试](../../tests/test_phase_l_l4_screen_v3.py)、[analysis测试](../../tests/test_phase_l_l4_analysis_v3.py)、[组合测试](../../tests/test_phase_l_l4_combination_v3.py) |
+| L4/L5集成定向复测 | `PASS_20_TESTS` | 上述L4三文件与L5 v1z测试共20项通过（16.56秒），`py_compile`覆盖新增pytest配置与runner，CUDA隐藏 | [L5测试](../../tests/test_phase_l_l5_real_rtc_screen_v1z.py)、[配置](../../tests/conftest.py) |
+| L6 v1正式协议 | `FROZEN_BEFORE_PIXEL_ACCESS` | 7个正式/辅助方法、3配对seed、development256组、evaluation512组、stress4096组；18个压力stratum、统计与gate已冻结，结构检查通过。无任何L6 cohort像元访问 | [L6协议](../../protocols/phase_l/phase_l_l6_formal_v1.json) |
+
+## 2026-12-21 11:35 CST L6执行器与分析器软件合同
+
+| 实验 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L4 v3a组合训练 | `RUNNING_FIXED_RANDOM_COMPLETE_CONDITIONED_13600_OF_20000` | fixed/random各20,000步完成；conditioned step13,600 loss 0.0044267182、gradient norm 0.0161549612、LR 0.0000696260，Selection step13,500为29.4925480 dB、best step6,500为29.5781316 dB；RRNS尚未启动；evaluation_l4仍封存 | [运行目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_combination_seed20261221_u20000_b64_v1/) |
+| L6 formal runner/analyzer | `SOFTWARE_TESTS_PASS_14` | `py_compile`与`git diff --check`通过；14项定向测试含正式逐组行数核对（7×3×(512+4096)=96,768）、协议/角色、balanced stress、选择隔离、paired bootstrap、cohort持久化、注入失败恢复及正常/提交间隙终态恢复；CUDA隐藏，未运行L6正式训练/未读sealed cohort | [runner](../../scripts/phase_l_l6_formal_v1.py)、[分析器](../../scripts/phase_l_l6_analysis_v1.py)、[runner测试](../../tests/test_phase_l_l6_formal_v1.py)、[分析测试](../../tests/test_phase_l_l6_analysis_v1.py) |
+
+## 2026-12-21 Phase L6 v1a预访问协议修订
+
+| 实验 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 stress protocol v1a | `FROZEN_BEFORE_L6_PIXEL_ACCESS` | 保留原v1方法、seed、队列角色和gate；18个stress strata全部对推理输入有实际作用，输入—参考及参考—参考噪声相关固定为0并继续作为训练目标污染研究边界。v1a SHA256为`fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18`，parent v1 SHA保持不变 | [v1a协议](../../protocols/phase_l/phase_l_l6_formal_v1a.json)、[v1父协议](../../protocols/phase_l/phase_l_l6_formal_v1.json) |
+| L6 runner/analyzer resume contract | `PASS_13_TESTS` | 哈希持久化cohort、逐method×seed×cohort结果和qualitative样本可供中断后续跑；partial-run/source/checkpoint/cohort哈希fail-closed；单参考时reference-pair correlation记为不适用。含完整CPU fake-run故障注入/恢复测试，CUDA隐藏 | [runner](../../scripts/phase_l_l6_formal_v1.py)、[分析器](../../scripts/phase_l_l6_analysis_v1.py)、[runner测试](../../tests/test_phase_l_l6_formal_v1.py)、[分析测试](../../tests/test_phase_l_l6_analysis_v1.py) |
+
+## 2026-12-21 23:25 CST L5完成与L6启动
+
+| 实验 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L5 v1z真实RTC训练 | `COMPLETE_10_OF_10_STAGES` | VV/VH五stage各5,000步；100个checkpoint、10份训练日志及冻结manifest/source/input哈希通过独立核验；项目test/L4 evaluation/L6 evaluation/stress未访问 | [run目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/)、[完整性审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/integrity_audit_v1.json)、[协议](../../protocols/phase_l/phase_l_l5_real_rtc_screen_v1z.json) |
+| L5 v1z唯一开发评价 | `COMPLETE_EXPLORATORY_NOISY_TARGET` | 4个曾访问探索组、32 anchors、6 methods：192逐anchor、48 group summary、12 method summary；无clean reference，不用于选模或正式晋级 | [evaluation manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/evaluation/attempt_01/evaluation_manifest.json)、[报告第261节](PHASE_L_RESEARCH_REPORT.md) |
+| L5 v1z性能图件 | `COMPLETE_CJK_WHITE_BACKGROUND` | 由48条group-summary数据生成VV/VH分面散点图；每个彩点为一个组、黑菱形为四组等权均值，不显示置信区间 | [PNG/PDF与manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/evaluation/attempt_01/figures_performance_v1/) |
+| L6 formal v1a GPU训练 | `RUNNING_21_RUN_MATRIX` | RTX 3050 Laptop；7方法×3配对seed、20,000 updates、batch64；首个`edsr_clean_m1_s20261222` run为5,100/20,000，诊断有限，尚无run完成。development selection已按协议访问，evaluation/stress/project test尚未访问；GPU利用率快照为100% | [训练目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/)、[GPU快照](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/resource_snapshots/nvidia-smi_20261221_230627.txt)、[冻结协议](../../protocols/phase_l/phase_l_l6_formal_v1a.json)、[冻结后监视器](../../scripts/phase_l_l6_postrun_pipeline_v1.py) |
+
+## 2026-12-21 18:08 CST L4组合评价与L5运行
+
+| 实验 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L4 v3a四臂训练 | `COMPLETE_4X20000` | fixed/random/conditioned/RRNS均完成20,000 updates、batch64、seed20261220；每臂201行有限日志，配置、checkpoint、freeze与source闭包审计PASS；test=false | [审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_combination_seed20261221_u20000_b64_v1/integrity_audit_v1.json) |
+| L4一次性evaluation | `COMPLETE_512_GROUPS` | 512 groups×2 input conditions×4 methods=4,096唯一有限行；nominal与selected combined input（looks=1, scale=0.6）成对比较；test/L6 evaluation/stress均false | [summary](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_combination_seed20261221_u20000_b64_v1/evaluation_l4_once/summary.json)、[逐组指标](../../experiments/phase_l_robust_noisy_supervision_20261216/l4_v3_combination_seed20261221_u20000_b64_v1/evaluation_l4_once/per_group_metrics.csv) |
+| L5 v1z真实RTC探索训练 | `RUNNING_VV_EDSR_M1` | 协议/输入hash通过；VV EDSR-M1截至18:58 VV EDSR-M1/M3各完成5,000、VV RRNS刚启动1/5,000，后续按冻结顺序训练10个stage；project test与开发像元读取均false | [run manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l5_real_rtc_screen_20261218_v1z/run_manifest.json)、[协议](../../protocols/phase_l/phase_l_l5_real_rtc_screen_v1z.json) |
+| DN→SR stage1 target fingerprint修复 | `PASS_TARGETED_TEST` | stage1 clean-development target hash改绑定clean_lr，与实际selection目标一致；历史run未改；py_compile通过，针对性测试1/1通过 | [runner](../../scripts/phase_l_runner.py)、[测试](../../tests/test_phase_l_runner.py) |
+
+## 2026-12-21 23:43 CST L6正式图件与训练进度
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a正式训练 | `RUNNING_2_OF_21` | `l1_c_s20261222`和`l1_d_s20261222`均完成20,000步；第三个`l1_e_s20261222`的DN→SR clean stage1已完成10,000步，stage2 seed 20261223截至03:47到5,000/10,000步，loss与gradient norm均有限、step5,000 clean-development selection 21.93087 dB；manifest记录2/21 complete，evaluation/stress/test仍未访问。 | [training manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/training_manifest.json)、[首个run日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222/train_log.csv)、[第二个run日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261222/train_log.csv)、[第三个run stage1日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_e_s20261222/stage1_denoiser/train_log.csv)、[第三个run stage2日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_e_s20261222/stage2_super_resolution/train_log.csv) |
+| L6结果图生成器 | `IMPLEMENTED_CPU_VERIFIED` | 新增收敛、逐组指标、stress stratum、质量/成本、定性样本、误差图与亮点/边缘剖面生成；不调用模型或读取非预登记样本。py_compile及2项合成fixture测试通过。 | [生成器](../../scripts/phase_l_l6_figures_v1.py)、[测试](../../tests/test_phase_l_l6_figures_v1.py) |
+| GPU独立状态查询 | `MONITOR_QUERY_FAILED_TRAINING_PROGRESSING` | 约23:29 CST的一次`nvidia-smi`调用报告驱动不可通信；之后L6训练日志继续推进至8,000步。没有重启训练，当前sealed flags保持false。 | [当前状态](CURRENT_STATE.md)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222/train_log.csv) |
+
+## 2026-12-22 04:28 CST L6正式矩阵续跑与源码闭合恢复
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_3_OF_21` | 前三run（EDSR clean/noisy-M1、DN→SR clean）完整；这3个run的4个stage及第4个run stage1通过全程日志/配置/checkpoint只读部分审计。第4个DN→SR noisy stage2于05:26到5,000/10,000步，loss 0.02522258、gradient norm 0.01086055有限。training manifest仍为3/21，evaluation/stress/project test未访问 | [training manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/training_manifest.json)、[当前stage日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_f_s20261222/stage2_super_resolution/train_log.csv) |
+| L6源码闭合恢复器 | `SIMULATED_6_TESTS_AND_PARTIAL_4_STAGE_AUDIT_PASS` | 独立核对外层/stage源码哈希与当前源码、共同依赖、21-run/27-stage覆盖、配置、全程日志有限性与checkpoint freeze；4个已完成真实stage审计通过。通过6项定向测试与py_compile；其余18 run待正式审计 | [恢复器](../../scripts/phase_l_l6_freeze_recovery_v1.py)、[测试](../../tests/test_phase_l_l6_freeze_recovery_v1.py) |
+| L6 postrun watcher | `RUNNING_RECOVERY_AWARE` | 原监视会话已停止，旧日志保留；新会话使用独立日志。全矩阵freeze后通过恢复器兼容入口执行原一次性评价与分析；当前仍在等待训练完成 | [watcher](../../scripts/phase_l_l6_postrun_pipeline_v1.py)、[新watcher日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/postrun_pipeline_recovery_20261222.log) |
+
+## 2026-12-22 05:57 CST L6正式矩阵续训
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_4_OF_21` | 第4个run `l1_f_s20261222`（DN→SR noisy）已完成并登记；4个完整run共6个stage通过全程训练日志、update数、配置、checkpoint freeze及checkpoint/config/manifest SHA只读部分审计。第5个`l1_c_s20261223`（EDSR-Joint clean-M1）于05:57达到800/20,000 updates，末次loss 0.00202587、gradient norm 0.05418231、learning rate 0.00029882均有限。evaluation/stress/project test均未访问。 | [training manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/training_manifest.json)、[第5个run日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/train_log.csv)、[恢复审计工具](../../scripts/phase_l_l6_freeze_recovery_v1.py) |
+
+## 2026-12-22 06:20 CST L6第五个run训练进度
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_4_OF_21` | 第5个`l1_c_s20261223`（EDSR-Joint clean-M1）训练日志达到5,100/20,000 updates；step5,000的clean-development selection为21.72419 dB，loss 0.00159132、gradient norm 0.00777150、learning rate 0.00025439均有限。4/21 run完成并登记；当前run尚未完成。evaluation/stress/project test未访问。 | [第5个run训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/train_log.csv)、[selection日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/selection_log.csv) |
+
+## 2026-12-22 06:47 CST L6 EDSR clean-M1半程
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_4_OF_21` | 第5个`l1_c_s20261223`（EDSR-Joint clean-M1）达到10,000/20,000 updates；step10,000 clean-development selection为21.52748 dB，末次loss 0.00143894、gradient norm 0.00460109、learning rate 0.00015000均有限。4/21 run完成并登记；第5个run尚未完成。evaluation/stress/project test未访问。 | [第5个run训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/train_log.csv)、[selection日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/selection_log.csv) |
+
+## 2026-12-22 07:14 CST L6 EDSR clean-M1达到15,100步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_4_OF_21` | 第5个`l1_c_s20261223`训练日志达到15,100/20,000 updates；step15,000 clean-development selection为21.46934 dB，末次loss 0.00129299、gradient norm 0.00240802、learning rate 0.00004228均有限。4/21 run完成；当前run仍在训练，evaluation/stress/project test均未访问。 | [第5个run训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/train_log.csv)、[selection日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/selection_log.csv) |
+
+## 2026-12-22 07:43 CST L6第五个run完成
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_5_OF_21` | `l1_c_s20261223`完成20,000 updates；全程201行日志、source closure、checkpoint/config/frozen-manifest SHA均通过独立只读预审。best clean-development selection 21.91972 dB（step2,000）与吞吐3.079 updates/s仅为训练内选择和资源描述。第6个`l1_d_s20261223`已启动至200步。evaluation/stress/project test未访问。 | [独立审计JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/independent_checkpoint_audit_recovery_20261222.json)、[审计JSON SHA256](e3eec3f83d03974c2fc6138eb0efc5707ec7d9091d6134ae4818f5f5c3874a12)、[run目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223/) |
+
+## 2026-12-22 08:09 CST L6第六个run达到5,100步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_5_OF_21` | 第6个`l1_d_s20261223`（EDSR-Joint noisy-M1）训练日志到5,100/20,000 updates；step5,000 clean-development selection为21.52417 dB，loss 0.02368968、gradient norm 0.00731296、learning rate 0.00025439均有限。5/21 run已完成；当前run尚未完成。evaluation/stress/project test未访问。 | [第6个run训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/train_log.csv)、[selection日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/selection_log.csv) |
+
+## 2026-12-22 08:35 CST L6第六个run达到10,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_5_OF_21` | 第6个`l1_d_s20261223`（EDSR-Joint noisy-M1）达到10,000/20,000 updates；step10,000 clean-development selection为21.02438 dB，loss 0.02229168、gradient norm 0.00910970、learning rate 0.00015000均有限。5/21 run已完成；当前run仍在训练。evaluation/stress/project test未访问。 | [第6个run训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/train_log.csv)、[selection日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/selection_log.csv) |
+
+## 2026-12-28 14:57:06 CST L6第六个run恢复后继续训练
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_5_OF_21` | 第6个`l1_d_s20261223`恢复后训练日志到15,500/20,000 updates；末次loss 0.01698884、gradient norm 0.00409977、learning rate 0.00003594均有限。checkpoint manifest记录到update 15,500；训练manifest仍为5/21。日志中的selection只用于训练内选择；evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/resume_recovery_20261228.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/train_log.csv) |
+
+## 2026-12-28 19:47:10 CST L6第六run恢复完成、第九run推进
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_8_OF_21` | 8个完整run；第9个`l1_c_s20261224`训练到5,200/20,000 updates，末次loss 0.00172151、gradient norm 0.01097679、learning rate 0.00025268均有限。第6个`l1_d_s20261223`恢复后完整训练并通过单run闭合审计；训练内selection不代表正式方法性能。evaluation/stress/project test未访问。 | [run6独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223/independent_checkpoint_audit_recovery_20261228.json)、[run9训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261224/train_log.csv) |
+
+## 2026-12-28 20:04:32 CST L6第九run中断后恢复至5,900步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_8_OF_21` | 第9个`l1_c_s20261224`训练日志到5,900/20,000；durable checkpoint为5,500。SIGTERM后的未checkpoint step5600–5800日志已保留副本，源码闭合与CUDA环境核验通过后续训。指标有限；selection只作过程记录。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261224/resume_recovery_20261228_run9.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261224/train_log.csv) |
+
+## 2026-12-29 10:07:47 CST L6第九run审计通过，第十六run推进
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_15_OF_21` | 15个run完整；第16个`edsr_noisy_m8_randomized_s20261222`训练日志到1,900/20,000。第9个run恢复后完整训练且独立run审计通过，审计SHA256 `07a868f4b15c0538aacaea1e4abfed1fda32314ee5726a7377d7fd089af325b2`；evaluation/stress/project test未访问。 | [第9个run审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261224/independent_checkpoint_audit_recovery_20261229_run9.json)、[第16个run日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261222/train_log.csv) |
+
+## 2026-12-29 10:46:49 CST L6第十六run达到5,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_15_OF_21` | 15个run完整。第16个`edsr_noisy_m8_randomized_s20261222`达到5,000/20,000 updates，checkpoint同为5,000；loss、gradient norm、learning rate有限。evaluation/stress/project test未访问。 | [训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261222/train_log.csv)、[run manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261222/manifest.json) |
+
+## 2026-12-29 15:11:12 CST L6第十六run审计完成，第十八run推进
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 17个run完整。第18个`edsr_noisy_m8_randomized_s20261223`到4,600/20,000 updates，checkpoint 4,500；诊断值有限。第16个run单run审计PASS，SHA256 `1a14c3fd5af5fd31fdb5ef02f5b2336eaa58a5b34a7ad75dc03c28bc22c0b299`；sealed cohorts未访问。 | [第16个run审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261222/independent_checkpoint_audit_recovery_20261229_run16.json)、[第18个run训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 20:54:19 CST L6第十八run从checkpoint9000恢复
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个`edsr_noisy_m8_randomized_s20261223`第二次code143时的11,100–11,400日志已归档；detached恢复后活动日志到16,600、耐久checkpoint到16,500，checkpoint SHA与manifest闭合。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[日志副本](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log_before_resume_checkpoint_11000_20261229_run2.csv) |
+
+## 2026-12-29 21:13:57 CST L6第十八run恢复后达到10,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个`edsr_noisy_m8_randomized_s20261223`在update9000恢复后达到10,000/20,000，checkpoint同步为10,000；loss/gradient norm/learning rate有限。未checkpoint step9100日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 21:23:17 CST L6第十八run恢复后达到10,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个`edsr_noisy_m8_randomized_s20261223`在update9000恢复后达到10,500/20,000，训练日志与耐久checkpoint同步；末次loss、gradient norm与learning rate有限。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 21:30:14 CST L6第十八run恢复后达到11,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个`edsr_noisy_m8_randomized_s20261223`在update9000恢复后达到11,000/20,000，训练日志与耐久checkpoint同步；末次诊断有限。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 21:48:59 CST L6第十八run第二次恢复
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run在durable checkpoint11,000处发生code143退出；11,100–11,400日志SHA256备份，活动日志回齐后从11,000 detached恢复。runner启动后存活；matrix仍17/21，evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[日志副本](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log_before_resume_checkpoint_11000_20261229_run2.csv) |
+
+## 2026-12-29 22:06:02 CST L6第十八run detached恢复达到11,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志与durable checkpoint均到11,500/20,000；loss/gradient norm有限，best/last/resume_state SHA与manifest匹配。此前11,100–11,400未checkpoint日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:14:51 CST L6第十八run恢复后达到12,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到12,700、durable checkpoint到12,500/20,000；末次loss与gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:17:45 CST L6第十八run恢复后达到13,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到13,100、durable checkpoint到13,000/20,000；末次loss与gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:21:08 CST L6第十八run恢复后达到13,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到13,600、durable checkpoint到13,500/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:24:18 CST L6第十八run恢复后达到14,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到14,100、durable checkpoint到14,000/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:27:52 CST L6第十八run恢复后达到14,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到14,600、durable checkpoint到14,500/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:31:01 CST L6第十八run恢复后达到15,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到15,100、durable checkpoint到15,000/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:33:18 CST L6第十八run恢复后达到15,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志与durable checkpoint均到15,500/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:36:30 CST L6第十八run恢复后达到16,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志与durable checkpoint均到16,000/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:40:00 CST L6第十八run恢复后达到16,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志与durable checkpoint均到19,500/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:43:03 CST L6第十八run恢复后达到17,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到17,100、durable checkpoint到17,000/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:52:02 CST L6第十八run恢复后达到18,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志到18,600、durable checkpoint到18,500/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:55:15 CST L6第十八run恢复后达到19,000步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志与durable checkpoint均到19,000/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+## 2026-12-29 22:59:11 CST L6第十八run恢复后达到19,500步
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_17_OF_21` | 第18个run detached恢复后，训练日志与durable checkpoint均到19,500/20,000；末次loss/gradient norm有限，checkpoint SHA与manifest匹配。此前11,100–11,400日志副本保留。evaluation/stress/project test未访问。 | [恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/train_log.csv) |
+
+
+## 2026-12-29 23:11:48 CST L6第十八run完成并进入第十九run
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_18_OF_21` | run18 `edsr_noisy_m8_randomized_s20261223`完成20,000 updates，单run独立checkpoint闭合审计PASS，审计SHA256 `2db297774a1188bca69a577795869695e755ce97a00db6913585f3b71ca5894a`。run19 `edsr_noisy_m8_conditioned_s20261223`活动日志到700步、manifest到500步；loss和gradient norm有限。runner仍活动，18/21完整run。evaluation/stress/project test均未访问。 | [run18独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/independent_checkpoint_audit_recovery_20261229_run18_attempt2.json)、[run18恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json)、[run19训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_conditioned_s20261223/train_log.csv) |
+
+
+## 2026-12-29 23:22:55 CST L6第十九run活动进度
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_18_OF_21` | run18完成20,000 updates，单run独立checkpoint审计PASS。run19 `edsr_noisy_m8_conditioned_s20261223` manifest为1500步，训练日志到1500步（2026-12-29 23:21:36 CST）；末行loss/gradient norm有限，runner仍活动。evaluation/stress/project test未访问。 | [run18独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/independent_checkpoint_audit_recovery_20261229_run18_attempt2.json)、[run19训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_conditioned_s20261223/train_log.csv)、[run18恢复记录](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223/resume_recovery_20261229_run18.json) |
+
+
+## 2026-12-30 02:12:00 CST L6第二十run活动与主机进程视图核验
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `RUNNING_19_OF_21` | run19完成20,000 updates并通过独立审计。run20 `edsr_noisy_m8_randomized_s20261224`由提权主机视图确认活动：manifest/durable checkpoint到4000步、日志到4000步；41行严格递增且数值有限，checkpoint SHA与manifest匹配。普通沙箱视图的停止误判未导致日志回齐或runner重启；额外日志快照保留且为活动日志精确前缀。sealed flags均false。 | [run19独立审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_conditioned_s20261223/independent_checkpoint_audit_recovery_20261230_run19.json)、[run20训练日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261224/train_log.csv)、[run20日志快照](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261224/train_log_snapshot_20261230_020652_run20.csv) |
+
+## 2026-12-30 07:18 CST L6矩阵冻结与一次性评价进行中
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a CUDA训练矩阵 | `CHECKPOINTS_FROZEN_21_OF_21` | 7方法×3配对seed均完成20,000 updates；训练进程退出。独立审计通过21个run、27个checkpoint stage，protocol/config/source、日志与checkpoint SHA闭合。审计SHA256 `e69150f16b8ef6af625f83eccbfd012f24679cbe28ecfdf9644e0bfa75cc5033`；冻结manifest SHA256 `646dd55306c7ce154b459631b0309800666179fbf05e97d49733ae53764b7d07`。 | [checkpoint闭合审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/checkpoint_closure_audit.json)、[冻结manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/training_manifest.json) |
+| L6一次性evaluation/stress | `RUNNING_18_OF_42_BUNDLES` | 既有watcher于freeze后启动；evaluation/stress flags已开启，project test flags仍false。未启动重复评价进程。 | [评价状态](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/evaluation_status.json)、[watcher日志](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/postrun_pipeline_recovery_20261229_run18.log) |
+
+
+## 2026-12-30 07:56 CST Phase L6最终评价、分析与图件完成
+
+| 实验/工件 | 状态 | 证据与范围 | 权威记录 |
+|---|---|---|---|
+| L6 v1a正式训练矩阵 | `CHECKPOINTS_FROZEN_21_OF_21` | 7方法×3配对seed、每run20,000 updates；27个checkpoint stage通过全矩阵独立日志、配置、源码与checkpoint SHA闭合审计，runner退出。审计SHA256 `e69150f16b8ef6af625f83eccbfd012f24679cbe28ecfdf9644e0bfa75cc5033`。 | [closure audit](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/checkpoint_closure_audit.json)、[training manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/training_manifest.json) |
+| L6一次性evaluation/stress | `EVALUATION_COMPLETE_42_OF_42` | 512 evaluation groups、4,096 stress groups、7方法×3配对seed；正式逐组指标96,768行，baseline逐组指标9,216行，runtime/cost 46行。summary SHA256 `171c328fbaaafd13581c69e15b7c02adfe64c5d73cb425be6f105b1b78c2fa56`；analysis SHA256 `27743bf0f4b7acb38b0752606a6193eee3a4855efcbbcdf132daa2e650f75225`。 | [evaluation bundle/status](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/evaluation_status.json)、[分析报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/analysis_report.json) |
+| L6 gate与最终裁决 | `REFINE_ALL_PROMOTION_GATES_FALSE` | EDSR noisy-M1−clean-M1 ΔPSNR−1.0930 dB，低于−0.15 dB非劣界；randomized-M8相对fixed-M8 stress ΔPSNR−0.3743 dB，质量和容量匹配门失败。SSIM与预登记结构/辐射误差护栏通过。p05/p95来自冻结10,000次分层bootstrap。 | [analysis_report.json](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/analysis_report.json)、[Phase L报告](PHASE_L_RESEARCH_REPORT.md) |
+| 逐组结果便携副本与图件 | `HASH_VERIFIED` | 96,768行canonical metrics CSV的gzip副本46,922,900 bytes，无损往返SHA核验；figures_l6_v2含7张PNG/PDF配对图、绑定输入/字体/生成器/输出SHA的manifest。test flags均false。 | [便携manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/portable_results_manifest.json)、[图件manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/figures_l6_v2/figure_manifest.json) |

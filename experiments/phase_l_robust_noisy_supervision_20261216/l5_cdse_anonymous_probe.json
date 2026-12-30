@@ -1,0 +1,48 @@
+{
+  "authentication_provided": false,
+  "catalogue": {
+    "candidate": {
+      "content_date": {
+        "End": "2026-12-16T01:52:49.953687Z",
+        "Start": "2026-12-16T01:52:16.495397Z"
+      },
+      "id": "caf95e79-4461-4586-9e76-219d7af774a5",
+      "locations_count": 2,
+      "name": "S1C_IW_SLC__1SDV_20261216T015216_20261216T015249_010793_0159AB_1E5C.SAFE",
+      "s3_path": "/eodata/Sentinel-1/SAR/IW_SLC__1S/2026/12/16/S1C_IW_SLC__1SDV_20261216T015216_20261216T015249_010793_0159AB_1E5C.SAFE"
+    },
+    "content_type": "application/json",
+    "elapsed_s": 2.413,
+    "host": "catalogue.dataspace.copernicus.eu",
+    "http_status": 200,
+    "product_count": 1,
+    "product_type": "IW_SLC__1S"
+  },
+  "client": {
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "requests": "2.32.5"
+  },
+  "ended_utc": "2026-12-16T04:09:34.506428+00:00",
+  "full_product_downloaded": false,
+  "product_nodes": {
+    "host": "download.dataspace.copernicus.eu",
+    "http_status": 200,
+    "node_names": [
+      "S1C_IW_SLC__1SDV_20261216T015216_20261216T015249_010793_0159AB_1E5C.SAFE"
+    ],
+    "top_level_node_count": 1
+  },
+  "started_utc": "2026-12-16T04:09:29.222256+00:00",
+  "status": "catalogue_and_nodes_reachable_download_auth_checked",
+  "unauthenticated_download_probe": {
+    "authorization_provided": false,
+    "content_length": "96",
+    "content_range": null,
+    "content_type": "application/json; charset=utf-8",
+    "host": "download.dataspace.copernicus.eu",
+    "http_status": 401,
+    "redirect_followed": false,
+    "response_body_read": false
+  }
+}

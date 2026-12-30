@@ -1,0 +1,92 @@
+{
+  "arms": [
+    {
+      "best_selection_psnr_db": 30.543458558619022,
+      "best_step": 11500,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "df82cce50536d17e58db8e4d1bf5745106b83eb32ff9ecb168c296aec86aac02",
+        "config_sha256": "900e575c1f4fbaa749f61d1ae9b20354dd42109171d504782eb1132690a4f5cf",
+        "manifest_sha256": "77353553a191da914779a44a4c7ad3a231091488a8efe04c6ac9457e4cbb95ac",
+        "run_id": "fixed_s20261220",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "mode": "fixed",
+      "run_id": "fixed_s20261220"
+    },
+    {
+      "best_selection_psnr_db": 26.129571668803692,
+      "best_step": 5000,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "501067556084eee5ef331b940f2cd45ea965fd2fb31fc61db6d710a15dbdd3a9",
+        "config_sha256": "cb640c1c6c15378823b42d28cec8180ece62eb2aa2512e22437c990406004336",
+        "manifest_sha256": "a82bd179e43bf12c62446956e92ebf5e303a074858eda75e280385a55243a41c",
+        "run_id": "random_s20261220",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "mode": "random",
+      "run_id": "random_s20261220"
+    },
+    {
+      "best_selection_psnr_db": 29.57813159376383,
+      "best_step": 6500,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "b8812b85e6a7baad44b6b19f9bc493f56d623d8e613e14519b91f44bf33ac7e8",
+        "config_sha256": "65cdf39e407ce998e01a414dab407f35904329edd5e7de65b5d0821cf09a8b10",
+        "manifest_sha256": "7fc2f1bbb6cbd5884f890a415084a73623d4fd5db096ccd4c4ddccd88b955ac0",
+        "run_id": "conditioned_s20261220",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "mode": "conditioned",
+      "run_id": "conditioned_s20261220"
+    },
+    {
+      "best_selection_psnr_db": 25.432659156620502,
+      "best_step": 4500,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "4c5cd54688756bcf78e262bd720c6f9a212e0a3cf693837ae2e8c7a3d5276e91",
+        "config_sha256": "e54901b0f0bfec0e04986f4842d28ec799c1d1ae1b1a1ee901a2c452d476f11e",
+        "manifest_sha256": "221e896d0707e3495e50742972375e1738fc2a70019a8e1667246f4f7123eef2",
+        "run_id": "rrns_s20261220",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "mode": "rrns",
+      "run_id": "rrns_s20261220"
+    }
+  ],
+  "combination_amendment_sha256": "95bcf464ab221b279681d291127f66be8991e3657a141002f9acb2089c6e3041",
+  "evaluation_l4_accessed": false,
+  "factor_decision_sha256": "92a82001bb1cad2fdbdf115a9ec58ff32b62cef58c8cafb2dd873d183c2edcb7",
+  "factors": [
+    "looks",
+    "intensity_scale"
+  ],
+  "l6_evaluation_accessed": false,
+  "protocol_sha256": "c32105da17ebaab46ce80364ae3c488324e6e6c97a94216e8030487065066031",
+  "selected_factors": [
+    {
+      "factor": "looks",
+      "level": 1,
+      "qualifies_for_combination": true,
+      "side": "input"
+    },
+    {
+      "factor": "intensity_scale",
+      "level": 0.6,
+      "qualifies_for_combination": true,
+      "side": "input"
+    }
+  ],
+  "status": "training_complete_evaluation_pending",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "wall_time_s": 27616.34365415573
+}

@@ -1,0 +1,508 @@
+{
+  "all_bias_checks_passed": true,
+  "analytic_unit_intensity_mse": {
+    "equal_mean": 0.05859375,
+    "known_looks_oracle": 0.03333333333333333
+  },
+  "bias_checks_passed": 45,
+  "bias_checks_total": 45,
+  "created_utc": "2026-12-16T14:08:40.534593+00:00",
+  "hypothesis_supported_under_protocol_rule": true,
+  "interpretation_zh": "仅检验独立同质 Gamma 表示域中，从独立校准像元估计 looks 后的加权均值机制；不验证真实 SAR、空间相关、场景变化、配准误差或模型恢复收益。",
+  "largest_calibration_block_beats_equal_mean_at_all_intensities": true,
+  "protocol_id": "phase_l_l3_independent_look_estimation_mc_v1",
+  "protocol_sha256": "6dc59cb54247c0edfb71b5e5acbce21a0c023b798c15cbc5f47619c958d91651",
+  "records": [
+    {
+      "calibration_pixel_count": 16,
+      "conditions": [
+        {
+          "clean_intensity": 0.05,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.6379205865284909,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.1166005703492465,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.00010593308252773516,
+              "bias_mc_standard_error": 0.00017382073497164495,
+              "five_se_bias_check": true,
+              "mse": 0.00015104924770048195,
+              "mse_mc_standard_error": 3.5738597735702983e-06
+            },
+            "independent_calibration_weight": {
+              "bias": -5.287154317534658e-05,
+              "bias_mc_standard_error": 0.00013883364438673697,
+              "five_se_bias_check": true,
+              "mse": 9.635742468777876e-05,
+              "mse_mc_standard_error": 2.0605023050525294e-06
+            },
+            "known_looks_oracle": {
+              "bias": -3.7426842365514246e-05,
+              "bias_mc_standard_error": 0.00013138584430563208,
+              "five_se_bias_check": true,
+              "mse": 8.629533894796454e-05,
+              "mse_mc_standard_error": 1.7960652635456916e-06
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.5,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.6379205865284909,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.1166005703492465,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.001059330825277351,
+              "bias_mc_standard_error": 0.0017382073497164497,
+              "five_se_bias_check": true,
+              "mse": 0.015104924770048194,
+              "mse_mc_standard_error": 0.00035738597735702983
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0005287154317534657,
+              "bias_mc_standard_error": 0.0013883364438673697,
+              "five_se_bias_check": true,
+              "mse": 0.009635742468777875,
+              "mse_mc_standard_error": 0.00020605023050525287
+            },
+            "known_looks_oracle": {
+              "bias": -0.0003742684236551427,
+              "bias_mc_standard_error": 0.001313858443056321,
+              "five_se_bias_check": true,
+              "mse": 0.008629533894796454,
+              "mse_mc_standard_error": 0.00017960652635456916
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.9,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.6379205865284909,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.1166005703492465,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.0019067954854992332,
+              "bias_mc_standard_error": 0.0031287732294896092,
+              "five_se_bias_check": true,
+              "mse": 0.048939956254956146,
+              "mse_mc_standard_error": 0.0011579305666367767
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0009516877771562392,
+              "bias_mc_standard_error": 0.002499005598961266,
+              "five_se_bias_check": true,
+              "mse": 0.031219805598840314,
+              "mse_mc_standard_error": 0.0006676027468370194
+            },
+            "known_looks_oracle": {
+              "bias": -0.0006736831625792557,
+              "bias_mc_standard_error": 0.0023649451975013775,
+              "five_se_bias_check": true,
+              "mse": 0.027959689819140512,
+              "mse_mc_standard_error": 0.0005819251453888042
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        }
+      ]
+    },
+    {
+      "calibration_pixel_count": 64,
+      "conditions": [
+        {
+          "clean_intensity": 0.05,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5873318707642267,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0280513213227918,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.00010593308252773516,
+              "bias_mc_standard_error": 0.00017382073497164495,
+              "five_se_bias_check": true,
+              "mse": 0.00015104924770048195,
+              "mse_mc_standard_error": 3.5738597735702983e-06
+            },
+            "independent_calibration_weight": {
+              "bias": -6.175528593415136e-05,
+              "bias_mc_standard_error": 0.00013321409047695662,
+              "five_se_bias_check": true,
+              "mse": 8.871603722945313e-05,
+              "mse_mc_standard_error": 1.859501043686399e-06
+            },
+            "known_looks_oracle": {
+              "bias": -3.7426842365514246e-05,
+              "bias_mc_standard_error": 0.00013138584430563208,
+              "five_se_bias_check": true,
+              "mse": 8.629533894796454e-05,
+              "mse_mc_standard_error": 1.7960652635456916e-06
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.5,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5873318707642267,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0280513213227918,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.001059330825277351,
+              "bias_mc_standard_error": 0.0017382073497164497,
+              "five_se_bias_check": true,
+              "mse": 0.015104924770048194,
+              "mse_mc_standard_error": 0.00035738597735702983
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0006175528593415136,
+              "bias_mc_standard_error": 0.0013321409047695662,
+              "five_se_bias_check": true,
+              "mse": 0.008871603722945312,
+              "mse_mc_standard_error": 0.00018595010436863986
+            },
+            "known_looks_oracle": {
+              "bias": -0.0003742684236551427,
+              "bias_mc_standard_error": 0.001313858443056321,
+              "five_se_bias_check": true,
+              "mse": 0.008629533894796454,
+              "mse_mc_standard_error": 0.00017960652635456916
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.9,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5873318707642267,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0280513213227918,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.0019067954854992332,
+              "bias_mc_standard_error": 0.0031287732294896092,
+              "five_se_bias_check": true,
+              "mse": 0.048939956254956146,
+              "mse_mc_standard_error": 0.0011579305666367767
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0011115951468147233,
+              "bias_mc_standard_error": 0.002397853628585219,
+              "five_se_bias_check": true,
+              "mse": 0.02874399606234282,
+              "mse_mc_standard_error": 0.0006024783381543931
+            },
+            "known_looks_oracle": {
+              "bias": -0.0006736831625792557,
+              "bias_mc_standard_error": 0.0023649451975013775,
+              "five_se_bias_check": true,
+              "mse": 0.027959689819140512,
+              "mse_mc_standard_error": 0.0005819251453888042
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        }
+      ]
+    },
+    {
+      "calibration_pixel_count": 256,
+      "conditions": [
+        {
+          "clean_intensity": 0.05,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5749354971314808,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.006353012534997,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.00010593308252773516,
+              "bias_mc_standard_error": 0.00017382073497164495,
+              "five_se_bias_check": true,
+              "mse": 0.00015104924770048195,
+              "mse_mc_standard_error": 3.5738597735702983e-06
+            },
+            "independent_calibration_weight": {
+              "bias": -5.264490758434781e-05,
+              "bias_mc_standard_error": 0.00013180149806934027,
+              "five_se_bias_check": true,
+              "mse": 8.684357431801277e-05,
+              "mse_mc_standard_error": 1.8113052545530396e-06
+            },
+            "known_looks_oracle": {
+              "bias": -3.7426842365514246e-05,
+              "bias_mc_standard_error": 0.00013138584430563208,
+              "five_se_bias_check": true,
+              "mse": 8.629533894796454e-05,
+              "mse_mc_standard_error": 1.7960652635456916e-06
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.5,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5749354971314808,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.006353012534997,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.001059330825277351,
+              "bias_mc_standard_error": 0.0017382073497164497,
+              "five_se_bias_check": true,
+              "mse": 0.015104924770048194,
+              "mse_mc_standard_error": 0.00035738597735702983
+            },
+            "independent_calibration_weight": {
+              "bias": -0.000526449075843478,
+              "bias_mc_standard_error": 0.0013180149806934023,
+              "five_se_bias_check": true,
+              "mse": 0.008684357431801277,
+              "mse_mc_standard_error": 0.0001811305254553039
+            },
+            "known_looks_oracle": {
+              "bias": -0.0003742684236551427,
+              "bias_mc_standard_error": 0.001313858443056321,
+              "five_se_bias_check": true,
+              "mse": 0.008629533894796454,
+              "mse_mc_standard_error": 0.00017960652635456916
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.9,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5749354971314808,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.006353012534997,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.0019067954854992332,
+              "bias_mc_standard_error": 0.0031287732294896092,
+              "five_se_bias_check": true,
+              "mse": 0.048939956254956146,
+              "mse_mc_standard_error": 0.0011579305666367767
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0009476083365182605,
+              "bias_mc_standard_error": 0.0023724269652481244,
+              "five_se_bias_check": true,
+              "mse": 0.02813731807903614,
+              "mse_mc_standard_error": 0.0005868629024751848
+            },
+            "known_looks_oracle": {
+              "bias": -0.0006736831625792557,
+              "bias_mc_standard_error": 0.0023649451975013775,
+              "five_se_bias_check": true,
+              "mse": 0.027959689819140512,
+              "mse_mc_standard_error": 0.0005819251453888042
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        }
+      ]
+    },
+    {
+      "calibration_pixel_count": 1024,
+      "conditions": [
+        {
+          "clean_intensity": 0.05,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5718606970841149,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.000970957841822,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.00010593308252773516,
+              "bias_mc_standard_error": 0.00017382073497164495,
+              "five_se_bias_check": true,
+              "mse": 0.00015104924770048195,
+              "mse_mc_standard_error": 3.5738597735702983e-06
+            },
+            "independent_calibration_weight": {
+              "bias": -4.544349575431125e-05,
+              "bias_mc_standard_error": 0.00013144910942344994,
+              "five_se_bias_check": true,
+              "mse": 8.637912808402876e-05,
+              "mse_mc_standard_error": 1.7976817026863128e-06
+            },
+            "known_looks_oracle": {
+              "bias": -3.7426842365514246e-05,
+              "bias_mc_standard_error": 0.00013138584430563208,
+              "five_se_bias_check": true,
+              "mse": 8.629533894796454e-05,
+              "mse_mc_standard_error": 1.7960652635456916e-06
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.5,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5718606970841149,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.000970957841822,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.001059330825277351,
+              "bias_mc_standard_error": 0.0017382073497164497,
+              "five_se_bias_check": true,
+              "mse": 0.015104924770048194,
+              "mse_mc_standard_error": 0.00035738597735702983
+            },
+            "independent_calibration_weight": {
+              "bias": -0.00045443495754311243,
+              "bias_mc_standard_error": 0.0013144910942344996,
+              "five_se_bias_check": true,
+              "mse": 0.008637912808402875,
+              "mse_mc_standard_error": 0.00017976817026863127
+            },
+            "known_looks_oracle": {
+              "bias": -0.0003742684236551427,
+              "bias_mc_standard_error": 0.001313858443056321,
+              "five_se_bias_check": true,
+              "mse": 0.008629533894796454,
+              "mse_mc_standard_error": 0.00017960652635456916
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.9,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5718606970841149,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.000970957841822,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.0019067954854992332,
+              "bias_mc_standard_error": 0.0031287732294896092,
+              "five_se_bias_check": true,
+              "mse": 0.048939956254956146,
+              "mse_mc_standard_error": 0.0011579305666367767
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0008179829235776021,
+              "bias_mc_standard_error": 0.002366083969622099,
+              "five_se_bias_check": true,
+              "mse": 0.027986837499225318,
+              "mse_mc_standard_error": 0.0005824488716703653
+            },
+            "known_looks_oracle": {
+              "bias": -0.0006736831625792557,
+              "bias_mc_standard_error": 0.0023649451975013775,
+              "five_se_bias_check": true,
+              "mse": 0.027959689819140512,
+              "mse_mc_standard_error": 0.0005819251453888042
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        }
+      ]
+    },
+    {
+      "calibration_pixel_count": 4096,
+      "conditions": [
+        {
+          "clean_intensity": 0.05,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5718819503180006,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0010081589818693,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.00010593308252773516,
+              "bias_mc_standard_error": 0.00017382073497164495,
+              "five_se_bias_check": true,
+              "mse": 0.00015104924770048195,
+              "mse_mc_standard_error": 3.5738597735702983e-06
+            },
+            "independent_calibration_weight": {
+              "bias": -4.027962416928752e-05,
+              "bias_mc_standard_error": 0.00013145188893279487,
+              "five_se_bias_check": true,
+              "mse": 8.638233836901838e-05,
+              "mse_mc_standard_error": 1.7976589232134355e-06
+            },
+            "known_looks_oracle": {
+              "bias": -3.7426842365514246e-05,
+              "bias_mc_standard_error": 0.00013138584430563208,
+              "five_se_bias_check": true,
+              "mse": 8.629533894796454e-05,
+              "mse_mc_standard_error": 1.7960652635456916e-06
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.5,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5718819503180006,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0010081589818693,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.001059330825277351,
+              "bias_mc_standard_error": 0.0017382073497164497,
+              "five_se_bias_check": true,
+              "mse": 0.015104924770048194,
+              "mse_mc_standard_error": 0.00035738597735702983
+            },
+            "independent_calibration_weight": {
+              "bias": -0.00040279624169287516,
+              "bias_mc_standard_error": 0.0013145188893279485,
+              "five_se_bias_check": true,
+              "mse": 0.008638233836901838,
+              "mse_mc_standard_error": 0.00017976589232134352
+            },
+            "known_looks_oracle": {
+              "bias": -0.0003742684236551427,
+              "bias_mc_standard_error": 0.001313858443056321,
+              "five_se_bias_check": true,
+              "mse": 0.008629533894796454,
+              "mse_mc_standard_error": 0.00017960652635456916
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        },
+        {
+          "clean_intensity": 0.9,
+          "equal_mean_mse_ratio_vs_analytic": 1.0311628643019568,
+          "estimated_weight_mse_ratio_vs_equal_mean": 0.5718819503180006,
+          "estimated_weight_mse_ratio_vs_known_looks_oracle": 1.0010081589818693,
+          "methods": {
+            "equal_mean": {
+              "bias": 0.0019067954854992332,
+              "bias_mc_standard_error": 0.0031287732294896092,
+              "five_se_bias_check": true,
+              "mse": 0.048939956254956146,
+              "mse_mc_standard_error": 0.0011579305666367767
+            },
+            "independent_calibration_weight": {
+              "bias": -0.0007250332350471753,
+              "bias_mc_standard_error": 0.0023661340007903073,
+              "five_se_bias_check": true,
+              "mse": 0.027987877631561957,
+              "mse_mc_standard_error": 0.000582441491121153
+            },
+            "known_looks_oracle": {
+              "bias": -0.0006736831625792557,
+              "bias_mc_standard_error": 0.0023649451975013775,
+              "five_se_bias_check": true,
+              "mse": 0.027959689819140512,
+              "mse_mc_standard_error": 0.0005819251453888042
+            }
+          },
+          "oracle_mse_ratio_vs_analytic": 1.0355440673755745
+        }
+      ]
+    }
+  ],
+  "replicates_per_condition": 5000,
+  "run_id": "l3_independent_look_estimation_mc_20261216_v1",
+  "seed": 20261218,
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "true_looks": [
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    8,
+    8
+  ]
+}

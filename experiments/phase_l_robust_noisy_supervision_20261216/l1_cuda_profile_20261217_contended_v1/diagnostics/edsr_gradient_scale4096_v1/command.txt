@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python /home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l1_cuda_profile_20261217_contended_v1/diagnostics/edsr_gradient_scale4096_diagnostic.py

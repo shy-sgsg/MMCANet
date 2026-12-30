@@ -1,0 +1,47 @@
+{
+  "amendment_id": "phase-l-l4-combination-v3a",
+  "status": "FROZEN_BEFORE_L4_V3_MODEL_RUNS",
+  "supersedes_nothing": true,
+  "base_protocol": "phase_l_l4_screen_v3.json",
+  "purpose_zh": "补足L4 v3组合确认的联合退化分配、协方差可行性、不同looks下的参考噪声生成及评价执行顺序；不改变单因素筛选门槛。",
+  "factor_selection": {
+    "rule_zh": "沿用v3的qualified优先、按PSNR drop降序、最多两个因素规则。若两个相关因素的单因素worst level不满足rho_input_reference^2<=rho_reference_pair，则按原排序跳过不可行候选，选下一个可行因素；若无可行配对，保留排序第一项单因素。",
+    "correlation_defaults": {
+      "input_reference_noise_correlation_without_reference_pair_factor": 0.36,
+      "reference_noise_correlation_without_input_reference_factor": 0.0
+    },
+    "pair_feasibility": "rho_input_reference^2 <= rho_reference_pair"
+  },
+  "joint_training_distribution": {
+    "assignment_seed": "由training seed和role/factor名通过phase_l_data.derive_seed确定；assignment表与每个联合level组合计数写入manifest。",
+    "modes": {
+      "fixed": "所有选中输入与参考监督因素保持名义值。",
+      "random": "选中因素的预登记离散level Cartesian product等权分配到train group；每个组合计数差不超过1。",
+      "conditioned": "与random逐group使用相同输入、参考和目标分配；仅条件向量包含输入侧因子元数据。",
+      "rrns": "与random使用相同输入、参考和目标分配；目标由8个含噪参考按既有RRNS实现加权并使用既有变化掩码。"
+    },
+    "correlation_pair_constraint_zh": "若同时筛入input-reference与reference-reference相关因素，只使用满足rho_input_reference^2<=rho_reference_pair的联合level组合，并在可行组合之间等权分配；实际边际频率写入manifest。",
+    "looks_zh": "SAR输入Gamma形状参数使用所分配input looks；HR监督参考固定4 looks。相关因子如被选中，则在独立Gaussian潜变量上按rho混合后分别映射至input looks和reference looks，逐组记录实测乘子相关。",
+    "target_selection": "random、conditioned、RRNS共享逐group退化和参考bank；fixed使用全名义bank。四臂模型seed与updates相同。"
+  },
+  "evaluation_execution": {
+    "precondition": "factor decision、四个组合训练run、checkpoint、config及manifest全部冻结且SHA256一致。",
+    "access_order": [
+      "核验training status和四臂freeze文件",
+      "写入evaluation_l4_accessed=true的evaluation_started状态",
+      "只读取一次evaluation_l4 group ID cohort并构造nominal输入",
+      "若存在input-side选中因素，再构造一次selected combined input stress；reference-side因素不改变evaluation输入或clean target",
+      "四臂在nominal与selected combined条件各评价一次"
+    ],
+    "evaluation_reuse": "评价结果仅作本协议组合确认，不用于选模型、阈值、因素或进入L6。",
+    "paired_summary": "逐group报告PSNR、SSIM、RMSE、MAE和radiometric bias；每个condition中random、conditioned、RRNS分别相对fixed做2000次group-paired bootstrap，报告双侧95% percentile区间。",
+    "sealed_roles": {
+      "test_set_accessed": false,
+      "test_set_used": false,
+      "l6_evaluation_accessed": false,
+      "stress_accessed": false
+    }
+  },
+  "implementation": "scripts/phase_l_l4_combination_v3.py",
+  "decision_boundary_zh": "该补充在任何L4 v3模型训练前冻结；若运行实现与本补充冲突，停止组合训练，不访问evaluation_l4。"
+}

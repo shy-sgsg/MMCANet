@@ -1,0 +1,44 @@
+{
+  "best_selection_psnr_db": 29.558300152420998,
+  "best_step": 6500,
+  "canonical_log_kept_through_update": 6500,
+  "checkpoint_completed_updates": 6500,
+  "checkpoint_freeze_sha256": "12713a2aab5b3fbff29bac4431d893ca88cfb7a39a8e2646951e8aa09dcf3237",
+  "completed_updates": 10000,
+  "elapsed_s_note": "elapsed_s differs after resumed wall time; all loss/gradient/LR/target fields match the archived rows exactly",
+  "event": "resume_after_external_process_termination",
+  "final_best_selection_psnr_db": 29.558300152420998,
+  "final_best_step": 6500,
+  "final_checkpoint_freeze_sha256": "12713a2aab5b3fbff29bac4431d893ca88cfb7a39a8e2646951e8aa09dcf3237",
+  "final_checkpoint_sha256": {
+    "best.pt": "591ffa2fd8b38c7459150a83770dfa03c07031a178fa8c5e97e2ea4c416054f8",
+    "last.pt": "7b8f1203591a5c54ce6dce2dbee1adad9dec0c74c5f357671fa347706a7ae0f2",
+    "resume_state.pt": "e48eab714ccd09b8d0a8a8f93b775e285969e3b33b79c73f49520bd4766b8f9e"
+  },
+  "final_completed_updates": 10000,
+  "final_manifest_sha256": "d9de3eb6805706c985a9bcc86360cec7036d51922c4240cc9ffc72fd68131e3c",
+  "final_runtime_elapsed_s": 12653.041902783967,
+  "final_runtime_sha256": "a2208c18f680ee5a4f8c069815b188624cffb8b1858265dcbcb5c0e94ffa4f42",
+  "integrity_audit": "integrity_audit_recovery_v1.json",
+  "integrity_audit_sha256": "088cdc6a163cc41625cfd5dfd2e053a87e5583d6cb175a0d685153be5bed19ae",
+  "latest_resume_state_manifest_match": true,
+  "latest_resume_state_sha256": "93fe42ee9568ef7d36459451874646662f578df92293ca417201e4c8857f27ed",
+  "latest_verified_checkpoint_step": 9500,
+  "pre_resume_logged_steps": [
+    6500,
+    6600,
+    6700
+  ],
+  "pre_resume_train_log_backup": "recovery_20261219/train_log_before_resume.csv",
+  "pre_resume_train_log_sha256": "f68da9eb04e9f57be6e85a9fa1d5dabfdb9b30c0147f9d99089692ab1174922c",
+  "reason": "resume_state.pt durably captured update 6500; rows 6600 and 6700 were preserved in backup to avoid duplicate updates on resume",
+  "replayed_steps_with_identical_training_values": [
+    6600,
+    6700
+  ],
+  "resume_state_sha256_at_recovery": "2b9a5d575052c12999dc7a1211bfb9aa71a66c7c44f98b5d169798f1e4396f47",
+  "resume_state_sha256_source": "manifest.json and direct SHA256 check before resuming from completed_updates=6500",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_status": "complete"
+}

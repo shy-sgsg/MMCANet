@@ -1,0 +1,1346 @@
+{
+  "cohort_rules": {
+    "between_site_distance_km_min": 500,
+    "dates_per_site": 4,
+    "expected_asset_count": 96,
+    "polarizations_per_date": [
+      "vv",
+      "vh"
+    ],
+    "same_site_geometry": "same platform, relative orbit, orbit direction, IW mode and VV/VH set across four distinct dates; inherited from the frozen v1q metadata audit.",
+    "site_count": 12,
+    "unique_platform_absolute_orbit_key_across_groups": true,
+    "worldcover_2021_is_ancillary_not_2026_ground_truth": true
+  },
+  "created_date": "2026-12-18",
+  "dataset_source": {
+    "collection_id": "sentinel-1-rtc",
+    "collection_stac_url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc",
+    "item_stac_url_template": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/{item_id}",
+    "license": "CC-BY-4.0",
+    "official_data_page": "https://planetarycomputer.microsoft.com/dataset/group/sentinel-1",
+    "raster_metadata_from_stac": "float32, nominal 10 m, nodata -32768; each VV/VH is a distinct COG asset.",
+    "source_product": "ESA Sentinel-1 Level-1 GRD; Planetary Computer describes conversion to calibrated intensity followed by radiometric terrain correction; RTC assets are gamma-naught backscatter values.",
+    "stored_asset_domain": "provider float32 values are read unchanged; no dB/log conversion, percentile scaling, resampling, or interpolation.",
+    "token_policy": "request a short-lived SAS token in memory for each worker; never save token or signed URL; persist only unsigned asset URL.",
+    "token_url": "https://planetarycomputer.microsoft.com/api/sas/v1/token/sentinel-1-rtc"
+  },
+  "evidence_inputs": {
+    "candidate_audit": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_independent_audit.json",
+    "candidate_audit_sha256": "0e28afdaf3481cdd064ec6ac39258f2405246e82c565b391f941cd9f9c91a43e",
+    "candidate_metadata": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_geography_candidates_20261218_v1q/candidate_metadata.json",
+    "candidate_metadata_sha256": "7113b15dce356de69f8657602c7e36e1aed8b8affd367f526f973df05c23a9b1",
+    "candidate_protocol": "protocols/phase_l/phase_l_l5_mpc_geography_candidate_screen_v1q.json",
+    "candidate_protocol_sha256": "bea78fe9b5e76ce89b6ff1f011bbb9010c50dc6bbf5ea0cf1fec65c00583d93d",
+    "worldcover_audit_sha256": "17ab07e66497f0a39982bf15937d158cd7dc54970d3259bc632c209cd88f3a13",
+    "worldcover_protocol": "protocols/phase_l/phase_l_l5_worldcover_site_classification_v1s.json",
+    "worldcover_protocol_sha256": "dea4d51c5032e65008a0d73ee04cb84b67a52491deeadb48eb78398db3ccff50",
+    "worldcover_summary_sha256": "54ebfd7b2b4c0198336ecd456a64e6d6fcd58883736951cfffd75b797409a1b8"
+  },
+  "groups": [
+    {
+      "candidate_id": "URB-01",
+      "center_lon_lat": [
+        -9.1393,
+        38.7223
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-06",
+          "2026-10-18",
+          "2026-10-30",
+          "2026-11-11"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "9768",
+            "date_utc": "2026-10-06",
+            "datetime_utc": "2026-10-06T18:34:53.222004Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261006T183440_20261006T183505_009768_013745_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 45,
+            "source_key": "sentinel-1c|9768"
+          },
+          {
+            "absolute_orbit": "9943",
+            "date_utc": "2026-10-18",
+            "datetime_utc": "2026-10-18T18:34:52.985724Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261018T183440_20261018T183505_009943_013D25_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 45,
+            "source_key": "sentinel-1c|9943"
+          },
+          {
+            "absolute_orbit": "10118",
+            "date_utc": "2026-10-30",
+            "datetime_utc": "2026-10-30T18:34:52.645953Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261030T183440_20261030T183505_010118_014319_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 45,
+            "source_key": "sentinel-1c|10118"
+          },
+          {
+            "absolute_orbit": "10293",
+            "date_utc": "2026-11-11",
+            "datetime_utc": "2026-11-11T18:34:52.312567Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261111T183439_20261111T183504_010293_0148DF_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 45,
+            "source_key": "sentinel-1c|10293"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "ascending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 45,
+        "source_group_keys": [
+          "sentinel-1c|9768",
+          "sentinel-1c|9943",
+          "sentinel-1c|10118",
+          "sentinel-1c|10293"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "urban",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.00016154273310111565,
+        "forest": 0.11305972032914331,
+        "other_or_mixed": 0.035963450956635876,
+        "urban": 0.8507950931394821,
+        "water": 2.0192841637639457e-05,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban"
+      ]
+    },
+    {
+      "candidate_id": "AGR-01",
+      "center_lon_lat": [
+        -93.5,
+        42.0
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-09",
+          "2026-10-21",
+          "2026-11-02",
+          "2026-11-14"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4931",
+            "date_utc": "2026-10-09",
+            "datetime_utc": "2026-10-09T00:05:01.556880Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261009T000449_20261009T000514_004931_0094AE_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 165,
+            "source_key": "sentinel-1d|4931"
+          },
+          {
+            "absolute_orbit": "5106",
+            "date_utc": "2026-10-21",
+            "datetime_utc": "2026-10-21T00:05:12.835791Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261021T000459_20261021T000526_005106_009AB4_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 165,
+            "source_key": "sentinel-1d|5106"
+          },
+          {
+            "absolute_orbit": "5281",
+            "date_utc": "2026-11-02",
+            "datetime_utc": "2026-11-02T00:05:12.644102Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261102T000459_20261102T000526_005281_00A0BA_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 165,
+            "source_key": "sentinel-1d|5281"
+          },
+          {
+            "absolute_orbit": "5456",
+            "date_utc": "2026-11-14",
+            "datetime_utc": "2026-11-14T00:05:12.166355Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261114T000458_20261114T000525_005456_00A6B4_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 165,
+            "source_key": "sentinel-1d|5456"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "ascending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 165,
+        "source_group_keys": [
+          "sentinel-1d|4931",
+          "sentinel-1d|5106",
+          "sentinel-1d|5281",
+          "sentinel-1d|5456"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "agriculture",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.9130211959464686,
+        "forest": 0.013121760655991336,
+        "other_or_mixed": 0.034733503519764834,
+        "urban": 0.03691885201516206,
+        "water": 0.0022046878626131353,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "agriculture"
+      ]
+    },
+    {
+      "candidate_id": "FOR-01",
+      "center_lon_lat": [
+        -123.1207,
+        49.2827
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-10",
+          "2026-10-22",
+          "2026-11-03",
+          "2026-11-15"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4954",
+            "date_utc": "2026-10-10",
+            "datetime_utc": "2026-10-10T14:20:55.030074Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261010T142042_20261010T142107_004954_009582_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 13,
+            "source_key": "sentinel-1d|4954"
+          },
+          {
+            "absolute_orbit": "5129",
+            "date_utc": "2026-10-22",
+            "datetime_utc": "2026-10-22T14:20:55.022448Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261022T142042_20261022T142107_005129_009B87_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 13,
+            "source_key": "sentinel-1d|5129"
+          },
+          {
+            "absolute_orbit": "5304",
+            "date_utc": "2026-11-03",
+            "datetime_utc": "2026-11-03T14:20:54.722390Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261103T142042_20261103T142107_005304_00A185_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 13,
+            "source_key": "sentinel-1d|5304"
+          },
+          {
+            "absolute_orbit": "5479",
+            "date_utc": "2026-11-15",
+            "datetime_utc": "2026-11-15T14:20:54.215740Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261115T142041_20261115T142106_005479_00A786_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 13,
+            "source_key": "sentinel-1d|5479"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 13,
+        "source_group_keys": [
+          "sentinel-1d|4954",
+          "sentinel-1d|5129",
+          "sentinel-1d|5304",
+          "sentinel-1d|5479"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "forest",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 0.1469195915331034,
+        "other_or_mixed": 0.03851355920741192,
+        "urban": 0.5843392845066613,
+        "water": 0.230219111381619,
+        "wetland_mangrove": 8.45337120443633e-06
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban"
+      ]
+    },
+    {
+      "candidate_id": "URB-02",
+      "center_lon_lat": [
+        36.8219,
+        -1.2921
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-01",
+          "2026-10-13",
+          "2026-10-25",
+          "2026-11-06"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4823",
+            "date_utc": "2026-10-01",
+            "datetime_utc": "2026-10-01T15:47:46.543488Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261001T154734_20261001T154759_004823_0090EC_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 57,
+            "source_key": "sentinel-1d|4823"
+          },
+          {
+            "absolute_orbit": "4998",
+            "date_utc": "2026-10-13",
+            "datetime_utc": "2026-10-13T15:47:46.552791Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261013T154734_20261013T154759_004998_00970C_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 57,
+            "source_key": "sentinel-1d|4998"
+          },
+          {
+            "absolute_orbit": "5173",
+            "date_utc": "2026-10-25",
+            "datetime_utc": "2026-10-25T15:47:46.661547Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261025T154734_20261025T154759_005173_009D0D_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 57,
+            "source_key": "sentinel-1d|5173"
+          },
+          {
+            "absolute_orbit": "5348",
+            "date_utc": "2026-11-06",
+            "datetime_utc": "2026-11-06T15:47:46.313160Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261106T154733_20261106T154758_005348_00A307_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 57,
+            "source_key": "sentinel-1d|5348"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "ascending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 57,
+        "source_group_keys": [
+          "sentinel-1d|4823",
+          "sentinel-1d|4998",
+          "sentinel-1d|5173",
+          "sentinel-1d|5348"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "urban",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.015824955035389412,
+        "forest": 0.15606278224189019,
+        "other_or_mixed": 0.09965969229972957,
+        "urban": 0.7256964662344888,
+        "water": 0.0027561041885019993,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban"
+      ]
+    },
+    {
+      "candidate_id": "AGR-02",
+      "center_lon_lat": [
+        -60.3,
+        -34.2
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-02",
+          "2026-10-14",
+          "2026-10-26",
+          "2026-11-07"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4834",
+            "date_utc": "2026-10-02",
+            "datetime_utc": "2026-10-02T09:14:37.016264Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261002T091424_20261002T091449_004834_00914F_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 68,
+            "source_key": "sentinel-1d|4834"
+          },
+          {
+            "absolute_orbit": "5009",
+            "date_utc": "2026-10-14",
+            "datetime_utc": "2026-10-14T09:14:36.997657Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261014T091424_20261014T091449_005009_00976D_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 68,
+            "source_key": "sentinel-1d|5009"
+          },
+          {
+            "absolute_orbit": "5184",
+            "date_utc": "2026-10-26",
+            "datetime_utc": "2026-10-26T09:14:37.078552Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261026T091424_20261026T091449_005184_009D74_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 68,
+            "source_key": "sentinel-1d|5184"
+          },
+          {
+            "absolute_orbit": "5359",
+            "date_utc": "2026-11-07",
+            "datetime_utc": "2026-11-07T09:14:36.766423Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261107T091424_20261107T091449_005359_00A36E_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 68,
+            "source_key": "sentinel-1d|5359"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 68,
+        "source_group_keys": [
+          "sentinel-1d|4834",
+          "sentinel-1d|5009",
+          "sentinel-1d|5184",
+          "sentinel-1d|5359"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "agriculture",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.9565652866928015,
+        "forest": 0.03297721104553483,
+        "other_or_mixed": 0.009262051436694955,
+        "urban": 0.0011954508249687676,
+        "water": 0.0,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "agriculture"
+      ]
+    },
+    {
+      "candidate_id": "FOR-02",
+      "center_lon_lat": [
+        -60.0217,
+        -3.119
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-10",
+          "2026-10-22",
+          "2026-11-03",
+          "2026-11-15"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4951",
+            "date_utc": "2026-10-10",
+            "datetime_utc": "2026-10-10T09:38:59.002519Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261010T093846_20261010T093911_004951_009569_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 10,
+            "source_key": "sentinel-1d|4951"
+          },
+          {
+            "absolute_orbit": "5126",
+            "date_utc": "2026-10-22",
+            "datetime_utc": "2026-10-22T09:38:58.982571Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261022T093846_20261022T093911_005126_009B6E_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 10,
+            "source_key": "sentinel-1d|5126"
+          },
+          {
+            "absolute_orbit": "5301",
+            "date_utc": "2026-11-03",
+            "datetime_utc": "2026-11-03T09:38:58.696009Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261103T093846_20261103T093911_005301_00A16B_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 10,
+            "source_key": "sentinel-1d|5301"
+          },
+          {
+            "absolute_orbit": "5476",
+            "date_utc": "2026-11-15",
+            "datetime_utc": "2026-11-15T09:38:58.196427Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261115T093845_20261115T093910_005476_00A76C_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 10,
+            "source_key": "sentinel-1d|5476"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 10,
+        "source_group_keys": [
+          "sentinel-1d|4951",
+          "sentinel-1d|5126",
+          "sentinel-1d|5301",
+          "sentinel-1d|5476"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "forest",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 0.12040620211412098,
+        "other_or_mixed": 0.02850427239435888,
+        "urban": 0.8434667428512064,
+        "water": 0.0003895800327247228,
+        "wetland_mangrove": 0.007233202607589019
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban"
+      ]
+    },
+    {
+      "candidate_id": "URB-03",
+      "center_lon_lat": [
+        77.209,
+        28.6139
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-11",
+          "2026-10-23",
+          "2026-11-04",
+          "2026-11-16"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4968",
+            "date_utc": "2026-10-11",
+            "datetime_utc": "2026-10-11T12:54:54.565147Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261011T125439_20261011T125509_004968_0095FD_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 27,
+            "source_key": "sentinel-1d|4968"
+          },
+          {
+            "absolute_orbit": "5143",
+            "date_utc": "2026-10-23",
+            "datetime_utc": "2026-10-23T12:54:54.628103Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261023T125439_20261023T125509_005143_009BFB_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 27,
+            "source_key": "sentinel-1d|5143"
+          },
+          {
+            "absolute_orbit": "5318",
+            "date_utc": "2026-11-04",
+            "datetime_utc": "2026-11-04T12:54:54.271517Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261104T125439_20261104T125508_005318_00A1F7_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 27,
+            "source_key": "sentinel-1d|5318"
+          },
+          {
+            "absolute_orbit": "5493",
+            "date_utc": "2026-11-16",
+            "datetime_utc": "2026-11-16T12:54:53.736046Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261116T125439_20261116T125508_005493_00A7F5_rtc",
+            "orbit_state": "ascending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 27,
+            "source_key": "sentinel-1d|5493"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "ascending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 27,
+        "source_group_keys": [
+          "sentinel-1d|4968",
+          "sentinel-1d|5143",
+          "sentinel-1d|5318",
+          "sentinel-1d|5493"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "urban",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.0028923370083027084,
+        "forest": 0.5027562270314414,
+        "other_or_mixed": 0.0379746835443038,
+        "urban": 0.456229299941019,
+        "water": 0.00014745247493307926,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban",
+        "forest"
+      ]
+    },
+    {
+      "candidate_id": "AGR-03",
+      "center_lon_lat": [
+        32.0,
+        46.5
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-01",
+          "2026-10-13",
+          "2026-10-25",
+          "2026-11-06"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "9686",
+            "date_utc": "2026-10-01",
+            "datetime_utc": "2026-10-01T04:04:12.756635Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261001T040400_20261001T040425_009686_01349A_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 138,
+            "source_key": "sentinel-1c|9686"
+          },
+          {
+            "absolute_orbit": "9861",
+            "date_utc": "2026-10-13",
+            "datetime_utc": "2026-10-13T04:04:12.726246Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261013T040400_20261013T040425_009861_013A87_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 138,
+            "source_key": "sentinel-1c|9861"
+          },
+          {
+            "absolute_orbit": "10036",
+            "date_utc": "2026-10-25",
+            "datetime_utc": "2026-10-25T04:04:12.093907Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261025T040359_20261025T040424_010036_014075_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 138,
+            "source_key": "sentinel-1c|10036"
+          },
+          {
+            "absolute_orbit": "10211",
+            "date_utc": "2026-11-06",
+            "datetime_utc": "2026-11-06T04:04:12.340070Z",
+            "instrument_mode": "IW",
+            "item_id": "S1C_IW_GRDH_1SDV_20261106T040359_20261106T040424_010211_01463B_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1c",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 138,
+            "source_key": "sentinel-1c|10211"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1c",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 138,
+        "source_group_keys": [
+          "sentinel-1c|9686",
+          "sentinel-1c|9861",
+          "sentinel-1c|10036",
+          "sentinel-1c|10211"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "agriculture",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 0.00017896130856508822,
+        "other_or_mixed": 0.00035792261713017644,
+        "urban": 0.0004742474676974838,
+        "water": 0.9286660224059559,
+        "wetland_mangrove": 0.07032284620065142
+      },
+      "worldcover_2021_qualifying_classes": [
+        "water"
+      ]
+    },
+    {
+      "candidate_id": "FOR-03",
+      "center_lon_lat": [
+        11.2,
+        0.5
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-08",
+          "2026-10-20",
+          "2026-11-01",
+          "2026-11-13"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4919",
+            "date_utc": "2026-10-08",
+            "datetime_utc": "2026-10-08T04:58:23.257446Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261008T045810_20261008T045835_004919_009440_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 153,
+            "source_key": "sentinel-1d|4919"
+          },
+          {
+            "absolute_orbit": "5094",
+            "date_utc": "2026-10-20",
+            "datetime_utc": "2026-10-20T04:58:23.105094Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261020T045810_20261020T045835_005094_009A44_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 153,
+            "source_key": "sentinel-1d|5094"
+          },
+          {
+            "absolute_orbit": "5269",
+            "date_utc": "2026-11-01",
+            "datetime_utc": "2026-11-01T04:58:22.853091Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261101T045810_20261101T045835_005269_00A050_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 153,
+            "source_key": "sentinel-1d|5269"
+          },
+          {
+            "absolute_orbit": "5444",
+            "date_utc": "2026-11-13",
+            "datetime_utc": "2026-11-13T04:58:22.477358Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261113T045809_20261113T045834_005444_00A653_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 153,
+            "source_key": "sentinel-1d|5444"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 153,
+        "source_group_keys": [
+          "sentinel-1d|4919",
+          "sentinel-1d|5094",
+          "sentinel-1d|5269",
+          "sentinel-1d|5444"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "forest",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.0,
+        "forest": 1.0,
+        "other_or_mixed": 0.0,
+        "urban": 0.0,
+        "water": 0.0,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "forest"
+      ]
+    },
+    {
+      "candidate_id": "WAT-03",
+      "center_lon_lat": [
+        105.8,
+        10.0
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-10",
+          "2026-10-22",
+          "2026-11-03",
+          "2026-11-15"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4959",
+            "date_utc": "2026-10-10",
+            "datetime_utc": "2026-10-10T22:45:19.121753Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261010T224506_20261010T224531_004959_0095AE_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 18,
+            "source_key": "sentinel-1d|4959"
+          },
+          {
+            "absolute_orbit": "5134",
+            "date_utc": "2026-10-22",
+            "datetime_utc": "2026-10-22T22:45:19.140857Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261022T224506_20261022T224531_005134_009BB0_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 18,
+            "source_key": "sentinel-1d|5134"
+          },
+          {
+            "absolute_orbit": "5309",
+            "date_utc": "2026-11-03",
+            "datetime_utc": "2026-11-03T22:45:18.821125Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261103T224506_20261103T224531_005309_00A1B1_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 18,
+            "source_key": "sentinel-1d|5309"
+          },
+          {
+            "absolute_orbit": "5484",
+            "date_utc": "2026-11-15",
+            "datetime_utc": "2026-11-15T22:45:18.308736Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261115T224505_20261115T224530_005484_00A7AF_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 18,
+            "source_key": "sentinel-1d|5484"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 18,
+        "source_group_keys": [
+          "sentinel-1d|4959",
+          "sentinel-1d|5134",
+          "sentinel-1d|5309",
+          "sentinel-1d|5484"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "water_or_coastal",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.10902341956222256,
+        "forest": 0.40894943619572427,
+        "other_or_mixed": 0.055487524873718046,
+        "urban": 0.40165314556865145,
+        "water": 0.02488647379968366,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban",
+        "forest"
+      ]
+    },
+    {
+      "candidate_id": "URB-04",
+      "center_lon_lat": [
+        -46.6333,
+        -23.5505
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-01",
+          "2026-10-13",
+          "2026-10-25",
+          "2026-11-06"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4819",
+            "date_utc": "2026-10-01",
+            "datetime_utc": "2026-10-01T08:30:37.316470Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261001T083022_20261001T083051_004819_0090BF_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 53,
+            "source_key": "sentinel-1d|4819"
+          },
+          {
+            "absolute_orbit": "4994",
+            "date_utc": "2026-10-13",
+            "datetime_utc": "2026-10-13T08:30:37.363934Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261013T083022_20261013T083052_004994_0096E4_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 53,
+            "source_key": "sentinel-1d|4994"
+          },
+          {
+            "absolute_orbit": "5169",
+            "date_utc": "2026-10-25",
+            "datetime_utc": "2026-10-25T08:30:37.475718Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261025T083022_20261025T083052_005169_009CDF_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 53,
+            "source_key": "sentinel-1d|5169"
+          },
+          {
+            "absolute_orbit": "5344",
+            "date_utc": "2026-11-06",
+            "datetime_utc": "2026-11-06T08:30:37.129206Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261106T083022_20261106T083051_005344_00A2DA_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 53,
+            "source_key": "sentinel-1d|5344"
+          }
+        ],
+        "max_gap_days": 12,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 53,
+        "source_group_keys": [
+          "sentinel-1d|4819",
+          "sentinel-1d|4994",
+          "sentinel-1d|5169",
+          "sentinel-1d|5344"
+        ],
+        "span_days": 36
+      },
+      "provisional_landcover_hypothesis": "urban",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 4.7644004002096336e-05,
+        "forest": 0.06985802086807376,
+        "other_or_mixed": 0.010219638858449663,
+        "urban": 0.9193387012244509,
+        "water": 0.0005359950450235838,
+        "wetland_mangrove": 0.0
+      },
+      "worldcover_2021_qualifying_classes": [
+        "urban"
+      ]
+    },
+    {
+      "candidate_id": "FOR-04",
+      "center_lon_lat": [
+        25.0,
+        64.0
+      ],
+      "metadata_group": {
+        "dates_utc": [
+          "2026-10-01",
+          "2026-10-25",
+          "2026-11-06",
+          "2026-11-18"
+        ],
+        "instrument_mode": "IW",
+        "items": [
+          {
+            "absolute_orbit": "4817",
+            "date_utc": "2026-10-01",
+            "datetime_utc": "2026-10-01T04:48:46.402807Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261001T044833_20261001T044858_004817_0090AC_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 51,
+            "source_key": "sentinel-1d|4817"
+          },
+          {
+            "absolute_orbit": "5167",
+            "date_utc": "2026-10-25",
+            "datetime_utc": "2026-10-25T04:48:46.568716Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261025T044834_20261025T044859_005167_009CCD_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 51,
+            "source_key": "sentinel-1d|5167"
+          },
+          {
+            "absolute_orbit": "5342",
+            "date_utc": "2026-11-06",
+            "datetime_utc": "2026-11-06T04:48:46.216765Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261106T044833_20261106T044858_005342_00A2C7_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 51,
+            "source_key": "sentinel-1d|5342"
+          },
+          {
+            "absolute_orbit": "5517",
+            "date_utc": "2026-11-18",
+            "datetime_utc": "2026-11-18T04:48:45.659503Z",
+            "instrument_mode": "IW",
+            "item_id": "S1D_IW_GRDH_1SDV_20261118T044833_20261118T044858_005517_00A8D6_rtc",
+            "orbit_state": "descending",
+            "platform": "sentinel-1d",
+            "polarizations": [
+              "vv",
+              "vh"
+            ],
+            "relative_orbit": 51,
+            "source_key": "sentinel-1d|5517"
+          }
+        ],
+        "max_gap_days": 24,
+        "orbit_state": "descending",
+        "platform": "sentinel-1d",
+        "polarizations": [
+          "VH",
+          "VV"
+        ],
+        "relative_orbit": 51,
+        "source_group_keys": [
+          "sentinel-1d|4817",
+          "sentinel-1d|5167",
+          "sentinel-1d|5342",
+          "sentinel-1d|5517"
+        ],
+        "span_days": 48
+      },
+      "provisional_landcover_hypothesis": "forest",
+      "worldcover_2021_broad_class_fractions": {
+        "agriculture": 0.19897796048875185,
+        "forest": 0.7139088729016787,
+        "other_or_mixed": 0.08670206691789425,
+        "urban": 0.0,
+        "water": 0.0,
+        "wetland_mangrove": 0.00041109969167523125
+      },
+      "worldcover_2021_qualifying_classes": [
+        "forest"
+      ]
+    }
+  ],
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_12group_four_time_window_20261218_v1t",
+  "planned_outputs": [
+    "one compressed NPZ per item/polarization asset",
+    "sentinel1_window_manifest.json",
+    "sentinel1_qualification_summary.json"
+  ],
+  "protocol_id": "phase-l-l5-mpc-sentinel1-12group-window-read-v1t",
+  "purpose": "从已冻结的 STAC 候选中读取 12 个独立地理组，每组 4 个同几何时相、VV/VH 两极化窗口，检查真实 RTC 像元、有效覆盖、源网格和时相配准。该步骤只作数据资格及探索性稳定性审计，不做模型评价或阶段晋级。",
+  "read_limits": {
+    "all_96_asset_tcp_bytes_received_max": 1207959552,
+    "asset_worker_idle_timeout_seconds": 90,
+    "asset_worker_wall_timeout_seconds": 180,
+    "automatic_retry": false,
+    "http_timeout_seconds": 30,
+    "minimum_metadata_request_interval_seconds": 0.25,
+    "on_any_failure_zh": "立即停止剩余资产读取；保留已完成样本和失败记录；不得对同一资产重试。",
+    "per_asset_range_preflight_bytes": 65536,
+    "per_asset_tcp_bytes_received_max": 12582912
+  },
+  "scope_flags": {
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "sar_test_set_accessed": false,
+    "sentinel1_cog_pixels_read": false,
+    "stress_accessed": false,
+    "training_started": false
+  },
+  "status": "FROZEN_BEFORE_V1T_COG_PIXEL_READS",
+  "title_zh": "Phase L5 Planetary Computer Sentinel-1 RTC 十二地理组四时相窗口资格验证",
+  "window_rules": {
+    "alignment_rule": "record exact output window geotransform per asset; do not resample. Pixelwise temporal statistics require identical CRS, pixel size, affine transform and window footprint within 0.01 m; otherwise group is marked not pixel-aligned and remains descriptive only.",
+    "array_shape_pixels": [
+      256,
+      256
+    ],
+    "center": "candidate coordinate reprojected to each COG CRS; crop centered by rounding pixel coordinates to nearest integer.",
+    "nodata": "retain and mask nodata -32768; never convert to zero or a physical value.",
+    "resampling": "none",
+    "validity": "finite and nonnegative values; minimum valid fraction 0.90 per asset.",
+    "minimum_valid_fraction": 0.9,
+    "window_extent": "provider-projected RTC pixels; expected nominal extent approximately 2.56 km per side at 10 m spacing."
+  }
+}

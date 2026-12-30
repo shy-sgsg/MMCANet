@@ -1,0 +1,13 @@
+命令：nvidia-smi；ps -p 26469 -o pid,etime,stat,%cpu,%mem,args
+时间：2026-12-16 23:48:02 CST
+状态：只读资源检查；未启动、停止或干预 GPU 任务。
+
+设备：NVIDIA GeForce RTX 3050 Laptop GPU，4,096 MiB 总显存。
+nvidia-smi：GPU 利用率 3%，显存 805/4,096 MiB，温度 57 C，功耗 11 W。
+显示/桌面进程：gnome-shell 288 MiB，Xwayland 2 MiB，Firefox 116 MiB，nautilus 23 MiB，resources 29 MiB。
+外部 CUDA 计算进程：PID 26469，Python `scripts/score_d2a_r10.py`，GPU 显存 232 MiB。
+进程检查：已运行 02:01:15，状态 `Rsl+`，CPU 98.5%，内存 11.6%。
+
+决定：尽管 GPU 利用率降至 3%，该外部计算进程仍在运行并消耗 CPU/GPU 资源；Phase L CUDA profile 继续等待，不并发运行或干预该进程。该快照不代表 GPU profile 或模型训练结果。
+
+附加只读环境检查：2026-12-16 23:57:06 CST 使用 `/home/shy/anaconda3/envs/AISAR/bin/python` 查询得到 PyTorch `2.8.0+cu128`、编译 CUDA `12.8`、`torch.cuda.is_available()=True`、设备数 `1`。未分配张量或运行模型。

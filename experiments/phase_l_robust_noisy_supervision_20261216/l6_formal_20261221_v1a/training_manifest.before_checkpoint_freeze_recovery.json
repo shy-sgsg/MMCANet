@@ -1,0 +1,838 @@
+{
+  "completed_runs": [
+    "edsr_clean_m1_s20261222",
+    "edsr_noisy_m1_s20261222",
+    "dnsr_clean_m1_s20261222",
+    "dnsr_noisy_m1_s20261222",
+    "edsr_clean_m1_s20261223",
+    "edsr_noisy_m1_s20261223",
+    "dnsr_clean_m1_s20261223",
+    "dnsr_noisy_m1_s20261223",
+    "edsr_clean_m1_s20261224",
+    "edsr_noisy_m1_s20261224",
+    "dnsr_clean_m1_s20261224",
+    "dnsr_noisy_m1_s20261224",
+    "edsr_noisy_m8_fixed_s20261222",
+    "edsr_noisy_m8_fixed_s20261223",
+    "edsr_noisy_m8_fixed_s20261224",
+    "edsr_noisy_m8_randomized_s20261222",
+    "edsr_noisy_m8_conditioned_s20261222",
+    "edsr_noisy_m8_randomized_s20261223",
+    "edsr_noisy_m8_conditioned_s20261223",
+    "edsr_noisy_m8_randomized_s20261224",
+    "edsr_noisy_m8_conditioned_s20261224"
+  ],
+  "config_sha256": "340f4cf4296dcc76a202ea092782a95580a3a7e09c66a83dc2de7c3a3115f380",
+  "development_l1_formal_accessed": true,
+  "development_selection_manifest_sha256": "9261aedc134099bffb9d6bc1fa0e590eabc546e5b1b1b0091bdd5ce882123b78",
+  "evaluation_accessed": false,
+  "methods": [
+    "edsr_clean_m1",
+    "edsr_noisy_m1",
+    "dnsr_clean_m1",
+    "dnsr_noisy_m1",
+    "edsr_noisy_m8_fixed",
+    "edsr_noisy_m8_randomized",
+    "edsr_noisy_m8_conditioned"
+  ],
+  "paired_seeds": [
+    20261222,
+    20261223,
+    20261224
+  ],
+  "protocol_sha256": "fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18",
+  "runs": {
+    "dnsr_clean_m1_s20261222": {
+      "legacy_arm_id": "L1-E",
+      "method_id": "dnsr_clean_m1",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_e_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training_result": {
+        "architecture": "DN→SR",
+        "arm_id": "L1-E",
+        "stage1": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 23.099148073233664,
+          "best_step": 5500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 2655.8544970399817,
+          "peak_allocated_bytes": 488560128,
+          "peak_reserved_bytes": 882900992,
+          "status": "complete",
+          "updates_per_second": 3.7652665125839
+        },
+        "stage1_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "45652498a151cfab347f42970a36d21ba900a8edaf245c75b01f80ad2080dc89",
+          "config_sha256": "703f9c9f0ce8882c4dc2977e3fb2cc377983f32c821ff75f159bf047f8d5bf7f",
+          "manifest_sha256": "cd50027062fc1146e134b9df0ebf1d1e893ecf1569f48eec76788f584a6ccb0a",
+          "run_id": "stage1_denoiser",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage2": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 22.004521295428276,
+          "best_step": 9000,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 3245.196892458014,
+          "peak_allocated_bytes": 492693504,
+          "peak_reserved_bytes": 882900992,
+          "status": "complete",
+          "updates_per_second": 3.0814771280104627
+        },
+        "stage2_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "f00d6efbe534872dde7673572fdf529e1bd2c761213fa9c435fd042dcaabefe4",
+          "config_sha256": "17b62248240c2a95a922fc577020ed048130b2aefd2c024d3eabc7dea25a0d50",
+          "manifest_sha256": "c5df534fa60bc7241c77127027646fdc23844a7bcbd0282843731cb65e0a1b73",
+          "run_id": "stage2_super_resolution",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "supervision": "clean"
+      }
+    },
+    "dnsr_clean_m1_s20261223": {
+      "legacy_arm_id": "L1-E",
+      "method_id": "dnsr_clean_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_e_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training_result": {
+        "architecture": "DN→SR",
+        "arm_id": "L1-E",
+        "stage1": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 23.191271608695388,
+          "best_step": 4000,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 2799.510094589001,
+          "peak_allocated_bytes": 486985216,
+          "peak_reserved_bytes": 882900992,
+          "status": "complete",
+          "updates_per_second": 3.5720535601312453
+        },
+        "stage1_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "a50cfcc7d56c66b589fa2c04f576777620669f71b25448837b15e7a45fd60d52",
+          "config_sha256": "379286edae06c7a03763e794cb0a9fe52438a9a80b230b900ebb24458f5db5e1",
+          "manifest_sha256": "17738424f284dde5a5ce4434cd106a38401a9eba22c0f24362b110d1e49d69f8",
+          "run_id": "stage1_denoiser",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage2": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.987719463184476,
+          "best_step": 6500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 3507.070017222999,
+          "peak_allocated_bytes": 489543680,
+          "peak_reserved_bytes": 882900992,
+          "status": "complete",
+          "updates_per_second": 2.8513830493519183
+        },
+        "stage2_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "cd53634f8ae75828949eaa7110105777f494c853e6325e6b42332873f89f201d",
+          "config_sha256": "e615cb1d6548cc504349d544f43063cfd586b428e63b557e3f42df1814cc8ee9",
+          "manifest_sha256": "d44221b806e1de735a0ab787d581f89ec00735207db49be4f1dede210fbc6e20",
+          "run_id": "stage2_super_resolution",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "supervision": "clean"
+      }
+    },
+    "dnsr_clean_m1_s20261224": {
+      "legacy_arm_id": "L1-E",
+      "method_id": "dnsr_clean_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_e_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training_result": {
+        "architecture": "DN→SR",
+        "arm_id": "L1-E",
+        "stage1": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 23.109076315537095,
+          "best_step": 8500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 2725.145833860006,
+          "peak_allocated_bytes": 488560128,
+          "peak_reserved_bytes": 882900992,
+          "status": "complete",
+          "updates_per_second": 3.6695283884442977
+        },
+        "stage1_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "445218a2591093996bacafb691a589f44a25ab7f0ab7250b18fb3a6c0219b979",
+          "config_sha256": "6444eaed073be400025d86110ea441975b655199de2373ccb48f6f10161ea08a",
+          "manifest_sha256": "c60cb77b5784c0ee7423508164806d009e5538dd757ba47e4eae676a6a40b7e6",
+          "run_id": "stage1_denoiser",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage2": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.986162113025784,
+          "best_step": 6000,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 3344.233888267001,
+          "peak_allocated_bytes": 492693504,
+          "peak_reserved_bytes": 882900992,
+          "status": "complete",
+          "updates_per_second": 2.9902214779547167
+        },
+        "stage2_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "a425021aefb00ded5d4573c2bfea797ac12f459ca92cf02cf27b181ca5cdd281",
+          "config_sha256": "7eeb99e15167cfa53ecb33a9b23f013a4937983ac26a51afad56ac312564df5f",
+          "manifest_sha256": "b745c12b2fe707934def8cdf082960cddc70d3e9c3cadaeb102390d7ef028b1b",
+          "run_id": "stage2_super_resolution",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "supervision": "clean"
+      }
+    },
+    "dnsr_noisy_m1_s20261222": {
+      "legacy_arm_id": "L1-F",
+      "method_id": "dnsr_noisy_m1",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_f_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training_result": {
+        "architecture": "DN→SR",
+        "arm_id": "L1-F",
+        "stage1": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 22.87650466710329,
+          "best_step": 1500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 2655.9438262699987,
+          "peak_allocated_bytes": 492693504,
+          "peak_reserved_bytes": 887095296,
+          "status": "complete",
+          "updates_per_second": 3.765139872722375
+        },
+        "stage1_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "5cdf3b5de583a4787494d319b900f6dcd418109c84167ce0ac89a25f052990b7",
+          "config_sha256": "c059cb87fe65a7ec519a035bff35bbce8ad2f0e34bf1de79bd6d836e62719da1",
+          "manifest_sha256": "912ae89a31f161854288bf54e790e64d51895c593c527285c4848f6d2deb7109",
+          "run_id": "stage1_denoiser",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage2": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.809695358388126,
+          "best_step": 7500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 3245.1419229229796,
+          "peak_allocated_bytes": 495547392,
+          "peak_reserved_bytes": 887095296,
+          "status": "complete",
+          "updates_per_second": 3.0815293252237033
+        },
+        "stage2_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "c863c1ed17fe736bc5a5939d7bcced66419d08609366cfa5e9880d3292faa8a8",
+          "config_sha256": "dd949aa5d436f60f28a34e0090acdc58c52b51d158d1fc9eea15b26948f09a6a",
+          "manifest_sha256": "bbf3e96046b6e6a32752917ecf0ecdf941a2028d6f0d5806ebeae416e2129cdc",
+          "run_id": "stage2_super_resolution",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "supervision": "noisy"
+      }
+    },
+    "dnsr_noisy_m1_s20261223": {
+      "legacy_arm_id": "L1-F",
+      "method_id": "dnsr_noisy_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_f_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training_result": {
+        "architecture": "DN→SR",
+        "arm_id": "L1-F",
+        "stage1": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 22.588434441946447,
+          "best_step": 1500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 2928.9283498139994,
+          "peak_allocated_bytes": 489543680,
+          "peak_reserved_bytes": 884998144,
+          "status": "complete",
+          "updates_per_second": 3.414218036653251
+        },
+        "stage1_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "6b13aeae31563c98e021f74457fd09a36442c78cae2aab26d8a4bd437c08c3c8",
+          "config_sha256": "e737d9af9cdd19fad104f72217a94fb1767c9fd48d1b662f2e787fff5f3fbc41",
+          "manifest_sha256": "460c6db4b9a6c26f469f19621ba3ead50f935b5aa08febce0eb9ef765f2c1dbe",
+          "run_id": "stage1_denoiser",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage2": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.88291678391397,
+          "best_step": 6500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 3602.172453210005,
+          "peak_allocated_bytes": 492397568,
+          "peak_reserved_bytes": 884998144,
+          "status": "complete",
+          "updates_per_second": 2.776102513106694
+        },
+        "stage2_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "cf5808472fbe3509121e7646a4f899351066ff398c8875af39fcefe8e6c1bf96",
+          "config_sha256": "7cd6bd9c45fa3c2e8245d5cf9371f63157f2f315b2af7acbe2efd13c5a65d245",
+          "manifest_sha256": "471b37aaacaf43a4f49345a19c43d7879f3cd2ddc2e95e9ef1c4c88671f56ed5",
+          "run_id": "stage2_super_resolution",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "supervision": "noisy"
+      }
+    },
+    "dnsr_noisy_m1_s20261224": {
+      "legacy_arm_id": "L1-F",
+      "method_id": "dnsr_noisy_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_f_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training_result": {
+        "architecture": "DN→SR",
+        "arm_id": "L1-F",
+        "stage1": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 22.987817927263677,
+          "best_step": 500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 2731.0249333630054,
+          "peak_allocated_bytes": 492693504,
+          "peak_reserved_bytes": 887095296,
+          "status": "complete",
+          "updates_per_second": 3.6616289649490392
+        },
+        "stage1_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "63f9942215834394c8a4ce79f0f72c621016de87a3cf6c6b8ab758aaf175189b",
+          "config_sha256": "d658dc0f70d251c3a92c28c9ca8c98f50ca913822b116eb8c53ae389d3089468",
+          "manifest_sha256": "e1690db2e94cc3b4ab8ace9d1258b033bd40cedf4b0d122c9fedc1a9317e23a8",
+          "run_id": "stage1_denoiser",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage2": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 22.106655625626445,
+          "best_step": 500,
+          "completed_updates": 10000,
+          "device": "cuda",
+          "elapsed_s": 3355.608859111002,
+          "peak_allocated_bytes": 495547392,
+          "peak_reserved_bytes": 887095296,
+          "status": "complete",
+          "updates_per_second": 2.98008511118584
+        },
+        "stage2_checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "a1086358838e6e1d470626a3589dc772cf8d66e6b2863f13ca4b47c8d1885845",
+          "config_sha256": "dca9669a4d48d64372b685b66a038e343177b805689c279ad6f0415c1a652fe5",
+          "manifest_sha256": "d848e2cdbf0bdb0f350ee2e66f82b25bcc1bd649bae8b0ffd52adb82122c7e6e",
+          "run_id": "stage2_super_resolution",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "supervision": "noisy"
+      }
+    },
+    "edsr_clean_m1_s20261222": {
+      "legacy_arm_id": "L1-C",
+      "method_id": "edsr_clean_m1",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training_result": {
+        "architecture": "EDSR-Joint",
+        "arm_id": "L1-C",
+        "checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "7ec3d509fc264f24ba3e90cde8c3648026b96e93c63f01fac11b119e7b42619d",
+          "config_sha256": "94460bdd673af9381ff83366cbd32b591daf6a8daab73c3b06107e6b190c8af3",
+          "manifest_sha256": "fd471801fecbf63ca424b7eb0a7298535c3aee464130b607f164e1d11d60ca40",
+          "run_id": "l1_c_s20261222",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 22.00253147725016,
+          "best_step": 6000,
+          "completed_updates": 20000,
+          "device": "cuda",
+          "elapsed_s": 6923.181039032002,
+          "peak_allocated_bytes": 486985216,
+          "peak_reserved_bytes": 876609536,
+          "status": "complete",
+          "updates_per_second": 2.888845443625203
+        },
+        "supervision": "clean"
+      }
+    },
+    "edsr_clean_m1_s20261223": {
+      "legacy_arm_id": "L1-C",
+      "method_id": "edsr_clean_m1",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training_result": {
+        "architecture": "EDSR-Joint",
+        "arm_id": "L1-C",
+        "checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "d5a1c5b5e4c11c8484c4580e9b7e945f082d566f7ae3b80fa5027becbc427afa",
+          "config_sha256": "e205196f26607a4c93335721df6c71922eaf49df2437d53b7a60c4b4b0553de5",
+          "manifest_sha256": "07a1eee99c0a51196dc4675f648b2263adad5ae4db32dfea7e20e2d8b4afea14",
+          "run_id": "l1_c_s20261223",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.9197209905833,
+          "best_step": 2000,
+          "completed_updates": 20000,
+          "device": "cuda",
+          "elapsed_s": 6494.9173422270105,
+          "peak_allocated_bytes": 495547392,
+          "peak_reserved_bytes": 887095296,
+          "status": "complete",
+          "updates_per_second": 3.0793309515995007
+        },
+        "supervision": "clean"
+      }
+    },
+    "edsr_clean_m1_s20261224": {
+      "legacy_arm_id": "L1-C",
+      "method_id": "edsr_clean_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training_result": {
+        "architecture": "EDSR-Joint",
+        "arm_id": "L1-C",
+        "checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "96502825983630329f83ea50c069531b77ba5f022b215c2e40d8ae21ebe0056d",
+          "config_sha256": "816b97e2621725415951b103ea33cd7f13cc5d986fb3b49d115597f541296c6f",
+          "manifest_sha256": "c75224456546047f109b63daf9639eb7fa0e8a9a71d21b50953e16dfba0e0e2e",
+          "run_id": "l1_c_s20261224",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.946924282237887,
+          "best_step": 7000,
+          "completed_updates": 20000,
+          "device": "cuda",
+          "elapsed_s": 12420.173936075007,
+          "peak_allocated_bytes": 486985216,
+          "peak_reserved_bytes": 876609536,
+          "status": "complete",
+          "updates_per_second": 1.6102834068940866
+        },
+        "supervision": "clean"
+      }
+    },
+    "edsr_noisy_m1_s20261222": {
+      "legacy_arm_id": "L1-D",
+      "method_id": "edsr_noisy_m1",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training_result": {
+        "architecture": "EDSR-Joint",
+        "arm_id": "L1-D",
+        "checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "3bdec4978e3d27b927d43a44dd22edd20c50c79abed95e43f12c8553f65a5825",
+          "config_sha256": "009b50dd63c42c913ac788fb5729714a7551cfea4e30f68c9f4b07b804e635c4",
+          "manifest_sha256": "a52cf2a42f00398aec8dfdf9d5c5708e7ed8f07eb938235cb705841c37a151d7",
+          "run_id": "l1_d_s20261222",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.895024124532938,
+          "best_step": 2000,
+          "completed_updates": 20000,
+          "device": "cuda",
+          "elapsed_s": 6495.195638882986,
+          "peak_allocated_bytes": 488560128,
+          "peak_reserved_bytes": 876609536,
+          "status": "complete",
+          "updates_per_second": 3.079199012924499
+        },
+        "supervision": "noisy"
+      }
+    },
+    "edsr_noisy_m1_s20261223": {
+      "legacy_arm_id": "L1-D",
+      "method_id": "edsr_noisy_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training_result": {
+        "architecture": "EDSR-Joint",
+        "arm_id": "L1-D",
+        "checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "a86feeeab55e621b6661e436aea14021a729b6ab4d1579c43ca82d078c002623",
+          "config_sha256": "0dc9f6e4a46cafebbda6b9341daa8837f5170d111dc3a17821c437a2f7a7b374",
+          "manifest_sha256": "e64b7aa761b21784c0996abacfd23225e5404912925cc09d028d0ffe72a79df1",
+          "run_id": "l1_d_s20261223",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.80226396024227,
+          "best_step": 2000,
+          "completed_updates": 20000,
+          "device": "cuda",
+          "elapsed_s": 7835.344040372991,
+          "peak_allocated_bytes": 486985216,
+          "peak_reserved_bytes": 876609536,
+          "status": "complete",
+          "updates_per_second": 2.5525362890188963
+        },
+        "supervision": "noisy"
+      }
+    },
+    "edsr_noisy_m1_s20261224": {
+      "legacy_arm_id": "L1-D",
+      "method_id": "edsr_noisy_m1",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_d_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training_result": {
+        "architecture": "EDSR-Joint",
+        "arm_id": "L1-D",
+        "checkpoint_freeze": {
+          "checkpoint": "checkpoints/best.pt",
+          "checkpoint_sha256": "2a71a332f470ebd354f9f4a5ea4725b920464856cc7f7fdeafe497061edb9af8",
+          "config_sha256": "a05cae09780fd4187f7aacc34b7dc9c5223f4e7e7fdd8f0555c940be56e2bbd4",
+          "manifest_sha256": "0f863d576e6134d1224c3ba8660ec9c40e5393b5fe68cc1b63796cb90eb15935",
+          "run_id": "l1_d_s20261224",
+          "test_set_accessed": false,
+          "test_set_used": false
+        },
+        "stage": {
+          "amp_enabled": true,
+          "best_selection_psnr_db": 21.81328513007611,
+          "best_step": 500,
+          "completed_updates": 20000,
+          "device": "cuda",
+          "elapsed_s": 6694.00729496,
+          "peak_allocated_bytes": 488560128,
+          "peak_reserved_bytes": 878706688,
+          "status": "complete",
+          "updates_per_second": 2.9877469681065696
+        },
+        "supervision": "noisy"
+      }
+    },
+    "edsr_noisy_m8_conditioned_s20261222": {
+      "best_selection_psnr_db": 28.172839540988207,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "ba0aade6afbf82734087bdf0b2a08fdfab616db7faeef5af04c561ffe32cfac7",
+        "config_sha256": "8a85433c882e0f9b31dcf64fdebb39a32cc35424724f073609e8ae088c7ddffe",
+        "manifest_sha256": "c9efacb7cba730088a2edceb9c76cd69602556986e3908a8593c137492cf4b01",
+        "run_id": "edsr_noisy_m8_conditioned_s20261222",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_conditioned",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_conditioned_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 28.172839540988207,
+        "best_step": 6000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 6979.132813766017,
+        "peak_allocated_bytes": 505615360,
+        "peak_reserved_bytes": 887095296,
+        "status": "complete",
+        "updates_per_second": 2.865685541984661
+      }
+    },
+    "edsr_noisy_m8_conditioned_s20261223": {
+      "best_selection_psnr_db": 28.181719561107457,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "faa8fb498dbcdff5bf97004a0ee0371dca4588bf11a025c526b73b254ab0e406",
+        "config_sha256": "9763914cd65650cc9c2c1d33113684dcf7cf75787128f810a08395b1c231fa70",
+        "manifest_sha256": "5f5634a43f097cd19a769b7187199fd1ee6b0d7b0d1b325d7c16fd8191ad5e2c",
+        "run_id": "edsr_noisy_m8_conditioned_s20261223",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_conditioned",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_conditioned_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 28.181719561107457,
+        "best_step": 7500,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 9719.079570804985,
+        "peak_allocated_bytes": 505615360,
+        "peak_reserved_bytes": 876609536,
+        "status": "complete",
+        "updates_per_second": 2.057808031542178
+      }
+    },
+    "edsr_noisy_m8_conditioned_s20261224": {
+      "best_selection_psnr_db": 28.206205723807216,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "031c8cda82d29523a0b28e269f989a53a4cde60076f27c8d17f6e0e2d7279f16",
+        "config_sha256": "5c394833f05ff07510bd408a8c2f4abc64346df44d6f736a2b2960e591c2c413",
+        "manifest_sha256": "68a500582909ff4fdb42df19423062a418aa86c027bd26dddad486149dfd3da4",
+        "run_id": "edsr_noisy_m8_conditioned_s20261224",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_conditioned",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_conditioned_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 28.206205723807216,
+        "best_step": 10500,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 9544.98805793401,
+        "peak_allocated_bytes": 508770304,
+        "peak_reserved_bytes": 880803840,
+        "status": "complete",
+        "updates_per_second": 2.0953404947820284
+      }
+    },
+    "edsr_noisy_m8_fixed_s20261222": {
+      "best_selection_psnr_db": 21.885137709788978,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "4fc76941018a7c31a4157de6a6a32fbccdbcecda61c8bdedbbaabd004de1dc4c",
+        "config_sha256": "c10a49bb1520a8cd69c790a05b7f226b9bd92be64db4e3aa156d64dc98b0676e",
+        "manifest_sha256": "37c17db9b9d2595638a51d1d9da328c793e6257cbf05165c85b16f3fb1dd5935",
+        "run_id": "edsr_noisy_m8_fixed_s20261222",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_fixed",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_fixed_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 21.885137709788978,
+        "best_step": 6000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 6901.348926196006,
+        "peak_allocated_bytes": 495547392,
+        "peak_reserved_bytes": 887095296,
+        "status": "complete",
+        "updates_per_second": 2.897984178728363
+      }
+    },
+    "edsr_noisy_m8_fixed_s20261223": {
+      "best_selection_psnr_db": 21.96817329339683,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "12b7f5ddc8233b2f7de5193371fc54b31683e6c97267ccd51ae5a06cf3a52172",
+        "config_sha256": "d69cc58dca43146f10286876721b4946aa2cc16840729579a34dd6a7c681eae2",
+        "manifest_sha256": "e42409b2a6f4a933a5e216429928df957577417601ebcbd70a3a88cff25e33aa",
+        "run_id": "edsr_noisy_m8_fixed_s20261223",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_fixed",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_fixed_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 21.96817329339683,
+        "best_step": 5500,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 6888.299468101002,
+        "peak_allocated_bytes": 495547392,
+        "peak_reserved_bytes": 887095296,
+        "status": "complete",
+        "updates_per_second": 2.9034742308486905
+      }
+    },
+    "edsr_noisy_m8_fixed_s20261224": {
+      "best_selection_psnr_db": 22.00079704914242,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "614a5f1b8fca8f457bd43da3132e9ba7fc23f7baa9e2e7309a1da2683a979685",
+        "config_sha256": "23188025ce7066b75203bb8fa1dc87da13372b1d3abfd9eb58a4c2919c90ac9a",
+        "manifest_sha256": "b2993db3e06c374f38311ed17881f18ffe5fc5df9da0217701e4cda71b74f15b",
+        "run_id": "edsr_noisy_m8_fixed_s20261224",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_fixed",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_fixed_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 22.00079704914242,
+        "best_step": 5500,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 6893.695997624018,
+        "peak_allocated_bytes": 495547392,
+        "peak_reserved_bytes": 887095296,
+        "status": "complete",
+        "updates_per_second": 2.9012013304464257
+      }
+    },
+    "edsr_noisy_m8_randomized_s20261222": {
+      "best_selection_psnr_db": 24.259833559393883,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "3374db9ed9218da078940b9ab91d08fcfab230688366e1a4ea121aa1fa9284a9",
+        "config_sha256": "d7cbe0dc1054562eb65fd77f4964eee8655873c317c747fac7a1f5c3c22ad708",
+        "manifest_sha256": "b5b771783954e0197c19440066e2a0cb10815312284df96f02be38962d714251",
+        "run_id": "edsr_noisy_m8_randomized_s20261222",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_randomized",
+      "run_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261222",
+      "seed": 20261222,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 24.259833559393883,
+        "best_step": 6500,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 10157.275958799,
+        "peak_allocated_bytes": 495547392,
+        "peak_reserved_bytes": 887095296,
+        "status": "complete",
+        "updates_per_second": 1.9690318625905292
+      }
+    },
+    "edsr_noisy_m8_randomized_s20261223": {
+      "best_selection_psnr_db": 24.27448582276702,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "68dbdf67dbc8fad683c489a36d7cf333bf5eff29f78bee67baec5e46d419a633",
+        "config_sha256": "d0effef2bc1c8065e0fa43986d0c5d2d7b641868759d808ee2e56d6756c27a40",
+        "manifest_sha256": "cf401d5f17f8f5abf21ecc9d0f0a0cae7f9d3a76246859dd78991e8abcb76ff8",
+        "run_id": "edsr_noisy_m8_randomized_s20261223",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_randomized",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261223",
+      "seed": 20261223,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 24.27448582276702,
+        "best_step": 5000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 11247.377834426967,
+        "peak_allocated_bytes": 486985216,
+        "peak_reserved_bytes": 876609536,
+        "status": "complete",
+        "updates_per_second": 1.7781922412868745
+      }
+    },
+    "edsr_noisy_m8_randomized_s20261224": {
+      "best_selection_psnr_db": 24.33833129145205,
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "e9bee812a8997793fcfcec0c941de2a1ab9911f93b59fa692ab9f4940acbe883",
+        "config_sha256": "5d7196e7a3b5a577f3e8446dcf953e813161d63209b7835f5aa30dbf76c1415b",
+        "manifest_sha256": "99dd4bf003f347e7859697e9e942bd168a9cc13d8c9161b6902c2b0940c7f1de",
+        "run_id": "edsr_noisy_m8_randomized_s20261224",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "method_id": "edsr_noisy_m8_randomized",
+      "run_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/edsr_noisy_m8_randomized_s20261224",
+      "seed": 20261224,
+      "status": "complete",
+      "training": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 24.33833129145205,
+        "best_step": 3500,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 7960.840334716981,
+        "peak_allocated_bytes": 507179520,
+        "peak_reserved_bytes": 878706688,
+        "status": "complete",
+        "updates_per_second": 2.5122975915972856
+      }
+    }
+  },
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_evaluation.py": "a4a677152613608c30e83dcef5b9ccb28d3f0c74ad9da6ef7b6800ce3bb6c6a9",
+    "scripts/phase_l_l4_combination_v3.py": "2f5e7ad23b47d3d4c59edef824c7559a87305448695e03ed875293b41d17d315",
+    "scripts/phase_l_l4_screen_v3.py": "187a29bc4c02b3cc44d44f6cd6daf6fb076ef9107f719c93bdb0ca46a707854b",
+    "scripts/phase_l_l6_formal_v1.py": "4e10c093cbd1d94cee4110a4e0cf93a62f7eb0c311e1266296fe98c3aeda57eb",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_runner.py": "d89225004c7356c479c62f049f6306ee0866d98cf0092de27b63a71975cdfcf7",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "status": "training",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false
+}

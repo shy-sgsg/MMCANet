@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-19T02:16:08 UTC",
+  "run_id": "random_psf_sigma_s20261220",
+  "checks": {
+    "complete_status": true,
+    "identity_budget": true,
+    "mode_factor_and_roles": true,
+    "sealed_flags_false": true,
+    "matrix_arm_complete": true,
+    "config_manifest_freeze_hash": true,
+    "manifest_freeze_hash": true,
+    "checkpoint_hashes": true,
+    "source_hashes": true,
+    "input_fingerprint_closure": true,
+    "train_log": true,
+    "selection_log_numeric_and_sequence": true,
+    "runtime_best_matches_selection": true
+  },
+  "train_log": {
+    "rows": 101,
+    "first_update": 1,
+    "last_update": 10000,
+    "all_numeric_finite": true
+  },
+  "selection_log": {
+    "rows": 20,
+    "first_update": 500,
+    "last_update": 10000,
+    "best_update": 9000,
+    "best_psnr_db": 30.49980541318655
+  },
+  "checkpoint_sha256": {
+    "best.pt": "5163d7d1dc0a78c1a56f141b1d1fa99a19d481eedcd62e2b84ce7a33841c92e1",
+    "last.pt": "c96af920e29d12bbbe465dc44252154787507fc5a8657da8cfe6f8edb0cd511c",
+    "resume_state.pt": "c1f59c1b4392ab9993be1b62bc3021c228f648bab99c80748693a4da3128fadc"
+  },
+  "config_sha256_actual": "0ac234f89f04e30a105e54f27076f6a939c052ef080187f24d74b9263f100474",
+  "manifest_sha256_actual": "4c457cffa0275456b71721f1412ee4fb4c0c18a50e168430ed4e0c863a95775a",
+  "source_file_count": 12,
+  "input_fingerprint_sha256_actual": "d6555117e9e36484409c2249ecec834a607874a64bf8b08cc04afcc220889243",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "evaluation_l4_accessed": false,
+  "l6_evaluation_accessed": false,
+  "stress_accessed": false
+}

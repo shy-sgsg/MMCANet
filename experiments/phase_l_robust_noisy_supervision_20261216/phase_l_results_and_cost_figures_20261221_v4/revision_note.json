@@ -1,0 +1,6 @@
+{
+  "status": "superseded_for_categorical_axis_clarity",
+  "reason": "目视检查后将L2/L3类别型横轴上的连线改为同类别配对点与垂直连接；L2成本图图例移至空白区。v4图件及manifest保留，最终报告使用v5。",
+  "test_set_accessed": false,
+  "l6_evaluation_accessed": false
+}

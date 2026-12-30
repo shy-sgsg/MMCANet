@@ -1,0 +1,31 @@
+{
+  "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.4",
+  "cuda_build": "12.8",
+  "nvidia_smi_gpu_row": "NVIDIA GeForce RTX 3050 Laptop GPU, 4, 4096, 805, 2956",
+  "nvidia_smi_compute_process_rows": [
+    "9241, /usr/bin/nautilus, 23",
+    "26469, /home/shy/anaconda3/envs/AISAR/bin/python, 232",
+    "26546, /usr/bin/resources, 29"
+  ],
+  "desktop_graphics_process_rows_ignored": [
+    "9241, /usr/bin/nautilus, 23",
+    "26546, /usr/bin/resources, 29"
+  ],
+  "foreign_compute_process_rows": [
+    "26469, /home/shy/anaconda3/envs/AISAR/bin/python, 232"
+  ],
+  "allowed_foreign_compute_processes": [
+    {
+      "nvidia_smi_row": "26469, /home/shy/anaconda3/envs/AISAR/bin/python, 232",
+      "command": "/home/shy/anaconda3/envs/AISAR/bin/python -u scripts/score_d2a_r10.py"
+    }
+  ],
+  "contention_detected": true,
+  "torch_device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch_device_total_memory_bytes": 3942383616,
+  "torch_device_free_memory_bytes_before": 3020226560,
+  "foreign_compute_process_count": 1
+}

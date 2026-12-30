@@ -1,0 +1,63 @@
+{
+  "protocol_id": "phase-l-auxiliary-cohorts-v1",
+  "status": "frozen_before_l2_l3_l4_model_runs",
+  "representation": "controlled synthetic normalized intensity domain",
+  "group_id_intervals": {
+    "l1_initial_development": {
+      "role": "development",
+      "start_inclusive": 1010000000,
+      "stop_exclusive": 1010000256
+    },
+    "l2_development": {
+      "role": "development_l2",
+      "start_inclusive": 1010000256,
+      "stop_exclusive": 1010000512
+    },
+    "l3_development": {
+      "role": "development_l3",
+      "start_inclusive": 1010000512,
+      "stop_exclusive": 1010000768
+    },
+    "l4_development": {
+      "role": "development_l4",
+      "start_inclusive": 1010000768,
+      "stop_exclusive": 1010001024
+    },
+    "l1_formal_development_reserved": {
+      "role": "development_l1_formal",
+      "start_inclusive": 1010001024,
+      "stop_exclusive": 1010001280
+    },
+    "l6_evaluation_reserved": {
+      "role": "evaluation",
+      "start_inclusive": 1020000000,
+      "stop_exclusive": 1020000512
+    },
+    "l4_independent_evaluation_reserved": {
+      "role": "evaluation_l4",
+      "start_inclusive": 1020000512,
+      "stop_exclusive": 1020001024
+    },
+    "stress_reserved": {
+      "role": "stress",
+      "start_inclusive": 1030000000,
+      "stop_exclusive": 1030004096
+    }
+  },
+  "disjointness": "all intervals are half-open and pairwise disjoint within their role families",
+  "access_policy": {
+    "l2_development": "checkpoint selection and exploratory comparison only",
+    "l3_development": "checkpoint selection and exploratory comparison only",
+    "l4_development": "development screening only",
+    "l4_independent_evaluation": "one evaluation after all L4 checkpoints are frozen",
+    "l6_evaluation": "sealed until final L6 methods and checkpoints are frozen",
+    "stress": "sealed until the corresponding robustness protocol is frozen",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "notes_zh": [
+    "每个 cohort 使用独立 group_id 和按 group_id 派生的确定性场景/噪声种子。",
+    "已有 L1 初始 development、L2、L3、L4 development、预留 L1 多 seed development 及两类 evaluation 不共享 group_id。",
+    "该登记只划分受控合成队列，不构成真实 SAR 来源或辐射定标声明。"
+  ]
+}

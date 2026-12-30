@@ -1,0 +1,47 @@
+{
+  "protocol_id": "phase_l_l3_calibration_sensitivity_mc_v1",
+  "status": "FROZEN_BEFORE_RUN",
+  "date": "2026-12-16",
+  "research_question": "当校准块包含纹理异质或空间相关乘性噪声时，独立校准 looks 权重是否仍能比等权参考降低目标 MSE？",
+  "synthetic_domain": "normalized intensity representation-domain; controlled Gamma multiplicative noise; not calibrated SAR",
+  "design": {
+    "references_per_fusion": 8,
+    "true_looks": [1, 1, 2, 2, 4, 4, 8, 8],
+    "target_clean_intensity": 0.5,
+    "calibration_pixel_count": 1024,
+    "scene_intensity_coefficients_of_variation": [0.0, 0.3, 0.6],
+    "noise_spatial_block_sizes_pixels": [1, 16],
+    "replicates_per_condition": 2000,
+    "seed": 20261219,
+    "texture_model": "The same per-pixel calibration scene intensity is shared across references and sampled from a unit-mean lognormal field with the specified coefficient of variation.",
+    "noise_model": "Each reference has an independent Gamma(L_i, rate=L_i) multiplicative field; for block size q, one draw is repeated across each contiguous q-pixel block, preserving exact Gamma marginals while inducing perfect within-block correlation.",
+    "calibration_target_independence": "Calibration scene/noise draws and the target-pixel noise draws are independent; target clean intensity is fixed at 0.5.",
+    "reference_noise_correlation": 0.0
+  },
+  "estimator": {
+    "calibration_look_estimate": "Lhat_i = sample_mean_i^2 / sample_variance_i with ddof=1 over the noisy heterogeneous calibration tile.",
+    "fusion_weight": "Normalize nonnegative Lhat_i to sum to one for the independent target pixel; no clipping, shrinkage, or tuning.",
+    "comparators": [
+      "equal-weight mean over 8 noisy references",
+      "oracle weighted mean using the known true L_i"
+    ]
+  },
+  "primary_metrics": [
+    "Monte Carlo bias and five-standard-error check",
+    "target MSE ratio versus equal-weight mean",
+    "target MSE ratio versus known-looks oracle",
+    "mean normalized estimated weights versus oracle weights"
+  ],
+  "predeclared_interpretation": {
+    "condition_useful": "A condition is useful only if all three estimator bias checks are within 5 Monte Carlo standard errors and estimated-weight MSE is below equal-weight MSE.",
+    "scope_rule": "Report each of the six fixed conditions separately; do not pool them or tune the estimator.",
+    "failure_rule": "Any failed condition restricts the candidate's supported scope; it does not justify changing the estimator or thresholds in this protocol."
+  },
+  "limitations": [
+    "Block-repeated noise is a controlled dependence stress, not a physical SAR speckle correlation model.",
+    "The lognormal texture field has no realistic geometry or coherent scatterer structure.",
+    "No registration error, temporal scene change, cross-reference noise dependence, network training, evaluation/test cohort, or real SAR data is used."
+  ],
+  "test_set_accessed": false,
+  "test_set_used": false
+}

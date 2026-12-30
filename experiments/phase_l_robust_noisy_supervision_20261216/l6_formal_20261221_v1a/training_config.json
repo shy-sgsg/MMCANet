@@ -1,0 +1,45 @@
+{
+  "config": {
+    "batch_size": 64,
+    "blocks": 8,
+    "device": "cuda",
+    "evaluation_accessed": false,
+    "features": 32,
+    "learning_rate": 0.0003,
+    "methods": [
+      "edsr_clean_m1",
+      "edsr_noisy_m1",
+      "dnsr_clean_m1",
+      "dnsr_noisy_m1",
+      "edsr_noisy_m8_fixed",
+      "edsr_noisy_m8_randomized",
+      "edsr_noisy_m8_conditioned"
+    ],
+    "paired_seeds": [
+      20261222,
+      20261223,
+      20261224
+    ],
+    "protocol_sha256": "fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18",
+    "source_sha256": {
+      "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+      "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+      "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+      "scripts/phase_l_evaluation.py": "a4a677152613608c30e83dcef5b9ccb28d3f0c74ad9da6ef7b6800ce3bb6c6a9",
+      "scripts/phase_l_l4_combination_v3.py": "2f5e7ad23b47d3d4c59edef824c7559a87305448695e03ed875293b41d17d315",
+      "scripts/phase_l_l4_screen_v3.py": "187a29bc4c02b3cc44d44f6cd6daf6fb076ef9107f719c93bdb0ca46a707854b",
+      "scripts/phase_l_l6_formal_v1.py": "4e10c093cbd1d94cee4110a4e0cf93a62f7eb0c311e1266296fe98c3aeda57eb",
+      "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+      "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+      "scripts/phase_l_runner.py": "d89225004c7356c479c62f049f6306ee0866d98cf0092de27b63a71975cdfcf7",
+      "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+      "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+    },
+    "stress_accessed": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "updates": 20000,
+    "use_amp": true
+  },
+  "config_sha256": "340f4cf4296dcc76a202ea092782a95580a3a7e09c66a83dc2de7c3a3115f380"
+}

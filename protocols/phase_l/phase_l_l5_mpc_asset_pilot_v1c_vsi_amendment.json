@@ -1,0 +1,37 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1c",
+  "title_zh": "Phase L5 显式随机读取 COG 补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1b_window_read.json",
+  "failure_evidence": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1b/vv_window_manifest.json",
+  "amendment_reason_zh": "v1b 的匿名 HTTP Range 检查返回 206 和 bytes 0-65535/1846796220；但 GDAL 直接打开签名 HTTPS URL 时在 30 秒超时前报告接收 7,127,040/1,846,796,220 字节，未生成像素窗口。该现象提示自动 HTTPS 访问没有有效完成随机窗口读取，但不能单独证明驱动内部请求模式。v1c 只将 GDAL 入口改为显式 /vsicurl/，用于检验随机读取假设；影像、像素窗口、统计目标与字节/时间上限不变。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "fresh_anonymous_sas_token_in_memory_only": true,
+    "verify_http_range_206_before_gdal": true,
+    "range_probe_bytes": 65536,
+    "gdal_path_prefix": "/vsicurl/",
+    "gdal_http_timeout_seconds": 30,
+    "gdal_http_retries": 0,
+    "curl_chunk_size_bytes": 65536,
+    "max_total_process_socket_receive_bytes": 12582912,
+    "max_no_new_receive_seconds": 90,
+    "stop_if_exceeded": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1c.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1c"
+}

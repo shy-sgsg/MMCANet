@@ -1,0 +1,36 @@
+[
+  {
+    "amp": "CUDA FP16 autocast + GradScaler",
+    "batch_size": 8,
+    "blocks": 8,
+    "data_transfer": "CPU mini-bank batch selection and H2D copy included; degradation generation excluded",
+    "features": 32,
+    "free_memory_bytes_after_trial": 2930049024,
+    "free_memory_bytes_before_trial": 3018129408,
+    "images_per_second": 49.81489291731696,
+    "input_chw": [
+      1,
+      64,
+      64
+    ],
+    "loss_last": 0.08960317075252533,
+    "mean_step_time_s": 0.16059454374976667,
+    "measured_steps": 8,
+    "median_step_time_s": 0.1708630044995516,
+    "optimizer": "Adam",
+    "peak_allocated_bytes": 50204672,
+    "peak_reserved_bytes": 71303168,
+    "seed": 20262827,
+    "status": "complete",
+    "synthetic_input_bank_sha256": "1837409dfb712a5d427994ee4c7b3a0a2764d92708523b8c52c5d78552841741",
+    "synthetic_target_bank_sha256": "9331a0e76e71f05c623a87971cc3b058c831daeee94c357d5eeea604cd41102d",
+    "target_chw": [
+      1,
+      128,
+      128
+    ],
+    "trial": "Direct-HR",
+    "updates_per_second": 6.22686161466462,
+    "warmup_steps": 2
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "run_id": "l3_d_rrns_s20261220",
+  "method_id": "L3-D-rrns",
+  "status": "PASS",
+  "checks": {
+    "complete": true,
+    "identity": true,
+    "common_budget": true,
+    "method_target_role": true,
+    "test_flags_false": true,
+    "config_hash_closure": true,
+    "manifest_freeze_closure": true,
+    "checkpoint_hash_closure": true,
+    "source_hash_closure": true,
+    "input_fingerprint_closure": true,
+    "train_log": true,
+    "selection_log": true
+  },
+  "train_log": {
+    "path": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_d_rrns_s20261220/train_log.csv",
+    "rows": 101,
+    "expected_rows": 101,
+    "step_coverage": true,
+    "strictly_increasing_steps": true,
+    "all_numeric_fields_finite": true,
+    "first_step": 1,
+    "last_step": 5000,
+    "sha256": "1d15fa462ab5ea66e5fe106414cb8d5cf188166b696a461c48466bf91b641c9d",
+    "pass": true
+  },
+  "selection_log": {
+    "path": "experiments/phase_l_robust_noisy_supervision_20261216/l3_rrns_screen_seed20261220_u5000_b64_v1/runs/l3_d_rrns_s20261220/selection_log.csv",
+    "rows": 10,
+    "expected_rows": 10,
+    "step_coverage": true,
+    "strictly_increasing_steps": true,
+    "all_numeric_fields_finite": true,
+    "first_step": 500,
+    "last_step": 5000,
+    "sha256": "74e2d03713964f28a7151bf84d2f45792075a7b11e46214393b57f9fdddb1356",
+    "pass": true
+  },
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 26.603889748454094,
+    "best_step": 2000,
+    "completed_updates": 5000,
+    "device": "cuda",
+    "elapsed_s": 1670.0805253560247,
+    "peak_allocated_bytes": 490135040,
+    "peak_reserved_bytes": 878706688,
+    "status": "complete",
+    "updates_per_second": 2.993867615415795
+  },
+  "config_sha256": "d1a9e13f52183c2b26463d8ac4f145230b14db3f0300a002e47017b5b6b8361b",
+  "manifest_sha256": "437a3d4b1f730b9b1c6e3fd623ac2082a766971d928ae9fceb189278bb1a40d4",
+  "input_fingerprint_sha256": "a2450f3d2925c12629c8f414331bca54602bafa465bdf5066484fd268d73296f",
+  "source_sha256": {
+    "experiments/phase_g_sar_jdsr_20261201/task_a_models_baseline.py": "0ebc0cbe1c32be3dfb0cb9d6edc5666e91db9eef9e106b3d3e5c5297701ca243",
+    "scripts/phase_k_models.py": "50f5c8b71e6e7939986a248d479e81585ff0b398a793c30a1de26dcb7001e97e",
+    "scripts/phase_k_training.py": "eceeb92bb875687ddff64549ea7659cc7f9efa716b6af8b4dcf940c01bbf950f",
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_multireference_runner.py": "efb0d487b18077add7180079e91a8d70b88690feb043696e3b979a60c3bdf701",
+    "scripts/phase_l_robustness_runner.py": "1a59e31767a14adc6ce69dd1cdfa9c6ed982ccc48283b6dd6c94eb7cb0800cce",
+    "scripts/phase_l_runner.py": "b3e231e1c84d88f72f77425a785c1df67b479d04f68e3a8261cd8af3c45a09e3",
+    "scripts/phase_l_screen_writer.py": "67e9ace5d02d69c9bab0a41691c2f7f441131cc0d9fb9ed104a03ec1331119be",
+    "scripts/phase_l_supervision.py": "3637ad84cb0248bf85c05bf4a4f5c74c439a8a2d9ddceeaa607df5066c34ae3f",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "checkpoint_sha256": {
+    "best.pt": "99be2d9070d0c090df967c14d5b6b36b746914e90cddb4ebdbb3bab66a2f2208",
+    "last.pt": "8144cd7e7a1dec5ad4b391b88ba5e23fd5ae5a147c458ca4e2a8cd188630b9ec",
+    "resume_state.pt": "9c46f6fbcefb63779dfaf9d4796dbc0f15f20a15aa5be5956e8269fba1e6c475"
+  },
+  "best_checkpoint": {
+    "checkpoint": "checkpoints/best.pt",
+    "checkpoint_sha256": "99be2d9070d0c090df967c14d5b6b36b746914e90cddb4ebdbb3bab66a2f2208",
+    "config_sha256": "d1a9e13f52183c2b26463d8ac4f145230b14db3f0300a002e47017b5b6b8361b",
+    "manifest_sha256": "437a3d4b1f730b9b1c6e3fd623ac2082a766971d928ae9fceb189278bb1a40d4",
+    "run_id": "l3_d_rrns_s20261220",
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "test_set_accessed": false,
+  "test_set_used": false
+}

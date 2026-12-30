@@ -1,0 +1,13 @@
+{
+  "completed_runs": [
+    "l3_a_single_s20261220",
+    "l3_b_equal_s20261220",
+    "l3_c_median_s20261220",
+    "l3_d_rrns_s20261220",
+    "l3_e_rrns_mask_s20261220",
+    "l3_f_oracle_s20261220"
+  ],
+  "status": "complete",
+  "test_set_accessed": false,
+  "test_set_used": false
+}

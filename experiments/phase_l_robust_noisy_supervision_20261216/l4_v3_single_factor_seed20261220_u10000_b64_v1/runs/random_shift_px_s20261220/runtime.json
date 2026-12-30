@@ -1,0 +1,12 @@
+{
+  "amp_enabled": true,
+  "best_selection_psnr_db": 30.490819342434406,
+  "best_step": 9500,
+  "completed_updates": 10000,
+  "device": "cuda",
+  "elapsed_s": 3394.5703797769966,
+  "peak_allocated_bytes": 524528128,
+  "peak_reserved_bytes": 914358272,
+  "status": "complete",
+  "updates_per_second": 2.945880886598952
+}

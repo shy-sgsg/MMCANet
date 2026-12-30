@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-12-19T19:49:50.348308Z",
+  "checkpoint_sha256_actual": {
+    "best.pt": "5f52071680355fae7ca176e7064aca7ae5b7292244bbcc2c9e95eb18a7eac389",
+    "last.pt": "18c741e3381543f1d9e8c2e75a20c2665e34711f5628087f7b70eaa8334bb0ab",
+    "resume_state.pt": "f601c7dce381dbb9c2f451d0f48716507362a078077f9aa20ea0a2f26ff8f036"
+  },
+  "checks": {
+    "checkpoint_hashes": true,
+    "complete_status": true,
+    "config_manifest_freeze_hash": true,
+    "identity_budget": true,
+    "input_fingerprint_closure": true,
+    "manifest_freeze_hash": true,
+    "matrix_arm_complete": true,
+    "mode_factor_and_roles": false,
+    "runtime_best_matches_selection": true,
+    "sealed_flags_false": true,
+    "selection_log_numeric_and_sequence": true,
+    "source_hashes": true,
+    "train_log": false
+  },
+  "completed_updates": 10000,
+  "config_sha256_actual": "6b83405f4c8d6605ca61d1882b300b3ad6b097b18726599d2277d435b931afc3",
+  "evaluation_l4_accessed": false,
+  "input_fingerprint_sha256_actual": "098a209eca7e02ecf77d9ecece5a773277d374cfc524d2dc1ef5181a3484c4b7",
+  "l6_evaluation_accessed": false,
+  "manifest_sha256_actual": "3dc05e3ee5505337a478c3862aa7bbb5c91e5518e7cdf644136c8a5b30f4c97d",
+  "run_id": "conditioned_input_noise_spatial_sigma_s20261220",
+  "runtime": {
+    "amp_enabled": true,
+    "best_selection_psnr_db": 29.603701785206795,
+    "best_step": 9000,
+    "completed_updates": 10000,
+    "device": "cuda",
+    "elapsed_s": 12866.412293271045,
+    "peak_allocated_bytes": 504040448,
+    "peak_reserved_bytes": 893386752,
+    "status": "complete",
+    "updates_per_second": 0.7772174380911033
+  },
+  "selection_log": {
+    "all_numeric_finite": true,
+    "best_psnr_db": 29.603701785206795,
+    "best_update": 9000,
+    "first_update": 500,
+    "last_update": 10000,
+    "rows": 20
+  },
+  "source_file_count": 12,
+  "source_hashes_all_match": true,
+  "status": "FAIL",
+  "stress_accessed": false,
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "train_log": {
+    "all_numeric_finite": false,
+    "first_update": 1,
+    "last_update": 10000,
+    "rows": 101
+  }
+}

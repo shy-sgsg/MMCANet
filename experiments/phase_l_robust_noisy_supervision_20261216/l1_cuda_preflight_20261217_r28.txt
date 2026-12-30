@@ -1,0 +1,187 @@
+# L1 CUDA 训练资源快照 r28
+
+此快照记录 L1-B 完成与 L1-C 自动启动；只访问 train/development 日志，未访问 evaluation/stress。
+
+## 本地时间
+
+```text
+2026-12-17 08:47:36 CST
+```
+
+## GPU
+
+```text
+Thu Dec 17 08:47:37 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...    Off |   00000000:01:00.0 Off |                  N/A |
+| N/A   58C    P0             23W /   95W |    1315MiB /   4096MiB |    100%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4539      G   /usr/bin/gnome-shell                    288MiB |
+|    0   N/A  N/A            4930      G   /usr/bin/Xwayland                         2MiB |
+|    0   N/A  N/A            8995      G   .../9322/usr/lib/firefox/firefox        112MiB |
+|    0   N/A  N/A            9241    C+G   /usr/bin/nautilus                        23MiB |
+|    0   N/A  N/A           26546    C+G   /usr/bin/resources                       29MiB |
+|    0   N/A  N/A          125148      C   ...aconda3/envs/AISAR/bin/python        746MiB |
++-----------------------------------------------------------------------------------------+
+```
+
+## 磁盘
+
+```text
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  464G  418G   23G  95% /
+```
+
+## 内存
+
+```text
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       3.6Gi       2.3Gi        42Mi       9.3Gi        11Gi
+Swap:           11Gi       3.4Gi       8.6Gi
+```
+
+## 训练进程
+
+```text
+    PID     ELAPSED %CPU %MEM STAT COMMAND
+ 125148    07:20:17  104  8.6 Rsl  /home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_runner --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1 --seed 20261217 --updates-per-arm 20000 --batch-size 64 --learning-rate 0.0003 --features 32 --blocks 8 --device cuda
+```
+
+## 矩阵状态
+
+```text
+{
+  "completed_arms": [
+    "L1-A",
+    "L1-B"
+  ],
+  "completed_results": [
+    {
+      "architecture": "Direct-HR",
+      "arm_id": "L1-A",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "622c37b27b96ce6ce183cf0b709a313530a83e7a623b91395ffe7457423d0872",
+        "config_sha256": "cd2ddda780d51d35f7c1d49fdb0d9e4dcf4320ba6110fc3b67dafc24d8431319",
+        "manifest_sha256": "fb05a097f7079b1fd107c20b1b343a09b6b56a7f1ad6d9743e534a95668c8c0d",
+        "run_id": "l1_a_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.433579482138157,
+        "best_step": 16000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 13413.681152922001,
+        "peak_allocated_bytes": 387638784,
+        "peak_reserved_bytes": 446693376,
+        "status": "complete",
+        "updates_per_second": 1.4910150145952479
+      },
+      "supervision": "clean"
+    },
+    {
+      "architecture": "Direct-HR",
+      "arm_id": "L1-B",
+      "checkpoint_freeze": {
+        "checkpoint": "checkpoints/best.pt",
+        "checkpoint_sha256": "ffe12089d100b8cf766cb29a3e9ff7d2c3f94fab98719f922f59333e9e900ce7",
+        "config_sha256": "9326ac702e871ab7531b613dc1058117018b709b13b9dba54e0f82440510ac84",
+        "manifest_sha256": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+        "run_id": "l1_b_s20261217",
+        "test_set_accessed": false,
+        "test_set_used": false
+      },
+      "stage": {
+        "amp_enabled": true,
+        "best_selection_psnr_db": 30.125366777181625,
+        "best_step": 16000,
+        "completed_updates": 20000,
+        "device": "cuda",
+        "elapsed_s": 12768.489573868002,
+        "peak_allocated_bytes": 388923904,
+        "peak_reserved_bytes": 448790528,
+        "status": "complete",
+        "updates_per_second": 1.5663559800316562
+      },
+      "supervision": "noisy"
+    }
+  ],
+  "status": "running",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+```
+
+## L1-B运行时
+
+```text
+{
+  "amp_enabled": true,
+  "best_selection_psnr_db": 30.125366777181625,
+  "best_step": 16000,
+  "completed_updates": 20000,
+  "device": "cuda",
+  "elapsed_s": 12768.489573868002,
+  "peak_allocated_bytes": 388923904,
+  "peak_reserved_bytes": 448790528,
+  "status": "complete",
+  "updates_per_second": 1.5663559800316562
+}
+```
+
+## L1-B冻结记录
+
+```text
+{
+  "checkpoint": "checkpoints/best.pt",
+  "checkpoint_sha256": "ffe12089d100b8cf766cb29a3e9ff7d2c3f94fab98719f922f59333e9e900ce7",
+  "config_sha256": "9326ac702e871ab7531b613dc1058117018b709b13b9dba54e0f82440510ac84",
+  "manifest_sha256": "eae3c11e2b9154a825054fefee85df4ac4c4842fe707e76f5f962028e7a45d87",
+  "run_id": "l1_b_s20261217",
+  "test_set_accessed": false,
+  "test_set_used": false
+}
+```
+
+## L1-B训练末尾
+
+```text
+19800,0.024295257404446602,0.0019276029237017657,7.401594514026061e-08,12713.257453584,single_reference,1
+19900,0.02024727128446102,0.0019251618682576083,1.8505127750911993e-08,12740.638852540997,single_reference,1
+20000,0.02121124416589737,0.0013797404111493346,0.0,12768.034350231002,single_reference,1
+```
+
+## L1-B选择末尾
+
+```text
+17500,30.068799920380116,clean_development_hr
+18000,30.097656816244125,clean_development_hr
+18500,30.083865836262703,clean_development_hr
+19000,30.100068613886833,clean_development_hr
+19500,30.105000287294388,clean_development_hr
+20000,30.10543304681778,clean_development_hr
+```
+
+## L1-C训练末尾
+
+```text
+200,0.002600416075438261,0.01589055132586204,0.00029992598405485983,66.42316458599817,single_reference,1
+300,0.002041064202785492,0.008766002239902884,0.00029983348124429555,99.3233592569959,single_reference,1
+400,0.0022879531607031822,0.017169400273497646,0.00029970400926424093,132.20592015099828,single_reference,1
+```

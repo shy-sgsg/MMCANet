@@ -1,0 +1,8 @@
+{
+  "status": "CHECKER_ERROR",
+  "checked_utc": "2026-12-19T04:10:32Z",
+  "run_id": "rrns_psf_sigma_s20261220",
+  "error_type": "False_negative_from_manifest_schema_assumption",
+  "cause": "v1a审计器把train_role和selection_role错误地从manifest根对象读取；实际字段位于input_fingerprint对象。对应run字段与封存规则本身一致。",
+  "corrective_action": "保留integrity_audit_v1a.json与本记录，在integrity_audit_v1b.json按manifest实际嵌套结构重新执行。run产物未修改。"
+}

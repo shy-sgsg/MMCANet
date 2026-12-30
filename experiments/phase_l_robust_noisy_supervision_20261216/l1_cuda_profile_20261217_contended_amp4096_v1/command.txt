@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -m scripts.phase_l_cuda_profile --output-dir experiments/phase_l_robust_noisy_supervision_20261216/l1_cuda_profile_20261217_contended_amp4096_v1 --batch-sizes 8 16 32 64 --warmup-steps 2 --measured-steps 8 --seed 20261217 --features 32 --blocks 8 --learning-rate 0.0003 --allow-foreign-pid 26469

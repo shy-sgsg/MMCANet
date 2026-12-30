@@ -1,0 +1,38 @@
+{
+  "protocol_id": "phase-l-l5-mpc-sentinel1-rtc-window-read-v1g",
+  "title_zh": "Phase L5 GDAL Python 绑定名称修正补充",
+  "status": "FROZEN_BEFORE_RETRY",
+  "parent_protocol": "protocols/phase_l/phase_l_l5_mpc_asset_pilot_v1f_pc_signing.json",
+  "diagnostic_basis": {
+    "v1f_result": "Range 预检成功；受监控 TCP 接收累计 79,384 字节；未超过 12 MiB。脚本在调用 gdal.ResetError() 时因当前 Python binding 没有该名称而退出。",
+    "binding_check": "AISAR 环境中 gdal.ErrorReset、GetLastErrorNo、GetLastErrorType、GetLastErrorMsg 均存在；gdal.ResetError 不存在。"
+  },
+  "amendment_reason_zh": "仅将 GDAL 错误状态清理调用由未导出的 gdal.ResetError 改为当前绑定实际提供的 gdal.ErrorReset。继续使用 v1f 官方 Planetary Computer URL signing、同一 item/VV/256×256窗口、64 KiB Range预检、12 MiB TCP接收上限、90秒接收空闲上限和180秒总时限。",
+  "fixed_asset": {
+    "item_id": "S1C_IW_GRDH_1SDV_20261217T165948_20261217T170013_010817_015A74_rtc",
+    "band": "vv",
+    "window_shape_pixels": [256, 256],
+    "center_lon_lat": [13.41, 52.525],
+    "license": "CC-BY-4.0"
+  },
+  "io_contract": {
+    "gdal_signing_mode": "pc_url_signing=yes",
+    "gdal_collection_option": "pc_collection=sentinel-1-rtc",
+    "range_preflight_bytes": 65536,
+    "max_total_worker_tcp_bytes_received": 12582912,
+    "max_no_new_worker_tcp_bytes_seconds": 90,
+    "max_worker_wall_seconds": 180,
+    "monitor_poll_interval_seconds": 0.025,
+    "stop_if_limit_reached": true
+  },
+  "scope_flags": {
+    "training_started": false,
+    "test_set_accessed": false,
+    "test_set_used": false,
+    "evaluation_l4_accessed": false,
+    "l6_evaluation_accessed": false,
+    "stress_accessed": false
+  },
+  "implementation": "scripts/phase_l_l5_mpc_window_probe_v1g.py",
+  "output_dir": "experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_single_vv_window_20261218_v1g"
+}

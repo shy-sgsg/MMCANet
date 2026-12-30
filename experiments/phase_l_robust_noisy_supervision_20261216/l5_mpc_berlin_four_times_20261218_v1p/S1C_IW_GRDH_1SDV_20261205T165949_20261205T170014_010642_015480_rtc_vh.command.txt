@@ -1,0 +1,1 @@
+/home/shy/anaconda3/envs/AISAR/bin/python -u -m scripts.phase_l_l5_mpc_window_probe_v1p --worker --output-root experiments/phase_l_robust_noisy_supervision_20261216/l5_mpc_berlin_four_times_20261218_v1p --item-id S1C_IW_GRDH_1SDV_20261205T165949_20261205T170014_010642_015480_rtc --band vh
