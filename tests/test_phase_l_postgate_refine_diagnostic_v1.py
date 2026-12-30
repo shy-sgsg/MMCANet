@@ -27,8 +27,10 @@ def test_postgate_group_namespace_is_disjoint_and_round_trips():
 
 def test_frozen_protocol_matches_code_and_preserves_sealed_boundaries():
     protocol = validate_protocol()
+    assert protocol["status"] == "FROZEN_BEFORE_MODEL_EVALUATION_AFTER_COHORT_ACCESS"
     assert protocol["analysis"]["formal_gate"] is None
     assert protocol["analysis"]["model_selection"] is False
+    assert protocol["sealed_flags"]["parent_cohort_accessed_by_v1b"] is True
     assert protocol["sealed_flags"]["original_l6_evaluation_read_by_this_run"] is False
     assert protocol["sealed_flags"]["original_l6_stress_read_by_this_run"] is False
     assert protocol["sealed_flags"]["test_set_accessed"] is False

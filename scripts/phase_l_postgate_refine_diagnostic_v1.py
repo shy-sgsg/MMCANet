@@ -34,12 +34,13 @@ from scripts.phase_l_training import _source_hashes as _training_source_hashes
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1b.json"
+PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1c.json"
 DEFAULT_OUTPUT_DIR = (
     ROOT
     / "experiments/phase_l_robust_noisy_supervision_20261216/"
-    / "l6_postgate_diagnostic_20261230_v1b"
+    / "l6_postgate_diagnostic_20261230_v1c"
 )
+FROZEN_STATUS = "FROZEN_BEFORE_MODEL_EVALUATION_AFTER_COHORT_ACCESS"
 ROLE = "development_l6_postgate"
 ROLE_RANGE = (1_010_001_280, 1_010_001_536)
 CONDITION_SPECS = (
@@ -85,6 +86,80 @@ def source_sha256() -> dict[str, str]:
     return {name: sha256_file(ROOT / name) for name in SOURCE_PATHS}
 
 
+def validate_parent_cohort_access(
+    protocol: Mapping[str, Any], current_cohort: Mapping[str, Any]
+) -> dict[str, str]:
+    """确认v1c重复生成的栅格值与v1b已访问队列逐条件一致。"""
+    parent = protocol["prior_cohort_access"]
+    parent_dir = ROOT / parent["output_directory"]
+    expected_files = {
+        "run_manifest.json": parent["run_manifest_sha256"],
+        "checkpoint_preflight.json": parent["checkpoint_preflight_sha256"],
+        "cohort_manifest.json": parent["cohort_manifest_sha256"],
+    }
+    for name, expected_hash in expected_files.items():
+        path = parent_dir / name
+        if not path.is_file() or sha256_file(path) != expected_hash:
+            raise ValueError(f"parent v1b证据文件缺失或SHA异常：{name}")
+
+    run_manifest = _read_json(parent_dir / "run_manifest.json")
+    if (
+        run_manifest.get("status") != "failed_resumable"
+        or run_manifest.get("new_development_accessed") is not True
+        or run_manifest.get("completed_bundles") != []
+        or run_manifest.get("test_set_accessed") is not False
+        or run_manifest.get("test_set_used") is not False
+        or run_manifest.get("original_l6_evaluation_read_by_this_run") is not False
+        or run_manifest.get("original_l6_stress_read_by_this_run") is not False
+        or run_manifest.get("model_evaluation_started") is True
+    ):
+        raise ValueError("parent v1b失败记录显示已有模型评价或sealed flag异常")
+    for name in parent["model_output_files_absent"]:
+        if (parent_dir / name).exists():
+            raise ValueError(f"parent v1b不应含模型/指标产物：{name}")
+
+    parent_cohort = _read_json(parent_dir / "cohort_manifest.json")
+    if (
+        parent_cohort.get("role") != ROLE
+        or parent_cohort.get("group_id_range") != list(ROLE_RANGE)
+        or parent_cohort.get("group_count") != ROLE_RANGE[1] - ROLE_RANGE[0]
+        or parent_cohort.get("group_ids") != current_cohort.get("group_ids")
+        or parent_cohort.get("scene_type_counts") != current_cohort.get("scene_type_counts")
+        or parent_cohort.get("source_generator_sha256")
+        != current_cohort.get("source_generator_sha256")
+        or parent_cohort.get("test_set_accessed") is not False
+        or parent_cohort.get("test_set_used") is not False
+    ):
+        raise ValueError("parent v1b与当前v1c cohort role/group/source不一致")
+    parent_conditions = parent_cohort.get("conditions", {})
+    current_conditions = current_cohort.get("conditions", {})
+    if set(parent_conditions) != set(current_conditions):
+        raise ValueError("parent v1b与当前v1c condition集合不一致")
+    pixel_hash_mapping = {
+        "group_ids": "group_ids",
+        "input_lr": "input_lr_pixel_values",
+        "clean_hr": "clean_hr_pixel_values",
+        "condition_vectors": "condition_vectors",
+    }
+    for condition_id in current_conditions:
+        previous = parent_conditions[condition_id]
+        current = current_conditions[condition_id]
+        previous_hashes = previous.get("array_sha256", {})
+        current_hashes = current.get("array_sha256", {})
+        if any(
+            previous_hashes.get(old_key) != current_hashes.get(new_key)
+            for old_key, new_key in pixel_hash_mapping.items()
+        ):
+            raise ValueError(f"v1c重新生成像元值与parent v1b不一致：{condition_id}")
+        if previous.get("conditions_per_group_sha256") != current.get("conditions_per_group_sha256"):
+            raise ValueError(f"v1c条件元数据与parent v1b不一致：{condition_id}")
+    return {
+        "parent_run_manifest_sha256": expected_files["run_manifest.json"],
+        "parent_checkpoint_preflight_sha256": expected_files["checkpoint_preflight.json"],
+        "parent_cohort_manifest_sha256": expected_files["cohort_manifest.json"],
+    }
+
+
 def register_postgate_role() -> tuple[int, ...]:
     """仅在当前进程扩展namespace，避免改写已冻结L6训练源码。"""
     start, stop = ROLE_RANGE
@@ -107,13 +182,15 @@ def register_postgate_role() -> tuple[int, ...]:
 
 def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
     protocol = json.loads(path.read_text(encoding="utf-8"))
-    if protocol.get("status") != "FROZEN_BEFORE_POSTGATE_COHORT_PIXEL_ACCESS":
-        raise ValueError("post-gate protocol未冻结")
+    if protocol.get("status") != FROZEN_STATUS:
+        raise ValueError("post-gate v1c技术修订未冻结在模型评价前")
     data_role = protocol.get("data_role", {})
     if data_role.get("role") != ROLE or tuple(data_role.get("group_id_range", ())) != ROLE_RANGE:
         raise ValueError("post-gate role/range与runner不一致")
     if data_role.get("group_count") != ROLE_RANGE[1] - ROLE_RANGE[0]:
         raise ValueError("post-gate cohort规模与冻结协议不一致")
+    if data_role.get("pixel_access_before_freeze") is not True:
+        raise ValueError("v1c必须披露其parent v1b已生成该cohort")
     models = protocol.get("models", {})
     if tuple(models.get("method_ids", ())) != tuple(METHOD_IDS):
         raise ValueError("正式方法集合与L6 frozen matrix不一致")
@@ -156,6 +233,8 @@ def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
         "test_set_used",
     )):
         raise ValueError("post-gate协议sealed flags必须为false")
+    if flags.get("parent_cohort_accessed_by_v1b") is not True:
+        raise ValueError("v1c必须披露parent v1b已访问该development cohort")
     expected_sources = protocol.get("source_sha256")
     if expected_sources != source_sha256():
         raise ValueError("post-gate runner或其依赖源码SHA与冻结protocol不一致")
@@ -176,15 +255,17 @@ def build_diagnostic_banks(protocol: Mapping[str, Any]) -> dict[str, dict[str, A
             psf_sigma=float(condition["psf_sigma"]),
             intensity_scale=1.0,
         )
-        clean_hr = np.ascontiguousarray(raw["clean_hr"], dtype=np.float32)
-        current_clean_hash = array_sha256(clean_hr)
+        clean_hr_pixels = np.ascontiguousarray(raw["clean_hr"], dtype=np.float32)
+        current_clean_hash = array_sha256(clean_hr_pixels)
         if clean_hash is None:
             clean_hash = current_clean_hash
         elif current_clean_hash != clean_hash:
             raise ValueError("四个输入条件的clean synthetic target不一致")
-        input_lr = np.ascontiguousarray(
+        input_lr_pixels = np.ascontiguousarray(
             np.asarray(raw["input_lr"], dtype=np.float32) * np.float32(condition["intensity_scale"])
         )
+        clean_hr = np.ascontiguousarray(clean_hr_pixels[:, None, :, :])
+        input_lr = np.ascontiguousarray(input_lr_pixels[:, None, :, :])
         condition_vectors = np.stack(
             [
                 _l6_condition_vector(
@@ -232,10 +313,14 @@ def build_diagnostic_banks(protocol: Mapping[str, Any]) -> dict[str, dict[str, A
             "array_sha256": {
                 "group_ids": array_sha256(np.asarray(ids, dtype=np.int64)),
                 "input_lr": array_sha256(input_lr),
-                "clean_hr": current_clean_hash,
+                "clean_hr": array_sha256(clean_hr),
+                "clean_hr_pixel_values": current_clean_hash,
                 "condition_vectors": array_sha256(condition_vectors),
+                "input_lr_pixel_values": array_sha256(input_lr_pixels),
             },
         }
+        if input_lr.shape != (len(ids), 1, 64, 64) or clean_hr.shape != (len(ids), 1, 128, 128):
+            raise ValueError("诊断模型bank必须显式包含单通道维和固定LR/HR尺寸")
         del raw
     return banks
 
@@ -502,6 +587,7 @@ def run_diagnostic(
             "training_dir": str(training_root),
             "status": "checkpoint_preflight",
             "new_development_accessed": False,
+            "model_evaluation_started": False,
             "original_l6_evaluation_read_by_this_run": False,
             "original_l6_stress_read_by_this_run": False,
             "test_set_accessed": False,
@@ -632,6 +718,7 @@ def run_diagnostic(
             "test_set_accessed": False,
             "test_set_used": False,
         }
+        parent_cohort_evidence = validate_parent_cohort_access(protocol, cohort_manifest)
         cohort_path = output / "cohort_manifest.json"
         if resume and cohort_path.exists():
             if _read_json(cohort_path) != cohort_manifest:
@@ -639,6 +726,7 @@ def run_diagnostic(
         else:
             write_json(cohort_path, cohort_manifest)
         run_manifest["cohort_manifest_sha256"] = sha256_file(cohort_path)
+        run_manifest["parent_cohort_validation"] = parent_cohort_evidence
         write_json(manifest_path, run_manifest)
 
         metrics_path = output / "per_group_metrics.csv"
@@ -661,6 +749,9 @@ def run_diagnostic(
 
         baseline_rows: list[dict[str, Any]] = []
         baseline_maps: dict[str, dict[int, dict[str, float]]] = {}
+        run_manifest["model_evaluation_started"] = True
+        run_manifest["model_evaluation_started_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        write_json(manifest_path, run_manifest)
         for condition_id, bank in banks.items():
             baseline_map, rows, _ = _evaluate_baselines(
                 bank,
@@ -739,6 +830,7 @@ def run_diagnostic(
             "purpose_zh": "观察L6失败模式在全新程序化development组上的表现；不复核原gate、不选模。",
             "formal_gate": None,
             "model_selection_performed": False,
+            "model_evaluation_started": True,
             "method_count": len(METHOD_IDS),
             "paired_seed_count": 3,
             "group_count": 256,
@@ -758,6 +850,7 @@ def run_diagnostic(
             "test_set_accessed": False,
             "test_set_used": False,
             "cohort_manifest_sha256": sha256_file(cohort_path),
+            "parent_cohort_validation": parent_cohort_evidence,
             "per_group_metrics_sha256": sha256_file(metrics_path),
             "baseline_per_group_metrics_sha256": sha256_file(baseline_path),
             "runtime_and_cost_sha256": sha256_file(runtime_path),
