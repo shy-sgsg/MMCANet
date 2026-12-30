@@ -1,0 +1,61 @@
+{
+  "baseline_per_group_metrics_sha256": "86b00488788116b114c3c225815c82b3540b383d90494826408d48c0886018ed",
+  "baseline_reused_from_parent": true,
+  "baseline_source": {
+    "parent_baseline_per_group_metrics_sha256": "86b00488788116b114c3c225815c82b3540b383d90494826408d48c0886018ed",
+    "parent_output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1c/"
+  },
+  "cohort_manifest_sha256": "38d4cd1930345868f42f26e8c6de73b4216e792f5cd4e8c501ace80eb3e3806e",
+  "cohort_pixel_access_utc": "2026-12-30T13:55:26Z",
+  "command": [
+    "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py",
+    "--device",
+    "cuda:0",
+    "--batch-size",
+    "64"
+  ],
+  "completed_bundles": [],
+  "environment": {
+    "device": "cuda:0",
+    "disk_free_bytes_before": 4583882752,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_bytes": 3942383616,
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8"
+  },
+  "last_failure": {
+    "exception_type": "ValueError",
+    "message": "dict contains fields not in fieldnames: 'bicubic_edge_width_abs_error_px', 'lee_bicubic_edge_width_abs_error_px', 'bicubic_edge_missing_fraction', 'lee_bicubic_edge_direction_alignment', 'lee_bicubic_edge_amplitude_mae', 'lee_bicubic_edge_position_error_px', 'bicubic_edge_direction_alignment', 'lee_bicubic_edge_missing_fraction', 'bicubic_edge_position_error_px', 'bicubic_edge_amplitude_mae'",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py\", line 923, in run_diagnostic\n    _append_csv(metrics_path, rows)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py\", line 372, in _append_csv\n    writer.writerows(rows)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/csv.py\", line 229, in writerows\n    return self.writer.writerows(map(self._dict_to_list, rowdicts))\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/anaconda3/envs/AISAR/lib/python3.13/csv.py\", line 221, in _dict_to_list\n    raise ValueError(\"dict contains fields not in fieldnames: \"\n                     + \", \".join([repr(x) for x in wrong_fields]))\nValueError: dict contains fields not in fieldnames: 'bicubic_edge_width_abs_error_px', 'lee_bicubic_edge_width_abs_error_px', 'bicubic_edge_missing_fraction', 'lee_bicubic_edge_direction_alignment', 'lee_bicubic_edge_amplitude_mae', 'lee_bicubic_edge_position_error_px', 'bicubic_edge_direction_alignment', 'lee_bicubic_edge_missing_fraction', 'bicubic_edge_position_error_px', 'bicubic_edge_amplitude_mae'\n",
+    "utc": "2026-12-30T13:55:47Z"
+  },
+  "model_evaluation_started": true,
+  "model_evaluation_started_utc": "2026-12-30T13:55:44Z",
+  "model_prediction_started": true,
+  "model_prediction_started_utc": "2026-12-30T13:55:44Z",
+  "new_development_accessed": true,
+  "original_l6_evaluation_read_by_this_run": false,
+  "original_l6_stress_read_by_this_run": false,
+  "parent_cohort_validation": {
+    "parent_checkpoint_preflight_sha256": "c11eb0c6cfbce16ff1f12db81fc46e743238185ba0c03f43fe7f058407b5826d",
+    "parent_cohort_manifest_sha256": "38d4cd1930345868f42f26e8c6de73b4216e792f5cd4e8c501ace80eb3e3806e",
+    "parent_run_manifest_sha256": "0a72e2d5bc4ff656398ca764d858f8abf0fb1af39c3a5058ac746d07afe19385"
+  },
+  "protocol_sha256": "bc59120446e22418ae5d45d5383d66ec557cf7bcde30371ad1139977978d36ec",
+  "source_checkpoint_closure_audit_sha256": "e69150f16b8ef6af625f83eccbfd012f24679cbe28ecfdf9644e0bfa75cc5033",
+  "source_sha256": {
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_l6_formal_v1.py": "4e10c093cbd1d94cee4110a4e0cf93a62f7eb0c311e1266296fe98c3aeda57eb",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_postgate_refine_diagnostic_v1.py": "48564409d2345ff0f6eaeaeb24c3b93e64d55312dad916ab28375e13b1d4140c",
+    "scripts/phase_l_runner.py": "d89225004c7356c479c62f049f6306ee0866d98cf0092de27b63a71975cdfcf7",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "source_training_manifest_sha256": "fdc82b118d2592c820bea07d31dbaab2ac77b5dcefffc6f927a28c64d1452c01",
+  "status": "failed_resumable",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a"
+}

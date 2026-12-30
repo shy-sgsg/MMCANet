@@ -34,13 +34,13 @@ from scripts.phase_l_training import _source_hashes as _training_source_hashes
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1d.json"
+PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1e.json"
 DEFAULT_OUTPUT_DIR = (
     ROOT
     / "experiments/phase_l_robust_noisy_supervision_20261216/"
-    / "l6_postgate_diagnostic_20261230_v1d"
+    / "l6_postgate_diagnostic_20261230_v1e"
 )
-FROZEN_STATUS = "FROZEN_BEFORE_L6_MODEL_PREDICTION_AFTER_BASELINE_EVALUATION"
+FROZEN_STATUS = "FROZEN_BEFORE_COMPLETING_MATRIX_AFTER_PARTIAL_BUNDLE_ACCESS"
 ROLE = "development_l6_postgate"
 ROLE_RANGE = (1_010_001_280, 1_010_001_536)
 CONDITION_SPECS = (
@@ -101,6 +101,8 @@ def validate_parent_cohort_access(
         expected_files["baseline_per_group_metrics.csv"] = parent[
             "baseline_per_group_metrics_sha256"
         ]
+    if "partial_model_metrics_sha256" in parent:
+        expected_files["per_group_metrics.csv"] = parent["partial_model_metrics_sha256"]
     for name, expected_hash in expected_files.items():
         path = parent_dir / name
         if not path.is_file() or sha256_file(path) != expected_hash:
@@ -117,6 +119,28 @@ def validate_parent_cohort_access(
         or run_manifest.get("original_l6_stress_read_by_this_run") is not False
     ):
         raise ValueError("parent失败记录显示sealed flag或bundle状态异常")
+    if "partial_bundle" in parent:
+        failure = run_manifest.get("last_failure", {})
+        if (
+            run_manifest.get("model_prediction_started") is not True
+            or failure.get("exception_type") != "ValueError"
+            or "dict contains fields not in fieldnames" not in failure.get("message", "")
+        ):
+            raise ValueError("parent partial bundle的writer失败边界与协议不符")
+        partial_rows = _read_csv(parent_dir / "per_group_metrics.csv")
+        expected_partial = parent["partial_bundle"]
+        if len(partial_rows) != int(expected_partial["persisted_row_count"]):
+            raise ValueError("parent partial metrics row count与协议不符")
+        for row in partial_rows:
+            if (
+                row.get("method_id") != expected_partial["method_id"]
+                or int(row.get("seed", -1)) != int(expected_partial["seed"])
+                or row.get("condition_id") != expected_partial["condition_id"]
+                or int(row.get("group_id", -1)) != int(expected_partial["first_group_id"])
+                or row.get("test_set_accessed", "").lower() != "false"
+                or row.get("test_set_used", "").lower() != "false"
+            ):
+                raise ValueError("parent partial metrics metadata/test flags与协议不符")
     if "baseline_per_group_metrics_sha256" in parent:
         if run_manifest.get("baseline_per_group_metrics_sha256") != parent[
             "baseline_per_group_metrics_sha256"
@@ -182,6 +206,7 @@ def validate_parent_cohort_access(
         "parent_run_manifest_sha256": expected_files["run_manifest.json"],
         "parent_checkpoint_preflight_sha256": expected_files["checkpoint_preflight.json"],
         "parent_cohort_manifest_sha256": expected_files["cohort_manifest.json"],
+        "parent_partial_model_metrics_sha256": expected_files.get("per_group_metrics.csv"),
     }
 
 
@@ -208,7 +233,7 @@ def register_postgate_role() -> tuple[int, ...]:
 def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
     protocol = json.loads(path.read_text(encoding="utf-8"))
     if protocol.get("status") != FROZEN_STATUS:
-        raise ValueError("post-gate v1d技术修订未冻结在L6模型预测前")
+        raise ValueError("post-gate v1e writer修订未冻结在补齐矩阵前")
     data_role = protocol.get("data_role", {})
     if data_role.get("role") != ROLE or tuple(data_role.get("group_id_range", ())) != ROLE_RANGE:
         raise ValueError("post-gate role/range与runner不一致")
@@ -261,8 +286,9 @@ def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
     if (
         flags.get("parent_cohort_accessed_by_v1b") is not True
         or flags.get("parent_baseline_evaluated_by_v1c") is not True
+        or flags.get("parent_partial_bundle_accessed_by_v1d") is not True
     ):
-        raise ValueError("v1d必须披露parent cohort和baseline访问")
+        raise ValueError("v1e必须披露parent cohort、baseline和partial bundle访问")
     expected_sources = protocol.get("source_sha256")
     if expected_sources != source_sha256():
         raise ValueError("post-gate runner或其依赖源码SHA与冻结protocol不一致")
@@ -357,19 +383,36 @@ def _append_csv(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
     if not rows:
         raise ValueError("拒绝追加空结果CSV")
     path.parent.mkdir(parents=True, exist_ok=True)
-    fields = list(rows[0])
-    exists = path.exists()
-    if exists:
+    incoming_fields: list[str] = []
+    for row in rows:
+        for field in row:
+            if field not in incoming_fields:
+                incoming_fields.append(field)
+    if path.exists():
         with path.open("r", encoding="utf-8", newline="") as stream:
-            reader = csv.reader(stream)
-            header = next(reader, None)
-        if header != fields:
-            raise ValueError(f"CSV字段与已有文件不一致：{path}")
+            header = next(csv.reader(stream), None)
+        if not header:
+            raise ValueError(f"现有CSV缺少header：{path}")
+        fields = [*header, *(field for field in incoming_fields if field not in header)]
+        if len(fields) != len(header):
+            old_rows = _read_csv(path)
+            temporary = path.with_name(path.name + ".part")
+            with temporary.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="raise")
+                writer.writeheader()
+                writer.writerows({field: row.get(field, "") for field in fields} for row in old_rows)
+                writer.writerows({field: row.get(field, "") for field in fields} for row in rows)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, path)
+            return
+    else:
+        fields = incoming_fields
     with path.open("a", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="raise")
-        if not exists:
+        if path.stat().st_size == 0:
             writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({field: row.get(field, "") for field in fields} for row in rows)
         stream.flush()
         os.fsync(stream.fileno())
 

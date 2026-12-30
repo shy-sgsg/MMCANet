@@ -2,6 +2,8 @@ from scripts import phase_l_data
 from scripts.phase_l_postgate_refine_diagnostic_v1 import (
     ROLE,
     ROLE_RANGE,
+    _append_csv,
+    _read_csv,
     baseline_maps_from_rows,
     paired_group_bootstrap,
     register_postgate_role,
@@ -28,10 +30,11 @@ def test_postgate_group_namespace_is_disjoint_and_round_trips():
 
 def test_frozen_protocol_matches_code_and_preserves_sealed_boundaries():
     protocol = validate_protocol()
-    assert protocol["status"] == "FROZEN_BEFORE_L6_MODEL_PREDICTION_AFTER_BASELINE_EVALUATION"
+    assert protocol["status"] == "FROZEN_BEFORE_COMPLETING_MATRIX_AFTER_PARTIAL_BUNDLE_ACCESS"
     assert protocol["analysis"]["formal_gate"] is None
     assert protocol["analysis"]["model_selection"] is False
     assert protocol["sealed_flags"]["parent_cohort_accessed_by_v1b"] is True
+    assert protocol["sealed_flags"]["parent_partial_bundle_accessed_by_v1d"] is True
     assert protocol["sealed_flags"]["original_l6_evaluation_read_by_this_run"] is False
     assert protocol["sealed_flags"]["original_l6_stress_read_by_this_run"] is False
     assert protocol["sealed_flags"]["test_set_accessed"] is False
@@ -96,3 +99,15 @@ def test_baseline_reuse_reconstructs_paired_metric_maps():
     assert result["nominal"][10]["bicubic_psnr_db"] == 20.0
     assert result["nominal"][10]["lee_bicubic_psnr_db"] == 21.0
     assert result["nominal"][11]["bicubic_rmse"] == 0.1
+
+
+def test_csv_writer_unions_optional_fields_across_rows_and_bundles(tmp_path):
+    path = tmp_path / "metrics.csv"
+    _append_csv(path, [{"group_id": 1, "psnr_db": 20.0}, {"group_id": 2, "psnr_db": 21.0, "edge": 0.5}])
+    _append_csv(path, [{"group_id": 3, "psnr_db": 22.0, "bright": 0.25}])
+    rows = _read_csv(path)
+    assert len(rows) == 3
+    assert rows[0]["edge"] == ""
+    assert rows[1]["edge"] == "0.5"
+    assert rows[2]["edge"] == ""
+    assert rows[2]["bright"] == "0.25"

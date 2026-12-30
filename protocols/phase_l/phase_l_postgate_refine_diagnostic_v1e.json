@@ -1,0 +1,200 @@
+{
+  "amendment_zh": "v1d完成首个预登记bundle（edsr_clean_m1/seed 20261222/nominal）的256组预测计算，但逐组CSV writer遇到不同样本可选edge字段不齐而失败；只持久化了首行，completed_bundles仍为空，未产出runtime或汇总。v1e对CSV字段取并集并在后续bundle需要时原子扩展header，保留parent partial文件作审计证据；重跑同一固定矩阵，不读取或使用partial指标作选择。",
+  "analysis": {
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 20261230,
+    "formal_gate": null,
+    "model_selection": false,
+    "multiple_comparison_control": "不作正式推断；全部对比标为探索性描述。",
+    "paired_psnr_contrasts": [
+      {
+        "method_a": "edsr_noisy_m1",
+        "method_b": "edsr_clean_m1"
+      },
+      {
+        "method_a": "dnsr_noisy_m1",
+        "method_b": "dnsr_clean_m1"
+      },
+      {
+        "method_a": "edsr_noisy_m8_randomized",
+        "method_b": "edsr_noisy_m8_fixed"
+      },
+      {
+        "method_a": "edsr_noisy_m8_conditioned",
+        "method_b": "edsr_noisy_m8_fixed"
+      }
+    ],
+    "paired_unit": "先对同一group内三个paired seeds的差值等权平均，再按256个group有放回bootstrap。",
+    "reported_percentiles": [
+      5,
+      95
+    ],
+    "summary_metrics": [
+      "psnr_db",
+      "ssim",
+      "rmse",
+      "mae"
+    ]
+  },
+  "baseline_reuse": {
+    "expected_rows": 2048,
+    "policy_zh": "逐组重建bicubic与lee_bicubic指标映射，完整检查condition/group/method覆盖和有限值；复制原CSV字节，不重算、不改写。",
+    "source_output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1c/",
+    "source_sha256": "86b00488788116b114c3c225815c82b3540b383d90494826408d48c0886018ed"
+  },
+  "conditions": [
+    {
+      "condition_id": "nominal",
+      "intensity_scale": 1.0,
+      "looks": 4,
+      "psf_sigma": 0.8
+    },
+    {
+      "condition_id": "looks_1",
+      "intensity_scale": 1.0,
+      "looks": 1,
+      "psf_sigma": 0.8
+    },
+    {
+      "condition_id": "scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 4,
+      "psf_sigma": 0.8
+    },
+    {
+      "condition_id": "looks_1_scale_0p6",
+      "intensity_scale": 0.6,
+      "looks": 1,
+      "psf_sigma": 0.8
+    }
+  ],
+  "data_role": {
+    "disjoint_from": [
+      "train",
+      "development",
+      "development_l2",
+      "development_l3",
+      "development_l4",
+      "development_l1_formal",
+      "evaluation",
+      "evaluation_l4",
+      "stress"
+    ],
+    "generation": "沿用phase_l_data.py的确定性场景生成器；只在诊断进程内注册新role，不更改历史L6数据角色映射。",
+    "group_count": 256,
+    "group_id_range": [
+      1010001280,
+      1010001536
+    ],
+    "groups_per_scene_type": 32,
+    "pixel_access_before_freeze": true,
+    "pixel_access_context_zh": "parent v1b在其冻结后生成了此确定性cohort；v1c在任何baseline或checkpoint预测前冻结技术修订，并核验像元值与parent hash一致。",
+    "range_semantics": "half-open",
+    "role": "development_l6_postgate",
+    "scene_type_count": 8
+  },
+  "execution": {
+    "batch_size": 64,
+    "device": "CUDA",
+    "expected_baseline_rows": 2048,
+    "expected_model_bundles": 84,
+    "expected_model_group_rows": 21504,
+    "minimum_free_disk_bytes": 1073741824,
+    "resume": "只允许对protocol/source hash完全相同且writer状态完整的当前唯一目录恢复；发现部分CSV错位时保留证据并fail closed。",
+    "training": false,
+    "unique_output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/"
+  },
+  "frozen_date": "2026-12-30",
+  "interpretation_boundary_zh": "结果仅适用于本协议的程序化normalized intensity与固定生成分布；不代表真实定标SAR或未见地理泛化。",
+  "l6_artifacts_sha256": {
+    "checkpoint_closure_audit.json": "e69150f16b8ef6af625f83eccbfd012f24679cbe28ecfdf9644e0bfa75cc5033",
+    "training_manifest.json": "fdc82b118d2592c820bea07d31dbaab2ac77b5dcefffc6f927a28c64d1452c01"
+  },
+  "l6_original_runner_audit_issue": "stage训练源码清单含外层矩阵未列出的依赖；saved hashes均匹配当前源码，但原runner要求所有stage键必须存在于外层清单。",
+  "l6_protocol_path": "protocols/phase_l/phase_l_l6_formal_v1a.json",
+  "l6_protocol_sha256": "fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18",
+  "l6_source_closure_rule": "外层与各stage分别逐项匹配当前源码，并核对共同路径；不要求两份清单的职责范围完全相同。",
+  "models": {
+    "checkpoint_policy": "只加载L6已冻结best checkpoint；运行前先完成21-run checkpoint闭合审计；禁止训练与checkpoint选择。",
+    "checkpoint_source": "experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/",
+    "expected_stage_count": 27,
+    "method_ids": [
+      "edsr_clean_m1",
+      "edsr_noisy_m1",
+      "dnsr_clean_m1",
+      "dnsr_noisy_m1",
+      "edsr_noisy_m8_fixed",
+      "edsr_noisy_m8_randomized",
+      "edsr_noisy_m8_conditioned"
+    ],
+    "paired_seeds": [
+      20261222,
+      20261223,
+      20261224
+    ]
+  },
+  "parent_protocol": {
+    "path": "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1d.json",
+    "sha256": "bc59120446e22418ae5d45d5383d66ec557cf7bcde30371ad1139977978d36ec"
+  },
+  "prior_cohort_access": {
+    "array_hash_mapping": {
+      "clean_hr": "clean_hr",
+      "condition_vectors": "condition_vectors",
+      "group_ids": "group_ids",
+      "input_lr": "input_lr"
+    },
+    "baseline_per_group_metrics_sha256": "86b00488788116b114c3c225815c82b3540b383d90494826408d48c0886018ed",
+    "checkpoint_preflight_sha256": "c11eb0c6cfbce16ff1f12db81fc46e743238185ba0c03f43fe7f058407b5826d",
+    "cohort_manifest_sha256": "38d4cd1930345868f42f26e8c6de73b4216e792f5cd4e8c501ace80eb3e3806e",
+    "model_output_files_absent": [
+      "runtime_and_cost.csv",
+      "method_condition_summary.csv",
+      "paired_differences.csv",
+      "summary.json",
+      "figure_manifest.json",
+      "paired_diagnostic.png",
+      "paired_diagnostic.pdf"
+    ],
+    "output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1d/",
+    "partial_bundle": {
+      "condition_id": "nominal",
+      "first_group_id": 1010001280,
+      "method_id": "edsr_clean_m1",
+      "persisted_row_count": 1,
+      "prediction_group_count": 256,
+      "seed": 20261222
+    },
+    "partial_model_metrics_sha256": "c4e06fce13833e5bc19f298822cd876210570595348d104fe8209c167fbce062",
+    "run_manifest_sha256": "284505f9054aa0b6b56f58c4e8cec7dfe602f6a99a609894c34cc404cd40f320"
+  },
+  "prior_failed_preflight": {
+    "new_development_accessed": false,
+    "output_directory": "experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1/",
+    "run_manifest_sha256": "f07cb2e24fa4a491601303c12f4195af0d07339e32375e451f878496089d5b49"
+  },
+  "protocol_id": "phase_l_postgate_refine_diagnostic_v1e",
+  "purpose_zh": "在全新程序化development组上描述L6预登记失败模式，不复核正式gate、不选择模型、不修改历史裁决。",
+  "sealed_flags": {
+    "new_development_accessed": false,
+    "original_l6_evaluation_read_by_this_run": false,
+    "original_l6_stress_read_by_this_run": false,
+    "parent_baseline_evaluated_by_v1c": true,
+    "parent_cohort_accessed_by_v1b": true,
+    "parent_partial_bundle_accessed_by_v1d": true,
+    "test_set_accessed": false,
+    "test_set_used": false
+  },
+  "source_sha256": {
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_l6_formal_v1.py": "4e10c093cbd1d94cee4110a4e0cf93a62f7eb0c311e1266296fe98c3aeda57eb",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_postgate_refine_diagnostic_v1.py": "7a442665e75490e647f0db91d75acdfe63182ae133f0e9a530ca14fc6c1365a7",
+    "scripts/phase_l_runner.py": "d89225004c7356c479c62f049f6306ee0866d98cf0092de27b63a71975cdfcf7",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "status": "FROZEN_BEFORE_COMPLETING_MATRIX_AFTER_PARTIAL_BUNDLE_ACCESS",
+  "title_zh": "L6 post-gate开发诊断协议（逐组CSV schema修订）",
+  "version": "1.4"
+}
