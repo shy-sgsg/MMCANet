@@ -1,5 +1,11 @@
 # 研究假设
 
+## 2026-12-30 L6 post-gate条件敏感性观察
+
+- **受限观察：** 在v1e的256个程序化development group、三配对seed诊断中，EDSR noisy-M1−clean-M1的nominal差为−1.0619 dB，但`looks=1`、`scale=0.6`及combined条件分别为+0.3994、+0.0238、+0.2174 dB。Randomized-M8−fixed-M8的差从nominal −4.6591转为三个压力条件+4.4174至+5.0658 dB；conditioned-M8−fixed-M8从−0.9031转为+6.9153至+9.7912 dB。详见[诊断报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)。
+- **候选局部假设：** 在当前程序化场景生成机制下，输入looks/尺度改变会显著调节单参考监督与多参考策略之间的相对PSNR；该交互可能解释部分名义—压力排序变化。需在另一份预先冻结的合成development cohort上复验，且应先保持模型/训练固定、只检验输入条件。
+- **边界：** 这是同一新cohort的描述性条件对比，bootstrap p05/p95未作多重比较控制；不能称为普遍鲁棒性或机制验证，不改变v1.9总纲、Phase L `REFINE`或历史gate。该cohort已访问，不得再作为confirmation或模型选择集合。
+
 ## 2026-12-21 L4组合泛化观察（单seed）
 
 L4 one-time evaluation在512个程序生成intensity group上观察到，conditioned训练将selected combined input（looks=1、scale=0.6）下的PSNR由fixed的17.2208提高到26.3685 dB；同时名义PSNR由30.6373降至29.7465 dB。该观察与“退化条件训练可提升已选压力组合上的适应性、同时产生名义质量代价”的假设相符，但只覆盖单seed、单次独立evaluation cohort和已选组合，不足以证明多seed稳定性、普遍鲁棒性或现实SAR适用性。该假设须由冻结L6 v1a的三seed paired evaluation/stress及结构/辐射门槛检验；不更新总纲H1–H6、C2/C3或历史gate。RRNS在该实验中没有超过conditioned模型。

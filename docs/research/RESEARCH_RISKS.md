@@ -6,6 +6,12 @@
 - 当前系统分区仅约4.4 GiB可用、使用率约100%。当前已确认无安全清理候选；新训练前先解决容量，不触碰原始数据、checkpoint、历史结果或失败证据。
 - 训练已结束；当前执行环境的`nvidia-smi`无法连接driver，因此只依据冻结run中的CUDA环境记录描述训练设备，不声称此刻GPU在线状态。
 
+## 2026-12-30 22:11 CST post-gate诊断风险补充
+
+- v1e在256个程序化development group上观察到方法间PSNR差值随`looks`与输入强度缩放显著变化。该单cohort、固定生成器的描述结果未作多重比较控制；不能解释为跨场景泛化、真实SAR效用或候选晋级证据，也不替代L6预登记门。
+- post-gate development像元已经访问；它不能成为后续untouched confirmation。L6 evaluation/stress也已打开；project test仍未访问、未使用。
+- 输出目录约28 MB，系统盘约4.3 GiB可用；没有发现可安全删除的当前任务文件。新长训练启动前仍需解决容量问题。CUDA诊断运行已在manifest登记为RTX 3050 Laptop；结束后的`nvidia-smi`无法连接driver。
+
 # 2026-12-22 06:47 CST L6执行风险续记
 
 第5个run到10,000/20,000步；selection继续仅用于训练过程。4/21矩阵进度和6个stage只读预审范围没有改变，不能外推为完整正式审计。保留所有日志和checkpoint；evaluation、stress与project test保持封存。

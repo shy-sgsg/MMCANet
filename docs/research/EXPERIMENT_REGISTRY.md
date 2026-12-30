@@ -1,9 +1,10 @@
 # 实验登记
 
-## Phase L（2026-12-16起；L1–L5探索已运行，L6正式训练中）
+## Phase L（2026-12-16起；L0–L6正式交付完成，含 post-gate 描述性诊断）
 
 | 实验/设施 | 状态 | 证据与边界 | 权威记录 |
 |---|---|---|---|
+| L6 post-gate v1e 条件敏感性诊断 | `COMPLETE_DESCRIPTIVE_NO_GATE` | 新程序化development cohort 256组，7方法×3配对seed×4条件=84 bundles/21,504模型行；21 runs、27 stages preflight通过。noisy-M1和M8相对差值随输入条件反转；不推断、不选模、不改`REFINE` gate。project test未访问/未使用；该新cohort已访问 | [诊断报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)、[协议](../../protocols/phase_l/phase_l_postgate_refine_diagnostic_v1e.json)、[summary](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/summary.json) |
 | L0 Phase K只读审计与虚拟流水线 | `COMPLETE` | Phase K审计228项；虚拟训练—freeze—推理—逐组结果—配对统计—绘图链完成；不改历史gate | [L0审计](../../experiments/phase_l_robust_noisy_supervision_20261216/l0_phase_k_audit.json)、[测试](../../tests) |
 | L1六臂development matrix | `COMPLETE_CONVERGED_AT_20K` | seed20261217，A–F及级联两阶段20k/arm；best clean-development Selection dB：A 30.4336、B 30.1254、C 30.7539、D 30.0772、E 30.6843、F 30.3318。斜率0.00553/0.00087/0.00083/−0.00964/0.01986/0.01027/−0.01808/0.00266，均低于+0.02门槛。单seed、重复development，仅探索性 | [matrix](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/)、[convergence JSON](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_dev_seed20261217_u20000_b64_v1/convergence_decision_20261218_v1.json) |
 | L1 Selection曲线 | `COMPLETE` | PNG/PDF、summary CSV与哈希manifest由clean-development日志生成；曲线生成器改为读取权威`matrix_results.json`，未访问evaluation/test | [曲线目录](../../experiments/phase_l_robust_noisy_supervision_20261216/l1_training_curves_20261218_v1/)、[脚本](../../scripts/phase_l_training_curves.py) |

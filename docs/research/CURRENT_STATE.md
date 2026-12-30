@@ -1,4 +1,10 @@
-# 当前状态——权威快照（2026-12-30 07:56 CST）
+# 当前状态——权威快照（2026-12-30 22:11 CST）
+
+## 2026-12-30 L6 post-gate development 诊断补充
+
+L6正式结果之后完成 v1e 描述性诊断：新合成 development cohort 256组、7方法×3 seed×4条件，共84 bundles与21,504条模型逐组行。21/21 runs、27/27 checkpoint stages preflight通过；所有源码/输出SHA、行唯一性、有限指标、16个paired bootstrap估计复核通过。条件改变时 M1 noisy-clean 与 M8 randomized/conditioned-fixed 的相对PSNR差值明显翻转，说明当前观察具有条件依赖；这不是正式推断，不支持普遍鲁棒性主张，也不改变 L6 正式 gate。
+
+新的 development cohort 已访问；原 L6 evaluation/stress 未被本诊断读取，project test仍未访问、未使用。PNG/PDF完成视觉检查。详见[post-gate诊断报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)及[决定 D-2026-12-30-333](DECISION_LOG.md#d-2026-12-30-333--post-gate-diagnostic-reveals-condition-dependent-ranking)。
 
 ## Phase L 最终状态与裁决
 
@@ -32,7 +38,7 @@ L6图件已从冻结 summary、逐组结果和manifest生成，PNG/PDF视觉检�
 
 ## 下一步
 
-当前Phase L交付进入独立研究审查。若后续继续，先在新的、预登记且来源组可核验的 development cohort 上定位 noisy-M1 非劣失败和 fixed/random/conditioned M8 的质量—鲁棒性权衡；不复用已打开的 L6 evaluation/stress 作模型选择，不触碰 project test。大规模新训练前先恢复磁盘余量，并重新冻结协议、资源与成功/停止规则。
+Phase L交付及 post-gate 诊断进入独立研究审查。若后续继续，先预登记另一份 development cohort 与单一条件敏感性问题；已访问的 post-gate cohort 和 L6 evaluation/stress 均不得用于模型选择，不触碰 project test。任何新长训练前先恢复磁盘余量，并冻结协议、资源与成功/停止规则。
 
 ## 2026-12-21 15:24 CST 历史快照（已由18:08当前状态取代）
 

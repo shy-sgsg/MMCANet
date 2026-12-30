@@ -1,0 +1,13 @@
+{
+  "font_path": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+  "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "generator_sha256": "7a442665e75490e647f0db91d75acdfe63182ae133f0e9a530ca14fc6c1365a7",
+  "interpretation_zh": "探索性bootstrap描述，不构成正式gate，也不用于模型选择。",
+  "outputs": {
+    "paired_diagnostic.pdf": "76317c041bd48b97caf56e52323505e45e1d8d44b45867f06cfb5e413981b37e",
+    "paired_diagnostic.png": "6b76ed7adef5b0091a0536dead383e0e28bbfdbd20f2d3c04586dac9128c68bd"
+  },
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "title_zh": "L6 post-gate新development诊断图"
+}

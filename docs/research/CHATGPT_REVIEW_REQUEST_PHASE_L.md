@@ -22,7 +22,7 @@ Phase L 研究含噪监督向高性能联合恢复架构的迁移、多参考监
 - L1–L3 的模型实现、含噪监督、多参考和 RRNS 结论应区分软件合同、Monte Carlo 机制证据与模型级恢复证据；当前权重模拟暴露出的偏差不得写成已解决。
 - L4 v3a 单 seed 的 fixed/conditioned/random/RRNS 组合结果应同时呈现名义质量与组合退化鲁棒性的权衡，不能泛化为全面优越。
 - L5 v1z 的真实 RTC 试验是小规模探索性、已访问地理组、noisy-pseudo-target 一致性评价；不得把带噪参考误差改称 clean SAR 恢复精度或独立泛化。
-- **最终执行状态：** L6 v1a 的7方法×3配对seed矩阵21/21完成，27个checkpoint stage独立审计通过并冻结；唯一evaluation/stress为42/42 bundle（512/4,096组）。EDSR noisy-M1非劣门与randomized-M8的质量/容量匹配门失败；结构/辐射护栏通过。Phase L裁决`REFINE`。当前报告第323节载明统计、边界和hash。`test_set_accessed=false`、`test_set_used=false`，project test继续封存。
+- **最终执行状态：** L6 v1a 的7方法×3配对seed矩阵21/21完成，27个checkpoint stage独立审计通过并冻结；唯一evaluation/stress为42/42 bundle（512/4,096组）。EDSR noisy-M1非劣门与randomized-M8的质量/容量匹配门失败；结构/辐射护栏通过。Phase L裁决`REFINE`。正式结果见第323节；第324节及[post-gate诊断报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)补充了新合成development cohort上的条件敏感性观察，该观察不作正式推断、不用于选模、不改gate。`test_set_accessed=false`、`test_set_used=false`，project test继续封存。
 
 ## 请逐项审查
 

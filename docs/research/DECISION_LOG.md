@@ -12780,3 +12780,11 @@ C3-A 按冻结训练批量 4 和 256×256 分辨率完成纯合成 CPU 前向/�
 - **主结果：** EDSR noisy-M1对clean-M1的nominal paired ΔPSNR为−1.0930 dB，bootstrap p05/p95为−1.8848/−0.3535 dB，未满足−0.15 dB非劣门。DN→SR noisy-M1次要差值−0.9112 dB。Randomized-M8对预选fixed-M8 stress baseline与容量匹配fixed-M8的ΔPSNR均为−0.3743 dB，p05/p95分别为−0.5269/−0.2211和−0.5280/−0.2214 dB；两个主门均失败。SSIM、绝对辐射偏差、亮区积分和边缘幅值误差护栏通过，不改变主门裁决。
 - **决定：** Phase L裁决为`REFINE`。不晋级当前noisy-M1或randomized-M8候选，不复用已访问L6 evaluation/stress作调参；新开发须冻结新cohort与协议。Phase L负结果只适用于程序化normalized intensity及当前固定场景/退化分布，不回答真实定标SAR泛化。当前系统盘约4.4 GiB可用；任何后续长训练前须先解决磁盘容量。
 - **权威证据：** [L6分析](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/analysis_report.json)、[结果manifest](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/evaluation_l6_once/evaluation_summary.json)、[Phase L报告](PHASE_L_RESEARCH_REPORT.md)。
+
+
+# D-2026-12-30-333 —— post-gate诊断显示条件依赖的相对性能
+
+- **事实：** v1e在256个新程序化development group上完成7方法×3 seed×4条件，共84 bundles、21,504模型逐组行。21-run/27-stage checkpoint preflight通过；全量行唯一、PSNR/SSIM/RMSE/MAE有限；16项paired bootstrap经独立复算一致。新cohort已访问；项目test未访问、未使用；本run未读取原L6 evaluation/stress。
+- **观察：** EDSR noisy-M1−clean-M1在nominal为−1.0619 dB，在`looks=1`为+0.3994、`scale=0.6`为+0.0238、combined为+0.2174。Randomized-M8−fixed-M8从nominal −4.6591转为三个压力条件+4.4174至+5.0658；conditioned-M8−fixed-M8从−0.9031转为+6.9153至+9.7912。区间均为5,000次group bootstrap的p05/p95，未作多重比较校正。
+- **决定/边界：** 这些结果只描述固定程序化生成cohort上的条件交互，不构成普遍鲁棒性证据、正式gate或选模依据。D-332的`REFINE`和失败主门保持不变。post-gate cohort与L6 evaluation/stress不得再用于确认性选模；project test继续封存。新训练前先解决约4.3 GiB磁盘余量。
+- **证据：** [post-gate报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)、[summary SHA256 `a69e38dbe9bcc9fe308852b1f7c7c3d29495190fd537879f3fd3bc584894a0e7`](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/summary.json)。

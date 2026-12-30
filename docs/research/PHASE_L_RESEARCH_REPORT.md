@@ -2049,3 +2049,12 @@ run18 `edsr_noisy_m8_randomized_s20261223`完成20,000 updates并通过单run独
 **最终裁决：REFINE。** 保留科学问题，停止当前含噪M1和randomized-M8晋级主张。在新的预登记开发组上先区分监督目标偏差、优化收敛和模型容量效应；评价角色不得复用已打开的L6 evaluation/stress。新长训练前须解决分区仅约4.4 GiB余量问题。独立审查请求见[CHATGPT_REVIEW_REQUEST_PHASE_L.md](CHATGPT_REVIEW_REQUEST_PHASE_L.md)。
 
 最终证据索引：L6协议SHA `fe4d31475d7bdaf5da0d17b24f5856f5a7cf3e66f19020eb31f3eea9583f6f18`；analysis SHA `27743bf0f4b7acb38b0752606a6193eee3a4855efcbbcdf132daa2e650f75225`；evaluation summary SHA `171c328fbaaafd13581c69e15b7c02adfe64c5d73cb425be6f105b1b78c2fa56`；formal per-group CSV SHA `723742707ab0579a490730206195536f5f3f328e7b3b771e88f8932f57e790e9`；baseline CSV SHA `154155aba0bda697f23998e472b715ab6282fc062d020096ccfc7e8f15f50f5f`；runtime/cost SHA `284a90d9a67e2bd591467b68216280be35f72dcd8b58af50d0549cf14a93b0a8`；figure manifest generator SHA `54c32646d002fe833a9de0a1f67ab29214158de3192bf0ff61d11a3883f6b9b7`。
+
+
+## 324. L6 post-gate条件敏感性补充（2026-12-30 22:11 CST）
+
+Phase L最终`REFINE`裁决后，另在新程序化development cohort上对冻结checkpoint进行v1e描述性诊断：256组、8类场景、7方法×3 paired seed×4输入条件，完成84 bundles和21,504模型逐组行。21个训练run/27个checkpoint stage的preflight、全部源码/输出hash、行唯一性、有限PSNR/SSIM/RMSE/MAE均通过独立复核；协议计算的16组配对bootstrap也由第二实现复算一致。未训练、未选择模型、未读原L6 evaluation/stress；project test未访问/未使用。该新development cohort已访问。
+
+差值在不同输入条件间明显变化：EDSR noisy-M1−clean-M1从nominal −1.0619 dB变为`looks=1` +0.3994、`scale=0.6` +0.0238、combined +0.2174。Randomized-M8−fixed-M8从−4.6591转为+4.4174至+5.0658；conditioned-M8−fixed-M8从−0.9031转为+6.9153至+9.7912。p05/p95为5,000次按group bootstrap百分位，只作探索性描述，没有多重比较控制，也不代表正式置信界。这提示固定生成分布下存在强烈条件交互，不能写成普遍鲁棒性或推翻正式L6失败门。
+
+详见[post-gate完整诊断报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)。原Phase L正式裁决、test封存状态及真实SAR主张边界均保持不变。

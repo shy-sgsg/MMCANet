@@ -1,5 +1,9 @@
 # 总研究计划
 
+## 2026-12-30 22:11 CST Phase L post-gate诊断补充
+
+在 L6 正式裁决 `REFINE` 后，v1e 使用新的 256 组合成 development groups 对冻结的7方法×3 seed checkpoint运行4种输入条件诊断。21/21 run、27/27 stage preflight与所有逐组/统计/文件SHA复核通过；84 bundles、21,504模型行。noisy-M1相对clean-M1及 randomized/conditioned-M8相对fixed-M8的PSNR差值随 `looks` 与强度缩放条件明显变化。该证据只支持当前固定程序化生成分布下的条件交互描述，不作正式推断或选模，不改 L6 gate。详情见[post-gate报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)和[D-2026-12-30-333](DECISION_LOG.md#d-2026-12-30-333--post-gate-diagnostic-reveals-condition-dependent-ranking)。project test未访问、未使用；新 cohort 已访问，不能作为 untouched confirmation。系统盘约4.3 GiB可用，长训练仍需先恢复容量。
+
 ## 2026-12-30 07:56 CST Phase L最终执行状态与下一步
 
 Phase L的L0–L6运行、正式评价和报告已结束；最终裁决为 **REFINE**。L6 v1a完成7方法×3配对seed的21/21 run（每stage 20,000 updates，27个stage），训练退出，独立checkpoint/source closure审计通过。唯一评价完成42/42 bundle，覆盖512 evaluation groups与4,096 stress groups；project test未访问。

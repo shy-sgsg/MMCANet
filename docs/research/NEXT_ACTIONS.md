@@ -1,6 +1,13 @@
 # 下一步行动
 
-## 2026-12-30 07:56 CST Phase L交付完成
+## 2026-12-30 22:11 CST post-gate诊断与交付
+
+1. **当前结果：** v1e条件敏感性诊断、独立逐组/统计/hash复核及PNG/PDF视觉检查完成；正式Phase L裁决仍为`REFINE`。完整数值和限制见[诊断报告](../../experiments/phase_l_robust_noisy_supervision_20261216/l6_postgate_diagnostic_20261230_v1e/report.md)。
+2. **审查：** 按[Phase L独立审查请求](CHATGPT_REVIEW_REQUEST_PHASE_L.md)一并审查正式L6报告与post-gate补充，重点确认条件依赖解释没有被写成晋级或普遍鲁棒性主张。
+3. **后续研究：** 若继续，另行预登记一份development cohort及单一条件敏感性问题；不得重用本post-gate cohort或已访问的L6 evaluation/stress作模型选择，project test继续封存。
+4. **资源：** 系统盘当前约4.3 GiB可用。任何新长训练前先核实安全存储余量与归属；不删除原始数据、checkpoint、历史输出或失败证据。
+
+## 2026-12-30 07:56 CST L6正式结果交付快照
 
 1. **阶段状态：** L0–L6运行、唯一评价、统计、图件与报告已完成；L6全矩阵21/21并通过独立闭合审计，42/42 evaluation/stress bundle完成。阶段裁决为`REFINE`，不晋级noisy-M1非劣门或randomized-M8质量/容量门。
 2. **审查交付：** 以[Phase L独立审查请求](CHATGPT_REVIEW_REQUEST_PHASE_L.md)和[最终报告](PHASE_L_RESEARCH_REPORT.md)核对研究总纲、来源角色、hash、统计、图件和提交证据；project test继续封存。
