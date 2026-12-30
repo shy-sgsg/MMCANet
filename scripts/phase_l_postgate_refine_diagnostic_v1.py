@@ -1,0 +1,790 @@
+"""冻结L6 checkpoint在全新合成development组上的post-gate诊断。"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import shutil
+import sys
+import time
+import traceback
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+import numpy as np
+import torch
+
+from scripts import phase_l_data
+from scripts.phase_l_l6_formal_v1 import (
+    METHOD_IDS,
+    OUTPUT_DIR as DEFAULT_TRAINING_DIR,
+    _audit_all_checkpoints,
+    _evaluate_baselines,
+    _evaluate_bundle,
+    _l6_condition_vector,
+    _load_model_bundle,
+    _read_json,
+    _sha256,
+    _write_csv,
+)
+from scripts.phase_l_runner import array_sha256
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1.json"
+DEFAULT_OUTPUT_DIR = (
+    ROOT
+    / "experiments/phase_l_robust_noisy_supervision_20261216/"
+    / "l6_postgate_diagnostic_20261230_v1"
+)
+ROLE = "development_l6_postgate"
+ROLE_RANGE = (1_010_001_280, 1_010_001_536)
+CONDITION_SPECS = (
+    ("nominal", 4, 0.8, 1.0),
+    ("looks_1", 1, 0.8, 1.0),
+    ("scale_0p6", 4, 0.8, 0.6),
+    ("looks_1_scale_0p6", 1, 0.8, 0.6),
+)
+PAIRED_SEEDS = (20261222, 20261223, 20261224)
+BOOTSTRAP_SEED = 20261230
+BOOTSTRAP_REPLICATES = 5000
+FIXED_BATCH_SIZE = 64
+SOURCE_PATHS = (
+    "scripts/phase_l_postgate_refine_diagnostic_v1.py",
+    "scripts/phase_l_data.py",
+    "scripts/phase_l_l6_formal_v1.py",
+    "scripts/phase_l_runner.py",
+    "scripts/phase_l_training.py",
+    "scripts/phase_l_models.py",
+    "scripts/phase_l_metrics.py",
+)
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_json(path: Path, value: Mapping[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".part")
+    temporary.write_text(
+        json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    os.replace(temporary, path)
+
+
+def source_sha256() -> dict[str, str]:
+    return {name: sha256_file(ROOT / name) for name in SOURCE_PATHS}
+
+
+def register_postgate_role() -> tuple[int, ...]:
+    """仅在当前进程扩展namespace，避免改写已冻结L6训练源码。"""
+    start, stop = ROLE_RANGE
+    ranges = phase_l_data.PHASE_L_GROUP_RANGES
+    if ROLE in ranges and ranges[ROLE] != ROLE_RANGE:
+        raise ValueError("post-gate role已注册为不同范围")
+    for existing_role, (existing_start, existing_stop) in ranges.items():
+        if existing_role == ROLE:
+            continue
+        if max(start, existing_start) < min(stop, existing_stop):
+            raise ValueError(f"新development group range与{existing_role}重叠")
+    ranges[ROLE] = ROLE_RANGE
+    ids = phase_l_data.phase_l_group_ids(ROLE)
+    if len(ids) != 256 or len(set(ids)) != len(ids):
+        raise ValueError("post-gate development cohort必须为256个唯一group ID")
+    if any(phase_l_data.phase_l_role(group_id) != ROLE for group_id in ids):
+        raise ValueError("post-gate group role round-trip失败")
+    return ids
+
+
+def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
+    protocol = json.loads(path.read_text(encoding="utf-8"))
+    if protocol.get("status") != "FROZEN_BEFORE_POSTGATE_COHORT_PIXEL_ACCESS":
+        raise ValueError("post-gate protocol未冻结")
+    data_role = protocol.get("data_role", {})
+    if data_role.get("role") != ROLE or tuple(data_role.get("group_id_range", ())) != ROLE_RANGE:
+        raise ValueError("post-gate role/range与runner不一致")
+    if data_role.get("group_count") != ROLE_RANGE[1] - ROLE_RANGE[0]:
+        raise ValueError("post-gate cohort规模与冻结协议不一致")
+    models = protocol.get("models", {})
+    if tuple(models.get("method_ids", ())) != tuple(METHOD_IDS):
+        raise ValueError("正式方法集合与L6 frozen matrix不一致")
+    if tuple(models.get("paired_seeds", ())) != PAIRED_SEEDS:
+        raise ValueError("paired seed集合与L6 frozen matrix不一致")
+    observed_conditions = tuple(
+        (
+            str(item.get("condition_id")),
+            int(item.get("looks", -1)),
+            float(item.get("psf_sigma", -1.0)),
+            float(item.get("intensity_scale", -1.0)),
+        )
+        for item in protocol.get("conditions", ())
+    )
+    if observed_conditions != CONDITION_SPECS:
+        raise ValueError("post-gate四个诊断条件与源代码冻结定义不一致")
+    execution = protocol.get("execution", {})
+    if int(execution.get("batch_size", -1)) != FIXED_BATCH_SIZE:
+        raise ValueError("post-gate batch size与源代码冻结定义不一致")
+    analysis = protocol.get("analysis", {})
+    if (
+        int(analysis.get("bootstrap_seed", -1)) != BOOTSTRAP_SEED
+        or int(analysis.get("bootstrap_replicates", -1)) != BOOTSTRAP_REPLICATES
+        or analysis.get("paired_unit")
+        != "先对同一group内三个paired seeds的差值等权平均，再按256个group有放回bootstrap。"
+    ):
+        raise ValueError("paired bootstrap设置与源代码冻结定义不一致")
+    if analysis.get("formal_gate") is not None or analysis.get("model_selection") is not False:
+        raise ValueError("post-gate诊断不得设置晋级门或模型选择")
+    flags = protocol.get("sealed_flags", {})
+    if any(flags.get(key) is not False for key in (
+        "new_development_accessed",
+        "original_l6_evaluation_read_by_this_run",
+        "original_l6_stress_read_by_this_run",
+        "test_set_accessed",
+        "test_set_used",
+    )):
+        raise ValueError("post-gate协议sealed flags必须为false")
+    expected_sources = protocol.get("source_sha256")
+    if expected_sources != source_sha256():
+        raise ValueError("post-gate runner或其依赖源码SHA与冻结protocol不一致")
+    return protocol
+
+
+def build_diagnostic_banks(protocol: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """生成四个预登记条件；不写入输入或预测像元payload。"""
+    ids = register_postgate_role()
+    banks: dict[str, dict[str, Any]] = {}
+    clean_hash: str | None = None
+    for condition in protocol["conditions"]:
+        raw = phase_l_data.make_phase_l_bank(
+            ROLE,
+            reference_count=1,
+            group_ids=ids,
+            looks=int(condition["looks"]),
+            psf_sigma=float(condition["psf_sigma"]),
+            intensity_scale=1.0,
+        )
+        clean_hr = np.ascontiguousarray(raw["clean_hr"], dtype=np.float32)
+        current_clean_hash = array_sha256(clean_hr)
+        if clean_hash is None:
+            clean_hash = current_clean_hash
+        elif current_clean_hash != clean_hash:
+            raise ValueError("四个输入条件的clean synthetic target不一致")
+        input_lr = np.ascontiguousarray(
+            np.asarray(raw["input_lr"], dtype=np.float32) * np.float32(condition["intensity_scale"])
+        )
+        condition_vectors = np.stack(
+            [
+                _l6_condition_vector(
+                    looks=int(condition["looks"]),
+                    scale=float(condition["intensity_scale"]),
+                )
+                for _ in ids
+            ],
+            axis=0,
+        ).astype(np.float32, copy=False)
+        observed_reference_correlation = raw["reference_noise_correlation_observed"][0]
+        observed_reference_correlation = (
+            float(observed_reference_correlation)
+            if np.isfinite(observed_reference_correlation)
+            else None
+        )
+        conditions_per_group = [
+            {
+                "stratum_id": str(condition["condition_id"]),
+                "condition_id": str(condition["condition_id"]),
+                "looks": int(condition["looks"]),
+                "psf_sigma": float(condition["psf_sigma"]),
+                "intensity_scale": float(condition["intensity_scale"]),
+                "input_noise_spatial_sigma": 0.0,
+                "input_reference_noise_correlation": 0.0,
+                "reference_noise_correlation": 0.0,
+                "input_reference_noise_correlation_observed": float(
+                    raw["input_reference_noise_correlation_observed"][0]
+                ),
+                "reference_noise_correlation_observed": observed_reference_correlation,
+                "input_noise_spatial_lag1_observed": float(
+                    raw["input_noise_spatial_lag1_observed"][0]
+                ),
+            }
+            for _ in ids
+        ]
+        banks[str(condition["condition_id"])] = {
+            "role": ROLE,
+            "group_ids": np.asarray(ids, dtype=np.int64),
+            "input_lr": input_lr,
+            "clean_hr": clean_hr,
+            "condition_vectors": np.ascontiguousarray(condition_vectors),
+            "scene_types": np.asarray(raw["scene_types"]),
+            "conditions_per_group": conditions_per_group,
+            "array_sha256": {
+                "group_ids": array_sha256(np.asarray(ids, dtype=np.int64)),
+                "input_lr": array_sha256(input_lr),
+                "clean_hr": current_clean_hash,
+                "condition_vectors": array_sha256(condition_vectors),
+            },
+        }
+        del raw
+    return banks
+
+
+def _append_csv(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
+    if not rows:
+        raise ValueError("拒绝追加空结果CSV")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = list(rows[0])
+    exists = path.exists()
+    if exists:
+        with path.open("r", encoding="utf-8", newline="") as stream:
+            reader = csv.reader(stream)
+            header = next(reader, None)
+        if header != fields:
+            raise ValueError(f"CSV字段与已有文件不一致：{path}")
+    with path.open("a", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="raise")
+        if not exists:
+            writer.writeheader()
+        writer.writerows(rows)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def paired_group_bootstrap(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    method_a: str,
+    method_b: str,
+    condition_id: str,
+    metric: str,
+    seed: int,
+    replicates: int,
+) -> dict[str, Any]:
+    """先对每组的三个paired seeds等权平均，再按group bootstrap。"""
+    values: dict[tuple[int, int, str], float] = {}
+    for row in rows:
+        if row["condition_id"] != condition_id or row["method_id"] not in {method_a, method_b}:
+            continue
+        key = (int(row["group_id"]), int(row["seed"]), str(row["method_id"]))
+        value = float(row[metric])
+        if not np.isfinite(value) or key in values:
+            raise ValueError("paired diagnostic输入含重复键或非有限指标")
+        values[key] = value
+    group_ids = sorted({key[0] for key in values})
+    paired_group_differences: list[float] = []
+    for group_id in group_ids:
+        seed_differences = []
+        for paired_seed in PAIRED_SEEDS:
+            key_a = (group_id, paired_seed, method_a)
+            key_b = (group_id, paired_seed, method_b)
+            if key_a not in values or key_b not in values:
+                raise ValueError("paired diagnostic缺少method/seed/group配对")
+            seed_differences.append(values[key_a] - values[key_b])
+        paired_group_differences.append(float(np.mean(seed_differences, dtype=np.float64)))
+    array = np.asarray(paired_group_differences, dtype=np.float64)
+    if array.size != ROLE_RANGE[1] - ROLE_RANGE[0]:
+        raise ValueError("paired bootstrap要求完整256个post-gate groups")
+    point = float(array.mean(dtype=np.float64))
+    rng = np.random.default_rng(seed)
+    bootstrap = rng.choice(array, size=(replicates, array.size), replace=True).mean(axis=1)
+    return {
+        "method_a": method_a,
+        "method_b": method_b,
+        "condition_id": condition_id,
+        "metric": metric,
+        "paired_group_count": int(array.size),
+        "paired_seed_count": 3,
+        "point_estimate": point,
+        "bootstrap_p05": float(np.quantile(bootstrap, 0.05)),
+        "bootstrap_p95": float(np.quantile(bootstrap, 0.95)),
+        "bootstrap_replicates": int(replicates),
+        "bootstrap_seed": int(seed),
+    }
+
+
+def _summaries(rows: Sequence[Mapping[str, Any]], protocol: Mapping[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    conditions = [str(item["condition_id"]) for item in protocol["conditions"]]
+    metrics = ("psnr_db", "ssim", "rmse", "mae")
+    method_summaries: list[dict[str, Any]] = []
+    for method_id in METHOD_IDS:
+        for condition_id in conditions:
+            selected = [
+                row for row in rows
+                if row["method_id"] == method_id and row["condition_id"] == condition_id
+            ]
+            if len(selected) != 256 * 3:
+                raise ValueError(f"{method_id}/{condition_id}结果数不完整")
+            item: dict[str, Any] = {
+                "method_id": method_id,
+                "condition_id": condition_id,
+                "group_count": len({int(row["group_id"]) for row in selected}),
+                "paired_seed_count": len({int(row["seed"]) for row in selected}),
+            }
+            for metric in metrics:
+                values = np.asarray([float(row[metric]) for row in selected], dtype=np.float64)
+                if not np.isfinite(values).all():
+                    raise ValueError("方法汇总遇到非有限指标")
+                item[f"{metric}_mean"] = float(values.mean())
+                item[f"{metric}_std"] = float(values.std(ddof=1))
+            method_summaries.append(item)
+
+    comparisons = (
+        ("edsr_noisy_m1", "edsr_clean_m1"),
+        ("dnsr_noisy_m1", "dnsr_clean_m1"),
+        ("edsr_noisy_m8_randomized", "edsr_noisy_m8_fixed"),
+        ("edsr_noisy_m8_conditioned", "edsr_noisy_m8_fixed"),
+    )
+    bootstrap_cfg = protocol["analysis"]
+    paired: list[dict[str, Any]] = []
+    sequence = 0
+    for condition_id in conditions:
+        for method_a, method_b in comparisons:
+            paired.append(
+                paired_group_bootstrap(
+                    rows,
+                    method_a=method_a,
+                    method_b=method_b,
+                    condition_id=condition_id,
+                    metric="psnr_db",
+                    seed=int(bootstrap_cfg["bootstrap_seed"]) + sequence,
+                    replicates=int(bootstrap_cfg["bootstrap_replicates"]),
+                )
+            )
+            sequence += 1
+    return method_summaries, paired
+
+
+def _draw_diagnostic_figure(
+    output: Path,
+    paired_rows: Sequence[Mapping[str, Any]],
+    *,
+    script_sha256: str,
+) -> dict[str, Any]:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    font_path = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
+    if font_path.is_file():
+        font_manager.fontManager.addfont(str(font_path))
+        plt.rcParams["font.family"] = font_manager.FontProperties(fname=str(font_path)).get_name()
+    plt.rcParams["axes.unicode_minus"] = False
+    condition_order = ("nominal", "looks_1", "scale_0p6", "looks_1_scale_0p6")
+    comparisons = (
+        ("edsr_noisy_m1", "edsr_clean_m1", "EDSR noisy-M1 − clean-M1"),
+        ("dnsr_noisy_m1", "dnsr_clean_m1", "DN→SR noisy-M1 − clean-M1"),
+        ("edsr_noisy_m8_randomized", "edsr_noisy_m8_fixed", "M8 randomized − fixed"),
+        ("edsr_noisy_m8_conditioned", "edsr_noisy_m8_fixed", "M8 conditioned − fixed"),
+    )
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.4), constrained_layout=True)
+    panels = ((axes[0], comparisons[:2]), (axes[1], comparisons[2:]))
+    x = np.arange(len(condition_order), dtype=np.float64)
+    for axis, panel_comparisons in panels:
+        for method_a, method_b, label in panel_comparisons:
+            selected = [
+                next(
+                    row for row in paired_rows
+                    if row["method_a"] == method_a
+                    and row["method_b"] == method_b
+                    and row["condition_id"] == condition
+                )
+                for condition in condition_order
+            ]
+            means = np.asarray([float(row["point_estimate"]) for row in selected])
+            lower = means - np.asarray([float(row["bootstrap_p05"]) for row in selected])
+            upper = np.asarray([float(row["bootstrap_p95"]) for row in selected]) - means
+            axis.errorbar(x, means, yerr=np.vstack([lower, upper]), marker="o", capsize=3, label=label)
+        axis.axhline(0.0, color="#333333", linewidth=0.8, linestyle="--")
+        axis.set_xticks(x, ("nominal", "looks=1", "scale=0.6", "combined"))
+        axis.set_ylabel("配对 ΔPSNR (dB)")
+        axis.grid(axis="y", alpha=0.25)
+        axis.legend(fontsize=8)
+    axes[0].set_title("单参考 noisy-M1")
+    axes[1].set_title("多参考 M8")
+    fig.suptitle("全新合成 development 组上的冻结 checkpoint 诊断")
+    png = output / "paired_diagnostic.png"
+    pdf = output / "paired_diagnostic.pdf"
+    fig.savefig(png, dpi=180, facecolor="white")
+    fig.savefig(pdf, facecolor="white")
+    plt.close(fig)
+    return {
+        "title_zh": "L6 post-gate新development诊断图",
+        "interpretation_zh": "探索性bootstrap描述，不构成正式gate，也不用于模型选择。",
+        "generator_sha256": script_sha256,
+        "font_path": str(font_path) if font_path.is_file() else None,
+        "font_sha256": sha256_file(font_path) if font_path.is_file() else None,
+        "outputs": {png.name: sha256_file(png), pdf.name: sha256_file(pdf)},
+        "test_set_accessed": False,
+        "test_set_used": False,
+    }
+
+
+def _validate_resume(output: Path, protocol_hash: str, sources: Mapping[str, str]) -> dict[str, Any]:
+    manifest = _read_json(output / "run_manifest.json")
+    if manifest.get("protocol_sha256") != protocol_hash or manifest.get("source_sha256") != dict(sources):
+        raise ValueError("resume protocol/source fingerprint与首次运行不一致")
+    if manifest.get("test_set_accessed") is not False or manifest.get("test_set_used") is not False:
+        raise ValueError("resume run manifest中的test flags异常")
+    return manifest
+
+
+def run_diagnostic(
+    *,
+    training_dir: str | Path = DEFAULT_TRAINING_DIR,
+    output_dir: str | Path = DEFAULT_OUTPUT_DIR,
+    device: str = "cuda",
+    batch_size: int = 64,
+    resume: bool = False,
+) -> dict[str, Any]:
+    protocol = validate_protocol()
+    protocol_hash = sha256_file(PROTOCOL_PATH)
+    sources = source_sha256()
+    training_root = Path(training_dir)
+    output = Path(output_dir)
+    execution = protocol["execution"]
+    if batch_size != int(execution["batch_size"]):
+        raise ValueError("batch_size必须与冻结post-gate protocol一致")
+    if not device.startswith(str(execution["device"]).lower()):
+        raise ValueError("device必须符合冻结post-gate protocol")
+    expected_training_root = ROOT / protocol["models"]["checkpoint_source"]
+    expected_output = ROOT / execution["unique_output_directory"]
+    if Path(training_dir).resolve() != expected_training_root.resolve():
+        raise ValueError("training_dir与冻结L6 checkpoint路径不一致")
+    if Path(output_dir).resolve() != expected_output.resolve():
+        raise ValueError("output_dir与冻结唯一post-gate输出路径不一致")
+    if not torch.cuda.is_available() and device.startswith("cuda"):
+        raise RuntimeError("冻结诊断请求CUDA但当前执行环境不可见")
+    if device.startswith("cuda"):
+        device_obj = torch.device(device)
+        torch.cuda.set_device(device_obj)
+    else:
+        device_obj = torch.device(device)
+    free_bytes = shutil.disk_usage(output.parent if output.parent.exists() else ROOT).free
+    minimum_free = int(execution["minimum_free_disk_bytes"])
+    if free_bytes < minimum_free:
+        raise OSError(f"post-gate诊断要求至少{minimum_free} bytes空闲磁盘")
+
+    output_exists = output.exists()
+    if output_exists and not resume:
+        raise FileExistsError(f"post-gate诊断输出已存在，拒绝覆盖：{output}")
+    if not output_exists and resume:
+        raise FileNotFoundError(f"找不到可恢复post-gate诊断目录：{output}")
+    output.mkdir(parents=True, exist_ok=True)
+    manifest_path = output / "run_manifest.json"
+    if resume:
+        run_manifest = _validate_resume(output, protocol_hash, sources)
+    else:
+        if any(output.iterdir()):
+            raise FileExistsError(f"post-gate诊断输出目录非空：{output}")
+        run_manifest = {
+            "protocol_sha256": protocol_hash,
+            "source_sha256": dict(sources),
+            "training_dir": str(training_root),
+            "status": "checkpoint_preflight",
+            "new_development_accessed": False,
+            "original_l6_evaluation_read_by_this_run": False,
+            "original_l6_stress_read_by_this_run": False,
+            "test_set_accessed": False,
+            "test_set_used": False,
+            "completed_bundles": [],
+            "environment": {
+                "python": sys.version,
+                "torch": torch.__version__,
+                "torch_cuda": torch.version.cuda,
+                "device": str(device_obj),
+                "gpu_name": torch.cuda.get_device_name(device_obj) if device_obj.type == "cuda" else None,
+                "gpu_total_bytes": torch.cuda.get_device_properties(device_obj).total_memory
+                if device_obj.type == "cuda" else None,
+                "disk_free_bytes_before": int(free_bytes),
+            },
+            "command": sys.argv,
+        }
+        write_json(manifest_path, run_manifest)
+
+    try:
+        training_manifest = _read_json(training_root / "training_manifest.json")
+        if training_manifest.get("status") != "checkpoints_frozen":
+            raise ValueError("L6 training manifest不再是frozen状态")
+        if training_manifest.get("test_set_accessed") is not False or training_manifest.get("test_set_used") is not False:
+            raise ValueError("L6 original training manifest test flags异常")
+        closure = _read_json(training_root / "checkpoint_closure_audit.json")
+        if closure.get("status") != "complete" or closure.get("run_count") != 21:
+            raise ValueError("L6全矩阵closure audit未通过")
+        expected_l6_artifacts = protocol.get("l6_artifacts_sha256", {})
+        actual_l6_artifacts = {
+            "training_manifest.json": sha256_file(training_root / "training_manifest.json"),
+            "checkpoint_closure_audit.json": sha256_file(
+                training_root / "checkpoint_closure_audit.json"
+            ),
+        }
+        if expected_l6_artifacts != actual_l6_artifacts:
+            raise ValueError("L6冻结manifest/audit SHA与post-gate协议不一致")
+        checkpoint_records = _audit_all_checkpoints(
+            training_root,
+            training_manifest,
+            training_manifest["source_sha256"],
+        )
+        if len(checkpoint_records) != 21:
+            raise ValueError("L6 checkpoint preflight未覆盖21个run")
+        run_manifest["source_training_manifest_sha256"] = sha256_file(
+            training_root / "training_manifest.json"
+        )
+        run_manifest["source_checkpoint_closure_audit_sha256"] = sha256_file(
+            training_root / "checkpoint_closure_audit.json"
+        )
+        write_json(
+            output / "checkpoint_preflight.json",
+            {
+                "status": "complete",
+                "run_count": len(checkpoint_records),
+                "checkpoint_records": checkpoint_records,
+                "original_test_set_accessed": False,
+                "original_test_set_used": False,
+            },
+        )
+
+        run_manifest["status"] = "new_development_generation_started"
+        run_manifest["new_development_accessed"] = True
+        run_manifest["cohort_pixel_access_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        write_json(manifest_path, run_manifest)
+        banks = build_diagnostic_banks(protocol)
+        cohort_manifest = {
+            "role": ROLE,
+            "group_id_range": list(ROLE_RANGE),
+            "group_count": 256,
+            "group_ids": list(range(*ROLE_RANGE)),
+            "scene_type_counts": {
+                str(name): int(count)
+                for name, count in zip(
+                    *np.unique(next(iter(banks.values()))["scene_types"], return_counts=True)
+                )
+            },
+            "conditions": {
+                condition_id: {
+                    "array_sha256": bank["array_sha256"],
+                    "conditions_per_group_sha256": hashlib.sha256(
+                        json.dumps(
+                            bank["conditions_per_group"],
+                            sort_keys=True,
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        ).encode("utf-8")
+                    ).hexdigest(),
+                }
+                for condition_id, bank in banks.items()
+            },
+            "source_generator_sha256": sources["scripts/phase_l_data.py"],
+            "test_set_accessed": False,
+            "test_set_used": False,
+        }
+        cohort_path = output / "cohort_manifest.json"
+        if resume and cohort_path.exists():
+            if _read_json(cohort_path) != cohort_manifest:
+                raise ValueError("resume重生成cohort hash与首轮不同")
+        else:
+            write_json(cohort_path, cohort_manifest)
+        run_manifest["cohort_manifest_sha256"] = sha256_file(cohort_path)
+        write_json(manifest_path, run_manifest)
+
+        metrics_path = output / "per_group_metrics.csv"
+        runtime_path = output / "runtime_and_cost.csv"
+        baseline_path = output / "baseline_per_group_metrics.csv"
+        completed = set(run_manifest.get("completed_bundles", []))
+        if resume:
+            existing_metrics = _read_csv(metrics_path)
+            counts: dict[str, int] = {}
+            for row in existing_metrics:
+                key = f"{row['method_id']}_s{row['seed']}:{row['condition_id']}"
+                counts[key] = counts.get(key, 0) + 1
+            if any(counts.get(key, 0) != 256 for key in completed):
+                raise ValueError("resume completed bundle的逐组行数不完整")
+            if any(key not in completed for key in counts):
+                raise ValueError("resume逐组CSV含未登记/不完整bundle；保留失败证据并停止")
+            existing_runtime = _read_csv(runtime_path)
+            if len(existing_runtime) != len(completed):
+                raise ValueError("resume runtime row count与completed bundle不同")
+
+        baseline_rows: list[dict[str, Any]] = []
+        baseline_maps: dict[str, dict[int, dict[str, float]]] = {}
+        for condition_id, bank in banks.items():
+            baseline_map, rows, _ = _evaluate_baselines(
+                bank,
+                batch_size=batch_size,
+                device=device_obj,
+            )
+            baseline_maps[condition_id] = baseline_map
+            for row in rows:
+                row["condition_id"] = condition_id
+            baseline_rows.extend(rows)
+        if resume and baseline_path.exists():
+            if run_manifest.get("baseline_per_group_metrics_sha256") != sha256_file(baseline_path):
+                raise ValueError("resume baseline CSV SHA与manifest不一致")
+        else:
+            _write_csv(baseline_path, baseline_rows)
+        run_manifest["baseline_per_group_metrics_sha256"] = sha256_file(baseline_path)
+        write_json(manifest_path, run_manifest)
+
+        conditions = [str(item["condition_id"]) for item in protocol["conditions"]]
+        total_bundles = len(METHOD_IDS) * len(PAIRED_SEEDS) * len(conditions)
+        for condition_id in conditions:
+            bank = banks[condition_id]
+            for method_id in METHOD_IDS:
+                for seed in PAIRED_SEEDS:
+                    bundle_key = f"{method_id}_s{seed}:{condition_id}"
+                    if bundle_key in completed:
+                        continue
+                    bundle = _load_model_bundle(
+                        training_root,
+                        method_id,
+                        seed,
+                        device=device_obj,
+                        source_hashes=training_manifest["source_sha256"],
+                        features=32,
+                        blocks=8,
+                    )
+                    rows, runtime, _ = _evaluate_bundle(
+                        bundle=bundle,
+                        data=bank,
+                        method_id=method_id,
+                        seed=seed,
+                        batch_size=batch_size,
+                        device=device_obj,
+                        sample_positions=(),
+                        baseline_metrics_by_group=baseline_maps[condition_id],
+                    )
+                    for row in rows:
+                        row["condition_id"] = condition_id
+                    runtime["condition_id"] = condition_id
+                    _append_csv(metrics_path, rows)
+                    _append_csv(runtime_path, [runtime])
+                    completed.add(bundle_key)
+                    run_manifest["status"] = "running"
+                    run_manifest["completed_bundles"] = sorted(completed)
+                    run_manifest["completed_bundle_count"] = len(completed)
+                    run_manifest["per_group_row_count"] = len(completed) * 256
+                    write_json(manifest_path, run_manifest)
+                    print(
+                        f"完成 {len(completed)}/{total_bundles} bundle：{bundle_key}",
+                        flush=True,
+                    )
+                    del bundle
+                    if device_obj.type == "cuda":
+                        torch.cuda.empty_cache()
+
+        metric_rows = _read_csv(metrics_path)
+        if len(metric_rows) != total_bundles * 256:
+            raise ValueError("最终逐组指标行数与冻结post-gate矩阵不匹配")
+        if len(_read_csv(runtime_path)) != total_bundles:
+            raise ValueError("最终runtime bundle行数与冻结矩阵不匹配")
+        method_summaries, paired = _summaries(metric_rows, protocol)
+        _write_csv(output / "method_condition_summary.csv", method_summaries)
+        _write_csv(output / "paired_differences.csv", paired)
+        summary = {
+            "status": "complete",
+            "purpose_zh": "观察L6失败模式在全新程序化development组上的表现；不复核原gate、不选模。",
+            "formal_gate": None,
+            "model_selection_performed": False,
+            "method_count": len(METHOD_IDS),
+            "paired_seed_count": 3,
+            "group_count": 256,
+            "condition_count": len(conditions),
+            "bundle_count": total_bundles,
+            "per_group_row_count": len(metric_rows),
+            "conditions": conditions,
+            "method_condition_summary": method_summaries,
+            "paired_differences": paired,
+            "interpretation_boundary_zh": (
+                "该post-gate诊断只描述程序化normalized intensity与当前固定生成分布；"
+                "不改变L6正式gate，不代表真实定标SAR或未见地理泛化。"
+            ),
+            "new_development_accessed": True,
+            "original_l6_evaluation_read_by_this_run": False,
+            "original_l6_stress_read_by_this_run": False,
+            "test_set_accessed": False,
+            "test_set_used": False,
+            "cohort_manifest_sha256": sha256_file(cohort_path),
+            "per_group_metrics_sha256": sha256_file(metrics_path),
+            "baseline_per_group_metrics_sha256": sha256_file(baseline_path),
+            "runtime_and_cost_sha256": sha256_file(runtime_path),
+        }
+        write_json(output / "summary.json", summary)
+        figure_manifest = _draw_diagnostic_figure(
+            output,
+            paired,
+            script_sha256=sources["scripts/phase_l_postgate_refine_diagnostic_v1.py"],
+        )
+        write_json(output / "figure_manifest.json", figure_manifest)
+        run_manifest["status"] = "complete"
+        run_manifest["completed_bundles"] = sorted(completed)
+        run_manifest["completed_bundle_count"] = len(completed)
+        run_manifest["per_group_row_count"] = len(metric_rows)
+        run_manifest["output_sha256"] = {
+            "cohort_manifest.json": sha256_file(cohort_path),
+            "per_group_metrics.csv": sha256_file(metrics_path),
+            "baseline_per_group_metrics.csv": sha256_file(baseline_path),
+            "runtime_and_cost.csv": sha256_file(runtime_path),
+            "method_condition_summary.csv": sha256_file(output / "method_condition_summary.csv"),
+            "paired_differences.csv": sha256_file(output / "paired_differences.csv"),
+            "summary.json": sha256_file(output / "summary.json"),
+            "figure_manifest.json": sha256_file(output / "figure_manifest.json"),
+        }
+        run_manifest["test_set_accessed"] = False
+        run_manifest["test_set_used"] = False
+        write_json(manifest_path, run_manifest)
+        return summary
+    except Exception as error:
+        run_manifest["status"] = "failed_resumable"
+        run_manifest["last_failure"] = {
+            "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "exception_type": type(error).__name__,
+            "message": str(error),
+            "traceback": traceback.format_exc(limit=12),
+        }
+        run_manifest["test_set_accessed"] = False
+        run_manifest["test_set_used"] = False
+        write_json(manifest_path, run_manifest)
+        raise
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--training-dir", type=Path, default=DEFAULT_TRAINING_DIR)
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    result = run_diagnostic(
+        training_dir=args.training_dir,
+        output_dir=args.output_dir,
+        device=args.device,
+        batch_size=args.batch_size,
+        resume=args.resume,
+    )
+    print("L6 post-gate diagnostic完成：" + json.dumps({
+        "status": result["status"],
+        "bundle_count": result["bundle_count"],
+        "per_group_row_count": result["per_group_row_count"],
+        "test_set_accessed": result["test_set_accessed"],
+        "test_set_used": result["test_set_used"],
+    }, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

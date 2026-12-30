@@ -1,0 +1,74 @@
+from scripts import phase_l_data
+from scripts.phase_l_postgate_refine_diagnostic_v1 import (
+    ROLE,
+    ROLE_RANGE,
+    paired_group_bootstrap,
+    register_postgate_role,
+    validate_protocol,
+)
+
+
+def test_postgate_group_namespace_is_disjoint_and_round_trips():
+    previous = phase_l_data.PHASE_L_GROUP_RANGES.get(ROLE)
+    try:
+        group_ids = register_postgate_role()
+        assert len(group_ids) == 256
+        assert (group_ids[0], group_ids[-1] + 1) == ROLE_RANGE
+        assert all(phase_l_data.phase_l_role(group_id) == ROLE for group_id in group_ids)
+        for name, (start, stop) in phase_l_data.PHASE_L_GROUP_RANGES.items():
+            if name != ROLE:
+                assert max(ROLE_RANGE[0], start) >= min(ROLE_RANGE[1], stop)
+    finally:
+        if previous is None:
+            phase_l_data.PHASE_L_GROUP_RANGES.pop(ROLE, None)
+        else:
+            phase_l_data.PHASE_L_GROUP_RANGES[ROLE] = previous
+
+
+def test_frozen_protocol_matches_code_and_preserves_sealed_boundaries():
+    protocol = validate_protocol()
+    assert protocol["analysis"]["formal_gate"] is None
+    assert protocol["analysis"]["model_selection"] is False
+    assert protocol["sealed_flags"]["original_l6_evaluation_read_by_this_run"] is False
+    assert protocol["sealed_flags"]["original_l6_stress_read_by_this_run"] is False
+    assert protocol["sealed_flags"]["test_set_accessed"] is False
+    assert protocol["sealed_flags"]["test_set_used"] is False
+
+
+def test_group_bootstrap_preserves_complete_paired_seed_contract():
+    rows = []
+    for group_id in range(1_010_001_280, 1_010_001_536):
+        for seed in (20261222, 20261223, 20261224):
+            common = group_id / 1_000_000.0 + seed / 1_000_000_000.0
+            rows.append(
+                {
+                    "condition_id": "nominal",
+                    "group_id": group_id,
+                    "seed": seed,
+                    "method_id": "candidate",
+                    "psnr_db": common + 1.0,
+                }
+            )
+            rows.append(
+                {
+                    "condition_id": "nominal",
+                    "group_id": group_id,
+                    "seed": seed,
+                    "method_id": "baseline",
+                    "psnr_db": common,
+                }
+            )
+    result = paired_group_bootstrap(
+        rows,
+        method_a="candidate",
+        method_b="baseline",
+        condition_id="nominal",
+        metric="psnr_db",
+        seed=7,
+        replicates=80,
+    )
+    assert result["paired_group_count"] == 256
+    assert result["paired_seed_count"] == 3
+    assert abs(result["point_estimate"] - 1.0) < 1e-12
+    assert abs(result["bootstrap_p05"] - 1.0) < 1e-12
+    assert abs(result["bootstrap_p95"] - 1.0) < 1e-12
