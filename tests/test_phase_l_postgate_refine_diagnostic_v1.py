@@ -2,6 +2,7 @@ from scripts import phase_l_data
 from scripts.phase_l_postgate_refine_diagnostic_v1 import (
     ROLE,
     ROLE_RANGE,
+    baseline_maps_from_rows,
     paired_group_bootstrap,
     register_postgate_role,
     validate_protocol,
@@ -27,7 +28,7 @@ def test_postgate_group_namespace_is_disjoint_and_round_trips():
 
 def test_frozen_protocol_matches_code_and_preserves_sealed_boundaries():
     protocol = validate_protocol()
-    assert protocol["status"] == "FROZEN_BEFORE_MODEL_EVALUATION_AFTER_COHORT_ACCESS"
+    assert protocol["status"] == "FROZEN_BEFORE_L6_MODEL_PREDICTION_AFTER_BASELINE_EVALUATION"
     assert protocol["analysis"]["formal_gate"] is None
     assert protocol["analysis"]["model_selection"] is False
     assert protocol["sealed_flags"]["parent_cohort_accessed_by_v1b"] is True
@@ -74,3 +75,24 @@ def test_group_bootstrap_preserves_complete_paired_seed_contract():
     assert abs(result["point_estimate"] - 1.0) < 1e-12
     assert abs(result["bootstrap_p05"] - 1.0) < 1e-12
     assert abs(result["bootstrap_p95"] - 1.0) < 1e-12
+
+
+def test_baseline_reuse_reconstructs_paired_metric_maps():
+    rows = []
+    for group_id in (10, 11):
+        for method_id, offset in (("bicubic", 0.0), ("lee_bicubic", 1.0)):
+            rows.append(
+                {
+                    "condition_id": "nominal",
+                    "group_id": str(group_id),
+                    "method_id": method_id,
+                    "psnr_db": str(20.0 + offset),
+                    "rmse": str(0.1 - offset * 0.01),
+                    "test_set_accessed": "False",
+                    "test_set_used": "False",
+                }
+            )
+    result = baseline_maps_from_rows(rows, condition_ids=("nominal",), group_ids=(10, 11))
+    assert result["nominal"][10]["bicubic_psnr_db"] == 20.0
+    assert result["nominal"][10]["lee_bicubic_psnr_db"] == 21.0
+    assert result["nominal"][11]["bicubic_rmse"] == 0.1

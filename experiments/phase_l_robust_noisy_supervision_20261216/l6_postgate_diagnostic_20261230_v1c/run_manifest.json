@@ -1,0 +1,54 @@
+{
+  "baseline_per_group_metrics_sha256": "86b00488788116b114c3c225815c82b3540b383d90494826408d48c0886018ed",
+  "cohort_manifest_sha256": "38d4cd1930345868f42f26e8c6de73b4216e792f5cd4e8c501ace80eb3e3806e",
+  "cohort_pixel_access_utc": "2026-12-30T13:43:37Z",
+  "command": [
+    "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py",
+    "--device",
+    "cuda:0",
+    "--batch-size",
+    "64"
+  ],
+  "completed_bundles": [],
+  "environment": {
+    "device": "cuda:0",
+    "disk_free_bytes_before": 4588523520,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_bytes": 3942383616,
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8"
+  },
+  "last_failure": {
+    "exception_type": "ValueError",
+    "message": "L6 stage dependency source未绑定到外层矩阵manifest：/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py\", line 782, in run_diagnostic\n    bundle = _load_model_bundle(\n        training_root,\n    ...<5 lines>...\n        blocks=8,\n    )\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l6_formal_v1.py\", line 738, in _load_model_bundle\n    _freeze_for_stage(run_dir, model, source_hashes=source_hashes)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l6_formal_v1.py\", line 707, in _freeze_for_stage\n    records = _audit_run_checkpoint(stage_dir, expected_source_hashes=source_hashes)\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l6_formal_v1.py\", line 573, in _audit_run_checkpoint\n    raise ValueError(f\"L6 stage dependency source未绑定到外层矩阵manifest：{stage_dir}\")\nValueError: L6 stage dependency source未绑定到外层矩阵manifest：/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222\n",
+    "utc": "2026-12-30T13:44:41Z"
+  },
+  "model_evaluation_started": true,
+  "model_evaluation_started_utc": "2026-12-30T13:44:03Z",
+  "new_development_accessed": true,
+  "original_l6_evaluation_read_by_this_run": false,
+  "original_l6_stress_read_by_this_run": false,
+  "parent_cohort_validation": {
+    "parent_checkpoint_preflight_sha256": "c11eb0c6cfbce16ff1f12db81fc46e743238185ba0c03f43fe7f058407b5826d",
+    "parent_cohort_manifest_sha256": "02fbbe5b56a97040b38a88b93220e082156fe488ea90528b3f074d9618926c64",
+    "parent_run_manifest_sha256": "9dd093c924290e5a73fc266bfe94621174cc4078c857ec13ae5c97cd50ee6339"
+  },
+  "protocol_sha256": "d000e674f6b0736bff1119b50bfc3e12619ae8bbf9e793a4be73e8fbe9067a97",
+  "source_checkpoint_closure_audit_sha256": "e69150f16b8ef6af625f83eccbfd012f24679cbe28ecfdf9644e0bfa75cc5033",
+  "source_sha256": {
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_l6_formal_v1.py": "4e10c093cbd1d94cee4110a4e0cf93a62f7eb0c311e1266296fe98c3aeda57eb",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_postgate_refine_diagnostic_v1.py": "fd793dfea8502a3993674c61729c39c69980d123496c16ff5fd4c43fd9089571",
+    "scripts/phase_l_runner.py": "d89225004c7356c479c62f049f6306ee0866d98cf0092de27b63a71975cdfcf7",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "source_training_manifest_sha256": "fdc82b118d2592c820bea07d31dbaab2ac77b5dcefffc6f927a28c64d1452c01",
+  "status": "failed_resumable",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a"
+}

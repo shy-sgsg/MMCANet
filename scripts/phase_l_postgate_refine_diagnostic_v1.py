@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import shutil
 import sys
@@ -21,7 +22,6 @@ from scripts.phase_l_l6_formal_v1 import (
     METHOD_IDS,
     OUTPUT_DIR as DEFAULT_TRAINING_DIR,
     _audit_all_checkpoints,
-    _evaluate_baselines,
     _evaluate_bundle,
     _l6_condition_vector,
     _load_model_bundle,
@@ -34,13 +34,13 @@ from scripts.phase_l_training import _source_hashes as _training_source_hashes
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1c.json"
+PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1d.json"
 DEFAULT_OUTPUT_DIR = (
     ROOT
     / "experiments/phase_l_robust_noisy_supervision_20261216/"
-    / "l6_postgate_diagnostic_20261230_v1c"
+    / "l6_postgate_diagnostic_20261230_v1d"
 )
-FROZEN_STATUS = "FROZEN_BEFORE_MODEL_EVALUATION_AFTER_COHORT_ACCESS"
+FROZEN_STATUS = "FROZEN_BEFORE_L6_MODEL_PREDICTION_AFTER_BASELINE_EVALUATION"
 ROLE = "development_l6_postgate"
 ROLE_RANGE = (1_010_001_280, 1_010_001_536)
 CONDITION_SPECS = (
@@ -89,7 +89,7 @@ def source_sha256() -> dict[str, str]:
 def validate_parent_cohort_access(
     protocol: Mapping[str, Any], current_cohort: Mapping[str, Any]
 ) -> dict[str, str]:
-    """确认v1c重复生成的栅格值与v1b已访问队列逐条件一致。"""
+    """确认当前栅格值与先前失败运行登记的队列逐条件一致。"""
     parent = protocol["prior_cohort_access"]
     parent_dir = ROOT / parent["output_directory"]
     expected_files = {
@@ -97,6 +97,10 @@ def validate_parent_cohort_access(
         "checkpoint_preflight.json": parent["checkpoint_preflight_sha256"],
         "cohort_manifest.json": parent["cohort_manifest_sha256"],
     }
+    if "baseline_per_group_metrics_sha256" in parent:
+        expected_files["baseline_per_group_metrics.csv"] = parent[
+            "baseline_per_group_metrics_sha256"
+        ]
     for name, expected_hash in expected_files.items():
         path = parent_dir / name
         if not path.is_file() or sha256_file(path) != expected_hash:
@@ -111,9 +115,27 @@ def validate_parent_cohort_access(
         or run_manifest.get("test_set_used") is not False
         or run_manifest.get("original_l6_evaluation_read_by_this_run") is not False
         or run_manifest.get("original_l6_stress_read_by_this_run") is not False
-        or run_manifest.get("model_evaluation_started") is True
     ):
-        raise ValueError("parent v1b失败记录显示已有模型评价或sealed flag异常")
+        raise ValueError("parent失败记录显示sealed flag或bundle状态异常")
+    if "baseline_per_group_metrics_sha256" in parent:
+        if run_manifest.get("baseline_per_group_metrics_sha256") != parent[
+            "baseline_per_group_metrics_sha256"
+        ]:
+            raise ValueError("parent baseline CSV SHA未绑定到失败run manifest")
+        baseline_rows = _read_csv(parent_dir / "baseline_per_group_metrics.csv")
+        expected_conditions = {item["condition_id"] for item in protocol["conditions"]}
+        if (
+            len(baseline_rows) != (ROLE_RANGE[1] - ROLE_RANGE[0]) * len(expected_conditions) * 2
+            or {row["method_id"] for row in baseline_rows} != {"bicubic", "lee_bicubic"}
+            or {row["condition_id"] for row in baseline_rows} != expected_conditions
+            or {int(row["group_id"]) for row in baseline_rows} != set(current_cohort["group_ids"])
+            or any(
+                row["test_set_accessed"].lower() != "false"
+                or row["test_set_used"].lower() != "false"
+                for row in baseline_rows
+            )
+        ):
+            raise ValueError("parent baseline CSV覆盖或test flags异常")
     for name in parent["model_output_files_absent"]:
         if (parent_dir / name).exists():
             raise ValueError(f"parent v1b不应含模型/指标产物：{name}")
@@ -130,17 +152,20 @@ def validate_parent_cohort_access(
         or parent_cohort.get("test_set_accessed") is not False
         or parent_cohort.get("test_set_used") is not False
     ):
-        raise ValueError("parent v1b与当前v1c cohort role/group/source不一致")
+        raise ValueError("parent cohort与当前cohort role/group/source不一致")
     parent_conditions = parent_cohort.get("conditions", {})
     current_conditions = current_cohort.get("conditions", {})
     if set(parent_conditions) != set(current_conditions):
-        raise ValueError("parent v1b与当前v1c condition集合不一致")
-    pixel_hash_mapping = {
-        "group_ids": "group_ids",
-        "input_lr": "input_lr_pixel_values",
-        "clean_hr": "clean_hr_pixel_values",
-        "condition_vectors": "condition_vectors",
-    }
+        raise ValueError("parent与当前condition集合不一致")
+    pixel_hash_mapping = parent.get(
+        "array_hash_mapping",
+        {
+            "group_ids": "group_ids",
+            "input_lr": "input_lr_pixel_values",
+            "clean_hr": "clean_hr_pixel_values",
+            "condition_vectors": "condition_vectors",
+        },
+    )
     for condition_id in current_conditions:
         previous = parent_conditions[condition_id]
         current = current_conditions[condition_id]
@@ -150,9 +175,9 @@ def validate_parent_cohort_access(
             previous_hashes.get(old_key) != current_hashes.get(new_key)
             for old_key, new_key in pixel_hash_mapping.items()
         ):
-            raise ValueError(f"v1c重新生成像元值与parent v1b不一致：{condition_id}")
+            raise ValueError(f"当前重新生成像元值与parent cohort不一致：{condition_id}")
         if previous.get("conditions_per_group_sha256") != current.get("conditions_per_group_sha256"):
-            raise ValueError(f"v1c条件元数据与parent v1b不一致：{condition_id}")
+            raise ValueError(f"当前条件元数据与parent cohort不一致：{condition_id}")
     return {
         "parent_run_manifest_sha256": expected_files["run_manifest.json"],
         "parent_checkpoint_preflight_sha256": expected_files["checkpoint_preflight.json"],
@@ -183,14 +208,14 @@ def register_postgate_role() -> tuple[int, ...]:
 def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
     protocol = json.loads(path.read_text(encoding="utf-8"))
     if protocol.get("status") != FROZEN_STATUS:
-        raise ValueError("post-gate v1c技术修订未冻结在模型评价前")
+        raise ValueError("post-gate v1d技术修订未冻结在L6模型预测前")
     data_role = protocol.get("data_role", {})
     if data_role.get("role") != ROLE or tuple(data_role.get("group_id_range", ())) != ROLE_RANGE:
         raise ValueError("post-gate role/range与runner不一致")
     if data_role.get("group_count") != ROLE_RANGE[1] - ROLE_RANGE[0]:
         raise ValueError("post-gate cohort规模与冻结协议不一致")
     if data_role.get("pixel_access_before_freeze") is not True:
-        raise ValueError("v1c必须披露其parent v1b已生成该cohort")
+        raise ValueError("v1d必须披露parent cohort与baseline已在先前尝试中访问")
     models = protocol.get("models", {})
     if tuple(models.get("method_ids", ())) != tuple(METHOD_IDS):
         raise ValueError("正式方法集合与L6 frozen matrix不一致")
@@ -233,8 +258,11 @@ def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
         "test_set_used",
     )):
         raise ValueError("post-gate协议sealed flags必须为false")
-    if flags.get("parent_cohort_accessed_by_v1b") is not True:
-        raise ValueError("v1c必须披露parent v1b已访问该development cohort")
+    if (
+        flags.get("parent_cohort_accessed_by_v1b") is not True
+        or flags.get("parent_baseline_evaluated_by_v1c") is not True
+    ):
+        raise ValueError("v1d必须披露parent cohort和baseline访问")
     expected_sources = protocol.get("source_sha256")
     if expected_sources != source_sha256():
         raise ValueError("post-gate runner或其依赖源码SHA与冻结protocol不一致")
@@ -403,6 +431,80 @@ def paired_group_bootstrap(
         "bootstrap_replicates": int(replicates),
         "bootstrap_seed": int(seed),
     }
+
+
+def baseline_maps_from_rows(
+    rows: Sequence[Mapping[str, str]],
+    *,
+    condition_ids: Sequence[str],
+    group_ids: Sequence[int],
+) -> dict[str, dict[int, dict[str, float]]]:
+    """从已hash固定的baseline CSV恢复模型评价所需的逐组指标映射。"""
+    methods = ("bicubic", "lee_bicubic")
+    expected_conditions = set(condition_ids)
+    expected_group_ids = set(int(value) for value in group_ids)
+    expected_keys = {
+        (condition_id, group_id, method_id)
+        for condition_id in expected_conditions
+        for group_id in expected_group_ids
+        for method_id in methods
+    }
+    if len(rows) != len(expected_keys):
+        raise ValueError("复用baseline CSV的逐组行数不完整")
+    metadata_fields = {
+        "cohort", "group_id", "scene_type", "stratum_id", "looks", "psf_sigma",
+        "intensity_scale", "input_noise_spatial_sigma", "input_reference_noise_correlation",
+        "reference_noise_correlation", "seed", "test_set_accessed", "test_set_used",
+        "method_id", "condition_id",
+    }
+    result: dict[str, dict[int, dict[str, float]]] = {
+        condition_id: {} for condition_id in expected_conditions
+    }
+    seen: set[tuple[str, int, str]] = set()
+    for row in rows:
+        condition_id = str(row["condition_id"])
+        group_id = int(row["group_id"])
+        method_id = str(row["method_id"])
+        key = (condition_id, group_id, method_id)
+        if key not in expected_keys or key in seen:
+            raise ValueError("复用baseline CSV含未知或重复group/method/condition键")
+        if row["test_set_accessed"].lower() != "false" or row["test_set_used"].lower() != "false":
+            raise ValueError("复用baseline CSV的test flags异常")
+        seen.add(key)
+        metrics: dict[str, float] = {}
+        for metric_name, raw_value in row.items():
+            if metric_name in metadata_fields or raw_value == "":
+                continue
+            try:
+                value = float(raw_value)
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(value):
+                raise ValueError("复用baseline CSV含非有限指标")
+            metrics[f"{method_id}_{metric_name}"] = value
+        if not metrics:
+            raise ValueError("复用baseline CSV缺少数值指标")
+        result[condition_id].setdefault(group_id, {}).update(metrics)
+
+    if seen != expected_keys:
+        raise ValueError("复用baseline CSV的group/method/condition覆盖不完整")
+    for by_group in result.values():
+        if set(by_group) != expected_group_ids:
+            raise ValueError("复用baseline CSV的group覆盖不完整")
+        for metrics in by_group.values():
+            bicubic_names = {
+                name.removeprefix("bicubic_")
+                for name in metrics
+                if name.startswith("bicubic_")
+            }
+            lee_names = {
+                name.removeprefix("lee_bicubic_")
+                for name in metrics
+                if name.startswith("lee_bicubic_")
+            }
+            if not bicubic_names or bicubic_names != lee_names:
+                raise ValueError("复用baseline CSV的两种baseline指标字段不对称")
+    return result
 
 
 def _summaries(rows: Sequence[Mapping[str, Any]], protocol: Mapping[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -588,6 +690,7 @@ def run_diagnostic(
             "status": "checkpoint_preflight",
             "new_development_accessed": False,
             "model_evaluation_started": False,
+            "model_prediction_started": False,
             "original_l6_evaluation_read_by_this_run": False,
             "original_l6_stress_read_by_this_run": False,
             "test_set_accessed": False,
@@ -747,26 +850,32 @@ def run_diagnostic(
             if len(existing_runtime) != len(completed):
                 raise ValueError("resume runtime row count与completed bundle不同")
 
-        baseline_rows: list[dict[str, Any]] = []
-        baseline_maps: dict[str, dict[int, dict[str, float]]] = {}
-        run_manifest["model_evaluation_started"] = True
-        run_manifest["model_evaluation_started_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        write_json(manifest_path, run_manifest)
-        for condition_id, bank in banks.items():
-            baseline_map, rows, _ = _evaluate_baselines(
-                bank,
-                batch_size=batch_size,
-                device=device_obj,
-            )
-            baseline_maps[condition_id] = baseline_map
-            for row in rows:
-                row["condition_id"] = condition_id
-            baseline_rows.extend(rows)
-        if resume and baseline_path.exists():
+        parent_output = ROOT / protocol["prior_cohort_access"]["output_directory"]
+        parent_baseline_path = parent_output / "baseline_per_group_metrics.csv"
+        if resume and not baseline_path.exists():
+            raise ValueError("resume诊断缺少已复制的baseline CSV；保留部分输出并停止")
+        if baseline_path.exists():
             if run_manifest.get("baseline_per_group_metrics_sha256") != sha256_file(baseline_path):
                 raise ValueError("resume baseline CSV SHA与manifest不一致")
         else:
-            _write_csv(baseline_path, baseline_rows)
+            if sha256_file(parent_baseline_path) != protocol["prior_cohort_access"][
+                "baseline_per_group_metrics_sha256"
+            ]:
+                raise ValueError("parent baseline CSV SHA与v1d协议不一致")
+            shutil.copyfile(parent_baseline_path, baseline_path)
+        baseline_rows = _read_csv(baseline_path)
+        baseline_maps = baseline_maps_from_rows(
+            baseline_rows,
+            condition_ids=tuple(banks),
+            group_ids=tuple(range(*ROLE_RANGE)),
+        )
+        run_manifest["baseline_source"] = {
+            "parent_output_directory": protocol["prior_cohort_access"]["output_directory"],
+            "parent_baseline_per_group_metrics_sha256": protocol["prior_cohort_access"][
+                "baseline_per_group_metrics_sha256"
+            ],
+        }
+        run_manifest["baseline_reused_from_parent"] = True
         run_manifest["baseline_per_group_metrics_sha256"] = sha256_file(baseline_path)
         write_json(manifest_path, run_manifest)
 
@@ -784,10 +893,20 @@ def run_diagnostic(
                         method_id,
                         seed,
                         device=device_obj,
-                        source_hashes=training_manifest["source_sha256"],
+                        source_hashes=_training_source_hashes(),
                         features=32,
                         blocks=8,
                     )
+                    if run_manifest.get("model_prediction_started") is not True:
+                        run_manifest["model_evaluation_started"] = True
+                        run_manifest["model_evaluation_started_utc"] = time.strftime(
+                            "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
+                        )
+                        run_manifest["model_prediction_started"] = True
+                        run_manifest["model_prediction_started_utc"] = time.strftime(
+                            "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
+                        )
+                        write_json(manifest_path, run_manifest)
                     rows, runtime, _ = _evaluate_bundle(
                         bundle=bundle,
                         data=bank,
@@ -831,6 +950,8 @@ def run_diagnostic(
             "formal_gate": None,
             "model_selection_performed": False,
             "model_evaluation_started": True,
+            "model_prediction_started": True,
+            "baseline_reused_from_parent": True,
             "method_count": len(METHOD_IDS),
             "paired_seed_count": 3,
             "group_count": 256,
