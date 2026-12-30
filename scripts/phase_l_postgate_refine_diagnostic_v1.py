@@ -30,14 +30,15 @@ from scripts.phase_l_l6_formal_v1 import (
     _write_csv,
 )
 from scripts.phase_l_runner import array_sha256
+from scripts.phase_l_training import _source_hashes as _training_source_hashes
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1.json"
+PROTOCOL_PATH = ROOT / "protocols/phase_l/phase_l_postgate_refine_diagnostic_v1b.json"
 DEFAULT_OUTPUT_DIR = (
     ROOT
     / "experiments/phase_l_robust_noisy_supervision_20261216/"
-    / "l6_postgate_diagnostic_20261230_v1"
+    / "l6_postgate_diagnostic_20261230_v1b"
 )
 ROLE = "development_l6_postgate"
 ROLE_RANGE = (1_010_001_280, 1_010_001_536)
@@ -142,6 +143,10 @@ def validate_protocol(path: Path = PROTOCOL_PATH) -> dict[str, Any]:
         raise ValueError("paired bootstrap设置与源代码冻结定义不一致")
     if analysis.get("formal_gate") is not None or analysis.get("model_selection") is not False:
         raise ValueError("post-gate诊断不得设置晋级门或模型选择")
+    if protocol.get("l6_source_closure_rule") != (
+        "外层与各stage分别逐项匹配当前源码，并核对共同路径；不要求两份清单的职责范围完全相同。"
+    ):
+        raise ValueError("L6源码闭合规则与已审计的分层source closure不一致")
     flags = protocol.get("sealed_flags", {})
     if any(flags.get(key) is not False for key in (
         "new_development_accessed",
@@ -522,9 +527,28 @@ def run_diagnostic(
             raise ValueError("L6 training manifest不再是frozen状态")
         if training_manifest.get("test_set_accessed") is not False or training_manifest.get("test_set_used") is not False:
             raise ValueError("L6 original training manifest test flags异常")
+        l6_protocol_path = ROOT / protocol["l6_protocol_path"]
+        if (
+            training_manifest.get("protocol_sha256") != protocol["l6_protocol_sha256"]
+            or sha256_file(l6_protocol_path) != protocol["l6_protocol_sha256"]
+        ):
+            raise ValueError("L6正式协议SHA与post-gate协议不一致")
+        outer_source_hashes = training_manifest.get("source_sha256")
+        if not isinstance(outer_source_hashes, dict) or not outer_source_hashes:
+            raise ValueError("L6外层矩阵source manifest缺失")
+        for relative_path, expected_hash in outer_source_hashes.items():
+            source_path = ROOT / relative_path
+            if not source_path.is_file() or sha256_file(source_path) != expected_hash:
+                raise ValueError(f"L6外层矩阵源码SHA不匹配：{relative_path}")
         closure = _read_json(training_root / "checkpoint_closure_audit.json")
         if closure.get("status") != "complete" or closure.get("run_count") != 21:
             raise ValueError("L6全矩阵closure audit未通过")
+        if (
+            closure.get("source_closure_rule") != protocol["l6_source_closure_rule"]
+            or closure.get("original_runner_audit_issue")
+            != protocol["l6_original_runner_audit_issue"]
+        ):
+            raise ValueError("L6 checkpoint audit的原runner问题/分层闭合规则与协议不一致")
         expected_l6_artifacts = protocol.get("l6_artifacts_sha256", {})
         actual_l6_artifacts = {
             "training_manifest.json": sha256_file(training_root / "training_manifest.json"),
@@ -534,13 +558,29 @@ def run_diagnostic(
         }
         if expected_l6_artifacts != actual_l6_artifacts:
             raise ValueError("L6冻结manifest/audit SHA与post-gate协议不一致")
+        if closure.get("all_checkpoints_sha256") != training_manifest.get("all_checkpoints_sha256"):
+            raise ValueError("独立closure audit与冻结training manifest checkpoint映射不一致")
         checkpoint_records = _audit_all_checkpoints(
             training_root,
             training_manifest,
-            training_manifest["source_sha256"],
+            _training_source_hashes(),
         )
-        if len(checkpoint_records) != 21:
+        expected_checkpoint_records = training_manifest.get("all_checkpoints_sha256", {})
+        if len(checkpoint_records) != 21 or set(checkpoint_records) != set(expected_checkpoint_records):
             raise ValueError("L6 checkpoint preflight未覆盖21个run")
+        stage_count = sum(len(stages) for stages in checkpoint_records.values())
+        if stage_count != int(protocol["models"]["expected_stage_count"]):
+            raise ValueError("L6 checkpoint preflight stage数量与冻结矩阵不一致")
+        for run_key, actual_stages in checkpoint_records.items():
+            expected_stages = expected_checkpoint_records[run_key]
+            if len(actual_stages) != len(expected_stages):
+                raise ValueError(f"L6 checkpoint stage数量与冻结映射不一致：{run_key}")
+            for actual, expected in zip(actual_stages, expected_stages):
+                if any(
+                    actual.get(field) != expected.get(field)
+                    for field in ("stage", "checkpoint_sha256", "config_sha256", "manifest_sha256")
+                ):
+                    raise ValueError(f"L6 checkpoint/config/manifest freeze与审计映射不一致：{run_key}")
         run_manifest["source_training_manifest_sha256"] = sha256_file(
             training_root / "training_manifest.json"
         )

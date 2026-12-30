@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py",
+    "--device",
+    "cuda:0",
+    "--batch-size",
+    "64"
+  ],
+  "completed_bundles": [],
+  "environment": {
+    "device": "cuda:0",
+    "disk_free_bytes_before": 4595150848,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_bytes": 3942383616,
+    "python": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep  9 2025, 19:59:03) [GCC 11.2.0]",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8"
+  },
+  "last_failure": {
+    "exception_type": "ValueError",
+    "message": "L6 stage dependency source未绑定到外层矩阵manifest：/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_postgate_refine_diagnostic_v1.py\", line 537, in run_diagnostic\n    checkpoint_records = _audit_all_checkpoints(\n        training_root,\n        training_manifest,\n        training_manifest[\"source_sha256\"],\n    )\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l6_formal_v1.py\", line 585, in _audit_all_checkpoints\n    result[run_key] = _audit_run_checkpoint(run_dir, expected_source_hashes=source_hashes)\n                      ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/shy/AIR/SAR+AI/project/JDSR/phase_l/scripts/phase_l_l6_formal_v1.py\", line 573, in _audit_run_checkpoint\n    raise ValueError(f\"L6 stage dependency source未绑定到外层矩阵manifest：{stage_dir}\")\nValueError: L6 stage dependency source未绑定到外层矩阵manifest：/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a/runs/l1_c_s20261222\n",
+    "utc": "2026-12-30T13:21:42Z"
+  },
+  "new_development_accessed": false,
+  "original_l6_evaluation_read_by_this_run": false,
+  "original_l6_stress_read_by_this_run": false,
+  "protocol_sha256": "6a7db1413996d79930236cf81e014fe0a8f90613b06608c26d5de349f673a545",
+  "source_sha256": {
+    "scripts/phase_l_data.py": "5c52dfc894f95717996520a58e4c975206864de0481c06e71d906a1291f23293",
+    "scripts/phase_l_l6_formal_v1.py": "4e10c093cbd1d94cee4110a4e0cf93a62f7eb0c311e1266296fe98c3aeda57eb",
+    "scripts/phase_l_metrics.py": "41816ad565ba644499b14d799635c287850084b47f491a6680ee355ac7686bea",
+    "scripts/phase_l_models.py": "37eb98c7bf998af2c704530f6de7a1e7a087a9465830fb5749640ffd8a4a750d",
+    "scripts/phase_l_postgate_refine_diagnostic_v1.py": "a32902a79d28f75cdf671fcf9f2443ad995bb2c142fbcc50301e2757963f8fe5",
+    "scripts/phase_l_runner.py": "d89225004c7356c479c62f049f6306ee0866d98cf0092de27b63a71975cdfcf7",
+    "scripts/phase_l_training.py": "885a56e274cb1a1222ad6ad76069654f8a1426edb216e171d8ea22b86209262f"
+  },
+  "status": "failed_resumable",
+  "test_set_accessed": false,
+  "test_set_used": false,
+  "training_dir": "/home/shy/AIR/SAR+AI/project/JDSR/phase_l/experiments/phase_l_robust_noisy_supervision_20261216/l6_formal_20261221_v1a"
+}
